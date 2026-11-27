@@ -125,6 +125,9 @@
   .step-head .xxd-progress { width: 100%; margin-top: 6px; }
   .step-head h1 { margin: var(--space-4) 0 0; font: var(--weight-strong) var(--text-xxl) / 1.3 var(--font-title); }
   .step-head__meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+  .skip-card { margin-top: var(--space-5); }
+  .skip-card .xxd-btn { margin-top: var(--space-3); }
+  .site-nav__optional { margin-inline-start: auto; }
 
   .xxd-prose .xxd-banner { margin: var(--space-4) 0; }
   /* 正文里的按钮链接：用按钮自己的颜色，不吃正文链接的颜色和下划线 */
