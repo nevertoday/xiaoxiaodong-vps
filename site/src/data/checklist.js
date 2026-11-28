@@ -1,5 +1,5 @@
-// 最终检查清单：每一项做到了就点亮，安心度 = 点亮的项数 × 10。顺序就是页面顺序和安心度刻度条的顺序。
-// short：「还差」里显示的短名；hint：一句补充（可省）；href：教程里讲这件事的页面（站内路径，可省）。
+// 最终检查清单：每一项做到了就点亮，安心度 = 点亮的项数占全部的百分比（四舍五入）。顺序就是页面顺序和安心度刻度条的顺序。
+// short：「还差」里显示的短名；hint：一句补充（可省）；href：讲这件事的页面（站内路径，或 https 开头的外部网址；可省）。
 export const CHECK_GROUPS = [
   { id: "line", title: "服务器和线路", en: { title: "Server and connection" }, items: [
     { id: "cn-optimized", text: "买的是针对中国线路优化的服务器", short: "线路优化", hint: "比如洛杉矶 CN2 GIA 机房。", href: "/guide/2-buy-server/",
@@ -10,6 +10,8 @@ export const CHECK_GROUPS = [
       en: { text: "No DNS leak", short: "DNS leak" } },
     { id: "udp", text: "没有 UDP 泄露", short: "UDP 泄露", hint: "检测网站上叫「WebRTC UDP 泄露检测」。", href: "/howto/webrtc-leak/",
       en: { text: "No UDP leak", short: "UDP leak", hint: "On the test site it is called \"WebRTC UDP leak test\"." } },
+    { id: "wifi-check", text: "每连一个新 Wi-Fi，都用小小东网络自检测一遍，结论是「放心用」", short: "网络自检", hint: "酒店、机场、咖啡馆的网络各不一样。打开 check.xiaoxiaodong.ai，十几秒查完泄露、线路、时区和语言。", href: "https://check.xiaoxiaodong.ai/",
+      en: { text: "On every new Wi-Fi, I run the Xiaoxiaodong network check and it says \"Safe to use\"", short: "Network check", hint: "Every hotel, airport and café network is different. Open check.xiaoxiaodong.ai: leaks, line, time zone and language in about fifteen seconds.", href: "https://check.xiaoxiaodong.ai/?lang=en" } },
   ]},
   { id: "computer", title: "电脑设置", en: { title: "Your computer" }, items: [
     { id: "timezone", text: "电脑时区改成了服务器所在地", short: "时区", hint: "服务器在洛杉矶，就改成洛杉矶。",

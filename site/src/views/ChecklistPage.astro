@@ -1,6 +1,6 @@
 ---
 // 最终检查清单 + 安心度。事项在 data/checklist.js；勾选只存在这个浏览器里（xxd-vps-calm，中英文共用）。
-// 安心度 = 点亮的项数 × 10：顶部数字一个一个数上去，下面 10 格刻度条一格对应一项。
+// 安心度 = 点亮的项数占全部的百分比（四舍五入）：顶部数字一个一个数上去，下面的刻度条一格对应一项。
 // 成就感分两层：一组做完，这一组的格子合成一段、标题旁浮出「这一组做到了」；全部做完，缝合拢 → 整条转绿 → 一道光扫过。
 // 动作一律用平缓的匀速曲线，不弹跳、不横移。
 import Site from "../layouts/Site.astro";
@@ -10,12 +10,12 @@ const lang = langOf(Astro.url.pathname);
 const en = lang === "en";
 const T = en
   ? { title: "Final checklist", label: "Peace of mind", lead: "Before you start signing up and paying, go through the list once. Tap each thing you've done and watch your peace-of-mind score. Your answers stay in this browser only.",
-      how: "How", left: "Still to do:", reset: "Start over", unit: "out of 100", groupDone: "Done",
-      verdicts: [[100, "All set. Relax and use it."], [80, "Almost there. Fix the last one or two and you're set."], [50, "A few gaps left. Fix them before signing up or paying."], [10, "Not yet. Go back through the guide and fix what's missing."], [0, "Start with the first one and work down."]] }
+      how: "How", go: "Open", left: "Still to do:", reset: "Start over", unit: "out of 100", groupDone: "Done",
+      verdicts: [[100, "All set. Relax and use it."], [80, "Almost there. Fix the last one or two and you're set."], [50, "A few gaps left. Fix them before signing up or paying."], [1, "Not yet. Go back through the guide and fix what's missing."], [0, "Start with the first one and work down."]] }
   : { title: "最终检查清单", label: "安心度", lead: "开始注册、付款之前，逐项对一遍。做到了就点一下，安心度跟着变。勾选只存在这个浏览器里。",
-      how: "怎么做", left: "还差：", reset: "重来", unit: "满分 100", groupDone: "这一组做到了",
-      verdicts: [[100, "全部做到了，放宽心用吧。"], [80, "差一两项，补上就安心了。"], [50, "还有几处没做到，先补上再注册、付款。"], [10, "先别急着用，照着教程把没做到的补上。"], [0, "从第一项开始，逐项对照。"]] };
-const groups = CHECK_GROUPS.map((g) => ({ ...g, title: t(g, "title", lang), items: g.items.map((it) => ({ ...it, text: t(it, "text", lang), short: t(it, "short", lang), hint: t(it, "hint", lang) })) }));
+      how: "怎么做", go: "去测", left: "还差：", reset: "重来", unit: "满分 100", groupDone: "这一组做到了",
+      verdicts: [[100, "全部做到了，放宽心用吧。"], [80, "差一两项，补上就安心了。"], [50, "还有几处没做到，先补上再注册、付款。"], [1, "先别急着用，照着教程把没做到的补上。"], [0, "从第一项开始，逐项对照。"]] };
+const groups = CHECK_GROUPS.map((g) => ({ ...g, title: t(g, "title", lang), items: g.items.map((it) => ({ ...it, text: t(it, "text", lang), short: t(it, "short", lang), hint: t(it, "hint", lang), href: t(it, "href", lang) })) }));
 const flat = groups.flatMap((g) => g.items.map((it, i) => ({ ...it, g: g.id, gstart: i === 0 })));
 const headings = groups.map((g) => ({ slug: `c-${g.id}`, text: g.title, depth: 2 }));
 let n = 0;
@@ -51,7 +51,9 @@ let n = 0;
                 <span class="calm-item__body"><span class="calm-item__text">{it.text}</span>{it.hint && <span class="calm-item__hint">{it.hint}</span>}</span>
                 <span class="calm-item__box" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 10.5l3.2 3.2L15 6.8" /></svg></span>
               </label>
-              {it.href && <a class="calm-item__how" href={link(it.href, lang)}>{T.how}<i data-xxd-icon="ArrowUpRight" data-size="12"></i></a>}
+              {it.href && (/^https?:/.test(it.href)
+                ? <a class="calm-item__how" href={it.href} target="_blank" rel="noopener">{T.go}<i data-xxd-icon="ArrowUpRight" data-size="12"></i></a>
+                : <a class="calm-item__how" href={link(it.href, lang)}>{T.how}<i data-xxd-icon="ArrowUpRight" data-size="12"></i></a>)}
             </li>
           ))}
         </ol>
@@ -97,7 +99,7 @@ let n = 0;
       let last = null;
       const render = (animate) => {
         const on = inputs.filter((el) => el.checked).map((el) => el.value);
-        const score = on.length * 10;
+        const score = Math.round((on.length / inputs.length) * 100);
         countTo(score, animate);
         calm.setAttribute("aria-label", `${label} ${score} / 100`);
         calm.classList.toggle("is-full", score === 100);
