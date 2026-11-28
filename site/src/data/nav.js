@@ -22,7 +22,7 @@ export const STEPS = [
   { n: 3, slug: "3-deploy", title: "配置服务器", minutes: "约 10 分钟", ready: true, sum: "把信息发给电脑上的 AI，它远程配好；或者自己照着敲命令", en: { title: "Configure the server", minutes: "About 10 minutes", sum: "Give the details to the AI on your computer and it sets the server up remotely — or type the commands yourself" } },
   { n: 4, slug: "4-clients", title: "装客户端", minutes: "10 分钟", ready: true, sum: "电脑 Clash Verge、iPhone Shadowrocket、安卓、路由器", en: { title: "Install the apps", minutes: "10 minutes", sum: "Clash Verge on computers, Shadowrocket on iPhone, Android, routers" } },
   { n: 5, slug: "5-verify", title: "检查通没通", minutes: "5 分钟", ready: true, sum: "看出口 IP，查 DNS 和 WebRTC 泄露", en: { title: "Check it works", minutes: "5 minutes", sum: "Check your exit IP, DNS leaks and WebRTC leaks" } },
-  { n: 6, slug: "6-ai-api", title: "用自己的 AI 接口", minutes: "15 分钟", ready: true, optional: true, sum: "CLIProxyAPI 是什么、怎么加账号、怎么接到工具里", en: { title: "Use your own AI API", minutes: "15 minutes", sum: "What CLIProxyAPI is, adding accounts, connecting tools" } },
+  { n: 6, slug: "6-ai-api", title: "用自己的 AI 接口", minutes: "15 分钟", ready: true, optional: true, deeper: "https://cpa.xiaoxiaodong.ai", sum: "CLIProxyAPI 是什么、怎么加账号、怎么接到工具里", en: { title: "Use your own AI API", minutes: "15 minutes", sum: "What CLIProxyAPI is, adding accounts, connecting tools" } },
   { n: 7, slug: "7-daily", title: "日常使用和维护", minutes: "随用随看", ready: true, sum: "体检服务器、出差前检查、流量和续费", en: { title: "Everyday use and upkeep", minutes: "Whenever needed", sum: "Health checks, before you travel, traffic and renewals" } },
 ];
 export const stepHref = (s, lang = "zh") => link(`/guide/${s.slug}/`, lang);

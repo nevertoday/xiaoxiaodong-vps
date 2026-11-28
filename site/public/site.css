@@ -126,7 +126,10 @@
   .step-head h1 { margin: var(--space-4) 0 0; font: var(--weight-strong) var(--text-xxl) / 1.3 var(--font-title); }
   .step-head__meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
   .skip-card { margin-top: var(--space-5); }
-  .skip-card .xxd-btn { margin-top: var(--space-3); }
+  /* 英文按钮文字长，手机上折行，不截断 */
+  .skip-card .xxd-btn { margin-top: var(--space-3); max-width: 100%; height: auto; min-height: var(--control-h, 40px); padding-block: 8px; line-height: 1.4; white-space: normal; text-align: start; }
+  .skip-card .xxd-btn > * { white-space: normal; overflow: visible; text-overflow: clip; }
+  .skip-card__more { margin-top: var(--space-3); }
   .site-nav__optional { margin-inline-start: auto; }
 
   .xxd-prose .xxd-banner { margin: var(--space-4) 0; }

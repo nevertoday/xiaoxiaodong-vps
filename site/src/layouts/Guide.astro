@@ -7,9 +7,9 @@ const { frontmatter, headings = [] } = Astro.props;
 const lang = langOf(Astro.url.pathname);
 const T = lang === "en"
   ? { step: (n) => `Step ${n}`, of: (n, last) => `Main guide · step ${n} of ${last}`, progress: (n, last) => `Progress: step ${n} of ${last}`, need: "You need", prev: "Previous", next: "Next", nextPending: "Next (in progress)", nav: "Previous and next step",
-      optional: "Optional · advanced", skipTitle: "You can skip this one", skipText: "This is an optional, advanced lesson. You don't need it to get online while traveling or to open ChatGPT and Claude: your line already works after step 5. Come back if you later want to plug your own AI accounts into other tools.", skip: (n, title) => `Skip to step ${n}: ${title}` }
+      optional: "Optional · advanced", skipTitle: "You can skip this one", skipText: "This is an optional, advanced lesson. You don't need it to get online while traveling or to open ChatGPT and Claude: your line already works after step 5. Come back if you later want to plug your own AI accounts into other tools.", skip: (n, title) => `Skip to step ${n}: ${title}`, deeper: "Want to go deeper? ", deeperLink: "The CLIProxyAPI guide", deeperText: " covers which accounts and models work and how to connect each tool." }
   : { step: (n) => `第 ${n} 步`, of: (n, last) => `主线教程 · 第 ${n} 步，共 ${last} 步`, progress: (n, last) => `进度：第 ${n} 步，共 ${last} 步`, need: "要准备", prev: "上一步", next: "下一步", nextPending: "下一步（编写中）", nav: "上一步和下一步",
-      optional: "选修课 · 进阶", skipTitle: "这一课可以跳过", skipText: "这是选修课，也是进阶课。出差上网、打开 ChatGPT 和 Claude 都用不到它：做完第 5 步，线路就已经能用了。以后想把自己的 AI 账号接到别的工具里，再回来学。", skip: (n, title) => `跳过，去第 ${n} 步：${title}` };
+      optional: "选修课 · 进阶", skipTitle: "这一课可以跳过", skipText: "这是选修课，也是进阶课。出差上网、打开 ChatGPT 和 Claude 都用不到它：做完第 5 步，线路就已经能用了。以后想把自己的 AI 账号接到别的工具里，再回来学。", skip: (n, title) => `跳过，去第 ${n} 步：${title}`, deeper: "想深入学，去 ", deeperLink: "CLIProxyAPI 教程", deeperText: "：哪些账号和模型能用、怎么接到各种工具里，都讲清楚了。" };
 const i = STEPS.findIndex((s) => s.n === frontmatter.step);
 const s = STEPS[i], prev = mainPrev(s.n), next = mainNext(s.n);
 const last = STEPS[STEPS.length - 1].n;
@@ -31,6 +31,7 @@ const title = t(s, "title", lang);
           <p class="xxd-banner__title">{T.skipTitle}</p>
           <div class="xxd-banner__text"><p>{T.skipText}</p></div>
           <a class="xxd-btn" data-variant="primary" href={stepHref(next, lang)}>{T.skip(next.n, t(next, "title", lang))}<i data-xxd-icon="ArrowRight" data-size="16"></i></a>
+          {s.deeper && <div class="xxd-banner__text skip-card__more"><p>{T.deeper}<a href={`${s.deeper}${lang === "en" ? "/en/" : "/"}`}>{T.deeperLink}</a>{T.deeperText}</p></div>}
         </div>
       </div>
     )}
