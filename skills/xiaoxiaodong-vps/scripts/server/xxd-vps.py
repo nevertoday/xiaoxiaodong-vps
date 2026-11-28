@@ -1025,7 +1025,7 @@ WantedBy=multi-user.target
     systemctl('enable', 'cli-proxy-api')
     systemctl('restart', 'cli-proxy-api')
     for _ in range(30):
-        if check_cliproxy(d, c):
+        if check_cliproxy(d):
             break
         time.sleep(1)
     else:
@@ -1034,10 +1034,25 @@ WantedBy=multi-user.target
     say('cliproxy 完成（还没有上游账号，需要你在管理中心自己添加）')
 
 
-def check_cliproxy(d, c):
+def cpa_api_keys():
+    """CLIProxyAPI 此刻认的 API Key，以 config.yaml 为准。creds 里的只是安装时的初始值：
+    用户在管理中心增删 Key，程序只改 config.yaml。v8 写在 access.api-keys；
+    v8 顶层的 api-keys 是上游供应商的 Key（字典），只有旧版配置的顶层列表才是这里要的。"""
+    import yaml
+    conf = yaml.safe_load(CPA_CONF.read_text()) or {}
+    keys = (conf.get('access') or {}).get('api-keys')
+    if keys is None and isinstance(conf.get('api-keys'), list):
+        keys = conf['api-keys']
+    return [str(k) for k in keys or [] if k]
+
+
+def check_cliproxy(d):
+    keys = cpa_api_keys()
+    if not keys:
+        return False
     try:
         st, _, body = https_get(d['ip'], PORT['cliproxy'], '/v1/models',
-                                {'Authorization': 'Bearer ' + c['cliproxy_api_key'], 'User-Agent': UA})
+                                {'Authorization': 'Bearer ' + keys[0], 'User-Agent': UA})
         return st == 200 and isinstance(json.loads(body).get('data'), list)
     except Exception:
         return False
@@ -1198,7 +1213,8 @@ def cmd_verify(a):
     except Exception:
         bad = ['订阅读取失败']
     check('规则镜像完整且格式匹配', not bad, '；'.join(bad))
-    check('CLIProxyAPI /v1/models 返回 200', check_cliproxy(d, c))
+    check('CLIProxyAPI /v1/models 返回 200', check_cliproxy(d),
+          '' if cpa_api_keys() else '管理中心里一个 API Key 都没有，加一个再查')
     try:
         st, _, _ = https_get(ip, PORT['cliproxy'], '/management.html')
         check('CLIProxyAPI 管理中心可打开', st == 200)
@@ -1278,7 +1294,7 @@ def cmd_export(a):
 | {L['cpa_mgmt']} | `https://{ip}:{PORT['cliproxy']}/management.html` |
 | {L['cpa_key']} | `{c['cliproxy_management_key']}` |
 | {L['cpa_base']} | `https://{ip}:{PORT['cliproxy']}/v1` |
-| {L['api_key']} | `{c['cliproxy_api_key']}` |
+| {L['api_key']} | {'<br>'.join(f'`{k}`' for k in cpa_api_keys()) or '-'} |
 
 {L['empty']}
 """

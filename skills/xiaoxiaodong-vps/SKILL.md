@@ -136,6 +136,8 @@ bash "$R" 名称 verify --full
 
 用户说"帮我检查一下 ssh 名称 这台服务器"时：先 `bash "$R" 名称 upload`，再 `bash "$R" 名称 verify --full`，只读复核，有问题再按对应阶段修。
 
+用户说换了 CLIProxyAPI 的 API Key、要重新保存登录信息时：先 `bash "$R" 名称 upload`，再 `bash "$R" 名称 save`（原来用的语言就带上 `--lang`）。导出和自检都按服务器上 CLIProxyAPI 配置里现在的 Key，不按安装时生成的那把。
+
 - CLIProxyAPI 和管理中心每 30 分钟自动检查新版：SHA-256 校验 → 等到没有在途请求的空闲时刻（最多推迟 24 小时）→ 原子替换并重启（约 1 秒）→ 健康检查 → 失败自动回滚，同一坏版本 24 小时内不重试。日志：`journalctl -u cliproxy-auto-update`。
 - 3x-ui 和 Xray **不自动升级**。
 - 用户说检测网站提示 **WebRTC 泄露**、显示国内 IP：这是客户端只开了系统代理造成的，服务器和订阅都不用改。按仓库里的 `docs/Clash-Verge-WebRTC泄露修复手册.md`（<https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/docs/Clash-Verge-WebRTC泄露修复手册.md>）一步步带用户修。只用虚拟网卡模式，不要禁用或限制 WebRTC。

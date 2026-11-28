@@ -78,6 +78,7 @@
 ## CLIProxyAPI
 
 - **管理中心打得开但调用模型失败 / 模型列表为空**：还没添加上游账号或供应商 Key，这是正常的。
+- **用户在管理中心换了 API Key，登录信息文件和自检还是旧 Key**：老服务器上的工具只认安装时生成的那把。先 `upload` 再 `save`：新工具从 `/etc/cliproxyapi/config.yaml` 读现在的 Key（可能有好几把，都会写进文件），`verify` 也用它检查。
 - **内存紧张**：`systemctl show cli-proxy-api -p MemoryCurrent`，`journalctl -k --since '24 hours ago' | grep -i oom`。1 GB 内存的机器建议升级到 2 GB；不要给服务加 `MemoryMax`。
 - **自动更新情况**：`journalctl -u cliproxy-auto-update -n 30`；状态文件 `/var/lib/cliproxy-auto-update/last-run.json`。看到 `ROLLBACK verified` 表示新版本没通过健康检查，已经自动换回旧版。
 
