@@ -8,6 +8,7 @@ description: Go through the Google Account Security page top to bottom — 2-Ste
 import Callout from "../../../components/Callout.astro";
 import Q from "../../../components/Q.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
+import GoogleSecurityDemo from "../../../components/GoogleSecurityDemo.astro";
 
 ## Why it's worth 15 minutes
 
@@ -21,6 +22,8 @@ So the goal: **turn on 2-Step Verification, and have at least two ways to verify
 ## Open the Security page
 
 Open [myaccount.google.com/security](https://myaccount.google.com/security) and scroll to "**How you sign in to Google**". Work through the items below in order of importance.
+
+<GoogleSecurityDemo />
 
 <Callout type="tip">
 If the top of the page flags a security issue, open it and follow the prompts — usually adding a recovery email or reviewing devices. You can also run the [Security Checkup](https://myaccount.google.com/security-checkup) anytime.
@@ -47,13 +50,37 @@ On the 2-Step Verification page you can add several methods. Prepare them in thi
 
 How:
 
-1. **Passkey**: click "**Passkeys and security keys**" → "Create a passkey", and confirm with your fingerprint or face. One on your phone and one on your main computer is safer.
+1. **Passkey**: click "**Passkeys and security keys**" → "Create a passkey", and confirm with your fingerprint or face. On Apple devices, one created on the iPhone and saved to iCloud Keychain works on your Mac and iPad too (see below); otherwise make one on your phone and one on your main computer.
 2. **Authenticator**: on the 2-Step Verification page find "**Authenticator**" → set up, scan the QR code with the app, then enter the 6-digit code it shows.
 3. **Google prompt**: appears automatically on phones signed in to the same account (Android, or an iPhone with the Gmail / Google app). Check the device list shows your own phone.
 4. **SMS**: keep it as the last fallback, but don't rely on it alone.
 
 <Callout type="warn" title="Move the authenticator before changing phones">
 Authenticator codes live on the old phone. Before switching, export the accounts to the new phone in the app (Google Authenticator can also sync through your Google account), confirm the new phone shows codes, and only then wipe the old one.
+</Callout>
+
+### Passkeys: set up once, save time every day
+
+This is the one I like setting up most. Once it's done, signing in to Google needs no password and no waiting for a text code: glance at your phone (Face ID) or touch the fingerprint sensor and you're in. A passkey only works on the real google.com, so phishing sites can't steal it; it needs no signal, so it works abroad too.
+
+**On Apple devices, let iCloud Keychain store it** — that's the easiest setup:
+
+- A passkey created on an iPhone is saved to iCloud Keychain (you can see it in the Passwords app) and syncs automatically to the iPad and Mac signed in to the same Apple Account. **Create it once on the phone and every device can use it** — no need to make one per device.
+- First check that iCloud Keychain sync is on: on the iPhone open Settings → your name → iCloud → Passwords (called "Passwords and Keychain" on some versions) and turn on sync. If it's off, the system will also prompt you when you create the passkey.
+- From then on, when Gmail, YouTube or an AI tool's "Sign in with Google" asks you to sign in on the iPhone, Face ID is all it takes; on a Mac in Safari, a touch of Touch ID.
+- Chrome on the Mac can use passkeys in iCloud Keychain too. If Chrome asks where to save a new passkey, choose iCloud Keychain (Apple Passwords) to share it with your iPhone; passkeys saved to Google Password Manager follow your Google account instead, which suits Android phones and Windows PCs.
+- Signing in on a Windows PC or someone else's computer: choose "Use a passkey" on the sign-in page, scan the QR code that appears with the iPhone camera and confirm with Face ID (Bluetooth on, phone near the computer). The passkey isn't left on that computer.
+
+**How to create one** (iPhone example):
+
+1. On the iPhone open [myaccount.google.com/security](https://myaccount.google.com/security) in Safari, tap "**Passkeys and security keys**" → "**Create a passkey**".
+2. When the system asks to save the passkey, confirm with Face ID. Back on the list you'll see the new one.
+3. Back on the Security page, turn on "**Skip password when possible**" so sign-in goes straight to the passkey.
+
+On Android: when the phone is signed in to your Google account, Google usually creates a passkey for it automatically — you'll see it under "Passkeys and security keys".
+
+<Callout type="warn" title="Passkeys live in iCloud, so guard your Apple Account">
+Your passkeys sync with your Apple Account, which makes that account another key: give it two-factor authentication and a password you don't use anywhere else. And a passkey doesn't replace backup codes — if you switch to an Android phone or your Apple Account has trouble, the authenticator and backup codes are how you get in.
 </Callout>
 
 ## 3. Backup codes (save them)
@@ -68,7 +95,7 @@ On the 2-Step Verification page find "**Backup codes**" and generate 10 one-time
 
 Fill in "**Recovery email**" and "**Recovery phone**". If you forget your password or the account is taken over, Google uses them to get it back to you.
 
-- Use a **non-Gmail** recovery email (e.g. Outlook, or a mailbox from your home country);
+- For the recovery email, use your own **long-standing Google account** that you use every day and have already secured (2-Step Verification on) — it's unlikely to run into trouble itself, and since you sign in daily, the recovery mail will reach you;
 - Use a phone number you'll keep long-term;
 - Update them when you change number or email.
 
@@ -103,7 +130,7 @@ Choose another method: on the verification screen tap "Try another way" and use 
 That's why to prepare a passkey, an authenticator and backup codes in advance. If SMS is all you have, try turning on international roaming, or look for other options on the verification screen.
 </Q>
 <Q q="Are passkeys safe? What if I lose my phone?">
-A passkey is stored in your device's secure chip, can't be used without your fingerprint, face or screen lock, and can't be phished. If you lose the phone, sign in another way (another device or a backup code) and remove that device's passkey under "Passkeys and security keys".
+A passkey can't be used without your fingerprint, face or screen lock, and can't be phished. Passkeys in iCloud Keychain sync end-to-end encrypted, so if you lose the phone they still work on your Mac, iPad or a new iPhone signed in to the same Apple Account. For a passkey that lived only on the lost device, sign in another way (another device or a backup code) and remove it under "Passkeys and security keys".
 </Q>
 <Q q="Will 2-Step Verification affect sites I use &quot;Sign in with Google&quot; for?">
 No. Sites you're already signed in to keep working; only signing in to Google again takes the extra step.
@@ -111,9 +138,9 @@ No. Sites you're already signed in to keep working; only signing in to Google ag
 
 <Checkpoint id="google-security" items={[
   "2-Step Verification shows On",
-  "Passkey created (phone, ideally a computer too)",
+  "Passkey created (on Apple devices, saved to iCloud Keychain so phone and computer both have it)",
   "The authenticator app shows codes",
   "Backup codes saved in a password manager or printed",
-  "Recovery email (not Gmail) and recovery phone filled in and current",
+  "Recovery email (your own old, secured Google account) and recovery phone filled in and current",
   "No unrecognized devices in the device list",
 ]} done="Account secured — you can sign in abroad too." />

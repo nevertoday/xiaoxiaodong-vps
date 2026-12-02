@@ -1,0 +1,502 @@
+---
+// Google 账号「安全性与登录」页面的示意动画：照手机上的版面重画（不是截图），逐项演示每个选项设置好以后的样子。
+// 手机号、邮箱、验证码全是打码的示例，不含任何真实信息。右边（窄屏在下面）是每一项该怎么做的说明。
+// 没有 JS 时说明列成一个清单；系统设了「减少动态效果」时不自动播放，点一项看一项。
+import { langOf } from "../data/nav.js";
+const en = langOf(Astro.url.pathname) === "en";
+const URL_ENTRY = "https://myaccount.google.com/security";
+
+const T = en
+  ? {
+      open: "Open", screen: "Security & sign-in", heading: "How you sign in to Google",
+      sub: "Make sure you can always access your Google Account by keeping this information up to date",
+      more: "You can add more sign-in options", on: "On", off: "Off",
+      prev: "Previous", next: "Next", play: "Play", pause: "Pause", restart: "Play again",
+      done: "All set — this is what a well-secured account looks like.",
+      caption: "Animated sketch redrawn from Google's Security page; the phone number, email and codes are masked examples. The real page may differ.",
+      tags: { must: "Must do", fav: "Top pick", rec: "Recommended", opt: "No setup needed" },
+      prompt: ["Trying to sign in?", "New device · just now", "No, it's not me", "Yes"],
+      authTitle: "Authenticator", authSub: "Code shown in Google Authenticator",
+      codesTitle: "Backup codes", codesSub: "Each code works once — save or print them",
+    }
+  : {
+      open: "打开", screen: "安全性与登录", heading: "您的 Google 账号登录选项",
+      sub: "请务必及时更新这些信息，确保您始终都能访问自己的 Google 账号",
+      more: "您可添加更多登录选项", on: "已开启", off: "已关闭",
+      prev: "上一项", next: "下一项", play: "播放", pause: "暂停", restart: "再看一遍",
+      done: "都设好了——安全设置做到位的账号就是这个样子。",
+      caption: "示意动画：照 Google「安全性」页面重画，手机号、邮箱、验证码都是打码的示例，界面以实际为准。",
+      tags: { must: "必做", fav: "最推荐", rec: "推荐", opt: "不用设置" },
+      prompt: ["是你在尝试登录吗？", "新设备 · 刚刚", "不是，拦截", "是"],
+      authTitle: "身份验证器", authSub: "Google Authenticator 里显示的验证码",
+      codesTitle: "备用验证码", codesSub: "每个码只能用一次，存好或打印出来",
+    };
+
+// 每一项：k 是动画钩子，off/on 是设置前后副标题，note 是右边的说明
+const ROWS = en
+  ? [
+      { k: "twosv", t: "2-Step Verification", off: "2-Step Verification is off", tag: "must", note: "Turn it on first. After that, signing in needs your password plus one more proof that it's you — a leaked password alone won't get anyone in." },
+      { k: "sc", t: "Security codes", off: "Get one-time codes to verify it's you", tag: "opt", note: "Nothing to set up. When another device asks for a security code, come here on a signed-in device and get a one-time code." },
+      { k: "passkey", t: "Passkeys and security keys", off: "Start using passkeys", on: "2 passkeys", tag: "fav", note: "My favourite: sign in with Face ID or a fingerprint — no password, no waiting for codes, and phishing-proof. Create it on your iPhone and iCloud Keychain syncs it to your Mac and iPad." },
+      { k: "pw", t: "Password", off: "Last changed: when you signed up", on: "Last changed: just now", tag: "rec", note: "A long password used only for Google, kept in a password manager. Change it right away if you think it leaked." },
+      { k: "skip", t: "Skip password when possible", tag: "rec", note: "Once you have a passkey, turn this on: sign-in goes straight to fingerprint or face. Your password still exists for other ways of signing in." },
+      { k: "prompt", t: "Google prompt", off: "0 devices", on: "1 device", tag: "rec", note: "Appears by itself when your phone is signed in to the same account. If someone else signs in, your phone asks “Is it you?”." },
+      { k: "phone", t: "Recovery phone", off: "Add a recovery phone", tag: "must", note: "A number you'll keep long-term and won't let lapse. Update it if you change numbers." },
+      { k: "mail", t: "Recovery email", off: "Add a recovery email", tag: "must", note: "Use your own long-standing Google account that you use every day and have already secured — the recovery mail will reach you." },
+      { k: "auth", chip: true, t: "Authenticator", tag: "rec", note: "An authenticator app on your phone shows a new 6-digit code every 30 seconds. Works offline — the most reliable option abroad." },
+      { k: "codes", chip: true, t: "Backup codes", tag: "must", note: "Generate 10 one-time codes and keep them in a password manager or on paper. If your phone is lost, these get you in." },
+    ]
+  : [
+      { k: "twosv", t: "两步验证", off: "两步验证处于关闭状态", tag: "must", note: "第一件事就是打开它。打开以后，登录除了密码还要再证明一次是你本人，密码泄露了别人也进不来。" },
+      { k: "sc", t: "安全码", off: "获取一次性验证码以验证您的身份", tag: "opt", note: "这一项不用设置。在别的设备上登录、被要求输入安全码时，回到已经登录的手机上点它，取一个一次性验证码。" },
+      { k: "passkey", t: "通行密钥和安全密钥", off: "开始使用通行密钥", on: "2 个通行密钥", tag: "fav", note: "我最喜欢的一项：登录时面容一扫、指纹一按就进去，不用输密码、不用等验证码，也不怕钓鱼网站。在 iPhone 上建一次，iCloud 钥匙串会同步到 Mac、iPad。" },
+      { k: "pw", t: "密码", off: "上次更改时间：注册时", on: "上次更改时间：刚刚", tag: "rec", note: "用一个只在 Google 用、别处没用过的长密码，交给密码管理器记。怀疑泄露就马上改。" },
+      { k: "skip", t: "尽可能跳过密码输入步骤", tag: "rec", note: "建好通行密钥以后打开它，登录时直接用指纹、面容。密码仍然保留，用其他方式登录时还能用。" },
+      { k: "prompt", t: "Google 提示", off: "0 部设备", on: "1 部设备", tag: "rec", note: "手机上登录同一个 Google 账号就会自动出现。别人想登录时，你的手机会弹窗问「是你吗」。" },
+      { k: "phone", t: "辅助电话号码", off: "添加辅助电话号码", tag: "must", note: "填你长期用、不会停机的号码。换号以后记得回来更新。" },
+      { k: "mail", t: "辅助邮箱", off: "添加辅助邮箱", tag: "must", note: "推荐填你自己常用、用了很多年、安全设置也做好了的 Google 老号，真要找回时肯定收得到邮件。" },
+      { k: "auth", chip: true, t: "身份验证器", tag: "rec", note: "手机上的验证器 App 每 30 秒换一个 6 位数，不需要信号，离线也能用，出国时最靠得住。" },
+      { k: "codes", chip: true, t: "备用验证码", tag: "must", note: "生成 10 个一次性验证码，存进密码管理器或打印出来。手机丢了、别的方式都用不了时靠它们登录。" },
+    ];
+const LIST = ROWS.filter((r) => !r.chip);
+const idx = (k: string) => ROWS.findIndex((r) => r.k === k);
+const CONTACTS = en ? "Recovery contacts" : "辅助联系人";
+
+// 线条图标（照 Material 的样子自己画的）
+const ICON: Record<string, string> = {
+  twosv: '<path d="M12 3 5 6v5.2c0 4.3 2.9 8.2 7 9.8 4.1-1.6 7-5.5 7-9.8V6l-7-3Z"/><circle cx="12" cy="10.5" r="1.7"/><path d="M12 12.2v3"/>',
+  sc: '<path d="M4 7.5V20h12.5"/><rect x="7.5" y="3.5" width="13" height="13" rx="1.5"/><path d="M12.3 8.4a1.8 1.8 0 1 1 2.4 1.7c-.6.2-.8.6-.8 1.2"/><circle cx="13.9" cy="13.6" r=".5" fill="currentColor"/>',
+  passkey: '<circle cx="9" cy="8" r="3.3"/><path d="M3.5 19.5c0-3.2 2.5-5.5 5.5-5.5 1.1 0 2.1.3 3 .8"/><circle cx="17.2" cy="12.2" r="2.3"/><path d="M17.2 14.5v5.5M17.2 18h1.6"/>',
+  pw: '<path d="M6 7v5M3.8 8.3l4.4 2.4M3.8 10.7l4.4-2.4M12 7v5M9.8 8.3l4.4 2.4M9.8 10.7l4.4-2.4M18 7v5M15.8 8.3l4.4 2.4M15.8 10.7l4.4-2.4M3.5 17h17"/>',
+  skip: '<path d="M10 9.5v.5M9.8 8.3 7 9.8M3.8 8.3l3.2 1.7M18 7v5M15.8 8.3l4.4 2.4M15.8 10.7l4.4-2.4M3.5 17h9M3 3l18 18"/>',
+  prompt: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7.5v5"/><circle cx="12" cy="15.5" r=".6" fill="currentColor"/>',
+  mail: '<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+  auth: '<rect x="4" y="4" width="6" height="6" rx=".8"/><rect x="14" y="4" width="6" height="6" rx=".8"/><rect x="4" y="14" width="6" height="6" rx=".8"/><path d="M14 14h2.5v2.5M20 14v.5M14 20h.5M17.5 17.5H20V20h-2.5z"/>',
+  codes: '<rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+  contacts: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><circle cx="12" cy="10" r="2.6"/><path d="M7.5 17.2c.8-2 2.5-3.1 4.5-3.1s3.7 1.1 4.5 3.1"/>',
+};
+const UI = {
+  back: '<path d="M19 12H5m6-6-6 6 6 6"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.6"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/>',
+  search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/>',
+  ext: '<path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  check: '<path d="m7.5 12.3 3 3 6-6.3"/>',
+};
+const svg = (d: string, size = 22) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const host = URL_ENTRY.replace("https://", "");
+---
+<figure class="gsd" data-gsd data-n={ROWS.length}>
+  <p class="gsd__entry">
+    <span class="gsd__entry-label">{T.open}</span>
+    <a href={URL_ENTRY} target="_blank" rel="noopener" class="gsd__entry-link">{host}<i data-xxd-icon="ExternalLink" data-size="14"></i></a>
+  </p>
+
+  <div class="gsd__stage">
+    <div class="gsd-phone" aria-hidden="true">
+      <div class="gsd-screen" data-overlay="">
+        <div class="gsd-url"><span set:html={svg(UI.lock, 13)} /><span>{host}</span></div>
+        <div class="gsd-appbar">
+          <span set:html={svg(UI.back, 22)} />
+          <span class="gsd-appbar__t">{T.screen}</span>
+          <span set:html={svg(UI.help, 21)} />
+          <span set:html={svg(UI.search, 21)} />
+          <span class="gsd-avatar">A</span>
+        </div>
+
+        <div class="gsd-scroll" data-scroll>
+          <p class="gsd-h">{T.heading}</p>
+          <p class="gsd-hsub">{T.sub}</p>
+          <div class="gsd-list">
+            {LIST.map((r) => (
+              <div class="gsd-row" data-step={idx(r.k)} data-k={r.k}>
+                <span class="gsd-row__ico" set:html={svg(ICON[r.k])} />
+                <span class="gsd-row__body">
+                  <span class="gsd-row__t">{r.t}</span>
+                  <span class="gsd-sw">
+                    {r.k === "skip" ? (
+                      <>
+                        <span class="gsd-off"><span class="gsd-pill">{T.off}</span></span>
+                        <span class="gsd-on"><span class="gsd-pill gsd-pill--on"><span class="gsd-pill__ck" set:html={svg(UI.check, 14)} />{T.on}</span></span>
+                      </>
+                    ) : r.k === "twosv" ? (
+                      <>
+                        <span class="gsd-off">{r.off}</span>
+                        <span class="gsd-on"><span class="gsd-pill gsd-pill--on"><span class="gsd-pill__ck" set:html={svg(UI.check, 14)} />{T.on}</span></span>
+                      </>
+                    ) : r.k === "sc" ? (
+                      <>
+                        <span class="gsd-off">{r.off}</span>
+                        <span class="gsd-on gsd-code"><b>482 913</b><i class="gsd-code__bar"></i></span>
+                      </>
+                    ) : r.k === "pw" ? (
+                      <>
+                        <span class="gsd-off">{r.off}</span>
+                        <span class="gsd-on gsd-pw"><span class="gsd-pw__dots gsd-type" style="--n:12">••••••••••••</span><span class="gsd-pw__text">{r.on}</span></span>
+                      </>
+                    ) : r.k === "phone" ? (
+                      <>
+                        <span class="gsd-off">{r.off}</span>
+                        <span class="gsd-on"><span class="gsd-type gsd-mono" style="--n:17">+86 1•• •••• ••33</span></span>
+                      </>
+                    ) : r.k === "mail" ? (
+                      <>
+                        <span class="gsd-off">{r.off}</span>
+                        <span class="gsd-on"><span class="gsd-type gsd-mono" style="--n:16">y•••••@gmail.com</span></span>
+                      </>
+                    ) : (
+                      <>
+                        <span class="gsd-off">{r.off}</span>
+                        <span class="gsd-on">{r.on}</span>
+                      </>
+                    )}
+                  </span>
+                </span>
+                {r.k === "sc" && <span class="gsd-row__end" set:html={svg(UI.ext, 20)} />}
+              </div>
+            ))}
+          </div>
+
+          <p class="gsd-more">{T.more}</p>
+          <div class="gsd-chips">
+            <span class="gsd-chip"><span set:html={svg(ICON.contacts, 17)} />{CONTACTS}</span>
+            {ROWS.filter((r) => r.chip).map((r) => (
+              <span class="gsd-chip" data-step={idx(r.k)} data-k={r.k}>
+                <span class="gsd-chip__ico" set:html={svg(ICON[r.k], 17)} />
+                <span class="gsd-chip__ck" set:html={svg(UI.check, 17)} />
+                {r.t}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- 演示时浮出来的几样：Google 提示的弹窗、验证器和备用验证码的底部面板 -->
+        <div class="gsd-toast" data-for="prompt">
+          <span class="gsd-g">G</span>
+          <span class="gsd-toast__txt"><b>{T.prompt[0]}</b><small>{T.prompt[1]}</small></span>
+          <span class="gsd-toast__btns"><span>{T.prompt[2]}</span><span class="gsd-toast__yes">{T.prompt[3]}</span></span>
+        </div>
+        <div class="gsd-sheet" data-for="auth">
+          <i class="gsd-sheet__grip"></i>
+          <p class="gsd-sheet__t">{T.authTitle}</p>
+          <p class="gsd-sheet__s">{T.authSub}</p>
+          <p class="gsd-otp"><b>271 058</b><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="9" class="gsd-otp__bg" /><circle cx="12" cy="12" r="9" class="gsd-otp__ring" /></svg></p>
+        </div>
+        <div class="gsd-sheet" data-for="codes">
+          <i class="gsd-sheet__grip"></i>
+          <p class="gsd-sheet__t">{T.codesTitle}</p>
+          <p class="gsd-sheet__s">{T.codesSub}</p>
+          <ol class="gsd-codes">
+            {["4821 ••••", "7306 ••••", "1954 ••••", "6672 ••••", "3089 ••••", "5517 ••••", "9240 ••••", "8163 ••••"].map((c) => <li>{c}</li>)}
+          </ol>
+        </div>
+        <i class="gsd-tap"></i>
+      </div>
+    </div>
+
+    <div class="gsd__panel">
+      <ol class="gsd__notes" aria-live="polite">
+        {ROWS.map((r, i) => (
+          <li class="gsd-note" data-note={i}>
+            <p class="gsd-note__top"><span class="gsd-note__n">{i + 1} / {ROWS.length}</span><span class="xxd-badge gsd-note__tag" data-tag={r.tag}>{T.tags[r.tag as keyof typeof T.tags]}</span></p>
+            <p class="gsd-note__t">{r.t}</p>
+            <p class="gsd-note__p">{r.note}</p>
+          </li>
+        ))}
+        <li class="gsd-note gsd-note--done" data-note={ROWS.length}><p class="gsd-note__p">{T.done}</p></li>
+      </ol>
+      <div class="gsd__ctrl" hidden>
+        <button class="xxd-btn" data-size="sm" data-variant="ghost" data-icon-only type="button" data-act="prev" aria-label={T.prev}><i data-xxd-icon="ChevronLeft" data-size="16"></i></button>
+        <button class="xxd-btn" data-size="sm" data-variant="ghost" data-icon-only type="button" data-act="toggle" aria-label={T.pause} data-l-play={T.play} data-l-pause={T.pause} data-l-restart={T.restart}>
+          <span data-ico="pause"><i data-xxd-icon="Pause" data-size="16"></i></span>
+          <span data-ico="play" hidden><i data-xxd-icon="Play" data-size="16"></i></span>
+          <span data-ico="restart" hidden><i data-xxd-icon="RotateCcw" data-size="16"></i></span>
+        </button>
+        <button class="xxd-btn" data-size="sm" data-variant="ghost" data-icon-only type="button" data-act="next" aria-label={T.next}><i data-xxd-icon="ChevronRight" data-size="16"></i></button>
+        <span class="gsd__dots">
+          {ROWS.map((r, i) => <button type="button" class="gsd__dot" data-go={i} aria-label={`${i + 1}. ${r.t}`}></button>)}
+        </span>
+      </div>
+    </div>
+  </div>
+  <figcaption>{T.caption}</figcaption>
+</figure>
+
+<script>
+  // 每个演示一套状态：第 i 项「点一下 → 浮层（有的话）→ 变成设好的样子」，之前的项保持设好，之后的项还原。
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const OVERLAY: Record<string, string> = { prompt: "prompt", auth: "auth", codes: "codes" };
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-gsd]")) {
+    const n = Number(root.dataset.n);
+    const screen = root.querySelector<HTMLElement>(".gsd-screen")!;
+    const scroller = root.querySelector<HTMLElement>("[data-scroll]")!;
+    const tap = root.querySelector<HTMLElement>(".gsd-tap")!;
+    const items = [...root.querySelectorAll<HTMLElement>("[data-step]")].sort((a, b) => +a.dataset.step! - +b.dataset.step!);
+    const notes = [...root.querySelectorAll<HTMLElement>("[data-note]")];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-go]")];
+    const ctrl = root.querySelector<HTMLElement>(".gsd__ctrl")!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-act="toggle"]')!;
+    root.classList.add("gsd--js");
+    ctrl.hidden = false;
+
+    let cur = -1, playing = !reduce, visible = false, timers: number[] = [], next = 0;
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, reduce ? 0 : ms));
+    const clear = () => { timers.forEach(clearTimeout); timers = []; clearTimeout(next); };
+
+    function setToggle() {
+      const state = cur >= n ? "restart" : playing ? "pause" : "play";
+      for (const s of toggle.querySelectorAll<HTMLElement>("[data-ico]")) s.hidden = s.dataset.ico !== state;
+      toggle.setAttribute("aria-label", toggle.dataset[`l${state[0].toUpperCase()}${state.slice(1)}`] || "");
+    }
+
+    function show(i: number) {
+      clear();
+      cur = i;
+      screen.dataset.overlay = "";
+      items.forEach((el, j) => {
+        el.classList.toggle("is-on", j < i);
+        el.classList.remove("is-active", "is-play");
+      });
+      notes.forEach((el, j) => el.classList.toggle("is-cur", j === Math.min(i, n)));
+      dots.forEach((d, j) => { d.classList.toggle("is-cur", j === i); d.classList.toggle("is-done", j < i); });
+      setToggle();
+      if (i >= n) { scroller.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); return; }
+
+      const el = items[i];
+      const k = el.dataset.k!;
+      el.classList.add("is-active");
+      // 把这一项滚到手机屏幕中间（只滚手机里面，不动整页）
+      const top = el.offsetTop - scroller.clientHeight / 2 + el.offsetHeight / 2;
+      scroller.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+
+      // 手指点一下
+      later(() => {
+        const s = screen.getBoundingClientRect(), r = el.getBoundingClientRect();
+        tap.style.left = `${r.left - s.left + Math.min(r.width / 2, 70)}px`;
+        tap.style.top = `${r.top - s.top + r.height / 2}px`;
+        tap.classList.remove("is-go"); void tap.offsetWidth; tap.classList.add("is-go");
+      }, 600);
+
+      const ov = OVERLAY[k];
+      const onAt = ov ? 2900 : 900;
+      if (ov) {
+        later(() => { screen.dataset.overlay = ov; }, 850);
+        later(() => { screen.dataset.overlay = ""; }, onAt - 100);
+      }
+      later(() => el.classList.add("is-play", "is-on"), onAt);
+      if (playing) next = window.setTimeout(() => show(i + 1), onAt + (k === "pw" ? 2600 : 2200));
+    }
+
+    function play() {
+      playing = true;
+      show(cur < 0 || cur >= n ? 0 : cur);
+    }
+    function pause() { playing = false; clearTimeout(next); setToggle(); }
+
+    toggle.addEventListener("click", () => (cur >= n ? play() : playing ? pause() : play()));
+    root.querySelector('[data-act="prev"]')!.addEventListener("click", () => { pause(); show(Math.max(0, Math.min(cur, n) - 1)); });
+    root.querySelector('[data-act="next"]')!.addEventListener("click", () => { pause(); show(Math.min(n, cur + 1)); });
+    dots.forEach((d) => d.addEventListener("click", () => { pause(); show(+d.dataset.go!); }));
+    // 点手机里的某一项也跳过去
+    items.forEach((el) => el.addEventListener("click", () => { pause(); show(+el.dataset.step!); }));
+
+    // 进入视野才开始播；滚走了就停在当前项
+    if (reduce) show(0);
+    else new IntersectionObserver(([e]) => {
+      const was = visible;
+      visible = e.isIntersecting;
+      if (visible && !was && playing) show(cur < 0 || cur >= n ? 0 : cur);
+      else if (!visible && was && playing) clear();
+    }, { threshold: 0.35 }).observe(root);
+  }
+</script>
+
+<style>
+  /* 手机里照 Google 暗色界面的配色，固定不跟站点主题走（和截图一样）。xxd-ignore：示意图里的第三方界面颜色 */
+  .gsd {
+    --g-bg: #1f1f1f; --g-card: #2d2f31; --g-card-hi: #383b3e; --g-ink: #e3e3e3; --g-sub: #c4c7c5;
+    --g-line: #8e918f; --g-blue: #a8c7fa; --g-chip: #004a77; --g-chip-ink: #c2e7ff;
+    margin: var(--space-5, 20px) 0; container: gsd / inline-size;
+  }
+  .gsd__entry { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+  .gsd__entry-label { color: var(--muted); }
+  .gsd__entry-link { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono, ui-monospace, monospace); font-weight: 600; color: var(--ink); }
+
+  .gsd__stage { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: var(--space-5, 20px); align-items: center; }
+  @container gsd (max-width: 600px) {
+    .gsd__stage { grid-template-columns: minmax(0, 1fr); }
+    .gsd-phone { margin-inline: auto; }
+    .gsd-screen { height: 480px; }
+  }
+
+  /* ---------- 手机 ---------- */
+  .gsd-phone { width: 100%; max-width: 320px; padding: 7px; border-radius: 30px; background: #0e0e0f; box-shadow: 0 1px 0 var(--line), 0 12px 32px rgba(var(--shadow-rgb, 17, 17, 17), .18); }
+  .gsd-screen {
+    position: relative; height: 540px; overflow: hidden; border-radius: 24px; background: var(--g-bg); color: var(--g-ink);
+    font-family: "Google Sans", Roboto, -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; line-height: 1.35;
+  }
+  .gsd-screen :global(svg) { display: block; flex: none; }
+  .gsd-url { display: flex; align-items: center; gap: 6px; margin: 10px 12px 0; padding: 6px 12px; border-radius: 99px; background: #2b2c2e; color: var(--g-sub); font-size: 12px; }
+  .gsd-appbar { display: grid; grid-template-columns: auto 1fr auto auto auto; align-items: center; gap: 10px; padding: 10px 12px 8px; color: var(--g-sub); }
+  .gsd-appbar__t { min-width: 0; overflow: hidden; color: var(--g-ink); font-size: 17px; white-space: nowrap; text-overflow: ellipsis; }
+  .gsd-avatar { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1a73e8; color: #fff; font-size: 13px; }
+
+  .gsd-scroll { position: absolute; inset: 92px 0 0; overflow-y: auto; padding: 4px 12px 18px; scrollbar-width: none; }
+  .gsd-scroll::-webkit-scrollbar { display: none; }
+  .gsd-h { margin: 4px 4px 2px; font-size: 15px; }
+  .gsd-hsub { margin: 0 4px 12px; color: var(--g-sub); font-size: 11.5px; }
+
+  .gsd-list { display: grid; gap: 3px; }
+  .gsd-row {
+    position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+    padding: 11px 14px; border-radius: 4px; background: var(--g-card); cursor: pointer;
+    transition: background-color .3s, box-shadow .3s;
+  }
+  .gsd-row:first-child { border-radius: 18px 18px 4px 4px; }
+  .gsd-row:last-child { border-radius: 4px 4px 18px 18px; }
+  .gsd-row__ico { color: var(--g-sub); transition: color .4s; }
+  .gsd-row__body { display: grid; gap: 2px; min-width: 0; }
+  .gsd-row__t { font-size: 14px; }
+  .gsd-row__end { color: var(--g-sub); }
+  .gsd-row.is-active { background: var(--g-card-hi); box-shadow: inset 0 0 0 2px var(--g-blue); }
+  .gsd-row.is-on .gsd-row__ico { color: var(--g-blue); }
+
+  /* 设置前 / 设置后的副标题叠在同一格里换着显示 */
+  .gsd-sw { display: grid; font-size: 12px; color: var(--g-sub); min-height: 18px; }
+  .gsd-off, .gsd-on { grid-area: 1 / 1; align-self: center; min-width: 0; transition: opacity .35s, transform .35s; }
+  .gsd-on { opacity: 0; transform: translateY(4px); }
+  .is-on .gsd-off { opacity: 0; transform: translateY(-4px); }
+  .is-on .gsd-on { opacity: 1; transform: none; }
+
+  .gsd-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 3px 10px; border: 1px solid var(--g-line); border-radius: 99px; font-size: 12px; }
+  .gsd-pill--on { padding-left: 4px; border-color: transparent; background: var(--g-chip); color: var(--g-chip-ink); }
+  .gsd-pill__ck { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--g-blue); color: #062e6f; }
+  .gsd-mono { font-family: Roboto Mono, ui-monospace, Menlo, monospace; letter-spacing: .02em; }
+
+  /* 安全码：一次性码 + 有效期条 */
+  .gsd-code { display: flex; align-items: center; gap: 10px; }
+  .gsd-code b { font: 600 15px/1 Roboto Mono, ui-monospace, Menlo, monospace; letter-spacing: .08em; color: var(--g-blue); }
+  .gsd-code__bar { flex: 1; max-width: 90px; height: 3px; border-radius: 3px; background: var(--g-blue); transform-origin: left; opacity: .7; }
+  .is-play .gsd-code__bar { animation: gsd-shrink 3s linear both; }
+  /* 安全码是取一次用一次，演示完就回到原来的样子 */
+  .gsd-row[data-k="sc"].is-on:not(.is-play) .gsd-off { opacity: 1; transform: none; }
+  .gsd-row[data-k="sc"].is-on:not(.is-play) .gsd-on { opacity: 0; }
+  .gsd-row[data-k="sc"].is-on:not(.is-play) .gsd-row__ico { color: var(--g-sub); }
+
+  /* 密码：先打一串圆点，再换成「刚刚」 */
+  .gsd-pw { display: grid; }
+  .gsd-pw > * { grid-area: 1 / 1; }
+  .gsd-pw__dots { opacity: 0; letter-spacing: .1em; }
+  .is-play .gsd-pw__dots { animation: gsd-type .9s steps(12) both, gsd-out .25s 1.4s forwards; opacity: 1; }
+  .is-play .gsd-pw__text { animation: gsd-in .3s 1.6s both; }
+
+  /* 打字效果（电话、邮箱、密码圆点） */
+  .gsd-type { display: inline-block; white-space: nowrap; }
+  .is-play .gsd-type:not(.gsd-pw__dots) { animation: gsd-type 1.1s steps(var(--n)) both; }
+
+  /* 各项点亮时的小动作 */
+  .is-play[data-k="twosv"] .gsd-row__ico, .is-play[data-k="skip"] .gsd-row__ico { animation: gsd-pop .5s; }
+  .is-play[data-k="passkey"] .gsd-row__ico, .is-play[data-k="prompt"] .gsd-row__ico { position: relative; }
+  .is-play[data-k="passkey"] .gsd-row__ico::after {
+    content: ""; position: absolute; inset: -6px; border: 2px solid var(--g-blue); border-radius: 50%; animation: gsd-ring 1s ease-out 2 both;
+  }
+  .is-active[data-k="prompt"] .gsd-row__ico { animation: gsd-buzz .5s 2 .7s; }
+
+  /* ---------- 底下一排「更多登录选项」 ---------- */
+  .gsd-more { margin: 16px 4px 8px; color: var(--g-sub); font-size: 12px; }
+  .gsd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gsd-chip {
+    position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--g-line);
+    border-radius: 8px; color: var(--g-ink); font-size: 12.5px; cursor: pointer; transition: background-color .35s, border-color .35s, box-shadow .3s;
+  }
+  .gsd-chip__ico { color: var(--g-blue); }
+  .gsd-chip__ck { display: none; }
+  .gsd-chip.is-active { box-shadow: 0 0 0 2px var(--g-blue); }
+  .gsd-chip.is-on { border-color: transparent; background: var(--g-chip); color: var(--g-chip-ink); }
+  .gsd-chip.is-on .gsd-chip__ico { display: none; }
+  .gsd-chip.is-on .gsd-chip__ck { display: block; }
+  .gsd-chip.is-play { animation: gsd-pop .45s; }
+
+  /* ---------- 浮层 ---------- */
+  .gsd-toast {
+    position: absolute; z-index: 3; top: 10px; left: 10px; right: 10px; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px;
+    align-items: center; padding: 12px 14px; border-radius: 18px; background: #3a3d40; box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+    transform: translateY(-130%); transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+  }
+  .gsd-g { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #4285f4; font: 700 15px/1 Arial, sans-serif; }
+  .gsd-toast__txt { display: grid; font-size: 13px; }
+  .gsd-toast__txt small { color: var(--g-sub); font-size: 11px; }
+  .gsd-toast__btns { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; font-size: 12px; }
+  .gsd-toast__btns span { padding: 5px 12px; border-radius: 99px; color: var(--g-blue); }
+  .gsd-toast__yes { background: var(--g-blue); color: #062e6f !important; }
+  [data-overlay="prompt"] .gsd-toast { transform: none; }
+  [data-overlay="prompt"] .gsd-toast__yes { animation: gsd-press .35s 1.4s; }
+
+  .gsd-sheet {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 8px 18px 22px; border-radius: 22px 22px 0 0;
+    background: #2b2c2e; box-shadow: 0 -8px 28px rgba(0, 0, 0, .5); transform: translateY(105%); transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+  }
+  .gsd-sheet__grip { display: block; width: 32px; height: 4px; margin: 0 auto 12px; border-radius: 4px; background: #5f6368; }
+  .gsd-sheet__t { margin: 0; font-size: 16px; }
+  .gsd-sheet__s { margin: 2px 0 12px; color: var(--g-sub); font-size: 12px; }
+  [data-overlay="auth"] .gsd-sheet[data-for="auth"], [data-overlay="codes"] .gsd-sheet[data-for="codes"] { transform: none; }
+  .gsd-otp { display: flex; align-items: center; gap: 14px; margin: 0; }
+  .gsd-otp b { font: 500 30px/1 Roboto Mono, ui-monospace, Menlo, monospace; letter-spacing: .06em; color: var(--g-blue); }
+  .gsd-otp circle { fill: none; stroke-width: 3; }
+  .gsd-otp__bg { stroke: #444746; }
+  .gsd-otp__ring { stroke: var(--g-blue); stroke-dasharray: 56.55; transform: rotate(-90deg); transform-origin: center; }
+  [data-overlay="auth"] .gsd-otp__ring { animation: gsd-dash 2.2s linear both; }
+  .gsd-codes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font: 13px/1.5 Roboto Mono, ui-monospace, Menlo, monospace; }
+  .gsd-codes li { margin: 0; padding: 0; opacity: 0; }
+  [data-overlay="codes"] .gsd-codes li { animation: gsd-in .25s both; }
+  [data-overlay="codes"] .gsd-codes li:nth-child(2) { animation-delay: .1s; } [data-overlay="codes"] .gsd-codes li:nth-child(3) { animation-delay: .2s; }
+  [data-overlay="codes"] .gsd-codes li:nth-child(4) { animation-delay: .3s; } [data-overlay="codes"] .gsd-codes li:nth-child(5) { animation-delay: .4s; }
+  [data-overlay="codes"] .gsd-codes li:nth-child(6) { animation-delay: .5s; } [data-overlay="codes"] .gsd-codes li:nth-child(7) { animation-delay: .6s; }
+  [data-overlay="codes"] .gsd-codes li:nth-child(8) { animation-delay: .7s; }
+
+  /* 手指点击的波纹 */
+  .gsd-tap { position: absolute; z-index: 4; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(255, 255, 255, .55); opacity: 0; pointer-events: none; }
+  .gsd-tap.is-go { animation: gsd-tap .6s ease-out; }
+
+  /* ---------- 说明面板（跟站点主题走） ---------- */
+  .gsd__panel { min-width: 0; }
+  .gsd__notes { margin: 0; padding: 0 0 0 1.2em; }
+  .gsd-note { margin: 0 0 var(--space-3); }
+  .gsd-note p { margin: 0; }
+  .gsd-note__top { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--text-xs); }
+  .gsd-note__t { margin-top: 6px !important; font-size: var(--text-md, 17px); font-weight: 600; color: var(--ink); }
+  .gsd-note__p { margin-top: 4px !important; color: var(--ink); font-size: var(--text-sm); line-height: 24px; }
+  .gsd-note__tag[data-tag="must"], .gsd-note__tag[data-tag="fav"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .gsd--js .gsd__notes { padding: 0; list-style: none; min-height: 150px; }
+  .gsd--js .gsd-note { display: none; }
+  .gsd--js .gsd-note.is-cur { display: block; animation: gsd-in .35s both; }
+  .gsd-note--done .gsd-note__p { font-weight: 600; }
+  .gsd:not(.gsd--js) .gsd-note--done { display: none; }
+
+  .gsd__ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-top: var(--space-3); }
+  .gsd__ctrl[hidden] { display: none; }
+  .gsd__dots { display: flex; flex-wrap: wrap; gap: 6px; margin-left: 8px; }
+  .gsd__dot { width: 8px; height: 8px; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; cursor: pointer; transition: background-color .2s, width .2s; }
+  .gsd__dot.is-done { background: var(--line-strong); }
+  .gsd__dot.is-cur { width: 20px; border-radius: 4px; border-color: var(--ink); background: var(--ink); }
+
+  .gsd figcaption { margin-top: var(--space-3); color: var(--muted-2); font-size: var(--text-xs); line-height: 20px; }
+
+  @keyframes gsd-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes gsd-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @keyframes gsd-out { to { opacity: 0; } }
+  @keyframes gsd-shrink { from { transform: scaleX(1); } to { transform: scaleX(.15); } }
+  @keyframes gsd-pop { 40% { transform: scale(1.18); } }
+  @keyframes gsd-press { 50% { transform: scale(.9); } }
+  @keyframes gsd-ring { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(1.5); } }
+  @keyframes gsd-buzz { 20%, 60% { transform: rotate(-12deg); } 40%, 80% { transform: rotate(12deg); } }
+  @keyframes gsd-dash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 56.55; } }
+  @keyframes gsd-tap { 0% { opacity: .8; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.8); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gsd *, .gsd *::before, .gsd *::after { animation: none !important; transition: none !important; }
+    .gsd-pw__dots { display: none; }
+  }
+</style>

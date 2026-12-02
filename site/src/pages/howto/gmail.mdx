@@ -12,6 +12,7 @@ import Q from "../../components/Q.astro";
 import Copy from "../../components/Copy.astro";
 import Tabs from "../../components/Tabs.astro";
 import Shot from "../../components/Shot.astro";
+import GoogleSecurityDemo from "../../components/GoogleSecurityDemo.astro";
 
 ## 为什么要 Gmail
 
@@ -33,15 +34,18 @@ import Shot from "../../components/Shot.astro";
 
 <Shot src="google-signup-zh.webp" w={1064} h={410} alt="创建 Google 账号的第一页" caption="注册第一页：填姓名，点「下一步」。" />
 
-## 注册完马上做：打开两步验证
+## 注册完马上做：把安全设置做好
 
-1. 打开 [myaccount.google.com](https://myaccount.google.com)，点「安全」。
-2. 找到「两步验证」，按提示打开，推荐用手机上的验证器 App 或「Google 提示」。
+我的习惯是：账号一注册好，立马把安全设置都做好，能开的都开上，再拿去注册别的东西。
 
-这样就算密码泄露，别人也登录不了你的账号。通行密钥、备用验证码、辅助邮箱等完整设置，见 [Google 账号安全设置](/howto/google-account-security/)，出国前一定要做。
+入口在 [myaccount.google.com/security](https://myaccount.google.com/security)（手机上也可以打开「设置 → Google → 管理您的 Google 账号 → 安全性与登录」），往下找到「**您的 Google 账号登录选项**」，从上到下一项项设好。下面的动画演示了每一项设好以后的样子：
+
+<GoogleSecurityDemo />
+
+最要紧的是三件：**两步验证**打开、**辅助邮箱和辅助电话**填好、**备用验证码**存好。这样就算密码泄露，别人也登录不了；自己换了手机、出了国，也不会被挡在门外。我个人最推荐再建一个**通行密钥**：以后登录面容一扫就进去，不用输密码、不用等验证码；用 iPhone 建的会存进 iCloud 钥匙串，Mac、iPad 上也能直接用，非常省时间。每一项的具体做法见 [Google 账号安全设置](/howto/google-account-security/)。
 
 <Callout type="ok">
-能用新地址登录 Gmail，收发一封邮件试试；「安全」页面显示两步验证已开启。
+能用新地址登录 Gmail，收发一封邮件试试；「安全性」页面显示两步验证已开启，辅助邮箱和辅助电话都填好了。
 </Callout>
 
 ## 已经有 Gmail，想换一个地址？

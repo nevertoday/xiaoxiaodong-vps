@@ -13,6 +13,7 @@ import Copy from "../../../components/Copy.astro";
 import Tabs from "../../../components/Tabs.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Shot from "../../../components/Shot.astro";
+import GoogleSecurityDemo from "../../../components/GoogleSecurityDemo.astro";
 
 ## Why Gmail
 
@@ -34,15 +35,18 @@ Opening Google's sites needs a network that can reach them. No line yet? Buy the
 
 <Shot src="google-signup-en.webp" w={1064} h={410} alt="The first page of creating a Google account" caption="First page: enter your name and click Next." />
 
-## Right after signing up: turn on 2-Step Verification
+## Right after signing up: secure the account
 
-1. Open [myaccount.google.com](https://myaccount.google.com) and click "Security".
-2. Find "2-Step Verification" and turn it on — an authenticator app or "Google prompts" are recommended.
+My habit: as soon as the account exists, I set up every security option it offers, before using it to sign up for anything else.
 
-Then even a leaked password won't let anyone into your account. For the full setup — passkeys, backup codes, recovery email — see [Secure your Google account](/en/howto/google-account-security/); do it before travelling.
+The entry point is [myaccount.google.com/security](https://myaccount.google.com/security) (on Android you can also go to Settings → Google → Manage your Google Account → Security & sign-in). Scroll to "**How you sign in to Google**" and work down the list. The animation below shows what each item looks like once it's set:
+
+<GoogleSecurityDemo />
+
+The three that matter most: turn on **2-Step Verification**, fill in the **recovery email and phone**, and save your **backup codes**. Then a leaked password alone won't let anyone in, and a new phone or a trip abroad won't lock you out. My personal top pick on top of that is a **passkey**: from then on you sign in with Face ID — no password, no waiting for codes — and one created on an iPhone is saved to iCloud Keychain, so your Mac and iPad can use it too. A real time-saver. Step-by-step details are in [Secure your Google account](/en/howto/google-account-security/).
 
 <Callout type="ok">
-You can log in to Gmail with the new address and send yourself a test email; "Security" shows 2-Step Verification is on.
+You can log in to Gmail with the new address and send yourself a test email; the Security page shows 2-Step Verification is on and the recovery email and phone are filled in.
 </Callout>
 
 ## Already have Gmail and want a different address?
