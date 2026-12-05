@@ -12,7 +12,7 @@ import Shot from "../../../components/Shot.astro";
 
 ## What this step is
 
-Use two test pages to confirm three things:
+Use a test page to confirm three things:
 
 1. Websites see your server's IP;
 2. No <Term k="DNS 泄露" text="DNS leak" />;
@@ -21,7 +21,7 @@ Use two test pages to confirm three things:
 Test on both phone and computer.
 
 <Callout type="tip" title="The quickest way: the Xiaoxiaodong network check">
-Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en). In about fifteen seconds you get a score from 0 to 100 and a one-line verdict: whether the exit is your server, whether DNS or WebRTC leaks, whether your time zone and language match. It works on phones and computers. I built it for this setup; it stores nothing, tracks nothing and needs no login. When you travel, run it again on every new Wi-Fi. The two test pages below go into more detail, so check them too the first time.
+Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en). In about fifteen seconds you get a score from 0 to 100 and a one-line verdict: whether the exit is your server, whether DNS or WebRTC leaks, whether your time zone and language match. It works on phones and computers. I built it for this setup; it stores nothing, tracks nothing and needs no login. When you travel, run it again on every new Wi-Fi. The test page below goes into more detail, so check it too the first time.
 </Callout>
 
 ## 1. Exit IP and leaks
@@ -43,20 +43,7 @@ The exit IP is your server's IP, and neither the DNS exit nor the WebRTC exit is
 
 **The leak tests above matter most**; the Claude AI trust score comes second. If it's below 70, you can email your provider (for example BandwagonHost) to cancel this server, buy a new one (email templates: [Refund a server and buy a new one](/en/howto/refund-rebuy/)), deploy it and test again. Once it's 70 or above, you're set.
 
-## 2. Double-check WebRTC (computer)
-
-Open [browserleaks.com/webrtc](https://browserleaks.com/webrtc) and check two things:
-
-- "RTCPeerConnection" shows ✔ (WebRTC works normally);
-- "Public IP Address" is your server's IP.
-
-<Shot src="browserleaks-webrtc.webp" w={931} h={139} alt="Example browserleaks WebRTC result" caption="Two parts of browserleaks: RTCPeerConnection shows ✔, and Public IP Address is the server IP (replaced with an example here)." />
-
-<Callout type="no" title="Don't “fix” it by disabling WebRTC">
-If a Chinese IP shows here, the right fix is turning on Clash Verge's Tun Mode. Don't install extensions that disable WebRTC — that breaks web video and voice. Step by step: [Check for WebRTC leaks](/en/howto/webrtc-leak/).
-</Callout>
-
-## 3. Test on your phone too
+## 2. Test on your phone too
 
 Open [ip.net.coffee/claude/](https://ip.net.coffee/claude/) in Safari or Chrome on your phone; the exit IP should be your server's IP as well.
 
@@ -76,7 +63,7 @@ Another proxy or VPN may be running on the device, or your home router has a pro
 First "Update" the subscription in your app to get the latest rules (this was fixed in the setup). Still there? See [Check for DNS leaks](/en/howto/dns-leak/).
 </Q>
 <Q q="WebRTC shows a Chinese IP?">
-Most likely only System Proxy is on, not Tun Mode. Turn it on as in [Turn on TUN mode](/en/howto/clash-verge-tun/), fully quit and reopen the browser, and test again.
+Most likely only System Proxy is on, not Tun Mode. Turn it on as in [Turn on TUN mode](/en/howto/clash-verge-tun/), fully quit and reopen the browser, and test again. Don't “fix” it with an extension that disables WebRTC; that breaks web video and voice.
 </Q>
 
 <Q q="The trust score is below 70?">
@@ -85,6 +72,6 @@ If there are no leaks and only the score is low, the IP itself just has a so-so 
 
 <Checkpoint id="step5" items={[
   "Computer: ip.net.coffee/claude shows my server as the exit IP",
-  "Computer: DNS and WebRTC exits aren't in China, and RTCPeerConnection shows ✔",
+  "Computer: DNS and WebRTC exits aren't in China",
   "Phone: the exit IP is my server too",
 ]} />
