@@ -21,7 +21,15 @@ Use a test page to confirm three things:
 Test on both phone and computer.
 
 <Callout type="tip" title="The quickest way: the Xiaoxiaodong network check">
-Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en). In about fifteen seconds you get a score from 0 to 100 and a one-line verdict: whether the exit is your server, whether DNS or WebRTC leaks, whether your time zone and language match. It works on phones and computers. I built it for this setup; it stores nothing, tracks nothing and needs no login. When you travel, run it again on every new Wi-Fi. The test page below goes into more detail, so check it too the first time.
+Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en). In about fifteen seconds it checks whether your network looks like a local user in Los Angeles, scored out of 100:
+
+- DNS doesn't leak and its IP can be found; the same for WebRTC;
+- the exit IP is in Los Angeles, on DMIT or BandwagonHost, and ChatGPT and Claude see the same IP;
+- the time zone is Los Angeles and the browser's first language is English;
+- IPv6 is disabled;
+- location is turned off. The page never reads your location; once it's off, click to confirm.
+
+Any item that fails shows how to fix it on Mac and Windows. I built it for this setup; it stores nothing, tracks nothing and needs no login. When you travel, run it on every new Wi-Fi. The test page below goes into more detail, so check it too the first time.
 </Callout>
 
 ## 1. Exit IP and leaks
