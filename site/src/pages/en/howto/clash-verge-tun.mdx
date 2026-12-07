@@ -9,8 +9,6 @@ description: Why to turn on Tun Mode, how, and how to verify it. WebRTC keeps wo
 import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
 import Q from "../../../components/Q.astro";
-import Copy from "../../../components/Copy.astro";
-import Tabs from "../../../components/Tabs.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Shot from "../../../components/Shot.astro";
 
@@ -26,35 +24,29 @@ Clash Verge's "System Proxy" only takes over the browser's web traffic (TCP). Th
 2. In **Settings**, turn on **Tun Mode**.
 3. When it says "TUN Mode Service Required", click **Install Service**: "Yes" on Windows, login password on Mac. "Service Installed Successfully" means done.
 4. **Windows only**: click the gear next to Tun Mode, turn on **Strict Route**, leave everything else, and save.
-5. In the Clash settings, turn **DNS Overwrite** **off**; set **IPv6** after the check below.
+5. In the Clash settings, turn **DNS Overwrite** **off** and **IPv6** **off** too. Turn IPv6 off in the system as well; see "Turn off IPv6" below.
 6. **Fully quit the browser** and reopen it (⌘Q on Mac; on Windows quit it from the tray too).
 
 "System Proxy" can be on or off — it doesn't matter.
 
-## IPv6 on or off
+## Turn off IPv6
 
-First check whether the network you're on has IPv6. Open Terminal (Mac) or PowerShell (Windows), paste this line and press Enter:
+This setup runs on IPv4 only: the server only goes out over IPv4, and the subscription says `ipv6: false`. Turn IPv6 off on your computer too, in both places:
 
-<Tabs id="v6" label="Choose system" items={[["mac", "Mac"], ["win", "Windows"]]}>
-<div slot="mac">
+1. **IPv6 in the system**
+   - **Mac**: Apple menu → System Settings → Network, click the network you use (e.g. Wi-Fi) → Details → TCP/IP, set "Configure IPv6" to "Link-local only", click OK.
+   - **Windows**: press Win+R, type `ncpa.cpl` and press Enter to open Network Connections. Right-click the adapter you use → Properties, untick "Internet Protocol Version 6 (TCP/IPv6)", click OK.
+2. **The IPv6 switch in Clash Verge**: turn it off under Settings → Clash Settings.
 
-<Copy id="v6-mac" lang="bash" title="Check for IPv6 (Mac Terminal)" code={`ifconfig | awk '/^[a-z]/{i=$1} $1=="inet6" && i!~/^(utun|lo|bridge|awdl|llw|gif|stf|anpi|ap)/ && $2!~/^(fe80|fd|fc|::1|2001:0:|2002:)/ {print i, $2}'`} />
+Then fully quit and reopen your browser, WeChat and QQ.
 
-</div>
-<div slot="win">
+| Only one turned off | What happens |
+|---|---|
+| Only the Clash switch; the system still has IPv6 | IPv6 traffic bypasses Tun Mode and may expose your Chinese IPv6 address |
+| Only the system; the Clash switch is on | Apps like WeChat try IPv6 addresses they can't reach, without falling back to IPv4 — **text sends, images don't** |
 
-<Copy id="v6-win" lang="powershell" title="Check for IPv6 (Windows PowerShell)" code={`Get-NetIPAddress -AddressFamily IPv6 -PrefixOrigin RouterAdvertisement, Dhcp -ErrorAction SilentlyContinue | Where-Object { $_.IPAddress -notmatch '^(fe80|fd|fc|2001:0:|2002:)' } | Select-Object InterfaceAlias, IPAddress`} />
-
-</div>
-</Tabs>
-
-| Result | IPv6 switch | Why |
-|---|---|---|
-| Lists addresses (starting with `2`) | **On** | The network has IPv6. With the switch off, IPv6 traffic bypasses Tun Mode and may expose your Chinese IPv6 address |
-| Prints nothing | **Off** | The network has no IPv6, so there's no IPv6 traffic to leak. Leaving it on makes apps like WeChat try IPv6 addresses they can't reach, without falling back to IPv4 — **text sends, images don't** |
-
-<Callout type="warn" title="This switch overrides the subscription">
-Clash Verge's IPv6 switch overrides the subscription's IPv6 setting, so set it by the check above. Afterwards, fully quit WeChat and QQ and reopen them. Check again when you change networks (home to office, or a phone hotspot).
+<Callout type="tip" title="Check when you change networks">
+Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en). If "IPv6 is disabled" gets its points, you're done. If it doesn't after you change networks (Wi-Fi to cable, a phone hotspot), make the change above again.
 </Callout>
 
 ## How to verify
@@ -77,12 +69,12 @@ In Settings, click Uninstall Service, then Install Service, then turn Tun Mode o
 Click "View repair instructions" in the message and follow them. On Windows you can also right-click Clash Verge and "Run as administrator".
 </Q>
 <Q q="The test site shows a Chinese IPv6 address?">
-Seeing a Chinese IPv6 address means your network has IPv6, so the IPv6 switch should be on — check that first. If it's still a Chinese IPv6 address, turn IPv6 off in the system: on Windows, untick "Internet Protocol Version 6" in the network adapter's properties; on Mac, set "Configure IPv6" to "Link-local only" under System Settings → Network → your network → Details → TCP/IP.
+IPv6 is still on in the system. Turn it off as in "Turn off IPv6" above, then fully quit and reopen the browser.
 </Q>
 <Q q="With Tun Mode on, WeChat sends text but not images?">
 Try these in order. After each one, fully quit WeChat, reopen it and send an image:
 
-1. Redo the check in "IPv6 on or off" above. If the network has no IPv6 but the switch is on, turn it off. This is the most common cause.
+1. Make sure the IPv6 switch in Clash Verge is off; if it's on, turn it off. This is the most common cause.
 2. On **Profiles**, "Update" the subscription once.
 3. Click the gear next to Tun Mode, set **Stack** to Mixed, and save.
 4. Windows only: in the same window, turn off **Strict Route** and save.
@@ -98,7 +90,7 @@ That's fine — import the same subscription and use the same settings. But **ch
 - both are in Rule mode, with Tun Mode on and the service installed;
 - **Windows only** has one extra step: Strict Route on;
 - DNS Overwrite is off on both;
-- set the IPv6 switch after checking **the network that computer is on right now** — the two may differ;
+- the IPv6 switch is off and IPv6 is off in the system on both;
 - fully quit and reopen the browser on each, and test for leaks on each at [ip.net.coffee/claude](/en/howto/check-ip/).
 </Q>
 

@@ -9,8 +9,6 @@ description: 为什么要开虚拟网卡模式、怎么开、开完怎么验证�
 import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
 import Q from "../../components/Q.astro";
-import Copy from "../../components/Copy.astro";
-import Tabs from "../../components/Tabs.astro";
 import Shot from "../../components/Shot.astro";
 
 ## 为什么要开
@@ -25,35 +23,29 @@ Clash Verge 的「系统代理」只接管浏览器的网页流量（TCP）。�
 2. 「设置」→「系统设置」里，打开「虚拟网卡模式」。
 3. 提示「TUN 模式需要服务模式，请先安装服务」时，点「安装服务」：Windows 点「是」，Mac 输入开机密码。看到「已成功安装服务」就行。
 4. **只有 Windows**：点「虚拟网卡模式」旁边的齿轮，打开「严格路由」，其他选项不要改，保存。
-5. 「Clash 设置」里：「DNS 覆写」**关闭**；「IPv6」先按下面的方法检测，再决定开还是关。
+5. 「Clash 设置」里：「DNS 覆写」**关闭**，「IPv6」也**关闭**。电脑系统里的 IPv6 也要关，见下面「关掉 IPv6」。
 6. **完全退出浏览器**再重新打开（Mac 按 ⌘Q；Windows 连托盘里的也要退出）。
 
 「系统代理」开着或关着都可以，不影响。
 
-## IPv6 开还是关
+## 关掉 IPv6
 
-先看你现在用的网络有没有 IPv6。打开终端（Mac）或 PowerShell（Windows），粘贴下面这行，按回车：
+这套方案只走 IPv4：服务器只从 IPv4 出去，订阅里也写了 `ipv6: false`。电脑上的 IPv6 也关掉，两处都要关：
 
-<Tabs id="v6" label="选系统" items={[["mac", "Mac"], ["win", "Windows"]]}>
-<div slot="mac">
+1. **电脑系统里的 IPv6**
+   - **Mac**：苹果菜单 →「系统设置」→「网络」，点正在用的网络（比如 Wi-Fi）→「详细信息」→「TCP/IP」，把「配置 IPv6」改成「仅本地链接」，点「好」。
+   - **Windows**：按 Win+R，输入 `ncpa.cpl` 回车，打开「网络连接」。右键正在用的网卡 →「属性」，取消勾选「Internet 协议版本 6 (TCP/IPv6)」，点「确定」。
+2. **Clash Verge 的「IPv6」开关**：「设置」→「Clash 设置」里关掉。
 
-<Copy id="v6-mac" lang="bash" title="检测有没有 IPv6（Mac 终端）" code={`ifconfig | awk '/^[a-z]/{i=$1} $1=="inet6" && i!~/^(utun|lo|bridge|awdl|llw|gif|stf|anpi|ap)/ && $2!~/^(fe80|fd|fc|::1|2001:0:|2002:)/ {print i, $2}'`} />
+改完把浏览器、微信、QQ 完全退出再打开。
 
-</div>
-<div slot="win">
+| 只关一处 | 会怎样 |
+|---|---|
+| 只关 Clash 的开关，系统还有 IPv6 | IPv6 流量绕过虚拟网卡，可能暴露你的国内 IPv6 地址 |
+| 只关系统，Clash 的开关开着 | 微信这类软件拿到 IPv6 地址去连，连不上又不改用 IPv4，**文字能发，图片发不出去** |
 
-<Copy id="v6-win" lang="powershell" title="检测有没有 IPv6（Windows PowerShell）" code={`Get-NetIPAddress -AddressFamily IPv6 -PrefixOrigin RouterAdvertisement, Dhcp -ErrorAction SilentlyContinue | Where-Object { $_.IPAddress -notmatch '^(fe80|fd|fc|2001:0:|2002:)' } | Select-Object InterfaceAlias, IPAddress`} />
-
-</div>
-</Tabs>
-
-| 结果 | 「IPv6」开关 | 为什么 |
-|---|---|---|
-| 列出了地址（以 `2` 开头） | **打开** | 网络有 IPv6。关着的话，IPv6 流量会绕过虚拟网卡，可能暴露你的国内 IPv6 地址 |
-| 什么都没输出 | **关闭** | 网络没有 IPv6，没有 IPv6 流量可以泄露。开着反而会让微信这类软件去连 IPv6 地址，连不上又不改用 IPv4，**文字能发，图片发不出去** |
-
-<Callout type="warn" title="这个开关会覆盖订阅里的设置">
-Clash Verge 的「IPv6」开关会覆盖订阅里的 IPv6 设置，所以一定要按检测结果设置。改完以后，把微信、QQ 完全退出再打开。换了网络（比如从家里换到公司、连手机热点）要重新检测一次。
+<Callout type="tip" title="换了网络看一眼">
+打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)，「IPv6 已禁用」这一项拿到分，就说明关好了。换了网络（Wi-Fi 换成网线、连手机热点）没拿到分，就照上面再改一次。
 </Callout>
 
 ## 开完怎么验证
@@ -76,12 +68,12 @@ Clash Verge 的「IPv6」开关会覆盖订阅里的 IPv6 设置，所以一定�
 点提示里的「查看修复方法」照做。Windows 也可以右键「以管理员身份运行」Clash Verge。
 </Q>
 <Q q="检测网站显示的是国内 IPv6 地址？">
-能看到国内 IPv6，说明你的网络有 IPv6，「IPv6」开关应该打开，先确认它开着。仍然是国内 IPv6，就在系统里关掉 IPv6：Windows 在网卡属性里取消勾选「Internet 协议版本 6」；Mac 在「系统设置 → 网络 → 当前网络 → 详细信息 → TCP/IP」里把「配置 IPv6」改成「仅本地链接」。
+说明电脑系统里的 IPv6 还开着。按上面「关掉 IPv6」把它关掉，再完全退出浏览器重新打开。
 </Q>
 <Q q="开了虚拟网卡模式后，微信文字能发，图片发不出去？">
 按顺序试，每试一步就把微信完全退出再打开，发一张图看看：
 
-1. 按上面「IPv6 开还是关」重新检测。网络没有 IPv6、开关却开着，就把它关掉。这是最常见的原因。
+1. 确认 Clash Verge 的「IPv6」开关是关着的，开着就关掉。这是最常见的原因。
 2. 「订阅」页面里把订阅「更新」一次。
 3. 点「虚拟网卡模式」旁边的齿轮，把「TUN 模式堆栈」换成 Mixed，保存。
 4. 只有 Windows：在同一个窗口里关掉「严格路由」，保存。
@@ -97,7 +89,7 @@ Clash Verge 的「IPv6」开关会覆盖订阅里的 IPv6 设置，所以一定�
 - 都是「规则」模式，「虚拟网卡模式」打开，服务装好了；
 - **只有 Windows** 多一步：「严格路由」打开；
 - 「DNS 覆写」都是关闭的；
-- 「IPv6」开关按**这台电脑现在用的网络**检测后再定，两台的结果不一定一样；
+- 「IPv6」开关都关着，系统里的 IPv6 也都关了；
 - 各自完全退出浏览器再打开，各自打开 [ip.net.coffee/claude](/howto/check-ip/) 测一次泄露。
 </Q>
 
