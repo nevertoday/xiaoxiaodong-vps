@@ -60,6 +60,16 @@ First "Update" the subscription in your app to get the latest rules (this was fi
 <Q q="The WebRTC item failed?">
 Most likely only System Proxy is on, not Tun Mode. Turn it on as in [Turn on TUN mode](/en/howto/clash-verge-tun/), fully quit and reopen the browser, and test again. Don't "fix" it with an extension that disables WebRTC: that still fails this item and breaks web video and voice.
 </Q>
+<Q q="The time zone item failed?">
+Set your computer's time zone to Los Angeles:
+
+- **Mac**: Apple menu > System Settings > General > Date & Time. Turn off "Set time zone automatically using your current location", type Los Angeles in the city field at the bottom and press Return.
+- **Windows**: Start > Settings > Time & language > Date & time. Turn off "Set time zone automatically", choose "(UTC-08:00) Pacific Time (US & Canada)" under Time zone, **and turn on "Adjust for daylight saving time automatically"**.
+
+On Windows, with "Adjust for daylight saving time automatically" off, the item fails even with the right time zone picked: the checker says "Time zone is Etc/GMT+8, without daylight saving". The browser then reads a fixed UTC−8, the same clock as Los Angeles in winter and an hour off in summer, which no Los Angeles local's browser has.
+
+Then quit the browser completely and reopen it (on Windows, including its icon in the system tray), and tap "Check again".
+</Q>
 
 <Checkpoint id="step5" items={[
   'Computer: check.xiaoxiaodong.ai scores 100 ("Flawless")',

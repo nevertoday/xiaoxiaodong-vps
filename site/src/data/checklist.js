@@ -14,8 +14,8 @@ export const CHECK_GROUPS = [
       en: { text: "On every new Wi-Fi, I run the Xiaoxiaodong network check and it says \"Safe to use\"", short: "Network check", hint: "Every hotel, airport and café network is different. Open check.xiaoxiaodong.ai: leaks, line, time zone and language in about fifteen seconds.", href: "https://check.xiaoxiaodong.ai/?lang=en" } },
   ]},
   { id: "computer", title: "电脑设置", en: { title: "Your computer" }, items: [
-    { id: "timezone", text: "电脑时区改成了服务器所在地", short: "时区", hint: "服务器在洛杉矶，就改成洛杉矶。",
-      en: { text: "My computer's time zone matches the server's location", short: "Time zone", hint: "Server in Los Angeles? Set Los Angeles." } },
+    { id: "timezone", text: "电脑时区改成了服务器所在地", short: "时区", hint: "服务器在洛杉矶，就改成洛杉矶。Windows 还要打开「自动调整为夏令时」。", href: "/guide/5-verify/#卡住了",
+      en: { text: "My computer's time zone matches the server's location", short: "Time zone", hint: "Server in Los Angeles? Set Los Angeles. On Windows, also turn on \"Adjust for daylight saving time automatically\".", href: "/guide/5-verify/#stuck" } },
     { id: "language", text: "浏览器的第一语言是英语", short: "浏览器语言",
       en: { text: "My browser's first language is English", short: "Browser language" } },
     { id: "desktop-only", text: "不用手机版，只用电脑版", short: "只用电脑版", href: "/faq/#asked-12",
