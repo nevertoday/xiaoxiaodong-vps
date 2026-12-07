@@ -2,61 +2,47 @@
 layout: ../../layouts/Guide.astro
 step: 5
 need: 已经连上的客户端
-description: 确认流量真的走了你的服务器，并且没有 DNS 泄露和 WebRTC 泄露。
+description: 用小小东网络自检确认：流量走了你的服务器，没有 DNS 和 WebRTC 泄露，整个网络像一个洛杉矶本地用户。
 ---
 import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
 import Q from "../../components/Q.astro";
-import Shot from "../../components/Shot.astro";
 
 ## 这一步做什么
 
-用检测网页确认三件事：
+在已经连上客户端的设备上，用浏览器打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)。它会自动开始，十几秒查完你的网络像不像一个洛杉矶本地用户，满分 100 分：
 
-1. 网站看到的是你服务器的 IP；
-2. 没有 <Term k="DNS 泄露" />；
-3. 没有 <Term k="WebRTC" /> 泄露。
+1. <Term k="DNS 泄露" text="DNS" /> 没有泄露，且能查到 IP；
+2. <Term k="WebRTC" /> 没有泄露，且能查到 IP；
+3. 时区是洛杉矶；
+4. 浏览器第一语言是英语；
+5. IPv6 已禁用；
+6. 出口 IP 在洛杉矶；
+7. 线路是 DMIT 或搬瓦工；
+8. ChatGPT 和 Claude 看到的是同一个出口 IP；
+9. 定位已关闭。网页不会读你的定位，关好后自己点「我已关闭定位」。
 
-手机和电脑都要测一遍。
+哪一项没过，那一项下面就写着 Mac 和 Windows 上怎么改，还有对应教程的链接。这是我为这套方案做的，不保存、不追踪，也不用登录。
 
-<Callout type="tip" title="最省事：小小东网络自检">
-打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)，十几秒查完你的网络像不像一个洛杉矶本地用户，满分 100 分：
+## 1. 电脑上测
 
-- DNS 没有泄露，且能查到 IP；WebRTC 也一样；
-- 出口 IP 在洛杉矶，线路是 DMIT 或搬瓦工，ChatGPT 和 Claude 看到的是同一个 IP；
-- 时区是洛杉矶，浏览器第一语言是英语；
-- IPv6 已禁用；
-- 定位已关闭。网页不会读你的定位，关好后自己点一下确认。
-
-哪一项没过，就在那一项下面写着 Mac 和 Windows 上怎么改。这是我为这套方案做的，不保存、不追踪，也不用登录。以后出差每连一个新 Wi-Fi，都先用它测一遍。下面的检测网页看得更细，第一次配好时也对照一遍。
-</Callout>
-
-## 1. 看出口 IP 和泄露情况
-
-在已经连上客户端的设备上，用浏览器打开 [ip.net.coffee/claude/](https://ip.net.coffee/claude/)。
-
-| 看哪里 | 应该是什么 |
-|---|---|
-| Claude AI 出口 IP | 你服务器的 IP（登录信息文件里的「服务器 IP」） |
-| 地区 | 服务器所在的国家和城市 |
-| DNS 泄露检测 | DNS 出口不在中国 |
-| WebRTC UDP 泄露检测（电脑上看） | UDP 出口是你服务器的 IP |
-
-<Shot src="ip-net-coffee.webp" w={982} h={832} alt="ip.net.coffee/claude 检测结果示例" caption="检测结果示例：红框依次是 Claude 看到的出口 IP、DNS 泄露状态、WebRTC 的 UDP 出口。图中的 IP 已换成示例地址 203.0.113.10，个人信息已隐藏。" />
+打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)，等它跑完：
 
 <Callout type="ok">
-出口 IP 是你的服务器 IP，DNS 出口和 WebRTC 出口都不在中国。
+100 分，显示「无懈可击」：网络看到的就是一个洛杉矶本地用户。
 </Callout>
 
-**重点是上面的泄露检测**，其次看「Claude AI 信任评分」。低于 70 分的话，可以发邮件给服务商（比如搬瓦工）退掉这台，重新买一台（邮件模板见 [退掉服务器、重新买一台](/howto/refund-rebuy/)），部署好再测一次，到 70 分以上就行。
+没到 100 分，先修前两项：**DNS 和 WebRTC 泄露最要紧**，其他几项照提示改设置就行。改完点「重新检测」，会显示比上次多了几分、修好了哪几项。
+
+再往下看「出口 IP 档案」里的风险分。「低风险」「中等风险」都能用；显示**高风险**的话，可以发邮件给服务商（比如搬瓦工）退掉这台，重新买一台（邮件模板见 [退掉服务器、重新买一台](/howto/refund-rebuy/)），部署好再测一次。
 
 ## 2. 手机上也测一遍
 
-手机上用 Safari 或 Chrome 打开 [ip.net.coffee/claude/](https://ip.net.coffee/claude/)，出口 IP 同样应该是你服务器的 IP。
+手机上用 Safari 或 Chrome 打开同一个网址。手机主要看三项：DNS 没有泄露、WebRTC 没有泄露、出口 IP 是你的服务器。时区、语言这些按电脑的标准，手机上不强求。
 
 <Callout type="warn" title="出差前一定要做">
-出发前在手机和电脑上都测一遍，两个节点（Reality 和 TLS）都切换着试一下。到了网络受限的地方再发现问题，就很难处理了。
+出发前在手机和电脑上都测一遍，两个节点（Reality 和 TLS）都切换着试一下。到了地方每连一个新 Wi-Fi，也先测一遍。到了网络受限的地方再发现问题，就很难处理了。
 </Callout>
 
 ## 卡住了？
@@ -67,19 +53,21 @@ import Shot from "../../components/Shot.astro";
 <Q q="出口 IP 是别的国外 IP，不是我的服务器？">
 你的设备可能同时开着别的代理或 VPN，或者家里的路由器也装了代理。先关掉其他代理再测。
 </Q>
-<Q q="DNS 检测里有中国的 DNS？">
-先在客户端里「更新」一次订阅，拿到最新规则（方案已经修过这个问题）。还有的话，看 [查 DNS 泄露](/howto/dns-leak/)。
+<Q q="弹出「和小小东方案不配套」？">
+检测站发现你的出口不是 DMIT 或搬瓦工的线路。用的是这套方案搭的服务器，却弹出这个，多半是流量走了别的代理或 VPN，按上一条排查。
 </Q>
-<Q q="WebRTC 显示国内 IP？">
-多半是只开了系统代理、没开虚拟网卡模式。按 [打开虚拟网卡模式（TUN）](/howto/clash-verge-tun/) 打开，再完全退出浏览器重新打开测试。不要装禁用 WebRTC 的浏览器扩展来「修复」，那样网页的视频和语音会坏掉。
+<Q q="DNS 那一项没过？">
+先在客户端里「更新」一次订阅，拿到最新规则（方案已经修过这个问题）。还没过，看 [查 DNS 泄露](/howto/dns-leak/)。
 </Q>
-
-<Q q="信任评分低于 70？">
-泄露都没问题、只是评分低，说明这个 IP 本身的口碑一般。可以发邮件给服务商（比如搬瓦工）退掉这台，重新买一台（邮件模板见 [退掉服务器、重新买一台](/howto/refund-rebuy/)），部署好再测一次，到 70 分以上就行。
+<Q q="WebRTC 那一项没过？">
+多半是只开了系统代理、没开虚拟网卡模式。按 [打开虚拟网卡模式（TUN）](/howto/clash-verge-tun/) 打开，再完全退出浏览器重新打开测试。不要装禁用 WebRTC 的浏览器扩展来「修复」：那样这一项也过不了，网页的视频和语音还会坏掉。
+</Q>
+<Q q="风险分显示高风险？">
+泄露都没问题、只是风险分高，说明这个 IP 本身的口碑一般。可以发邮件给服务商（比如搬瓦工）退掉这台，重新买一台（邮件模板见 [退掉服务器、重新买一台](/howto/refund-rebuy/)），部署好再测一次。显示「整个机房同分」的不算：那是给整个机房的分，不是这个 IP 本身的问题。
 </Q>
 
 <Checkpoint id="step5" items={[
-  "电脑上，ip.net.coffee/claude 显示的出口 IP 是我的服务器",
-  "电脑上，DNS 出口和 WebRTC 出口都不在中国",
-  "手机上，出口 IP 也是我的服务器",
+  "电脑上，check.xiaoxiaodong.ai 拿到 100 分「无懈可击」",
+  "电脑上，「出口 IP 档案」不是高风险",
+  "手机上，DNS 和 WebRTC 没有泄露，出口 IP 是我的服务器",
 ]} />

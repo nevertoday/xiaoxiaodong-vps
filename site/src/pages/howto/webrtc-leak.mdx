@@ -12,23 +12,16 @@ import Q from "../../components/Q.astro";
 import Copy from "../../components/Copy.astro";
 import Tabs from "../../components/Tabs.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
-import Shot from "../../components/Shot.astro";
 
 ## 怎么测
 
-1. 打开 [browserleaks.com/webrtc](https://browserleaks.com/webrtc)。
-2. 看「RTCPeerConnection」：应该是 ✔，说明 WebRTC 能正常用。
-3. 看「Public IP Address」：应该是你服务器的 IP。
-
-<Shot src="browserleaks-webrtc.webp" w={931} h={139} alt="browserleaks WebRTC 检测结果示例" caption="browserleaks 的两处：RTCPeerConnection 是 ✔，Public IP Address 是服务器 IP（图中换成了示例地址）。" />
-
-也可以看 [ip.net.coffee/claude/](https://ip.net.coffee/claude/) 里的「WebRTC UDP 泄露检测」。
+打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)，看「WebRTC 没有泄露，且能查到 IP」这一项；页面下方的「WebRTC 泄露检测」有 UDP 出口和归属地。
 
 | 看到的 | 结论 |
 |---|---|
-| ✔ 并且公网 IP 是服务器 IP | 没有泄露，WebRTC 也正常 |
-| ✔ 但公网 IP 是国内 IP | 有泄露：多半只开了系统代理 |
-| ✘，或者检测不到 IP | WebRTC 被禁用或限制了，**不算修好** |
+| 这一项拿到分，UDP 出口是服务器 IP | 没有泄露，WebRTC 也正常 |
+| 「有泄露：露出了本地地址」 | 有泄露：多半只开了系统代理 |
+| 查不到 IP、WebRTC 被关掉了 | WebRTC 被禁用或限制了，**不算修好** |
 
 ## 有泄露：打开虚拟网卡模式
 

@@ -115,7 +115,10 @@ Ensuite, il suffit de dire à l'IA « utilise xiaoxiaodong-vps pour configurer m
 - **Routeur (OpenClash)** : la même URL d'abonnement Clash fonctionne, tous les appareils de la maison passent par la ligne. Ajoutez-la dans l'abonnement de configuration (n'importez pas le fichier YAML, sinon la consommation ne s'affiche pas et les règles ne se mettent pas à jour), désactivez la conversion d'abonnement en ligne et utilisez le cœur Meta.
 - **Vous utilisez déjà v2rayN (Windows / Mac / Linux)** : ça fonctionne, mais seulement en solution de repli. Importez l'URL de la ligne « Shadowrocket (iPhone) » (pas celle de Clash), choisissez le routage « contourner la Chine continentale » et activez TUN contre les fuites WebRTC. Cet abonnement ne contient que les nœuds, sans les règles IA ni WeChat en direct : sur ordinateur, Clash Verge Rev reste recommandé. Voir le [guide v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) (en anglais).
 
-Ouvrez ensuite <https://ip.net.coffee/claude/>. Si l'IP de votre serveur s'affiche, vous êtes connecté.
+Ouvrez ensuite le Test réseau XXD sur <https://check.xiaoxiaodong.ai/?lang=fr>. En une quinzaine de secondes, il vérifie si votre connexion ressemble à celle d'un utilisateur local à Los Angeles, sur 100 points. Profitez-en pour vérifier deux points :
+
+1. **D'abord les fuites** : les deux critères « Aucune fuite DNS et son IP est détectée » et « Aucune fuite WebRTC et son IP est détectée » doivent obtenir leurs points (vérifiez WebRTC sur ordinateur).
+2. **Ensuite le « Score de risque » dans « Fiche de l’IP de sortie »** : s'il affiche « risque élevé », vous pouvez écrire à votre fournisseur (par exemple BandwagonHost) pour annuler ce serveur, en acheter un autre, le déployer et refaire le test. Vous pouvez copier [ces modèles d'e-mail](https://vps.xiaoxiaodong.ai/en/howto/refund-rebuy/) (en anglais).
 
 ## Avant de partir
 

@@ -115,7 +115,10 @@ A partir de ahí, basta con decirle a la IA "usa xiaoxiaodong-vps para configura
 - **Router (OpenClash)**: la misma URL de suscripción de Clash funciona, así todos los dispositivos de casa usan la línea. Añádela en la suscripción de configuración (no subas el archivo YAML, o no verás el uso de datos y las reglas no se actualizarán solas), desactiva la conversión de suscripción en línea y usa el núcleo Meta.
 - **Si ya usas v2rayN (Windows / Mac / Linux)**: funciona, pero solo como alternativa. Importa la URL de la fila «Shadowrocket (iPhone)» (no la de Clash), elige el enrutamiento «evitar China continental» y activa TUN contra las fugas de WebRTC. Esa suscripción solo trae los nodos, sin las reglas de IA ni de WeChat directo, así que en el ordenador seguimos recomendando Clash Verge Rev. Consulta la [guía de v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) (en inglés).
 
-Después abre <https://ip.net.coffee/claude/>. Si muestra la IP de tu servidor, ya estás conectado.
+Después abre el Chequeo de red de XXD en <https://check.xiaoxiaodong.ai/?lang=es>. En unos quince segundos comprueba cuánto se parece tu conexión a la de un usuario local en Los Ángeles, sobre 100 puntos. Aprovecha para revisar dos cosas:
+
+1. **Primero, que no haya fugas**: tanto «DNS no tiene fugas y se detecta su IP» como «WebRTC no tiene fugas y se detecta su IP» deben sumar puntos (WebRTC míralo en el ordenador).
+2. **Después, la «Puntuación de riesgo» en «Ficha de la IP de salida»**: si indica «riesgo alto», puedes escribir a tu proveedor (por ejemplo, BandwagonHost) para cancelar este servidor, comprar otro, configurarlo y volver a probar. Puedes copiar [estas plantillas de correo](https://vps.xiaoxiaodong.ai/en/howto/refund-rebuy/) (en inglés).
 
 ## Antes de viajar
 

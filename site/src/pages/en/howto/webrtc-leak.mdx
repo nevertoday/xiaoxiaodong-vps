@@ -12,23 +12,16 @@ import Q from "../../../components/Q.astro";
 import Copy from "../../../components/Copy.astro";
 import Tabs from "../../../components/Tabs.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
-import Shot from "../../../components/Shot.astro";
 
 ## How to test
 
-1. Open [browserleaks.com/webrtc](https://browserleaks.com/webrtc).
-2. "RTCPeerConnection" should show ✔ — WebRTC works normally.
-3. "Public IP Address" should be your server's IP.
-
-<Shot src="browserleaks-webrtc.webp" w={931} h={139} alt="Example browserleaks WebRTC result" caption="Two parts of browserleaks: RTCPeerConnection shows ✔, and Public IP Address is the server IP (replaced with an example here)." />
-
-The "WebRTC UDP leak test" on [ip.net.coffee/claude/](https://ip.net.coffee/claude/) works too.
+Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) and check the "WebRTC doesn't leak, and its IP is found" item; further down, "WebRTC leak test" shows the UDP address and location.
 
 | You see | Meaning |
 |---|---|
-| ✔ and the public IP is your server | No leak, and WebRTC works |
-| ✔ but the public IP is Chinese | A leak — most likely only System Proxy is on |
-| ✘, or no IP detected | WebRTC is disabled or restricted — **not fixed** |
+| The item passes and the UDP address is your server IP | No leak, and WebRTC works |
+| "Leak: shows your local address" | A leak — most likely only System Proxy is on |
+| No IP found, or WebRTC is turned off | WebRTC is disabled or restricted — **not fixed** |
 
 ## A leak: turn on Tun Mode
 

@@ -115,7 +115,10 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 - **ルーター（OpenClash）**：同じ Clash 購読 URL がそのまま使え、家中の端末がこの回線を通ります。「設定の購読」に URL を追加してください（YAML ファイルをアップロードすると、通信量が表示されずルールも自動更新されません）。「オンライン購読変換」はオフ、コアは Meta を選びます。
 - **すでに v2rayN を使っている場合（Windows / Mac / Linux）**：使えますが、あくまで代替です。「Shadowrocket（iPhone）」の行の購読 URL を読み込み（Clash の行ではありません）、ルーティングは「中国本土をバイパス」を選び、WebRTC 漏洩対策に TUN をオンにします。この購読はノードだけで、AI の振り分けや WeChat 直結のルールは入っていないため、パソコンでは引き続き Clash Verge Rev をおすすめします。詳しくは [v2rayN ガイド](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/)（英語）。
 
-最後に <https://ip.net.coffee/claude/> を開き、自分のサーバーの IP が表示されればつながっています。
+最後に XXD ネットワークチェック <https://check.xiaoxiaodong.ai/?lang=ja> を開きます。十数秒で、自分のネットワークがロサンゼルスの現地ユーザーにどれだけ近いかを 100 点満点で判定してくれます。あわせて次の 2 か所も確認してください。
+
+1. **まず漏洩がないか**：「DNS の漏洩がなく、IP を取得できる」「WebRTC の漏洩がなく、IP を取得できる」のどちらも加点されていること（WebRTC はパソコンで確認）。
+2. **次に「出口 IP のプロフィール」の「リスクスコア」**：「高リスク」になっていたら、業者（BandwagonHost など）にメールしてこのサーバーを返金・解約し、別の 1 台を買い直してセットアップ後にもう一度テストできます。メールは [こちらのテンプレート](https://vps.xiaoxiaodong.ai/en/howto/refund-rebuy/)（英語）をそのままコピーして使えます。
 
 ## 出張の前に
 

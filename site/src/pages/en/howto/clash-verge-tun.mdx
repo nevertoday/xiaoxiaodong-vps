@@ -10,7 +10,6 @@ import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
 import Q from "../../../components/Q.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
-import Shot from "../../../components/Shot.astro";
 
 ## Why
 
@@ -46,18 +45,16 @@ Then fully quit and reopen your browser, WeChat and QQ.
 | Only the system; the Clash switch is on | Apps like WeChat try IPv6 addresses they can't reach, without falling back to IPv4 — **text sends, images don't** |
 
 <Callout type="tip" title="Check when you change networks">
-Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en). If "IPv6 is disabled" gets its points, you're done. If it doesn't after you change networks (Wi-Fi to cable, a phone hotspot), make the change above again.
+Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en). If "IPv6 is off" gets its points, you're done. If it doesn't after you change networks (Wi-Fi to cable, a phone hotspot), make the change above again.
 </Callout>
 
 ## How to verify
 
 - Home shows "TUN Mode Enabled";
-- At [browserleaks.com/webrtc](https://browserleaks.com/webrtc), "RTCPeerConnection" shows ✔ and "Public IP Address" is your server's IP.
-
-<Shot src="browserleaks-webrtc.webp" w={931} h={139} alt="Example browserleaks WebRTC result" caption="Two parts of browserleaks: RTCPeerConnection shows ✔, and Public IP Address is the server IP (replaced with an example here)." />
+- Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en): both "WebRTC doesn't leak, and its IP is found" and "IPv6 is off" get their points.
 
 <Callout type="no" title="Don't disable WebRTC instead">
-Don't install extensions like WebRTC Network Limiter or change the browser's WebRTC settings. Test sites would then say "no IP detected" — which looks fixed but has actually broken web video and voice.
+Don't install extensions like WebRTC Network Limiter or change the browser's WebRTC settings. Other test sites would then say "no IP detected" — which looks fixed but has actually broken web video and voice, and that item fails on the Xiaoxiaodong network check too.
 </Callout>
 
 ## Stuck?
@@ -82,7 +79,7 @@ Try these in order. After each one, fully quit WeChat, reopen it and send an ima
 Still failing? Open **Connections** on the left in Clash Verge, send an image, screenshot the WeChat connections, and send it to whoever set this up for you.
 </Q>
 <Q q="Some Chinese test sites still show a Chinese IP?">
-If that site uses a Chinese STUN server, Rule mode connects to it directly — expected behaviour. Confirm with browserleaks.com/webrtc; don't disable WebRTC or switch to Global mode for this.
+If that site uses a Chinese STUN server, Rule mode connects to it directly — expected behaviour. Confirm with [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en); don't disable WebRTC or switch to Global mode for this.
 </Q>
 <Q q="Want the same setup on Windows and Mac?">
 That's fine — import the same subscription and use the same settings. But **check each computer carefully**:
@@ -91,7 +88,7 @@ That's fine — import the same subscription and use the same settings. But **ch
 - **Windows only** has one extra step: Strict Route on;
 - DNS Overwrite is off on both;
 - the IPv6 switch is off and IPv6 is off in the system on both;
-- fully quit and reopen the browser on each, and test for leaks on each at [ip.net.coffee/claude](/en/howto/check-ip/).
+- fully quit and reopen the browser on each, and run a check on each at [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en).
 </Q>
 
 The full step-by-step troubleshooting (including test commands an AI assistant can run) is in the setup repository's [WebRTC leak fix guide](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/docs/Clash-Verge-WebRTC泄露修复手册.md) (in Chinese).

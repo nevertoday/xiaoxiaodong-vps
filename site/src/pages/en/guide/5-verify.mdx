@@ -2,61 +2,47 @@
 layout: ../../../layouts/Guide.astro
 step: 5
 need: A connected app
-description: Confirm your traffic really goes through your server, with no DNS or WebRTC leaks.
+description: Confirm with the Xiaoxiaodong network check that your traffic goes through your server, with no DNS or WebRTC leaks, and your network looks like a local user in Los Angeles.
 ---
 import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
-import Shot from "../../../components/Shot.astro";
 
 ## What this step is
 
-Use a test page to confirm three things:
+On a device with the app connected, open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) in the browser. It starts automatically and takes about fifteen seconds to check whether your network looks like a local user in Los Angeles, scored out of 100:
 
-1. Websites see your server's IP;
-2. No <Term k="DNS 泄露" text="DNS leak" />;
-3. No <Term k="WebRTC" /> leak.
+1. <Term k="DNS 泄露" text="DNS" /> doesn't leak, and its IP is found;
+2. <Term k="WebRTC" /> doesn't leak, and its IP is found;
+3. Time zone is Los Angeles;
+4. First language is English;
+5. IPv6 is off;
+6. Exit IP is in Los Angeles;
+7. Exit is DMIT or BandwagonHost;
+8. ChatGPT and Claude see the same exit IP;
+9. Location is off — the page never reads your location; once you've turned it off, tap "I've turned location off".
 
-Test on both phone and computer.
+Any item that fails shows how to fix it on Mac and Windows, along with links to the matching guides. I built it for this setup; it stores nothing, tracks nothing and needs no login.
 
-<Callout type="tip" title="The quickest way: the Xiaoxiaodong network check">
-Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en). In about fifteen seconds it checks whether your network looks like a local user in Los Angeles, scored out of 100:
+## 1. Test on your computer
 
-- DNS doesn't leak and its IP can be found; the same for WebRTC;
-- the exit IP is in Los Angeles, on DMIT or BandwagonHost, and ChatGPT and Claude see the same IP;
-- the time zone is Los Angeles and the browser's first language is English;
-- IPv6 is disabled;
-- location is turned off. The page never reads your location; once it's off, click to confirm.
-
-Any item that fails shows how to fix it on Mac and Windows. I built it for this setup; it stores nothing, tracks nothing and needs no login. When you travel, run it on every new Wi-Fi. The test page below goes into more detail, so check it too the first time.
-</Callout>
-
-## 1. Exit IP and leaks
-
-On a device with the app connected, open [ip.net.coffee/claude/](https://ip.net.coffee/claude/) in the browser.
-
-| Look at | It should be |
-|---|---|
-| Claude AI exit IP | Your server's IP (the "server IP" in the login-info file) |
-| Region | The server's country and city |
-| DNS leak test | DNS exit not in China |
-| WebRTC UDP leak test (computer) | UDP exit is your server's IP |
-
-<Shot src="ip-net-coffee.webp" w={982} h={832} alt="Example ip.net.coffee/claude result" caption="Example result (the page is in Chinese): the red boxes are the exit IP Claude sees, the DNS leak status and WebRTC's UDP exit. IPs are replaced with the example 203.0.113.10; personal details are hidden." />
+Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) and wait for it to finish:
 
 <Callout type="ok">
-The exit IP is your server's IP, and neither the DNS exit nor the WebRTC exit is in China.
+100 points, showing "Flawless": websites see a local user in Los Angeles.
 </Callout>
 
-**The leak tests above matter most**; the Claude AI trust score comes second. If it's below 70, you can email your provider (for example BandwagonHost) to cancel this server, buy a new one (email templates: [Refund a server and buy a new one](/en/howto/refund-rebuy/)), deploy it and test again. Once it's 70 or above, you're set.
+If you don't hit 100, fix the first two items first: **DNS and WebRTC leaks matter most**, and for the rest just follow the on-page instructions. After changing settings, tap "Check again" to see how many points you gained and which items you fixed.
+
+Next, scroll down to the "Risk score" under "Exit IP profile". "Low risk" and "Medium risk" are both fine. If it shows **high risk**, you can email your provider (for example BandwagonHost) to refund this server, buy a new one (email templates: [Refund a server and buy a new one](/en/howto/refund-rebuy/)), deploy it and test again.
 
 ## 2. Test on your phone too
 
-Open [ip.net.coffee/claude/](https://ip.net.coffee/claude/) in Safari or Chrome on your phone; the exit IP should be your server's IP as well.
+Open the same page in Safari or Chrome on your phone. On a phone, focus on three things: DNS doesn't leak, WebRTC doesn't leak, and the exit IP is your server. Time zone, language and the rest are for the computer; a phone doesn't need to pass them.
 
 <Callout type="warn" title="Do this before you travel">
-Before leaving, test on both phone and computer, switching between both nodes (Reality and TLS). Problems discovered once you're behind a restricted network are much harder to fix.
+Before leaving, test on both phone and computer, switching between both nodes (Reality and TLS). Once you arrive, test on every new Wi-Fi you join too. Problems discovered once you're behind a restricted network are much harder to fix.
 </Callout>
 
 ## Stuck?
@@ -67,19 +53,21 @@ Traffic isn't going through the proxy. Computer: check Clash Verge has the profi
 <Q q="The exit IP is some other foreign IP, not my server?">
 Another proxy or VPN may be running on the device, or your home router has a proxy too. Turn other proxies off and test again.
 </Q>
-<Q q="Chinese DNS shows up in the DNS test?">
-First "Update" the subscription in your app to get the latest rules (this was fixed in the setup). Still there? See [Check for DNS leaks](/en/howto/dns-leak/).
+<Q q='It pops up "Not a match for the XXD setup"?'>
+The checker saw an exit that isn't a DMIT or BandwagonHost line. If you're using a server built with this setup and still see this, your traffic is likely going through another proxy or VPN — check the question above.
 </Q>
-<Q q="WebRTC shows a Chinese IP?">
-Most likely only System Proxy is on, not Tun Mode. Turn it on as in [Turn on TUN mode](/en/howto/clash-verge-tun/), fully quit and reopen the browser, and test again. Don't “fix” it with an extension that disables WebRTC; that breaks web video and voice.
+<Q q="The DNS item failed?">
+First "Update" the subscription in your app to get the latest rules (this was fixed in the setup). Still failing? See [Check for DNS leaks](/en/howto/dns-leak/).
 </Q>
-
-<Q q="The trust score is below 70?">
-If there are no leaks and only the score is low, the IP itself just has a so-so reputation. As a fix, you can email your provider (for example BandwagonHost) to cancel this server, buy a new one (email templates: [Refund a server and buy a new one](/en/howto/refund-rebuy/)), deploy it and test again. Once it's 70 or above, you're set.
+<Q q="The WebRTC item failed?">
+Most likely only System Proxy is on, not Tun Mode. Turn it on as in [Turn on TUN mode](/en/howto/clash-verge-tun/), fully quit and reopen the browser, and test again. Don't "fix" it with an extension that disables WebRTC: that still fails this item and breaks web video and voice.
+</Q>
+<Q q="The risk score shows high risk?">
+If there are no leaks and only the risk score is high, the IP itself just has a so-so reputation. You can email your provider (for example BandwagonHost) to refund this server, buy a new one (email templates: [Refund a server and buy a new one](/en/howto/refund-rebuy/)), deploy it and test again. If it says "Same for the whole data center", that doesn't count: it's a score for the whole data center, not a problem with your IP itself.
 </Q>
 
 <Checkpoint id="step5" items={[
-  "Computer: ip.net.coffee/claude shows my server as the exit IP",
-  "Computer: DNS and WebRTC exits aren't in China",
-  "Phone: the exit IP is my server too",
+  'Computer: check.xiaoxiaodong.ai scores 100 ("Flawless")',
+  'Computer: "Exit IP profile" is not high risk',
+  "Phone: no DNS or WebRTC leak, and the exit IP is my server",
 ]} />

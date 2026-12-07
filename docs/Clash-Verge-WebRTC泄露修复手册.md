@@ -170,16 +170,13 @@
 
 ## 6. 第 4 步：用检测网站最终确认
 
-请用户在浏览器里打开 `https://browserleaks.com/webrtc`，看两处：
-
-1. **WebRTC 是否可用**：页面上方「WebRTC Support Detection」里，`RTCPeerConnection` 后面应该是 ✔。
-2. **公网 IP**：「WebRTC IP Address Detection」里的「Public IP Address」应该显示一个 IP。
+请用户在浏览器里打开 `https://check.xiaoxiaodong.ai/`（小小东网络自检，打开就自动开始），看清单里的「WebRTC 没有泄露，且能查到 IP」这一项，以及页面下方「WebRTC 泄露检测」里的 UDP 出口。
 
 | 看到的情况 | 结论 | 下一步 |
 |---|---|---|
-| RTCPeerConnection 是 ✔，公网 IP 不是中国 IP（通常等于「浏览器 IP」） | **修复完成** | 用第 10 节的话术告诉用户 |
-| RTCPeerConnection 是 ✔，公网 IP 是中国 IP | 还有泄露 | 去第 8 节 |
-| RTCPeerConnection 是 ✘，或者公网 IP 一栏是空的、显示 n/a、检测不到 | **WebRTC 被禁用或限制了，不算修好** | 去第 9 节恢复，恢复后从第 5 节重新复测 |
+| 这一项拿到分，UDP 出口不是中国 IP（通常就是服务器 IP） | **修复完成** | 用第 10 节的话术告诉用户 |
+| 显示「有泄露：露出了本地地址」，UDP 出口是中国 IP | 还有泄露 | 去第 8 节 |
+| 这一项没拿到分，说 WebRTC 被关掉或查不到 IP | **WebRTC 被禁用或限制了，不算修好** | 去第 9 节恢复，恢复后从第 5 节重新复测 |
 
 如果用户最开始用的是别的检测网站，最后也在那个网站上再看一次，判断方法相同。
 
@@ -211,7 +208,7 @@
 1. **浏览器没有完全退出**：回到 4.6，完全退出后再测。
 2. **浏览器扩展干扰**：请用户开一个无痕窗口（Chrome/Edge：Ctrl+Shift+N；Mac：Command+Shift+N）再测。
 3. **检测网站用的是国内 STUN 服务器**：有些国内检测网站会去问国内的 STUN 服务器（例如带 `miwifi`、`qq`、`bilibili`、`aliyun` 的地址）。在「规则」模式下，国内地址本来就直连，所以会显示国内 IP，这是规则的正常行为，不是软件没开好。
-   - 判断方法：如果页面列出了 STUN 服务器地址，看是不是国内的；或者换 `https://browserleaks.com/webrtc` 再测。browserleaks 显示的是代理 IP，就说明修复是成功的。
+   - 判断方法：如果页面列出了 STUN 服务器地址，看是不是国内的；或者换 `https://check.xiaoxiaodong.ai/` 再测。它显示的是代理 IP，就说明修复是成功的。
    - 这种情况**到此为止**，向用户说明原因即可。**不要**为了让这类网站也显示代理 IP 而去禁用或限制 WebRTC，也不要切换成全局模式。
 
 ---
