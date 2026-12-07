@@ -114,10 +114,7 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 - **공유기(OpenClash)**: 같은 Clash 구독 주소를 그대로 쓸 수 있어 집 안의 모든 기기가 이 회선을 씁니다. '구성 구독'에 주소를 추가하세요(YAML 파일을 업로드하면 사용량이 표시되지 않고 규칙도 자동 업데이트되지 않습니다). '온라인 구독 변환'은 끄고 코어는 Meta를 고르세요.
 - **이미 v2rayN을 쓰고 있다면 (Windows / Mac / Linux)**: 사용할 수 있지만 대안일 뿐입니다. "Shadowrocket (iPhone)" 줄의 구독 주소를 가져오고(Clash 줄이 아님), 라우팅은 "중국 본토 우회"를 고르고, WebRTC 유출을 막도록 TUN을 켜세요. 이 구독에는 노드만 있고 AI 분류나 WeChat 직결 규칙이 없으므로, 컴퓨터에서는 계속 Clash Verge Rev를 권장합니다. 자세한 내용은 [v2rayN 가이드](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/)(영어).
 
-그다음 XXD 네트워크 점검(<https://check.xiaoxiaodong.ai/?lang=ko>)을 엽니다. 십여 초 만에 내 네트워크가 로스앤젤레스 현지 사용자처럼 보이는지 100점 만점으로 확인해 줍니다. 함께 두 곳을 확인하세요.
-
-1. **먼저 유출 여부**: "DNS 유출 없음, IP 확인됨"과 "WebRTC 유출 없음, IP 확인됨" 두 항목 모두 점수를 받았는지 확인합니다(WebRTC는 컴퓨터에서 확인).
-2. **그다음 "출구 IP 정보"의 "위험 점수"**: "높은 위험"으로 나오면 업체(예: BandwagonHost)에 메일을 보내 이 서버를 환불받고, 새 서버를 하나 다시 사서 설정한 뒤 한 번 더 테스트해 볼 수 있습니다. 메일은 [이 템플릿](https://vps.xiaoxiaodong.ai/en/howto/refund-rebuy/)(영어)을 그대로 복사해 쓰면 됩니다.
+그다음 XXD 네트워크 점검(<https://check.xiaoxiaodong.ai/?lang=ko>)을 엽니다. 십여 초 만에 내 네트워크가 로스앤젤레스 현지 사용자처럼 보이는지 100점 만점으로 확인해 줍니다. 가장 중요한 것은 유출이 없는 것이므로 "DNS 유출 없음, IP 확인됨"과 "WebRTC 유출 없음, IP 확인됨" 두 항목 모두 점수를 받았는지 확인하세요(WebRTC는 컴퓨터에서 확인).
 
 ## 출장 전에
 

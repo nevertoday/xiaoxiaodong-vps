@@ -2,42 +2,27 @@
 layout: ../../../layouts/HowTo.astro
 slug: refund-rebuy
 time: 10 minutes (plus waiting for the refund)
-for: People whose IP risk score is high risk, or who picked the wrong location
+for: People who picked the wrong location, or whose newly bought IP is already blocked
 step: 2
-description: When your exit IP's risk score is high risk or you picked the wrong location, email BandwagonHost to refund this server, buy a new one, deploy it and test again. Includes three emails you can copy.
+description: When you picked the wrong location or a newly bought IP is blocked, email BandwagonHost to refund this server, buy a new one, deploy it and test again. Includes emails you can copy.
 ---
 import Callout from "../../../components/Callout.astro";
 import Copy from "../../../components/Copy.astro";
 
 ## When to use this
 
-- On [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en), **there are no leaks**, but the "Risk score" under "Exit IP profile" is **high risk** (not counting "Same for the whole data center");
-- or you picked the wrong location or plan when buying;
+- You picked the wrong location or plan when buying;
 - or the IP is blocked in China, and you bought it less than a month ago and have barely used it (usually it's easier to just pay for a new IP: see [IP blocked in China](/en/howto/ip-blocked/)).
 
-You can't swap your own server for a "better-reputation" IP. The simplest fix is to refund this one and buy a new one, which comes with a new IP.
+Refund this server and buy a new one; the new server comes with a new IP.
 
 <Callout type="warn">
-BandwagonHost offers a 30-day money-back guarantee, so **if the risk score is high, ask early**. Under its [Terms of Service](https://bandwagonhost.com/terms-of-service.php) you need all of: a new order (not a renewal) placed 30 or fewer days ago, this month's traffic under 10% of the quota, no overdue payments or chargebacks, and no blacklisted IPs. After the refund the server is deleted, along with everything on it.
+BandwagonHost offers a 30-day money-back guarantee, so **if something is wrong, ask early**. Under its [Terms of Service](https://bandwagonhost.com/terms-of-service.php) you need all of: a new order (not a renewal) placed 30 or fewer days ago, this month's traffic under 10% of the quota, no overdue payments or chargebacks, and no blacklisted IPs. After the refund the server is deleted, along with everything on it.
 </Callout>
 
 ## 1. Email for a refund
 
 Sign in to the BandwagonHost client area and submit a ticket, or email support, and paste **whichever email below matches your situation**. Replace `[...]` with your server IP or order number.
-
-### High risk score (most common)
-
-<Copy id="refund-score" title="High IP risk score" code={`Dear BandwagonHost Support Team,
-
-I recently purchased a VPS (IP: [your server IP]). After setting it up, I found that the IP address assigned to it has a low reputation score, which doesn't work well for my use.
-
-I would like to request a refund for this order so that I can purchase a new VPS with a different IP address.
-
-I still intend to use your services and will place a new order after the refund is processed.
-
-Thank you for your understanding and support.
-
-Best regards`} />
 
 ### Wrong location
 
@@ -87,8 +72,8 @@ Once the refund is processed, buy a new server as in [Buy a server from Bandwago
 
 ## 4. Deploy, then test again
 
-Set up the new server from [step 3 "Configure the server"](/en/guide/3-deploy/) and give it a new name (the old `ssh name` no longer works). When it's done, open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) again: no leaks and a risk score that isn't high risk means you're set.
+Set up the new server from [step 3 "Configure the server"](/en/guide/3-deploy/) and give it a new name (the old `ssh name` no longer works). When it's done, open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) and run the checks again, just like in [step 5](/en/guide/5-verify/).
 
 <Callout type="ok">
-The new server is deployed, there are no leaks, and the risk score is not high risk.
+The new server is deployed, with no leaks on the check site.
 </Callout>

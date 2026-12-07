@@ -4,7 +4,7 @@ slug: check-ip
 time: 2 分钟
 for: 所有人
 step: 5
-description: 用小小东网络自检看网站眼里的你：出口 IP、地区、线路、风险分，以及有没有泄露。
+description: 用小小东网络自检看网站眼里的你：出口 IP、地区、线路，以及有没有泄露。
 ---
 import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
@@ -21,7 +21,6 @@ import Checkpoint from "../../components/Checkpoint.astro";
 | 各网站看到的出口 | ChatGPT、Claude、X 各自看到的 IP | 都是你服务器的 IP |
 | 出口 IP 档案：运营商、位置 | 这个 IP 属于谁、在哪里 | DMIT 或搬瓦工，洛杉矶 |
 | 出口 IP 档案：类型 | 住宅、手机或机房 | 自己的服务器显示机房，正常 |
-| 出口 IP 档案：风险分 | IP 风险数据库给这个地址的分，0 最干净 | 「低风险」「中等风险」都能用 |
 | DNS 泄露检测 | 你查网址时用的 DNS 在哪 | 没有泄露 |
 | WebRTC 泄露检测 | 浏览器 WebRTC 报出去的地址 | 没有泄露（只有电脑需要看） |
 
@@ -36,4 +35,3 @@ import Checkpoint from "../../components/Checkpoint.astro";
 - **出口 IP 是你家的 IP**：流量没走代理，检查客户端是否连接、是否选中了订阅。
 - **出口 IP 是别的国外 IP**：设备上可能同时开着别的代理或 VPN，或者家里路由器也有代理。
 - **DNS 或 WebRTC 有泄露**：看 [查 DNS 泄露](/howto/dns-leak/) 和 [查 WebRTC 泄露](/howto/webrtc-leak/)。这一项最要紧，先修好它。
-- **风险分是高风险**：泄露都没问题的话，可以发邮件给服务商（比如搬瓦工）退掉这台，重新买一台（邮件模板见 [退掉服务器、重新买一台](/howto/refund-rebuy/)），部署好再测一次。显示「整个机房同分」的不算，那是给整个机房的分，不是这个 IP 本身的问题。

@@ -4,7 +4,7 @@ slug: check-ip
 time: 2 minutes
 for: Everyone
 step: 5
-description: See yourself as websites do with the Xiaoxiaodong network check — exit IP, location, line, risk score and any leaks.
+description: See yourself as websites do with the Xiaoxiaodong network check — exit IP, location, line and any leaks.
 ---
 import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
@@ -21,7 +21,6 @@ On a device with the app connected, open [check.xiaoxiaodong.ai](https://check.x
 | The exit each site sees | The IP ChatGPT, Claude and X each see | Your server's IP for all of them |
 | Exit IP profile: Network, Location | Who owns the IP and where it is | DMIT or BandwagonHost, Los Angeles |
 | Exit IP profile: Type | Residential, mobile or data center | Your own server shows data center — normal |
-| Exit IP profile: Risk score | The IP risk database's rating for this address (0 is cleanest) | "Low risk" and "Medium risk" are both fine |
 | DNS leak test | Where your DNS lookups exit | No leak |
 | WebRTC leak test | The address the browser's WebRTC reports | No leak (computers only) |
 
@@ -36,4 +35,3 @@ To look up the profile of a single IP, use "IP lookup" at the top of the page an
 - **The exit IP is your home IP**: traffic isn't going through the proxy — check the app is connected with the profile selected.
 - **The exit IP is some other foreign IP**: another proxy or VPN may be running, or your home router has one.
 - **DNS or WebRTC leaks**: see [Check for DNS leaks](/en/howto/dns-leak/) and [Check for WebRTC leaks](/en/howto/webrtc-leak/). This matters most — fix it first.
-- **Risk score is high risk**: if there are no leaks, you can email your provider (for example BandwagonHost) to refund this server, buy a new one (email templates: [Refund a server and buy a new one](/en/howto/refund-rebuy/)), deploy it and test again. If it says "Same for the whole data center", that doesn't count — it's a score for the whole data center, not a problem with your IP itself.

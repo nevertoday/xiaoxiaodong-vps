@@ -115,10 +115,7 @@ After that, just tell the AI "use xiaoxiaodong-vps to set up my new server" and 
 - **Router (OpenClash)**: the same Clash subscription URL works, so every device at home uses the line. Add it under Config Subscribe (don't upload the YAML file, or the usage bar won't show and rules won't auto-update), turn off online subscription conversion, and use the Meta core.
 - **Already using v2rayN (Windows / Mac / Linux)**: it works, but only as a fallback. Import the subscription URL from the "Shadowrocket (iPhone)" row (not the Clash row), pick the "bypass mainland China" routing, and turn on TUN against WebRTC leaks. That subscription has only the nodes — none of the AI routing or WeChat-direct rules — so Clash Verge Rev remains the recommended desktop app. See the [v2rayN guide](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/).
 
-Then open XXD Network Check at <https://check.xiaoxiaodong.ai/?lang=en>. In about fifteen seconds it checks how closely your network looks like a local user in Los Angeles, scored out of 100. While you're there, check two things:
-
-1. **Leaks first**: both "DNS doesn't leak, and its IP is found" and "WebRTC doesn't leak, and its IP is found" pass (check WebRTC on a computer).
-2. **Then the "Risk score" in "Exit IP profile"**: if it says "high risk", you can email your provider (for example BandwagonHost) to cancel this server, buy a new one, deploy it and test again. You can copy [these email templates](https://vps.xiaoxiaodong.ai/en/howto/refund-rebuy/).
+Then open XXD Network Check at <https://check.xiaoxiaodong.ai/?lang=en>. In about fifteen seconds it checks how closely your network looks like a local user in Los Angeles, scored out of 100. What matters most is having no leaks: both "DNS doesn't leak, and its IP is found" and "WebRTC doesn't leak, and its IP is found" should pass (check WebRTC on a computer).
 
 ## Before you travel
 

@@ -35,8 +35,6 @@ Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) and wait fo
 
 If you don't hit 100, fix the first two items first: **DNS and WebRTC leaks matter most**, and for the rest just follow the on-page instructions. After changing settings, tap "Check again" to see how many points you gained and which items you fixed.
 
-Next, scroll down to the "Risk score" under "Exit IP profile". "Low risk" and "Medium risk" are both fine. If it shows **high risk**, you can email your provider (for example BandwagonHost) to refund this server, buy a new one (email templates: [Refund a server and buy a new one](/en/howto/refund-rebuy/)), deploy it and test again.
-
 ## 2. Test on your phone too
 
 Open the same page in Safari or Chrome on your phone. On a phone, focus on three things: DNS doesn't leak, WebRTC doesn't leak, and the exit IP is your server. Time zone, language and the rest are for the computer; a phone doesn't need to pass them.
@@ -62,12 +60,8 @@ First "Update" the subscription in your app to get the latest rules (this was fi
 <Q q="The WebRTC item failed?">
 Most likely only System Proxy is on, not Tun Mode. Turn it on as in [Turn on TUN mode](/en/howto/clash-verge-tun/), fully quit and reopen the browser, and test again. Don't "fix" it with an extension that disables WebRTC: that still fails this item and breaks web video and voice.
 </Q>
-<Q q="The risk score shows high risk?">
-If there are no leaks and only the risk score is high, the IP itself just has a so-so reputation. You can email your provider (for example BandwagonHost) to refund this server, buy a new one (email templates: [Refund a server and buy a new one](/en/howto/refund-rebuy/)), deploy it and test again. If it says "Same for the whole data center", that doesn't count: it's a score for the whole data center, not a problem with your IP itself.
-</Q>
 
 <Checkpoint id="step5" items={[
   'Computer: check.xiaoxiaodong.ai scores 100 ("Flawless")',
-  'Computer: "Exit IP profile" is not high risk',
   "Phone: no DNS or WebRTC leak, and the exit IP is my server",
 ]} />
