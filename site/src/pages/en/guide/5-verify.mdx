@@ -37,7 +37,11 @@ If you don't hit 100, fix the first two items first: **DNS and WebRTC leaks matt
 
 ## 2. Test on your phone too
 
-Open the same page in Safari or Chrome on your phone. On a phone, focus on three things: DNS doesn't leak, WebRTC doesn't leak, and the exit IP is your server. Time zone, language and the rest are for the computer; a phone doesn't need to pass them.
+Open the same page in Safari or Chrome on your phone. If the phone is only for browsing, focus on three things: DNS doesn't leak, WebRTC doesn't leak, and the exit IP is your server.
+
+<Callout type="tip" title="Using AI tools on your phone?">
+To use AI tools like ChatGPT or Claude on your phone, treat it like the computer: **get 100 before you use them**. Fix the time zone, language and location as the page tells you, too.
+</Callout>
 
 <Callout type="warn" title="Do this before you travel">
 Before leaving, test on both phone and computer, switching between both nodes (Reality and TLS). Once you arrive, test on every new Wi-Fi you join too. Problems discovered once you're behind a restricted network are much harder to fix.
@@ -73,5 +77,5 @@ Then quit the browser completely and reopen it (on Windows, including its icon i
 
 <Checkpoint id="step5" items={[
   'Computer: check.xiaoxiaodong.ai scores 100 ("Flawless")',
-  "Phone: no DNS or WebRTC leak, and the exit IP is my server",
+  "Phone: no DNS or WebRTC leak, and the exit IP is my server; if I use AI tools on it, the phone scores 100 too",
 ]} />

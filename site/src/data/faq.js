@@ -24,6 +24,6 @@ export const FAQ = [
     ["CLIProxyAPI 里能用 Claude 吗？", "不能，不要，坚决不要，违反协议。但是 ChatGPT 可以用，官方发文说可以的。"],
     ["苹果新号为什么不让购买，要求等待 72 小时？", "我的苹果新号也都有这个政策，就是做风控，需要等 3 天，3 天之后就可以。"],
     ["会不会用重置卡或者赠送的 API？", "我都会用。但是 API 我不怎么喜欢用，因为 API 那流量不行。重置卡是肯定会用的，那东西好用。"],
-    ["想在手机上用 AI 怎么办？", "我推荐用 Orca 把电脑和手机连起来：电脑上照常和 AI 对话，手机上装 Orca 的 App，和电脑连上，就能在手机上接着用，一两分钟就能弄好，步骤见 [Orca 手机版教程](https://orca.org.cn/docs/mobile)。如果实在要在手机上直接用 AI 的 App，又想无缝、安全，先给手机也接上同款洛杉矶网络（按 [第 4 步：装客户端](https://vps.xiaoxiaodong.ai/guide/4-clients/) 装好，再按 [第 5 步](https://vps.xiaoxiaodong.ai/guide/5-verify/) 测一遍没有泄露），然后再用。我自己比较粗心，工作也主要在电脑上，所以手机版基本不用，手机只拿来做 KYC 和付款。"],
+    ["想在手机上用 AI 怎么办？", "我推荐用 Orca 把电脑和手机连起来：电脑上照常和 AI 对话，手机上装 Orca 的 App，和电脑连上，就能在手机上接着用，一两分钟就能弄好，步骤见 [Orca 手机版教程](https://orca.org.cn/docs/mobile)。如果实在要在手机上直接用 AI 的 App，又想无缝、安全，先给手机也接上同款洛杉矶网络（按 [第 4 步：装客户端](https://vps.xiaoxiaodong.ai/guide/4-clients/) 装好，再按 [第 5 步](https://vps.xiaoxiaodong.ai/guide/5-verify/) 在手机上测到 100 分），然后再用。我自己比较粗心，工作也主要在电脑上，所以手机版基本不用，手机只拿来做 KYC 和付款。"],
   ]},
 ];

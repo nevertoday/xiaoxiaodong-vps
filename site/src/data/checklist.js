@@ -18,8 +18,8 @@ export const CHECK_GROUPS = [
       en: { text: "My computer's time zone matches the server's location", short: "Time zone", hint: "Server in Los Angeles? Set Los Angeles. On Windows, also turn on \"Adjust for daylight saving time automatically\".", href: "/guide/5-verify/#stuck" } },
     { id: "language", text: "浏览器的第一语言是英语", short: "浏览器语言",
       en: { text: "My browser's first language is English", short: "Browser language" } },
-    { id: "desktop-only", text: "不用手机版，只用电脑版", short: "只用电脑版", href: "/faq/#asked-12",
-      en: { text: "No mobile apps — desktop only", short: "Desktop only" } },
+    { id: "desktop-only", text: "不用手机版，只用电脑版", short: "只用电脑版", hint: "实在要在手机上用 AI，手机也要在小小东网络自检拿到 100 分再用。", href: "/faq/#asked-12",
+      en: { text: "No mobile apps — desktop only", short: "Desktop only", hint: "If you must use AI on your phone, the phone needs 100 on the XXD network check first." } },
   ]},
   { id: "account", title: "账号和付款", en: { title: "Accounts and payment" }, items: [
     { id: "new-network", text: "账号是在这个新网络下注册的", short: "新网络注册", href: "/howto/gmail/",

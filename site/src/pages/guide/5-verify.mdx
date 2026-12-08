@@ -37,7 +37,11 @@ import Q from "../../components/Q.astro";
 
 ## 2. 手机上也测一遍
 
-手机上用 Safari 或 Chrome 打开同一个网址。手机主要看三项：DNS 没有泄露、WebRTC 没有泄露、出口 IP 是你的服务器。时区、语言这些按电脑的标准，手机上不强求。
+手机上用 Safari 或 Chrome 打开同一个网址。手机只用来上网的话，主要看三项：DNS 没有泄露、WebRTC 没有泄露、出口 IP 是你的服务器。
+
+<Callout type="tip" title="手机上要用 AI 工具？">
+要在手机上用 ChatGPT、Claude 这类 AI 工具，手机就和电脑一样，**测到 100 分再用**：时区、语言、定位这些也要照提示改好。
+</Callout>
 
 <Callout type="warn" title="出差前一定要做">
 出发前在手机和电脑上都测一遍，两个节点（Reality 和 TLS）都切换着试一下。到了地方每连一个新 Wi-Fi，也先测一遍。到了网络受限的地方再发现问题，就很难处理了。
@@ -73,5 +77,5 @@ Windows 上「自动调整为夏令时」关着的话，时区选对了也过不
 
 <Checkpoint id="step5" items={[
   "电脑上，check.xiaoxiaodong.ai 拿到 100 分「无懈可击」",
-  "手机上，DNS 和 WebRTC 没有泄露，出口 IP 是我的服务器",
+  "手机上，DNS 和 WebRTC 没有泄露，出口 IP 是我的服务器；要在手机上用 AI 工具，手机也拿到 100 分",
 ]} />
