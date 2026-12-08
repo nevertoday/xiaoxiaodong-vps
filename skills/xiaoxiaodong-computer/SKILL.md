@@ -14,13 +14,13 @@ description: 按小小东网络自检（check.xiaoxiaodong.ai）的洛杉矶人�
 ## 必须遵守
 
 1. **只动这台电脑。** 不登录服务器，不改订阅和其中的规则，不碰 `~/.ssh`。
-2. **不打开、不显示 Clash Verge 的配置文件和订阅。** 里面有节点密码。脚本只读几个开关的值，你不要自己 `cat`、`type`、`Get-Content` 这些文件，也不要让用户贴订阅链接。
+2. **不打开、不显示 Clash Verge 的配置文件、订阅，也不打开桌面上的登录信息文件（我的服务器-名称-订阅和账号.md）。** 里面有节点密码和订阅地址。脚本自己读需要的那几项、直接交给 Clash Verge，你不要 `cat`、`type`、`Get-Content` 这些文件，也不要让用户贴订阅链接。
 3. **改之前先说清楚、等用户说「好」。** 第二步把要改的清单一次列给用户，一次确认就行，不要每一项都追问。清单之外的改动另外再问。
 4. **这些一律不做：** 禁用或限制浏览器的 WebRTC（扩展、`about:config`、`chrome://flags` 都不碰）；打开 Clash 的「IPv6」开关；打开「DNS 覆写」；改用「全局」模式代替修复；让用户装别的代理、VPN、加速器；劝用户打开定位。
 5. **别的代理软件**（脚本报 `other-proxy`）：请用户退出它们，不要卸载，用户自己要求卸载时再帮他卸。你可能正是靠那个软件连上网的：先做完第三步，确认 Clash Verge 开着、虚拟网卡模式已经打开，再请用户退出别的代理，并提前说一句「退出后我可能断开几秒，断了就在对话里说『继续』」。**公司 VPN、Tailscale 这类**（`work-vpn`）只告诉用户「它可能和虚拟网卡模式冲突，测的时候先断开」，不要劝他关掉或卸载。
 6. **浏览器语言只改用户用来上 AI 的那个浏览器、那个用户资料。** 默认是脚本列出的「最后使用」的那个；用户有多个资料时先问他用哪个。浏览器开着就改不了，让用户自己完全退出，不要替他强行关掉。
-7. **网络检测只用 <https://check.xiaoxiaodong.ai/>。** 不要用 ipinfo、browserleaks、ip.net.coffee 或命令行 STUN 去测，也不要把用户的 IP 发给别的网站。
-8. **全程不要退出、重启 Clash Verge，也不要改它的设置文件。** 你自己（Codex）就是通过它上网的，退出它你就断线了，任务做不完。它的开关只能在界面上点，点完立刻生效。
+7. **网络检测只用 <https://check.xiaoxiaodong.ai/>。** 不要用 ipinfo、browserleaks、ip.net.coffee 或命令行 STUN 去测，也不要把用户的 IP 发给别的网站。（`reset-clash` 会访问 api.openai.com，只为确认你自己还能联网。）
+8. **不要自己退出、重启 Clash Verge，也不要改它的设置文件。** 你自己（Codex）就是通过它上网的，退出它你就断线了，任务做不完。唯一的例外是 `reset-clash`：它在后台一口气做完退出、重装、导入、重新打开，网络回不来就自动装回旧版和旧设置，中间不需要你联网。
 9. 定位那一项检测站读不到，要用户自己在页面上点「我已关闭定位」。不要替用户说「已经关了」，要他自己看过系统设置。
 
 ## 第一步：看现在的状态
@@ -36,7 +36,7 @@ description: 按小小东网络自检（check.xiaoxiaodong.ai）的洛杉矶人�
 
 | 项目 | 是什么 | 怎么改 |
 |---|---|---|
-| clash-verge / clash-config | 没装、没开、没导入订阅 | 没装：按教程装（Mac <https://vps.xiaoxiaodong.ai/howto/clash-verge-mac/>，Windows <https://vps.xiaoxiaodong.ai/howto/clash-verge-windows/>），订阅在桌面「我的服务器-名称-订阅和账号.md」里，让用户自己复制。没开：`run open-clash` |
+| clash-verge / clash-config | 没装、没开、没导入订阅；装了的话显示版本 | 第三步。只是没开：`run open-clash` |
 | tun / strict-route | 虚拟网卡模式、严格路由（只有 Windows） | 第三步，界面上点 |
 | clash-ipv6 / dns-override / clash-mode / clash-dns | Clash 的 IPv6 开关、DNS 覆写、规则模式、订阅的 DNS | 第三步，界面上点 |
 | other-proxy / work-vpn | 别的代理软件 / 公司 VPN | 见「必须遵守」第 5 条 |
@@ -60,7 +60,40 @@ description: 按小小东网络自检（check.xiaoxiaodong.ai）的洛杉矶人�
 可以开始吗？
 ```
 
-## 第三步：Clash Verge（界面上点，一次一步）
+## 第三步：Clash Verge
+
+先选做法：
+
+| 情况 | 做法 |
+|---|---|
+| 没装 | **A. 一键装好**（`reset-clash`） |
+| 装了，但 `prepare-clash` 说不是最新版 | **A. 一键升级并换成干净设置** |
+| 最新版，但 clash 那几行有好几项 `FIX`、导入的不是这台服务器的订阅、用户说以前乱改过，或者照 B 改完检测站 DNS / WebRTC 还是不过 | **A. 一键换成干净设置**（推荐） |
+| 最新版，只有一两个开关不对，或者用户不想断网 | **B. 带用户在界面上点** |
+
+### A. 一键装好、升级或换成干净设置
+
+1. `run prepare-clash`（多台服务器时脚本会列出登录信息文件名，问用户用哪台，再 `run prepare-clash 文件路径`；找不到文件就问用户放在哪）。它只做准备，不改任何东西：找到登录信息文件里的 Clash 订阅并确认能直连拿到，下载最新版 Clash Verge，把旧版留一份用来还原。有 `FAIL` 就先解决，不要往下做。
+2. 告诉用户接下来会发生什么，等他说「好」：
+
+   ```text
+   接下来我会一口气做完：退出 Clash Verge → 装上最新版 → 换成干净的设置（虚拟网卡模式、IPv6 关、DNS 覆写关、规则模式）→ 导入你的订阅 → 重新打开。
+   - Windows 一开始会问一次「是否允许此应用对你的设备进行更改」，请点「是」；Mac 可能弹出密码框，请在 2 分钟内输入开机密码（不输入会自动放弃、还原）；
+   - 中间会断网一到三分钟，我这边会暂时没反应，这是正常的；
+   - 旧的设置不会删，会备份起来；网络 4 分钟内没恢复，会自动装回旧版和旧设置；
+   - 10 分钟后我还没说话，请在对话里说「继续」。
+   ```
+
+3. `run reset-clash`，**命令超时设长一点（10 分钟）**。它在后台运行，你这条命令只是在等它；就算你这边超时或断线，它也会做完或还原。**只运行一次**：结果里有 `WAIT`，或者你超时了、断线了，之后只用 `run reset-result` 看进度，不要再运行 `reset-clash`。
+4. 回来后（或者用户说「继续」时）先 `run reset-result` 看结果：
+   - `DONE reset`：成功。旧设置备份在 Clash Verge 设置文件夹旁边的 `…xxd-backup-时间` 文件夹里。结果里写着「system proxy; turn TUN on next」时，服务还没装：请用户在 Clash Verge「设置」里打开「虚拟网卡模式」，按提示点「安装服务」并输入密码（先说一句「我可能断开几秒，断了说『继续』」）。
+   - `DONE rollback`：新版没连上，已经回到重装前的状态，网络正常。如实告诉用户，改用 B。结果里还有 `INFO rollback … was not installed before`：原来没装，新版留着但设置是空的，用 B 带用户在「订阅」页导入（订阅地址请用户自己从登录信息文件里复制，你不要读）。
+   - `FAIL reset` 写着 App Management：Mac 不允许 Codex 替换应用。请用户打开「系统设置」>「隐私与安全性」>「App 管理」，打开 Codex（或用户运行 Codex 的终端）的开关，然后重新 `prepare-clash`、`reset-clash`。
+   - `FAIL rollback`：还原后网络也没回来。请用户打开 Clash Verge 看一眼，或者重启电脑；旧设置已经放回原位。
+5. Windows 再做一步：「虚拟网卡模式」旁边的齿轮 > 打开「严格路由」> 保存。
+6. `run status`，clash 那几行都是 `OK` 再往下。
+
+### B. 带用户在界面上点（一次一步）
 
 按脚本报的 `FIX` 项，只说需要改的那几步，每步等用户回复再说下一步：
 
@@ -180,4 +213,5 @@ Safari 跟着系统语言走，改它就得把整个系统界面改成英文。�
 - **时区**：Mac「系统设置」>「通用」>「日期与时间」打开「使用你的当前位置自动设定时区」；Windows「设置」>「时间和语言」>「日期和时间」打开「自动设置时区」。
 - **IPv6**：Mac「网络」> 那个网络 >「详细信息」>「TCP/IP」>「配置 IPv6」改回「自动」；Windows 在网卡属性里重新勾选「Internet 协议版本 6」。
 - **浏览器语言**：在浏览器的语言设置里把原来的语言移回最上面；或者在浏览器完全退出时，用同一文件夹里的 `Preferences.xxd-backup` 覆盖 `Preferences`（Firefox 是 `user.js.xxd-backup`，没有备份就删掉 `user.js` 里 `intl.accept_languages` 那一行）。
+- **Clash Verge 的旧设置**（只有做过 `reset-clash` 才有）：备份在 Clash Verge 设置文件夹旁边的 `…xxd-backup-时间` 文件夹里（Mac 在「~/Library/Application Support」，Windows 在「%APPDATA%」）。要换回去，先退出 Clash Verge，再把备份里的文件放回原文件夹；这一步会断网，请用户自己做，做之前告诉他。
 - **定位**：在同一个设置页面打开。改回去之后检测站这几项就过不了，先告诉用户这一点。
