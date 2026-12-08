@@ -116,6 +116,8 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 
 그다음 XXD 네트워크 점검(<https://check.xiaoxiaodong.ai/?lang=ko>)을 엽니다. 십여 초 만에 내 네트워크가 로스앤젤레스 현지 사용자처럼 보이는지 100점 만점으로 확인해 줍니다. 가장 중요한 것은 유출이 없는 것이므로 "DNS 유출 없음, IP 확인됨"과 "WebRTC 유출 없음, IP 확인됨" 두 항목 모두 점수를 받았는지 확인하세요(WebRTC는 컴퓨터에서 확인).
 
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=ko"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-ko-dark.svg"><img src="docs/readme/check-ko-light.svg" width="480" alt="100점 받고 쓰세요 · check.xiaoxiaodong.ai"></picture></a></p>
+
 ## 출장 전에
 
 - **떠나기 전에 설정하고 한 번 테스트하세요.** 제한된 네트워크에 도착하면 프로젝트를 내려받거나 AI 도구를 여는 것조차 어려워질 수 있습니다.

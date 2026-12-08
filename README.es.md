@@ -117,6 +117,8 @@ A partir de ahí, basta con decirle a la IA "usa xiaoxiaodong-vps para configura
 
 Después abre el Chequeo de red de XXD en <https://check.xiaoxiaodong.ai/?lang=es>. En unos quince segundos comprueba cuánto se parece tu conexión a la de un usuario local en Los Ángeles, sobre 100 puntos. Lo más importante es que no haya fugas: tanto «DNS no tiene fugas y se detecta su IP» como «WebRTC no tiene fugas y se detecta su IP» deben sumar puntos (WebRTC míralo en el ordenador).
 
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=es"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-es-dark.svg"><img src="docs/readme/check-es-light.svg" width="480" alt="Saca 100 antes de usarlo · check.xiaoxiaodong.ai"></picture></a></p>
+
 ## Antes de viajar
 
 - **Déjalo todo configurado y probado antes de salir.** En una red restringida, descargar el proyecto o incluso abrir herramientas de IA puede volverse mucho más difícil.

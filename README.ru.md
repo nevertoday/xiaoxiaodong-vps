@@ -117,6 +117,8 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 
 Затем откройте Проверку сети XXD на <https://check.xiaoxiaodong.ai/?lang=ru>. Примерно за пятнадцать секунд она оценит по шкале до 100, насколько ваше подключение похоже на обычного пользователя в Лос-Анджелесе. Самое важное — отсутствие утечек: оба пункта — «DNS не утекает, его IP определён» и «WebRTC не утекает, его IP определён» — должны получить баллы (WebRTC проверяйте на компьютере).
 
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=ru"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-ru-dark.svg"><img src="docs/readme/check-ru-light.svg" width="480" alt="Наберите 100 и пользуйтесь · check.xiaoxiaodong.ai"></picture></a></p>
+
 ## Перед поездкой
 
 - **Всё настройте и проверьте до отъезда.** В сети с ограничениями скачать проект или даже открыть инструменты ИИ может стать намного сложнее.

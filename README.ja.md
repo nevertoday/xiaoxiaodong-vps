@@ -117,6 +117,8 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 
 最後に XXD ネットワークチェック <https://check.xiaoxiaodong.ai/?lang=ja> を開きます。十数秒で、自分のネットワークがロサンゼルスの現地ユーザーにどれだけ近いかを 100 点満点で判定してくれます。最も大事なのは漏洩がないことで、「DNS の漏洩がなく、IP を取得できる」「WebRTC の漏洩がなく、IP を取得できる」のどちらも加点されていることを確認してください（WebRTC はパソコンで確認）。
 
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=ja"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-ja-dark.svg"><img src="docs/readme/check-ja-light.svg" width="480" alt="100点取ってから使う · check.xiaoxiaodong.ai"></picture></a></p>
+
 ## 出張の前に
 
 - **出発前に設定して、一度テストしておきましょう。** 制限のあるネットワークに着いてからでは、プロジェクトのダウンロードや AI ツールを開くことさえ難しくなることがあります。

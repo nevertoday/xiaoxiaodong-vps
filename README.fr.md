@@ -117,6 +117,8 @@ Ensuite, il suffit de dire à l'IA « utilise xiaoxiaodong-vps pour configurer m
 
 Ouvrez ensuite le Test réseau XXD sur <https://check.xiaoxiaodong.ai/?lang=fr>. En une quinzaine de secondes, il vérifie si votre connexion ressemble à celle d'un utilisateur local à Los Angeles, sur 100 points. Le plus important est qu'il n'y ait aucune fuite : les deux critères « Aucune fuite DNS et son IP est détectée » et « Aucune fuite WebRTC et son IP est détectée » doivent obtenir leurs points (vérifiez WebRTC sur ordinateur).
 
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=fr"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-fr-dark.svg"><img src="docs/readme/check-fr-light.svg" width="480" alt="Obtenez 100 avant usage · check.xiaoxiaodong.ai"></picture></a></p>
+
 ## Avant de partir
 
 - **Configurez et testez tout avant le départ.** Une fois sur un réseau restreint, télécharger le projet ou même ouvrir des outils d'IA peut devenir bien plus difficile.

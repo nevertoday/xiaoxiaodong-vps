@@ -117,6 +117,8 @@ Danach genügt es, der KI „richte meinen neuen Server mit xiaoxiaodong-vps ein
 
 Öffnen Sie dann den XXD Netz-Check unter <https://check.xiaoxiaodong.ai/?lang=de>. In etwa fünfzehn Sekunden prüft er auf einer Skala bis 100, wie sehr Ihre Verbindung nach einem lokalen Nutzer in Los Angeles aussieht. Am wichtigsten ist, dass es keine Lecks gibt: Sowohl „Kein DNS-Leak und die DNS-IP wurde gefunden“ als auch „Kein WebRTC-Leak und die WebRTC-IP wurde gefunden“ sollten Punkte bekommen (WebRTC am Computer prüfen).
 
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=de"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-de-dark.svg"><img src="docs/readme/check-de-light.svg" width="480" alt="100 erreichen, dann nutzen · check.xiaoxiaodong.ai"></picture></a></p>
+
 ## Vor der Reise
 
 - **Richten Sie alles vor der Abreise ein und testen Sie es.** In einem eingeschränkten Netz kann schon das Herunterladen des Projekts oder das Öffnen von KI-Tools viel schwieriger werden.

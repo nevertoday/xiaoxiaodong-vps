@@ -117,6 +117,8 @@ After that, just tell the AI "use xiaoxiaodong-vps to set up my new server" and 
 
 Then open XXD Network Check at <https://check.xiaoxiaodong.ai/?lang=en>. In about fifteen seconds it checks how closely your network looks like a local user in Los Angeles, scored out of 100. What matters most is having no leaks: both "DNS doesn't leak, and its IP is found" and "WebRTC doesn't leak, and its IP is found" should pass (check WebRTC on a computer).
 
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-en-dark.svg"><img src="docs/readme/check-en-light.svg" width="480" alt="Score 100 before you use it · check.xiaoxiaodong.ai"></picture></a></p>
+
 ## Before you travel
 
 - **Set everything up and test it before you leave.** Once you're on a restricted network, downloading the project or even opening AI tools may get much harder.

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="120" viewBox="0 0 480 120" role="img" aria-label="100 erreichen, dann nutzen · check.xiaoxiaodong.ai">
+<title>100 erreichen, dann nutzen · check.xiaoxiaodong.ai</title>
+<style>
+.g{stroke-dasharray:150.8;animation:g 6s cubic-bezier(.3,.6,.4,1) infinite}
+@keyframes g{0%{stroke-dashoffset:150.8}45%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.hundred{animation:h 6s ease infinite}
+@keyframes h{0%,43%{opacity:0}48%,92%{opacity:1}100%{opacity:0}}
+.burst{transform-box:fill-box;transform-origin:center;animation:b 6s ease-out infinite}
+@keyframes b{0%,45%{transform:scale(1);opacity:0}46%{opacity:.7}61%,100%{transform:scale(1.7);opacity:0}}
+.shine{animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,47%{transform:translateX(-90px)}65%,100%{transform:translateX(546px)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 2s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.04,1.2);opacity:0}}
+.arrow{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.ring,.burst{opacity:0}.shine{opacity:0}}
+</style>
+<defs><clipPath id="cb"><rect x="12" y="12" width="456" height="96"/></clipPath>
+<linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+<rect class="ring" x="12" y="12" width="456" height="96" fill="none" stroke="#111111" stroke-width="1.5"/>
+<rect x="12" y="12" width="456" height="96" fill="#111111"/>
+<g clip-path="url(#cb)"><rect class="shine" x="12" y="12" width="80" height="96" fill="url(#sg)"/></g>
+<circle cx="60" cy="60" r="24" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="3"/>
+<circle class="g" cx="60" cy="60" r="24" fill="none" stroke="#ffffff" stroke-width="3" transform="rotate(-90 60 60)"/>
+<circle class="burst" cx="60" cy="60" r="24" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+<text x="60" y="65" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans','Apple SD Gothic Neo','Malgun Gothic','Microsoft YaHei','Noto Sans CJK SC','Noto Sans Arabic','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" class="hundred" fill="#ffffff" text-anchor="middle">100</text>
+<text x="104" y="56" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans','Apple SD Gothic Neo','Malgun Gothic','Microsoft YaHei','Noto Sans CJK SC','Noto Sans Arabic','Noto Sans',Helvetica,Arial,sans-serif" font-size="21.5" font-weight="700" fill="#ffffff" >100 erreichen, dann nutzen</text>
+<text x="104" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans','Apple SD Gothic Neo','Malgun Gothic','Microsoft YaHei','Noto Sans CJK SC','Noto Sans Arabic','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#ffffff" fill-opacity=".62" >XXD Netz-Check · etwa 15 Sekunden</text>
+<g class="arrow"><path d="M416 60h28M435 51l9 9-9 9" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="miter"/></g>
+</svg>

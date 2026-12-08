@@ -139,6 +139,74 @@ ${ctaText}
 `;
 }
 
+// 「导入订阅」后面的检测按钮：居中的一颗按钮，左边一个分数环走到 100、亮出「100」，然后一道光扫过按钮。
+// 画布四周留白给外圈脉冲用，背景透明。只有一种尺寸，手机上按宽度等比缩小。
+export const CHECK = {
+  zh: { cta: "测到 100 分再用", sub: "小小东网络自检 · 十几秒测完" },
+  en: { cta: "Score 100 before you use it", sub: "XXD Network Check · about 15 seconds" },  ko: { cta: "100점 받고 쓰세요", sub: "XXD 네트워크 점검 · 약 15초" },
+  ja: { cta: "100点取ってから使う", sub: "XXD ネットワークチェック · 約15秒" },
+  ar: { cta: "احصل على 100 قبل الاستخدام", sub: "أداة فحص الشبكة من XXD · نحو 15 ثانية" },
+  es: { cta: "Saca 100 antes de usarlo", sub: "Chequeo de red de XXD · unos 15 segundos" },
+  fr: { cta: "Obtenez 100 avant usage", sub: "Test réseau XXD · environ 15 secondes" },
+  ru: { cta: "Наберите 100 и пользуйтесь", sub: "Проверка сети XXD · около 15 секунд" },
+  de: { cta: "100 erreichen, dann nutzen", sub: "XXD Netz-Check · etwa 15 Sekunden" },
+  pt: { cta: "Chegue a 100 antes de usar", sub: "Verificação de rede do XXD · uns 15 segundos" },
+};
+const CHECK_HOST = "check.xiaoxiaodong.ai";
+
+function checkSvg(s, c, rtl) {
+  const M = 12, W = 480, H = 120, bw = W - M * 2, bh = H - M * 2;
+  const mx = (x) => (rtl ? W - x : x);
+  const R = 24, gx = mx(M + 48), gy = H / 2, circ = +(2 * Math.PI * R).toFixed(2);
+  const tx = mx(M + 92), avail = bw - 92 - 64;
+  const dir = rtl ? `direction="rtl"` : "";
+  const txt = (x, y, size, w, t, extra = "") => `<text x="${x}" y="${y}" font-family="${FONT}" font-size="${size}" font-weight="${w}" ${extra}>${t}</text>`;
+  const D = 6, F = 45; // 每轮 6 秒，前 45% 分数环走满
+  const ax = rtl ? M + 24 : W - M - 24, ay = gy;
+  const arrow = rtl ? `M${ax + 28} ${ay}h-28M${ax + 9} ${ay - 9}l-9 9 9 9` : `M${ax - 28} ${ay}h28M${ax - 9} ${ay - 9}l9 9-9 9`;
+  const css = `
+.g{stroke-dasharray:${circ};animation:g ${D}s cubic-bezier(.3,.6,.4,1) infinite}
+@keyframes g{0%{stroke-dashoffset:${circ}}${F}%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.hundred{animation:h ${D}s ease infinite}
+@keyframes h{0%,${F - 2}%{opacity:0}${F + 3}%,92%{opacity:1}100%{opacity:0}}
+.burst{transform-box:fill-box;transform-origin:center;animation:b ${D}s ease-out infinite}
+@keyframes b{0%,${F}%{transform:scale(1);opacity:0}${F + 1}%{opacity:.7}${F + 16}%,100%{transform:scale(1.7);opacity:0}}
+.shine{animation:shine ${D}s ease-in-out infinite}
+@keyframes shine{0%,${F + 2}%{transform:translateX(${rtl ? bw + 90 : -90}px)}${F + 20}%,100%{transform:translateX(${rtl ? -90 : bw + 90}px)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 2s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.04,1.2);opacity:0}}
+.arrow{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(${rtl ? -6 : 6}px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.ring,.burst{opacity:0}.shine{opacity:0}}`;
+  const cta = s.cta, sub = `${s.sub}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${cta} · ${CHECK_HOST}">
+<title>${cta} · ${CHECK_HOST}</title>
+<style>${css}
+</style>
+<defs><clipPath id="cb"><rect x="${M}" y="${M}" width="${bw}" height="${bh}"/></clipPath>
+<linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="${c.fg}" stop-opacity="0"/><stop offset=".5" stop-color="${c.fg}" stop-opacity=".16"/><stop offset="1" stop-color="${c.fg}" stop-opacity="0"/></linearGradient></defs>
+<rect class="ring" x="${M}" y="${M}" width="${bw}" height="${bh}" fill="none" stroke="${c.bg}" stroke-width="1.5"/>
+<rect x="${M}" y="${M}" width="${bw}" height="${bh}" fill="${c.bg}"/>
+<g clip-path="url(#cb)"><rect class="shine" x="${M}" y="${M}" width="80" height="${bh}" fill="url(#sg)"/></g>
+<circle cx="${gx}" cy="${gy}" r="${R}" fill="none" stroke="${c.fg}" stroke-opacity=".22" stroke-width="3"/>
+<circle class="g" cx="${gx}" cy="${gy}" r="${R}" fill="none" stroke="${c.fg}" stroke-width="3" transform="rotate(-90 ${gx} ${gy})"/>
+<circle class="burst" cx="${gx}" cy="${gy}" r="${R}" fill="none" stroke="${c.fg}" stroke-width="1.5"/>
+${txt(gx, gy + 5, 14, 700, "100", `class="hundred" fill="${c.fg}" text-anchor="middle"`)}
+${txt(tx, gy - 4, fit(cta, 22, avail, true), 700, cta, `fill="${c.fg}" ${dir}`)}
+${txt(tx, gy + 20, fit(sub, 12.5, avail, false), 400, sub, `fill="${c.fg}" fill-opacity=".62" ${dir}`)}
+<g class="arrow"><path d="${arrow}" fill="none" stroke="${c.fg}" stroke-width="1.75" stroke-linejoin="miter"/></g>
+</svg>
+`;
+}
+
+export const checkPictureHtml = (lang) => {
+  const b = `docs/readme/check-${lang}`, s = CHECK[lang];
+  const href = lang === "zh" ? "https://check.xiaoxiaodong.ai/" : `https://check.xiaoxiaodong.ai/?lang=${lang}`;
+  return `<p align="center"><a href="${href}"><picture>` +
+    `<source media="(prefers-color-scheme: dark)" srcset="${b}-dark.svg">` +
+    `<img src="${b}-light.svg" width="480" alt="${s.cta} · ${CHECK_HOST}"></picture></a></p>`;
+};
+
 export const pictureHtml = (lang, href) => {
   const b = `docs/readme/button-${lang}`, s = LANGS[lang];
   return `<a href="${href}"><picture>` +
@@ -156,5 +224,7 @@ if (process.argv[1] === here) {
       writeFileSync(`${out}/button-${lang}-${th}.svg`, svg(s, c, "wide"));
       writeFileSync(`${out}/button-${lang}-narrow-${th}.svg`, svg(s, c, "narrow"));
     }
-  console.log(`wrote ${Object.keys(LANGS).length * 4} cards to ${out}`);
+  for (const [lang, s] of Object.entries(CHECK))
+    for (const [th, c] of Object.entries(THEMES)) writeFileSync(`${out}/check-${lang}-${th}.svg`, checkSvg(s, c, !!LANGS[lang]?.rtl));
+  console.log(`wrote ${Object.keys(LANGS).length * 4} cards and ${Object.keys(CHECK).length * 2} check buttons to ${out}`);
 }

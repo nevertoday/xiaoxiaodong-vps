@@ -122,6 +122,8 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 
 ثم افتح أداة فحص الشبكة من XXD عبر <https://check.xiaoxiaodong.ai/?lang=ar>؛ خلال نحو 15 ثانية تفحص ما إذا كانت شبكتك تبدو مثل مستخدم محلي في لوس أنجلوس، من أصل 100 نقطة. الأهم هو عدم وجود أي تسرّب: أن يحصل البندان «لا تسريب DNS وتم رصد عنوان IP الخاص به» و«لا تسريب WebRTC وتم رصد عنوان IP الخاص به» على النقاط (افحص WebRTC على الحاسوب).
 
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=ar"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-ar-dark.svg"><img src="docs/readme/check-ar-light.svg" width="480" alt="احصل على 100 قبل الاستخدام · check.xiaoxiaodong.ai"></picture></a></p>
+
 ## قبل السفر
 
 - **جهّز كل شيء واختبره قبل أن تسافر.** بعد وصولك إلى شبكة مقيّدة قد يصبح تنزيل المشروع أو حتى فتح أدوات الذكاء الاصطناعي أصعب بكثير.
