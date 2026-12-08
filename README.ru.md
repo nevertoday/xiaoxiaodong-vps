@@ -102,9 +102,11 @@ git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-После этого достаточно сказать ИИ «используй xiaoxiaodong-vps, чтобы настроить мой новый сервер», и он сам спросит нужные данные.
+После этого достаточно сказать ИИ «используй xiaoxiaodong-vps, чтобы настроить мой новый сервер», и он сам спросит нужные данные. Чтобы настроить компьютер на 100 баллов в Проверке сети XXD, скажите «используй xiaoxiaodong-computer, чтобы настроить мой компьютер на 100 баллов» (в тестировании).
 
 </details>
 
@@ -118,6 +120,19 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 Затем откройте Проверку сети XXD на <https://check.xiaoxiaodong.ai/?lang=ru>. Примерно за пятнадцать секунд она оценит по шкале до 100, насколько ваше подключение похоже на обычного пользователя в Лос-Анджелесе. Самое важное — отсутствие утечек: оба пункта — «DNS не утекает, его IP определён» и «WebRTC не утекает, его IP определён» — должны получить баллы (WebRTC проверяйте на компьютере).
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=ru"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-ru-dark.svg"><img src="docs/readme/check-ru-light.svg" width="480" alt="Наберите 100 и пользуйтесь · check.xiaoxiaodong.ai"></picture></a></p>
+
+**Не набрали 100 баллов и не хотите менять настройки вручную? (в тестировании)** Если на компьютере установлен Codex, отправьте ему текст ниже. Сначала он всё проверит, покажет список изменений и начнёт только после вашего согласия: часовой пояс, основной язык браузера и системный IPv6 он изменит сам; переключатели Clash Verge и геолокацию вы переключите сами, а он подскажет, куда нажать; в конце он подтвердит балл в Проверке сети XXD. Clash Verge нужно заранее установить и импортировать в него подписку.
+
+```text
+Пожалуйста, настрой этот компьютер по схеме «XXD VPS», чтобы он набрал 100 баллов в Проверке сети XXD.
+
+Схема: https://github.com/nevertoday/xiaoxiaodong-vps
+Сначала скачай этот проект на мой компьютер и полностью прочитай skills/xiaoxiaodong-computer/SKILL.md.
+Строго следуй его шагам и правилам и используй скрипты проекта для проверки и внесения изменений.
+Прежде чем менять какие-либо настройки, сначала покажи мне список изменений и дождись моего согласия.
+Если ты не можешь выполнять команды на моём компьютере, скажи об этом сразу — не проси меня вводить команды вручную одну за другой.
+Общайся со мной по-русски, пожалуйста.
+```
 
 ## Перед поездкой
 

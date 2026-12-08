@@ -8,6 +8,7 @@ import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
 import Q from "../../components/Q.astro";
+import Copy from "../../components/Copy.astro";
 
 ## 这一步做什么
 
@@ -46,6 +47,20 @@ import Q from "../../components/Q.astro";
 <Callout type="warn" title="出差前一定要做">
 出发前在手机和电脑上都测一遍，两个节点（Reality 和 TLS）都切换着试一下。到了地方每连一个新 Wi-Fi，也先测一遍。到了网络受限的地方再发现问题，就很难处理了。
 </Callout>
+
+## 不想自己改？让 AI 帮你调到 100 分
+
+<Callout type="tip" title="测试中">
+电脑上装了 Codex 的话，把下面这段话发给它。它会先检查，把要改的地方列给你，你同意后再动手：时区、浏览器第一语言、系统 IPv6 由它来改；Clash Verge 的开关和定位由你自己点，它告诉你点哪里；最后在检测站确认得分。Clash Verge 要先自己装好、导入订阅。
+</Callout>
+
+<Copy id="computer" title="复制给 AI 的话" code={`请按「小小东 VPS」方案，把我这台电脑调到小小东网络自检 100 分。
+
+方案地址：https://github.com/nevertoday/xiaoxiaodong-vps
+请先把这个项目下载到本机，完整阅读 skills/xiaoxiaodong-computer/SKILL.md，
+严格按里面的步骤和规则，用项目里的脚本检查和修改。
+改任何设置之前，先把要改的清单告诉我，等我同意。
+如果你不能在我的电脑上执行命令，请直接告诉我，不要让我一条条手动敲命令。`} />
 
 ## 卡住了？
 

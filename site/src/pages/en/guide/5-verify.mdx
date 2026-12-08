@@ -8,6 +8,7 @@ import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
 
 ## What this step is
 
@@ -46,6 +47,21 @@ To use AI tools like ChatGPT or Claude on your phone, treat it like the computer
 <Callout type="warn" title="Do this before you travel">
 Before leaving, test on both phone and computer, switching between both nodes (Reality and TLS). Once you arrive, test on every new Wi-Fi you join too. Problems discovered once you're behind a restricted network are much harder to fix.
 </Callout>
+
+## Don't want to fix it yourself? Let AI get you to 100
+
+<Callout type="tip" title="In testing">
+If you have Codex on your computer, send it the text below. It checks first, lists what needs to change, and only makes changes after you agree: it changes your time zone, your browser's primary language and system IPv6; you click the Clash Verge switches and location settings yourself (it tells you where to click); then confirm your score on XXD Network Check. Install Clash Verge and import your subscription first.
+</Callout>
+
+<Copy id="computer" title="Message for the AI" code={`Please adjust this computer to score 100 on XXD Network Check using the "XXD VPS" plan.
+
+Plan: https://github.com/nevertoday/xiaoxiaodong-vps
+First download this project to my computer and read skills/xiaoxiaodong-computer/SKILL.md in full.
+Follow its steps and rules exactly, and use the project's scripts to check and make changes.
+Before changing any setting, show me the list of changes first and wait for me to agree.
+If you can't run commands on my computer, tell me right away instead of making me type commands one by one.
+Please talk to me in English.`} />
 
 ## Stuck?
 

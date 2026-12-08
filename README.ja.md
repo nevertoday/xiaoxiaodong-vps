@@ -102,9 +102,11 @@ git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-以後は AI に「xiaoxiaodong-vps で新しいサーバーを設定して」と言うだけで、必要な情報を AI が聞いてきます。
+以後は AI に「xiaoxiaodong-vps で新しいサーバーを設定して」と言うだけで、必要な情報を AI が聞いてきます。パソコンを XXD ネットワークチェックで 100 点にしたいときは、「xiaoxiaodong-computer でパソコンを 100 点に調整して」と言ってください（テスト中）。
 
 </details>
 
@@ -118,6 +120,19 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 最後に XXD ネットワークチェック <https://check.xiaoxiaodong.ai/?lang=ja> を開きます。十数秒で、自分のネットワークがロサンゼルスの現地ユーザーにどれだけ近いかを 100 点満点で判定してくれます。最も大事なのは漏洩がないことで、「DNS の漏洩がなく、IP を取得できる」「WebRTC の漏洩がなく、IP を取得できる」のどちらも加点されていることを確認してください（WebRTC はパソコンで確認）。
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=ja"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-ja-dark.svg"><img src="docs/readme/check-ja-light.svg" width="480" alt="100点取ってから使う · check.xiaoxiaodong.ai"></picture></a></p>
+
+**100 点に届かず、自分で設定を変えたくないですか？（テスト中）** パソコンに Codex を入れている場合は、下の文章を送ってください。まずチェックを行い、変更する箇所を一覧にしてくれます。あなたが同意してから作業を始めます。タイムゾーン、ブラウザの第一言語、システムの IPv6 は Codex が変更します。Clash Verge のスイッチと位置情報は自分でクリックします（どこを押すかは教えてくれます）。最後に XXD ネットワークチェックで点数を確認します。Clash Verge は先に自分でインストールし、購読を読み込んでおいてください。
+
+```text
+「XXD VPS」方式で、このパソコンを XXD ネットワークチェックで 100 点になるよう調整してください。
+
+方式：https://github.com/nevertoday/xiaoxiaodong-vps
+まずこのプロジェクトを私のパソコンにダウンロードし、skills/xiaoxiaodong-computer/SKILL.md を最後まで読んでください。
+その手順とルールに厳密に従い、プロジェクトのスクリプトでチェックと変更を行ってください。
+設定を変更する前に、変更する項目の一覧を私に伝え、私が同意してから進めてください。
+私のパソコンでコマンドを実行できない場合は、そのまま教えてください。コマンドを 1 つずつ手動で入力させないでください。
+やり取りは日本語でお願いします。
+```
 
 ## 出張の前に
 

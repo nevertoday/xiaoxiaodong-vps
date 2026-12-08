@@ -101,9 +101,11 @@ git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-以后对 AI 说"用 xiaoxiaodong-vps 帮我配置新买的服务器"就行，它会自己问你要服务器信息。
+以后对 AI 说"用 xiaoxiaodong-vps 帮我配置新买的服务器"就行，它会自己问你要服务器信息。想把电脑调到检测站 100 分，就说"用 xiaoxiaodong-computer 帮我把电脑调到 100 分"（测试中）。
 
 </details>
 
@@ -117,6 +119,18 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 导入后打开小小东网络自检 <https://check.xiaoxiaodong.ai/>，十几秒查完你的网络像不像一个洛杉矶本地用户，满分 100 分。最要紧的是没有泄露：「DNS 没有泄露，且能查到 IP」「WebRTC 没有泄露，且能查到 IP」两项都拿到分（WebRTC 电脑上看）。
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-zh-dark.svg"><img src="docs/readme/check-zh-light.svg" width="480" alt="测到 100 分再用 · check.xiaoxiaodong.ai"></picture></a></p>
+
+**没到 100 分，又不想自己改？（测试中）** 电脑上装了 Codex 的话，把下面这段话发给它。它会先检查，把要改的地方列给你，你同意后再动手：时区、浏览器第一语言、系统 IPv6 由它来改；Clash Verge 的开关和定位由你自己点，它告诉你点哪里；最后在检测站确认得分。Clash Verge 要先自己装好、导入订阅。
+
+```text
+请按「小小东 VPS」方案，把我这台电脑调到小小东网络自检 100 分。
+
+方案地址：https://github.com/nevertoday/xiaoxiaodong-vps
+请先把这个项目下载到本机，完整阅读 skills/xiaoxiaodong-computer/SKILL.md，
+严格按里面的步骤和规则，用项目里的脚本检查和修改。
+改任何设置之前，先把要改的清单告诉我，等我同意。
+如果你不能在我的电脑上执行命令，请直接告诉我，不要让我一条条手动敲命令。
+```
 
 更详细的设置见 [客户端与使用建议](./docs/客户端与使用建议.md)。
 

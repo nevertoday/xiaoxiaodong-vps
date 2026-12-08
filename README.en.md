@@ -102,9 +102,11 @@ git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-After that, just tell the AI "use xiaoxiaodong-vps to set up my new server" and it will ask you for the server details.
+After that, just tell the AI "use xiaoxiaodong-vps to set up my new server" and it will ask you for the server details. To get your computer to 100 on XXD Network Check, say "use xiaoxiaodong-computer to get my computer to 100" (in testing).
 
 </details>
 
@@ -118,6 +120,19 @@ After that, just tell the AI "use xiaoxiaodong-vps to set up my new server" and 
 Then open XXD Network Check at <https://check.xiaoxiaodong.ai/?lang=en>. In about fifteen seconds it checks how closely your network looks like a local user in Los Angeles, scored out of 100. What matters most is having no leaks: both "DNS doesn't leak, and its IP is found" and "WebRTC doesn't leak, and its IP is found" should pass (check WebRTC on a computer).
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-en-dark.svg"><img src="docs/readme/check-en-light.svg" width="480" alt="Score 100 before you use it · check.xiaoxiaodong.ai"></picture></a></p>
+
+**Didn't score 100 and don't want to fix it yourself? (In testing)** If you have Codex on your computer, send it the text below. It checks first, lists what needs to change, and only makes changes after you agree: it changes your time zone, your browser's primary language and system IPv6; you click the Clash Verge switches and location settings yourself (it tells you where to click); then confirm your score on XXD Network Check. Install Clash Verge and import your subscription first.
+
+```text
+Please adjust this computer to score 100 on XXD Network Check using the "XXD VPS" plan.
+
+Plan: https://github.com/nevertoday/xiaoxiaodong-vps
+First download this project to my computer and read skills/xiaoxiaodong-computer/SKILL.md in full.
+Follow its steps and rules exactly, and use the project's scripts to check and make changes.
+Before changing any setting, show me the list of changes first and wait for me to agree.
+If you can't run commands on my computer, tell me right away instead of making me type commands one by one.
+Please talk to me in English.
+```
 
 ## Before you travel
 

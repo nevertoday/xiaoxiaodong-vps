@@ -4,7 +4,7 @@ slug: install-skill
 time: 2 minutes
 for: People who set up servers often
 step: 1
-description: Install xiaoxiaodong-vps as a Claude Code / Codex skill, so one sentence sets up a new server.
+description: Install xiaoxiaodong-vps and xiaoxiaodong-computer as Claude Code / Codex skills, so one sentence sets up a new server or gets your computer to 100.
 ---
 import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
@@ -17,6 +17,8 @@ import Checkpoint from "../../../components/Checkpoint.astro";
 
 With the skill installed you don't need to paste a long message each time. Just tell the AI "use xiaoxiaodong-vps to set up my new server", and it asks for the server details itself.
 
+The other skill, `xiaoxiaodong-computer` (in testing), gets your computer to 100 on XXD Network Check: tell the AI "use xiaoxiaodong-computer to get my computer to 100".
+
 **Not needed the first time**: step 3's message tells the AI to download the setup itself.
 
 ## Install
@@ -26,9 +28,11 @@ Run this once in the terminal:
 <Copy id="skill" lang="bash" title="Download the setup and install it as a skill" code={`git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
-cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/`} />
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/`} />
 
-If you only use one AI assistant, you can skip the other `cp` line.
+If you only use one AI assistant, you can skip the `cp` lines for the other folder.
 
 ## Updating later
 
@@ -36,7 +40,9 @@ When the setup changes, pull the latest version in the downloaded folder and cop
 
 <Copy id="skill-up" lang="bash" title="Update the skill" code={`cd xiaoxiaodong-vps && git pull && cd ..
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
-cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/`} />
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/`} />
 
 <Callout type="ok">
 Reopen the AI assistant and say "use xiaoxiaodong-vps to check my server" — it recognises the skill.

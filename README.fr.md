@@ -102,9 +102,11 @@ git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-Ensuite, il suffit de dire à l'IA « utilise xiaoxiaodong-vps pour configurer mon nouveau serveur » et elle vous demandera les informations.
+Ensuite, il suffit de dire à l'IA « utilise xiaoxiaodong-vps pour configurer mon nouveau serveur » et elle vous demandera les informations. Pour que votre ordinateur atteigne 100 points au Test réseau XXD, dites simplement « utilise xiaoxiaodong-computer pour régler mon ordinateur et obtenir 100 points » (en test).
 
 </details>
 
@@ -118,6 +120,19 @@ Ensuite, il suffit de dire à l'IA « utilise xiaoxiaodong-vps pour configurer m
 Ouvrez ensuite le Test réseau XXD sur <https://check.xiaoxiaodong.ai/?lang=fr>. En une quinzaine de secondes, il vérifie si votre connexion ressemble à celle d'un utilisateur local à Los Angeles, sur 100 points. Le plus important est qu'il n'y ait aucune fuite : les deux critères « Aucune fuite DNS et son IP est détectée » et « Aucune fuite WebRTC et son IP est détectée » doivent obtenir leurs points (vérifiez WebRTC sur ordinateur).
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=fr"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-fr-dark.svg"><img src="docs/readme/check-fr-light.svg" width="480" alt="Obtenez 100 avant usage · check.xiaoxiaodong.ai"></picture></a></p>
+
+**Pas encore 100 points et pas envie de tout régler vous-même ? (En test)** Si Codex est installé sur votre ordinateur, envoyez-lui le texte ci-dessous. Il vérifie d'abord votre configuration, vous liste ce qu'il faut changer et attend votre accord avant d'agir : il modifie lui-même le fuseau horaire, la langue principale du navigateur et l'IPv6 du système ; pour les options de Clash Verge et la localisation, vous cliquez vous-même et il vous indique où cliquer ; enfin, vous confirmez le score sur le Test réseau XXD. Installez d'abord Clash Verge et importez l'abonnement vous-même.
+
+```text
+Merci de configurer mon ordinateur selon le plan « XXD VPS » pour obtenir 100 points au Test réseau XXD.
+
+Plan : https://github.com/nevertoday/xiaoxiaodong-vps
+Téléchargez d'abord ce projet sur mon ordinateur, lisez entièrement skills/xiaoxiaodong-computer/SKILL.md,
+suivez exactement ses étapes et ses règles, et utilisez les scripts du projet pour vérifier et modifier les réglages.
+Avant de modifier quoi que ce soit, donnez-moi d'abord la liste des réglages à changer et attendez mon accord.
+Si vous ne pouvez pas exécuter de commandes sur mon ordinateur, dites-le-moi directement et ne me demandez pas de taper des commandes une par une.
+Parlez-moi en français, s'il vous plaît.
+```
 
 ## Avant de partir
 

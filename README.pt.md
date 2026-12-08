@@ -102,9 +102,11 @@ git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-Depois disso, basta dizer à IA "use xiaoxiaodong-vps para configurar meu servidor novo" e ela pergunta os dados.
+Depois disso, basta dizer à IA "use xiaoxiaodong-vps para configurar meu servidor novo" e ela pergunta os dados. Para ajustar o computador até chegar a 100 no site de verificação, diga "use xiaoxiaodong-computer para ajustar meu computador até chegar a 100" (em testes).
 
 </details>
 
@@ -118,6 +120,19 @@ Depois disso, basta dizer à IA "use xiaoxiaodong-vps para configurar meu servid
 Depois abra a Verificação de rede do XXD em <https://check.xiaoxiaodong.ai/?lang=pt>. Em uns quinze segundos ela avalia, de 0 a 100, o quanto a sua conexão parece a de um usuário local em Los Angeles. O mais importante é não haver vazamentos: tanto "O DNS não vaza e o IP dele foi encontrado" quanto "O WebRTC não vaza e o IP dele foi encontrado" devem pontuar (confira o WebRTC no computador).
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=pt"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-pt-dark.svg"><img src="docs/readme/check-pt-light.svg" width="480" alt="Chegue a 100 antes de usar · check.xiaoxiaodong.ai"></picture></a></p>
+
+**Não chegou a 100 e não quer ajustar você mesmo? (em testes)** Se você tem o Codex instalado no computador, envie o texto abaixo para ele. Ele primeiro verifica tudo, lista o que precisa mudar e só altera depois que você concordar: o fuso horário, o idioma principal do navegador e o IPv6 do sistema ele mesmo ajusta; as opções e a localização no Clash Verge você mesmo clica, e ele diz onde clicar; no fim, a pontuação é confirmada no site de verificação. Antes disso, instale o Clash Verge e importe a assinatura você mesmo.
+
+```text
+Por favor, ajuste este meu computador com o plano "XXD VPS" para chegar a 100 na Verificação de rede do XXD.
+
+Plano: https://github.com/nevertoday/xiaoxiaodong-vps
+Primeiro baixe este projeto no meu computador e leia por inteiro skills/xiaoxiaodong-computer/SKILL.md.
+Siga exatamente os passos e as regras de lá e use os scripts do projeto para verificar e ajustar.
+Antes de mudar qualquer configuração, me mostre a lista do que vai alterar e espere eu concordar.
+Se você não puder executar comandos no meu computador, me avise direto — não me faça digitar comandos um por um.
+Fale comigo em português, por favor.
+```
 
 ## Antes de viajar
 

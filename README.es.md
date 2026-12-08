@@ -102,9 +102,11 @@ git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-A partir de ahí, basta con decirle a la IA "usa xiaoxiaodong-vps para configurar mi nuevo servidor" y ella te pedirá los datos.
+A partir de ahí, basta con decirle a la IA "usa xiaoxiaodong-vps para configurar mi nuevo servidor" y ella te pedirá los datos. Para ajustar tu ordenador y sacar 100 puntos en el Chequeo de red de XXD, di "usa xiaoxiaodong-computer para ajustar mi ordenador y sacar 100 puntos" (en pruebas).
 
 </details>
 
@@ -118,6 +120,19 @@ A partir de ahí, basta con decirle a la IA "usa xiaoxiaodong-vps para configura
 Después abre el Chequeo de red de XXD en <https://check.xiaoxiaodong.ai/?lang=es>. En unos quince segundos comprueba cuánto se parece tu conexión a la de un usuario local en Los Ángeles, sobre 100 puntos. Lo más importante es que no haya fugas: tanto «DNS no tiene fugas y se detecta su IP» como «WebRTC no tiene fugas y se detecta su IP» deben sumar puntos (WebRTC míralo en el ordenador).
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=es"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-es-dark.svg"><img src="docs/readme/check-es-light.svg" width="480" alt="Saca 100 antes de usarlo · check.xiaoxiaodong.ai"></picture></a></p>
+
+**¿No llegas a 100 puntos y no quieres ajustarlo tú? (en pruebas)** Si tienes Codex instalado en tu ordenador, envíale el texto de abajo. Primero revisará todo, te mostrará la lista de cambios y solo actuará cuando tú digas que sí: Codex cambia la zona horaria, el idioma principal del navegador y el IPv6 del sistema; los interruptores de Clash Verge y la ubicación los cambias tú (te dirá dónde pulsar); y al final confirma la puntuación en el Chequeo de red de XXD. Antes debes tener Clash Verge instalado y la suscripción importada.
+
+```text
+Ajusta este ordenador con el plan "XXD VPS" para sacar 100 puntos en el Chequeo de red de XXD, por favor.
+
+Plan: https://github.com/nevertoday/xiaoxiaodong-vps
+Primero descarga este proyecto en mi ordenador y lee entero skills/xiaoxiaodong-computer/SKILL.md.
+Sigue sus pasos y reglas al pie de la letra y usa los scripts del proyecto para revisar y ajustar.
+Antes de cambiar cualquier ajuste, dime primero la lista de cambios y espera a que diga que sí.
+Si no puedes ejecutar comandos en mi ordenador, dímelo directamente y no me hagas escribir comandos uno por uno.
+Háblame en español, por favor.
+```
 
 ## Antes de viajar
 

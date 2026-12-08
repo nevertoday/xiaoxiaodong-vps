@@ -131,6 +131,7 @@ bash "$R" 名称 verify --full
    - CLIProxyAPI 现在是空的，要在管理中心添加自己的上游账号或供应商 Key；
    - 导入后打开 <https://check.xiaoxiaodong.ai/>（小小东网络自检，自动开始，十几秒出总分），看网络像不像一个洛杉矶本地用户：DNS、WebRTC 没泄露且能查到 IP，出口在洛杉矶、是 DMIT 或搬瓦工，ChatGPT 和 Claude 都能打开（走不走同一个节点都行），时区洛杉矶、第一语言英语，IPv6 已禁用，定位已关闭（用户自己点确认）。100 分是「无懈可击」；没过的项下面写着 Mac 和 Windows 的改法。泄露最要紧。不要拿风险分或别的网站的「信任评分」劝用户退掉重买；要出差的话，出发前在手机和电脑上都测一遍。
    - 出差到了地方，每连一个新 Wi-Fi，先用 <https://check.xiaoxiaodong.ai> 测一遍再登录、付款；
+   - 不想自己改电脑上的时区、浏览器语言、IPv6 这些设置，可以让 AI 用同一个项目里的 `skills/xiaoxiaodong-computer`（测试中）帮他调到 100 分；Clash Verge 要先自己装好、导入订阅；
    - 每个客户端怎么装、怎么检查泄露、AI 接口怎么用，都有图文教程：<https://vps.xiaoxiaodong.ai>（备用 <https://nevertoday.github.io/xiaoxiaodong-vps/>）。
 
 ## 以后的复核和维护

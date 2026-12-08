@@ -4,7 +4,7 @@ slug: install-skill
 time: 2 分钟
 for: 经常配服务器的人
 step: 1
-description: 把 xiaoxiaodong-vps 装成 Claude Code / Codex 的 skill，以后一句话就能配新服务器。
+description: 把 xiaoxiaodong-vps 和 xiaoxiaodong-computer 装成 Claude Code / Codex 的 skill，以后一句话就能配新服务器、把电脑调到 100 分。
 ---
 import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
@@ -16,6 +16,8 @@ import Tabs from "../../components/Tabs.astro";
 
 装成 skill 以后，不用每次复制一大段话。直接对 AI 说「用 xiaoxiaodong-vps 帮我配置新买的服务器」，它会自己问你要服务器信息。
 
+另一个 skill `xiaoxiaodong-computer`（测试中）把你的电脑调到检测站 100 分：对 AI 说「用 xiaoxiaodong-computer 帮我把电脑调到 100 分」。
+
 **第一次用可以不装**：第 3 步那段话会让 AI 自己下载方案。
 
 ## 安装
@@ -25,9 +27,11 @@ import Tabs from "../../components/Tabs.astro";
 <Copy id="skill" lang="bash" title="下载方案并装成 skill" code={`git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
-cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/`} />
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/`} />
 
-只用其中一个 AI 助手的话，另一行 `cp` 不运行也行。
+只用其中一个 AI 助手的话，带另一个目录的 `cp` 不运行也行。
 
 ## 以后怎么更新
 
@@ -35,7 +39,9 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/`} />
 
 <Copy id="skill-up" lang="bash" title="更新 skill" code={`cd xiaoxiaodong-vps && git pull && cd ..
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
-cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/`} />
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/`} />
 
 <Callout type="ok">
 重新打开 AI 助手，说「用 xiaoxiaodong-vps 帮我检查服务器」，它能认出这个 skill。

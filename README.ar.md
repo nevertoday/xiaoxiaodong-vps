@@ -105,9 +105,11 @@ git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
 cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-<p dir="rtl">بعدها يكفي أن تقول للذكاء الاصطناعي "استخدم xiaoxiaodong-vps لتجهيز خادمي الجديد"، وسيسألك هو عن بيانات الخادم.</p>
+<p dir="rtl">بعدها يكفي أن تقول للذكاء الاصطناعي "استخدم xiaoxiaodong-vps لتجهيز خادمي الجديد"، وسيسألك هو عن بيانات الخادم. إذا أردت ضبط حاسوبك ليصل إلى 100 نقطة في أداة الفحص، فقل "استخدم xiaoxiaodong-computer لضبط حاسوبي ليصل إلى 100 نقطة" (قيد الاختبار).</p>
 
 </details>
 
@@ -123,6 +125,19 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 ثم افتح أداة فحص الشبكة من XXD عبر <https://check.xiaoxiaodong.ai/?lang=ar>؛ خلال نحو 15 ثانية تفحص ما إذا كانت شبكتك تبدو مثل مستخدم محلي في لوس أنجلوس، من أصل 100 نقطة. الأهم هو عدم وجود أي تسرّب: أن يحصل البندان «لا تسريب DNS وتم رصد عنوان IP الخاص به» و«لا تسريب WebRTC وتم رصد عنوان IP الخاص به» على النقاط (افحص WebRTC على الحاسوب).
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=ar"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-ar-dark.svg"><img src="docs/readme/check-ar-light.svg" width="480" alt="احصل على 100 قبل الاستخدام · check.xiaoxiaodong.ai"></picture></a></p>
+
+**لم تحصل على 100 نقطة ولا تريد تعديل الإعدادات بنفسك؟ (قيد الاختبار)** إذا كان Codex مثبّتًا على حاسوبك، فأرسل إليه النص التالي. سيفحص حاسوبك أولًا، ويعرض لك قائمة بما يحتاج إلى تعديل، ولا يبدأ التعديل إلا بعد موافقتك: هو يتولّى تعديل المنطقة الزمنية واللغة الأولى في المتصفح وIPv6 على النظام؛ وأنت تضغط بنفسك على مفاتيح Clash Verge وتحديد الموقع بينما يخبرك أين تضغط؛ وفي النهاية تتحقّق من النتيجة في أداة الفحص. عليك أولًا تثبيت Clash Verge واستيراد الاشتراك بنفسك.
+
+```text
+من فضلك اضبط حاسوبي هذا وفق خطة "XXD VPS" ليصل إلى 100 نقطة في أداة فحص الشبكة من XXD.
+
+الخطة: https://github.com/nevertoday/xiaoxiaodong-vps
+نزّل هذا المشروع إلى حاسوبي أولًا، واقرأ الملف skills/xiaoxiaodong-computer/SKILL.md كاملًا،
+واتبع خطواته وقواعده بدقة، واستخدم سكربتات المشروع للفحص والتعديل.
+قبل تعديل أي إعداد، اعرض عليّ قائمة التعديلات أولًا وانتظر موافقتي.
+إذا لم تستطع تنفيذ الأوامر على حاسوبي، فأخبرني بذلك مباشرة ولا تطلب مني كتابة الأوامر يدويًا واحدًا تلو الآخر.
+تحدّث معي بالعربية من فضلك.
+```
 
 ## قبل السفر
 
