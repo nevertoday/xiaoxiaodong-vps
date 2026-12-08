@@ -1,14 +1,10 @@
-# Check and set this Windows PC up as a Los Angeles user for check.xiaoxiaodong.ai. Only prepare-clash and reset-clash
-# use the network (GitHub, the user's own subscription, and api.openai.com to see that the AI can get out).
+# Check and set this Windows PC up as a Los Angeles user for check.xiaoxiaodong.ai. Nothing here talks to the network.
+# Clash Verge is the user's to install and set up; this only reads its settings.
 # Run with: powershell -NoProfile -ExecutionPolicy Bypass -File windows.ps1 <command>
 #   status                          read-only report, one line per item
 #   profiles <browser>              list a browser's profiles and their languages (chrome, edge, brave, firefox)
 #   fix-system                      time zone, automatic time zone, IPv6 on the adapters in use (one Windows admin prompt)
 #   fix-lang <browser> [profile]    English first in one profile (default: the last used one); the browser must be closed
-#   prepare-clash [login-info file] find the subscription, download the latest Clash Verge (and the installed version's
-#                                   installer, for rollback)
-#   reset-clash                     install / upgrade Clash Verge with clean settings and import the subscription;
-#                                   rolls back by itself if the network does not come back. reset-result: what it did
 #   open-location | open-clash      open the Location settings page / Clash Verge
 # Keep this file ASCII: Windows PowerShell 5.1 reads files without a BOM in the local code page.
 param(
@@ -305,13 +301,7 @@ function Show-Profiles($Key) {
   $rows | Format-Table Folder, Name, Last, Langs -AutoSize | Out-String -Width 200
 }
 
-# --- Installing, upgrading or resetting Clash Verge ---------------------------
-# prepare-clash only downloads and checks; reset-clash is one run with no AI turn in it: the AI is offline while Clash
-# Verge is down, so the run must bring the network back by itself or put the old app and settings back.
-
-$Cache = Join-Path $env:LOCALAPPDATA 'xxd-computer'
-$Result = Join-Path $Cache 'reset-result.txt'
-$Utf8 = New-Object Text.UTF8Encoding($false)
+# --- The login-info file xiaoxiaodong-vps saved: only its host is compared, the address is never printed ---
 
 function Sub-Files {
   $seen = @{}
@@ -332,28 +322,6 @@ function Sub-Url($File) {
   ''
 }
 
-function Pick-Sub($File) {
-  if ($File) { if (Test-Path $File) { return (Resolve-Path $File).Path }; Line FAIL subscription "file not found: $File" | Write-Host; return $null }
-  $files = @(Sub-Files)
-  if ($files.Count -eq 1) { return $files[0] }
-  if ($files.Count -eq 0) { Line FAIL subscription 'no login-info file on the Desktop or in the user folder: ask the user where it is, then pass the path after prepare-clash' | Write-Host; return $null }
-  Line FAIL subscription 'several login-info files, ask the user which server, then pass the path after prepare-clash:' | Write-Host
-  $files | ForEach-Object { '      ' + (Split-Path $_ -Leaf) } | Write-Host
-  $null
-}
-
-# curl.exe through the system proxy when one is set: before the reset, the network may come only through it.
-function Sys-Curl {
-  $is = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -ErrorAction SilentlyContinue
-  $proxy = @()
-  if ($is -and $is.ProxyEnable -eq 1 -and $is.ProxyServer) {
-    $p = [string]$is.ProxyServer
-    if ($p -match 'https=([^;]+)') { $p = $Matches[1] } elseif ($p -match 'http=([^;]+)') { $p = $Matches[1] }
-    $proxy = @('-x', "http://$p")
-  }
-  & curl.exe @proxy @args
-}
-
 function Clash-Version {
   $e = Clash-Exe
   if ($e) { $v = (Get-Item $e).VersionInfo.ProductVersion; if ($v) { return ($v -replace '\s', '') } }
@@ -362,206 +330,6 @@ function Clash-Version {
     if ($hit) { return $hit.DisplayVersion }
   }
   ''
-}
-
-function Service-Installed { [bool](Get-Service -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'clash.?verge' }) }
-
-function Arch-Tag { if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64' -or $env:PROCESSOR_ARCHITEW6432 -eq 'ARM64') { 'arm64' } else { 'x64' } }
-
-function Setup-Path($Version) { Join-Path $Cache ('Clash.Verge_{0}_{1}-setup.exe' -f $Version, (Arch-Tag)) }
-
-function Get-Setup($Version) {
-  $f = Setup-Path $Version
-  if ((Test-Path $f) -and (Get-Item $f).Length -gt 10MB) { return $true }
-  $url = 'https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v{0}/Clash.Verge_{0}_{1}-setup.exe' -f $Version, (Arch-Tag)
-  Sys-Curl -fL --max-time 900 -s -o "$f.part" $url
-  if ($LASTEXITCODE -eq 0 -and (Test-Path "$f.part") -and (Get-Item "$f.part").Length -gt 10MB) { Move-Item "$f.part" $f -Force; return $true }
-  Remove-Item "$f.part" -ErrorAction SilentlyContinue
-  $false
-}
-
-# Can the AI reach its own service? Straight out (TUN on) or through the mixed port. 401 (no key) means it got there.
-function Online {
-  $code = & curl.exe --noproxy '*' -s -o NUL -w '%{http_code}' --max-time 8 https://api.openai.com/v1/models
-  if ($code -eq '401' -or $code -eq '200') { return $true }
-  $port = '7897'
-  $rt = Join-Path $Verge 'clash-verge.yaml'
-  if (Test-Path $rt) { $p = Top-Key $rt 'mixed-port'; if ($p) { $port = $p } }
-  $code = & curl.exe -x "http://127.0.0.1:$port" -s -o NUL -w '%{http_code}' --max-time 8 https://api.openai.com/v1/models
-  ($code -eq '401' -or $code -eq '200')
-}
-
-# The new Clash Verge has this server's subscription selected and the AI can get out through it.
-function Ready($File) { ((Active-Sub-Host) -eq (Host-Of (Sub-Url $File))) -and (Online) }
-
-function Wait-Until($Seconds, [scriptblock]$Test) {
-  $end = (Get-Date).AddSeconds($Seconds)
-  while ((Get-Date) -lt $end) { if (& $Test) { return $true }; Start-Sleep 5 }
-  $false
-}
-
-function Log($State, $Item, $Text) {
-  Line $State $Item $Text
-  [IO.File]::AppendAllText($Result, ('{0} {1}{2}' -f (Get-Date -Format 'HH:mm:ss'), (Line $State $Item $Text), [Environment]::NewLine), $Utf8)
-}
-
-function Prepare-Clash($File) {
-  $file = Pick-Sub $File
-  if (-not $file) { return }
-  $url = Sub-Url $file
-  if (-not $url) { Line FAIL subscription ('no Clash subscription line in ' + (Split-Path $file -Leaf)); return }
-  $code = & curl.exe --noproxy '*' -s -o NUL -w '%{http_code}' --max-time 20 $url
-  if ($code -ne '200') { Line FAIL subscription "the subscription does not answer directly (HTTP $code): Clash Verge could not import it after a reset"; return }
-  Line OK subscription ('found in {0} and reachable' -f (Split-Path $file -Leaf))
-  New-Item -ItemType Directory -Force -Path $Cache | Out-Null
-  $json = Sys-Curl -s --max-time 20 https://api.github.com/repos/clash-verge-rev/clash-verge-rev/releases/latest
-  $tag = ''
-  if (($json -join '') -match '"tag_name"\s*:\s*"v?([^"]+)"') { $tag = $Matches[1] }
-  if (-not $tag) { Line FAIL download 'could not read the latest version from GitHub'; return }
-  if (-not (Get-Setup $tag)) { Line FAIL download "download of Clash Verge $tag failed: try again"; return }
-  Line OK download "Clash Verge $tag ready"
-  $old = Clash-Version
-  if ($old -and $old -ne $tag) {
-    if (Get-Setup $old) { Line OK installed "Clash Verge $old (its installer is kept for rollback)" }
-    else { Line INFO installed "Clash Verge $old (its installer is gone from GitHub: a rollback restores the settings but keeps $tag)" }
-  } elseif ($old) { Line OK installed "Clash Verge $old, already the latest: the reset only cleans the settings" }
-  else { Line INFO installed 'not installed yet' }
-  if (Service-Installed) { Line OK service 'installed: TUN can come up by itself after the reset' }
-  else { Line INFO service 'not installed: after the reset the network comes back through the system proxy, then the user turns TUN on once' }
-  [IO.File]::WriteAllLines((Join-Path $Cache 'prepared'), [string[]]@($file, $tag, $old), $Utf8)
-}
-
-function Quit-Clash {
-  Get-Process -Name 'clash-verge', 'verge-mihomo', 'verge-mihomo-alpha' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-  Start-Sleep 2
-}
-
-# The worker runs elevated; Clash Verge and the deep link are handed to Explorer so they run as the user, not as admin.
-function Start-Clash { $e = Clash-Exe; if ($e) { Start-Process explorer.exe -ArgumentList ('"{0}"' -f $e) } }
-
-function Run-Setup($Version) {
-  try {
-    $p = Start-Process (Setup-Path $Version) -ArgumentList '/S' -PassThru -ErrorAction Stop
-    $null = $p.Handle  # without this, PowerShell 5.1 often loses ExitCode after WaitForExit
-    if (-not $p.WaitForExit(300000)) { $p | Stop-Process -Force -ErrorAction SilentlyContinue; return $false }
-    return ($p.ExitCode -eq 0)
-  } catch { return $false }
-}
-
-# Settings files Clash Verge keeps; the rest of the folder (caches the running core may hold open) is left alone.
-$SettingsItems = @('verge.yaml', 'config.yaml', 'profiles.yaml', 'dns_config.yaml', 'clash-verge.yaml', 'clash-verge-check.yaml', 'profiles')
-
-function Clear-Settings {
-  foreach ($i in $SettingsItems) { $p = Join-Path $Verge $i; if (Test-Path $p) { Remove-Item $p -Recurse -Force -ErrorAction Stop } }
-}
-
-function Restore-Settings($Backup) {
-  if (-not $Backup -or -not (Test-Path $Backup)) { return }
-  try { Clear-Settings } catch { }
-  foreach ($i in $SettingsItems) { $b = Join-Path $Backup $i; if (Test-Path $b) { Copy-Item $b (Join-Path $Verge $i) -Recurse -Force -ErrorAction SilentlyContinue } }
-}
-
-function Lock-Path { Join-Path $Cache 'reset.lock' }
-function Locked { $l = Lock-Path; (Test-Path $l) -and ((Get-Item $l).LastWriteTime -gt (Get-Date).AddMinutes(-20)) }
-
-# Starts the worker elevated (the one Windows permission prompt comes now, while the AI is still online). An elevated
-# process is started by Windows itself, outside the AI tool's process tree, so a command timeout cannot stop it.
-function Reset-Clash {
-  if (-not (Test-Path (Join-Path $Cache 'prepared'))) { Line FAIL reset 'run prepare-clash first'; return }
-  if (Locked) { Line WAIT reset 'a reset is already running: run reset-result, do not start another'; return }
-  [IO.File]::WriteAllText($Result, '', $Utf8)
-  $argList = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}" reset-worker "{1}" "{2}"' -f $PSCommandPath, $Verge, $Cache
-  try { Start-Process powershell.exe -Verb RunAs -WindowStyle Hidden -ArgumentList $argList -ErrorAction Stop }
-  catch { Line FAIL reset 'the Windows permission prompt was declined: nothing changed'; return }
-  $end = (Get-Date).AddSeconds(540)
-  while ((Get-Date) -lt $end) {
-    if ((Get-Content $Result -ErrorAction SilentlyContinue) -match ' END ') { break }
-    Start-Sleep 3
-  }
-  Reset-Result
-}
-
-function Reset-Result {
-  $lines = @(Get-Content $Result -ErrorAction SilentlyContinue)
-  if (-not $lines.Count) { 'no reset has run'; return }
-  $lines | Where-Object { $_ -notmatch ' END ' } | ForEach-Object { $_ -replace '^\S+ ', '' }
-  if (-not ($lines -match ' END ')) { Line WAIT reset 'still running in the background: run reset-result again in a minute, do not start another' }
-}
-
-function Reset-Worker {
-  New-Item -ItemType Directory -Force -Path $Cache | Out-Null
-  $l = Lock-Path
-  try { New-Item -ItemType Directory -Path $l -ErrorAction Stop | Out-Null }
-  catch {
-    if (Locked) { Log INFO reset 'another reset is already running'; return }
-    Remove-Item $l -Recurse -Force -ErrorAction SilentlyContinue
-    try { New-Item -ItemType Directory -Path $l -ErrorAction Stop | Out-Null } catch { Log INFO reset 'another reset is already running'; return }
-  }
-  try { Reset-Steps } finally {
-    Log END reset 'finished'
-    Remove-Item $l -Recurse -Force -ErrorAction SilentlyContinue
-  }
-}
-
-function Reset-Steps {
-  $backup = ''; $old = ''; $tag = ''; $down = $false
-  try {
-    $prep = Join-Path $Cache 'prepared'
-    if (-not (Test-Path $prep)) { Log FAIL reset 'run prepare-clash first'; return }
-    $p = [IO.File]::ReadAllLines($prep, [Text.Encoding]::UTF8)
-    $file = $p[0]; $tag = $p[1]; $old = $(if ($p.Count -gt 2) { $p[2] } else { '' })
-    $url = Sub-Url $file
-    if (-not $url -or -not (Test-Path (Setup-Path $tag))) { Log FAIL reset 'prepared files are missing: run prepare-clash again'; return }
-    $tun = $(if (Service-Installed) { 'true' } else { 'false' })
-
-    Log STEP reset 'quitting Clash Verge (the network drops now)'
-    $down = $true
-    Quit-Clash
-    if (Test-Path $Verge) {
-      $backup = '{0}.xxd-backup-{1}' -f $Verge, (Get-Date -Format 'yyyyMMdd-HHmmss')
-      try {
-        New-Item -ItemType Directory -Path $backup -ErrorAction Stop | Out-Null
-        foreach ($i in $SettingsItems) { $src = Join-Path $Verge $i; if (Test-Path $src) { Copy-Item $src (Join-Path $backup $i) -Recurse -ErrorAction Stop } }
-      } catch { Log FAIL reset 'could not copy the old settings aside: nothing changed'; Start-Clash; return }
-      Log STEP reset ('old settings copied to ' + (Split-Path $backup -Leaf))
-    }
-
-    if ($old -ne $tag) {
-      Log STEP reset "installing Clash Verge $tag"
-      if (-not (Run-Setup $tag)) { Log FAIL reset 'the installer did not finish'; Rollback-Clash $backup $old $tag; return }
-      Log STEP reset "Clash Verge $tag installed"
-    }
-
-    New-Item -ItemType Directory -Force -Path $Verge | Out-Null
-    Clear-Settings
-    [IO.File]::WriteAllText((Join-Path $Verge 'verge.yaml'), "enable_tun_mode: $tun`nenable_system_proxy: true`nenable_dns_settings: false`n", $Utf8)
-    [IO.File]::WriteAllText((Join-Path $Verge 'config.yaml'), "ipv6: false`nmode: rule`n", $Utf8)
-    Start-Clash
-    Start-Sleep 10
-    Start-Process explorer.exe -ArgumentList ('"clash://install-config?url={0}&name=XXD"' -f [Uri]::EscapeDataString($url))
-    Log STEP reset 'subscription sent to Clash Verge; waiting for the network (up to 4 minutes)'
-
-    if (Wait-Until 240 { Ready $file }) {
-      Log DONE reset ("network is back through Clash Verge $tag" + $(if ($tun -eq 'true') { ' (TUN on)' } else { ' (system proxy; turn TUN on next)' }))
-      return
-    }
-    Log FAIL reset 'the network did not come back: putting the old Clash Verge and settings back'
-    Rollback-Clash $backup $old $tag
-  } catch {
-    Log FAIL reset ('stopped: ' + $_.Exception.Message)
-    if ($down) { Rollback-Clash $backup $old $tag }
-  }
-}
-
-function Rollback-Clash($Backup, $Old, $Tag) {
-  Quit-Clash
-  Restore-Settings $Backup
-  if ($Old -and $Old -ne $Tag -and (Clash-Version) -ne $Old -and (Test-Path (Setup-Path $Old))) { [void](Run-Setup $Old) }
-  Start-Clash
-  if (-not $Backup -and -not $Old) { Log INFO rollback 'Clash Verge was not installed before: the new one stays, with empty settings' }
-  elseif ($Old -and $Old -ne $Tag -and -not (Test-Path (Setup-Path $Old))) { Log INFO rollback "settings restored; Clash Verge $Old could not be reinstalled, $Tag stays" }
-  if (Wait-Until 120 { Online }) { Log DONE rollback 'back to the state before the reset, network is back' }
-  else { Log FAIL rollback 'old app and settings are back but the network is not: the user opens Clash Verge and checks it, or restarts the computer' }
 }
 
 # --- System changes: this script re-runs itself elevated for the part that needs an admin ---
@@ -602,14 +370,7 @@ switch ($Command) {
   'fix-system' { Fix-System }
   'fix-system-admin' { Fix-SystemAdmin $Arg1 }
   'fix-lang' { Fix-Lang $Arg1 $Arg2 }
-  'prepare-clash' { Prepare-Clash $Arg1 }
-  'reset-clash' { Reset-Clash }
-  'reset-worker' {
-    $Verge = $Arg1; $Cache = $Arg2; $Result = Join-Path $Arg2 'reset-result.txt'
-    Reset-Worker | Out-Null
-  }
-  'reset-result' { Reset-Result }
   'open-location' { Start-Process 'ms-settings:privacy-location' }
   'open-clash' { $e = Clash-Exe; if ($e) { Start-Process $e } else { Line FAIL clash-verge 'Clash Verge is not installed' } }
-  default { Write-Error 'usage: windows.ps1 status | profiles <browser> | fix-system | fix-lang <browser> [profile] | prepare-clash [file] | reset-clash | reset-result | open-location | open-clash' }
+  default { Write-Error 'usage: windows.ps1 status | profiles <browser> | fix-system | fix-lang <browser> [profile] | open-location | open-clash' }
 }

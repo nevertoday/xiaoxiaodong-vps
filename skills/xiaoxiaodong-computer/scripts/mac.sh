@@ -1,13 +1,10 @@
 #!/bin/bash
-# Check and set this Mac up as a Los Angeles user for check.xiaoxiaodong.ai. Only prepare-clash and reset-clash use
-# the network (GitHub, the user's own subscription, and api.openai.com to see that the AI can get out).
+# Check and set this Mac up as a Los Angeles user for check.xiaoxiaodong.ai. Nothing here talks to the network.
+# Clash Verge is the user's to install and set up; this only reads its settings.
 #   status                          read-only report, one line per item
 #   profiles <browser>              list a browser's profiles and their languages (chrome, edge, brave, firefox)
 #   fix-system [--prompt TEXT]      time zone, automatic time zone, IPv6 on the networks in use (one admin password dialog)
 #   fix-lang <browser> [profile]    English first in one profile (default: the last used one); the browser must be closed
-#   prepare-clash [login-info file] find the subscription, download the latest Clash Verge, keep a copy of the old one
-#   reset-clash                     install / upgrade Clash Verge with clean settings and import the subscription;
-#                                   rolls back by itself if the network does not come back. reset-result: what it did
 #   open-location | open-clash      open the Location Services pane / Clash Verge
 set -u
 
@@ -193,13 +190,7 @@ lang_status() {
   fi
 }
 
-# --- Installing, upgrading or resetting Clash Verge ---------------------------
-# prepare-clash only downloads and checks; reset-clash is one run with no AI turn in it: the AI is offline while Clash
-# Verge is down, so the run must bring the network back by itself or put the old app and settings back.
-
-APP="/Applications/Clash Verge.app"
-CACHE="$HOME/Library/Caches/xxd-computer"
-RESULT="$CACHE/reset-result.txt"
+# --- The login-info file xiaoxiaodong-vps saved: only its host is compared, the address is never printed ---
 
 sub_files() {
   local f
@@ -212,223 +203,6 @@ sub_files() {
 # The Clash subscription in the login-info file. Read here and passed on, never printed.
 sub_url() {
   grep -F '| Clash Verge Rev / OpenClash / Mihomo |' "$1" 2>/dev/null | head -1 | sed -n 's/.*`\(https\{0,1\}:[^`]*\)`.*/\1/p'
-}
-
-pick_sub() { # [file] -> chosen file, or a FAIL line
-  local files n
-  if [ -n "${1:-}" ]; then [ -f "$1" ] && { printf '%s\n' "$1"; return 0; }; line FAIL subscription "file not found: $1" >&2; return 1; fi
-  files=$(sub_files); n=$(printf '%s' "$files" | grep -c .)
-  if [ "$n" -eq 1 ]; then printf '%s\n' "$files"; return 0; fi
-  if [ "$n" -eq 0 ]; then line FAIL subscription "no login-info file (我的服务器-名称-订阅和账号.md) on the Desktop or in the home folder: ask the user where it is, then run prepare-clash <path>" >&2; return 1; fi
-  line FAIL subscription "several login-info files, ask the user which server, then run prepare-clash <path>:" >&2
-  printf '%s\n' "$files" | sed 's#.*/#      #' >&2
-  return 1
-}
-
-# curl through the system proxy when one is set: before the reset, the network may come only through it.
-syscurl() {
-  local host port
-  if [ "$(scutil --proxy | awk '$1=="HTTPSEnable"{print $3}')" = 1 ]; then
-    host=$(scutil --proxy | awk '$1=="HTTPSProxy"{print $3}'); port=$(scutil --proxy | awk '$1=="HTTPSPort"{print $3}')
-    curl -x "http://$host:$port" "$@"
-  else
-    curl "$@"
-  fi
-}
-
-clash_version() { defaults read "$APP/Contents/Info.plist" CFBundleShortVersionString 2>/dev/null; }
-
-service_installed() {
-  ls /Library/LaunchDaemons/io.github.clash-verge-rev*.plist /Library/LaunchDaemons/io.github.clashverge.helper.plist \
-     /Library/PrivilegedHelperTools/io.github.clashverge.helper >/dev/null 2>&1
-}
-
-arch_tag() { [ "$(uname -m)" = arm64 ] && echo aarch64 || echo x64; }
-
-urlenc() { osascript -l JavaScript -e 'function run(a){return encodeURIComponent(a[0])}' "$1"; }
-
-# Can the AI reach its own service? Straight out (TUN on) or through the mixed port. 401 (no key) means it got there.
-online() {
-  local port code
-  code=$(curl --noproxy '*' -s -o /dev/null -w '%{http_code}' --max-time 8 https://api.openai.com/v1/models)
-  case "$code" in 401|200) return 0 ;; esac
-  port=$(top_key "$VERGE/clash-verge.yaml" mixed-port); port=${port:-7897}
-  code=$(curl -x "http://127.0.0.1:$port" -s -o /dev/null -w '%{http_code}' --max-time 8 https://api.openai.com/v1/models)
-  case "$code" in 401|200) return 0 ;; *) return 1 ;; esac
-}
-
-# The new Clash Verge has this server's subscription selected and the AI can get out through it.
-ready() { [ "$(active_sub_host)" = "$(sub_url "$1" | host_of)" ] && online; }
-
-log() { line "$1" "$2" "$3"; printf '%s %-5s %-14s %s\n' "$(date '+%H:%M:%S')" "$1" "$2" "$3" >> "$RESULT"; }
-
-prepare_clash() {
-  local file url code tag dmg size
-  [ "${1:-}" = --sub-file ] && shift
-  file=$(pick_sub "${1:-}") || return 1
-  url=$(sub_url "$file")
-  [ -n "$url" ] || { line FAIL subscription "no Clash subscription line in $(basename "$file")"; return 1; }
-  code=$(curl --noproxy '*' -s -o /dev/null -w '%{http_code}' --max-time 20 "$url")
-  [ "$code" = 200 ] || { line FAIL subscription "the subscription does not answer directly (HTTP $code): Clash Verge could not import it after a reset"; return 1; }
-  line OK subscription "found in $(basename "$file") and reachable"
-  tag=$(syscurl -s --max-time 20 https://api.github.com/repos/clash-verge-rev/clash-verge-rev/releases/latest | sed -n 's/.*"tag_name": *"v\{0,1\}\([^"]*\)".*/\1/p' | head -1)
-  [ -n "$tag" ] || { line FAIL download "could not read the latest version from GitHub"; return 1; }
-  mkdir -p "$CACHE"
-  dmg="$CACHE/Clash.Verge_${tag}_$(arch_tag).dmg"
-  if [ ! -s "$dmg" ]; then
-    syscurl -fL --max-time 900 -o "$dmg.part" "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v$tag/Clash.Verge_${tag}_$(arch_tag).dmg" && mv "$dmg.part" "$dmg"
-  fi
-  size=$(stat -f %z "$dmg" 2>/dev/null || echo 0)
-  if [ "$size" -lt 10000000 ] || ! hdiutil imageinfo "$dmg" >/dev/null 2>&1; then
-    rm -f "$dmg" "$dmg.part"; line FAIL download "download of Clash Verge $tag failed: try again"; return 1
-  fi
-  line OK download "Clash Verge $tag ready"
-  if [ -d "$APP" ]; then
-    rm -rf "$CACHE/old"; mkdir -p "$CACHE/old" && ditto "$APP" "$CACHE/old/Clash Verge.app" || { line FAIL backup "could not copy the installed app aside"; return 1; }
-    line OK installed "Clash Verge $(clash_version) (a copy is kept for rollback)"
-  else
-    rm -rf "$CACHE/old"; line INFO installed "not installed yet"
-  fi
-  if service_installed; then line OK service "installed: TUN can come up by itself after the reset"
-  else line INFO service "not installed: after the reset the network comes back through the system proxy, then the user turns TUN on once"
-  fi
-  printf '%s\n%s\n' "$file" "$tag" > "$CACHE/prepared"
-}
-
-quit_clash() {
-  pgrep -x clash-verge >/dev/null && osascript -e 'quit app "Clash Verge"' >/dev/null 2>&1
-  for _ in 1 2 3 4 5; do pgrep -x clash-verge >/dev/null || break; sleep 1; done
-  pkill -x clash-verge 2>/dev/null; pkill -x verge-mihomo 2>/dev/null; pkill -x verge-mihomo-alpha 2>/dev/null
-  sleep 2
-}
-
-q() { printf '%q' "$1"; }
-
-run_admin() { # shell command, run as root behind the admin password dialog
-  local f rc
-  f=$(mktemp -t xxd-admin) || return 1
-  printf '%s\n' "$1" > "$f"
-  osascript -e "do shell script \"/bin/bash \" & quoted form of \"$f\" with administrator privileges" >/dev/null 2>&1 &
-  local pid=$! n=0
-  while kill -0 "$pid" 2>/dev/null && [ "$n" -lt 120 ]; do sleep 1; n=$((n + 1)); done
-  if kill -0 "$pid" 2>/dev/null; then kill "$pid" 2>/dev/null; rm -f "$f"; return 1; fi
-  wait "$pid"; rc=$?
-  rm -f "$f"; return $rc
-}
-
-# Swaps an app bundle into /Applications: copy beside it first, then rename, so a failure leaves the old app whole.
-# macOS can refuse with "Operation not permitted" when the AI's app lacks App Management permission.
-put_app() { # source.app
-  local new="/Applications/.Clash Verge.xxd-new.app" old="/Applications/.Clash Verge.xxd-old.app" cmd
-  cmd="rm -rf $(q "$new") $(q "$old") && ditto $(q "$1") $(q "$new") && { [ ! -e $(q "$APP") ] || mv $(q "$APP") $(q "$old"); } && mv $(q "$new") $(q "$APP") || { [ -e $(q "$old") ] && [ ! -e $(q "$APP") ] && mv $(q "$old") $(q "$APP"); rm -rf $(q "$new"); exit 1; }; rm -rf $(q "$old"); exit 0"
-  if [ -w /Applications ] && { [ ! -e "$APP" ] || [ -w "$APP" ]; }; then /bin/bash -c "$cmd"; else run_admin "$cmd"; fi
-}
-
-wait_until() { # seconds command...
-  local end=$(( $(date +%s) + $1 )); shift
-  while [ "$(date +%s)" -lt "$end" ]; do "$@" && return 0; sleep 5; done
-  return 1
-}
-
-LOCK="$CACHE/reset.lock"
-locked() { [ -d "$LOCK" ] && [ -z "$(find "$LOCK" -maxdepth 0 -mmin +20 2>/dev/null)" ]; }
-
-# Starts the worker in its own session, so a command timeout in the AI tool cannot stop it halfway, then waits for it.
-reset_clash() {
-  [ -f "$CACHE/prepared" ] || { line FAIL reset "run prepare-clash first"; return 1; }
-  if locked; then line WAIT reset "a reset is already running: run reset-result, do not start another"; return 1; fi
-  : > "$RESULT"
-  if [ -x /usr/bin/perl ]; then
-    nohup /usr/bin/perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' /bin/bash "$HERE/mac.sh" reset-worker >/dev/null 2>&1 &
-  else
-    nohup /bin/bash "$HERE/mac.sh" reset-worker >/dev/null 2>&1 &
-  fi
-  local end=$(( $(date +%s) + 540 ))
-  while [ "$(date +%s)" -lt "$end" ]; do
-    grep -q ' END ' "$RESULT" 2>/dev/null && break
-    sleep 3
-  done
-  reset_result
-}
-
-reset_result() {
-  [ -s "$RESULT" ] || { echo "no reset has run"; return 0; }
-  grep -v ' END ' "$RESULT" | sed 's/^[0-9:]* //'
-  grep -q ' END ' "$RESULT" || line WAIT reset "still running in the background: run reset-result again in a minute, do not start another"
-}
-
-reset_worker() {
-  mkdir -p "$CACHE"
-  if ! mkdir "$LOCK" 2>/dev/null; then
-    locked && { log INFO reset "another reset is already running"; return 0; }
-    rm -rf "$LOCK"; mkdir "$LOCK" 2>/dev/null || { log INFO reset "another reset is already running"; return 0; }
-  fi
-  STEPS_DONE=""
-  trap '[ -n "$STEPS_DONE" ] || log FAIL reset "the reset stopped unexpectedly: check Clash Verge"; log END reset finished; rm -rf "$LOCK"' EXIT
-  reset_steps
-  STEPS_DONE=1
-}
-
-reset_steps() {
-  local file tag dmg url mnt stamp backup="" tun=false
-  file=$(sed -n 1p "$CACHE/prepared"); tag=$(sed -n 2p "$CACHE/prepared")
-  dmg="$CACHE/Clash.Verge_${tag}_$(arch_tag).dmg"; url=$(sub_url "$file")
-  [ -s "$dmg" ] && [ -n "$url" ] || { log FAIL reset "prepared files are missing: run prepare-clash again"; return 1; }
-  stamp=$(date +%Y%m%d-%H%M%S)
-  service_installed && tun=true
-
-  log STEP reset "quitting Clash Verge (the network drops now)"
-  quit_clash
-  if [ -d "$VERGE" ]; then
-    backup="$VERGE.xxd-backup-$stamp"
-    if ! mv "$VERGE" "$backup"; then
-      log FAIL reset "could not set the old settings aside: nothing changed"; [ -d "$APP" ] && open -a "$APP"; return 1
-    fi
-    log STEP reset "old settings moved to $(basename "$backup")"
-  fi
-
-  mnt=$(mktemp -d /tmp/xxd-cv.XXXXXX)
-  if hdiutil attach -nobrowse -quiet -mountpoint "$mnt" "$dmg" && put_app "$mnt/Clash Verge.app"; then
-    hdiutil detach -quiet "$mnt"; log STEP reset "Clash Verge $tag installed"
-  else
-    hdiutil detach -quiet "$mnt" 2>/dev/null
-    log FAIL reset "could not install the new app (password cancelled, or macOS App Management blocked it)"
-    rollback "$backup"; return 1
-  fi
-  rmdir "$mnt" 2>/dev/null
-
-  mkdir -p "$VERGE"
-  printf 'enable_tun_mode: %s\nenable_system_proxy: true\nenable_dns_settings: false\n' "$tun" > "$VERGE/verge.yaml"
-  printf 'ipv6: false\nmode: rule\n' > "$VERGE/config.yaml"
-  open -a "$APP"
-  for _ in $(seq 1 30); do pgrep -x clash-verge >/dev/null && break; sleep 1; done
-  sleep 6
-  open "clash://install-config?url=$(urlenc "$url")&name=XXD"
-  log STEP reset "subscription sent to Clash Verge; waiting for the network (up to 4 minutes)"
-
-  if wait_until 240 ready "$file"; then
-    log DONE reset "network is back through the new Clash Verge $tag$([ "$tun" = true ] && echo ' (TUN on)' || echo ' (system proxy; turn TUN on next)')"
-    return 0
-  fi
-  log FAIL reset "the network did not come back: putting the old Clash Verge and settings back"
-  rollback "$backup"
-  return 1
-}
-
-rollback() { # backup dir or ""
-  quit_clash
-  if [ -n "${1:-}" ] && [ -d "$1" ]; then
-    [ -d "$VERGE" ] && mv "$VERGE" "$VERGE.xxd-failed-$(date +%Y%m%d-%H%M%S)"
-    mv "$1" "$VERGE"
-  fi
-  [ -d "$CACHE/old/Clash Verge.app" ] && [ "$(clash_version)" != "$(defaults read "$CACHE/old/Clash Verge.app/Contents/Info.plist" CFBundleShortVersionString 2>/dev/null)" ] && put_app "$CACHE/old/Clash Verge.app"
-  [ -d "$APP" ] && open -a "$APP"
-  if [ -z "${1:-}" ] && [ ! -d "$CACHE/old/Clash Verge.app" ]; then
-    log INFO rollback "Clash Verge was not installed before: the new one stays, with empty settings"
-  fi
-  if wait_until 120 online; then log DONE rollback "back to the state before the reset, network is back"
-  else log FAIL rollback "old app and settings are back but the network is not: the user opens Clash Verge and checks it, or restarts the computer"
-  fi
 }
 
 # --- Commands ---------------------------------------------------------------
@@ -514,11 +288,7 @@ case "${1:-status}" in
   profiles) profiles "${2:-}" ;;
   fix-system) shift; fix_system "$@" ;;
   fix-lang) fix_lang "${2:-}" "${3:-}" ;;
-  prepare-clash) shift; prepare_clash "$@" ;;
-  reset-clash) reset_clash ;;
-  reset-worker) reset_worker >/dev/null 2>&1 ;;
-  reset-result) reset_result ;;
   open-location) open "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices" ;;
   open-clash) open -a "Clash Verge" ;;
-  *) echo "usage: mac.sh status | profiles <browser> | fix-system [--prompt TEXT] | fix-lang <browser> [profile] | prepare-clash [file] | reset-clash | reset-result | open-location | open-clash" >&2; exit 2 ;;
+  *) echo "usage: mac.sh status | profiles <browser> | fix-system [--prompt TEXT] | fix-lang <browser> [profile] | open-location | open-clash" >&2; exit 2 ;;
 esac
