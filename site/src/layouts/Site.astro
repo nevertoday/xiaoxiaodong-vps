@@ -75,10 +75,12 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
     <header class="xxd-topbar site-top">
       <button class="xxd-btn site-menu" data-variant="ghost" data-icon-only aria-label={L.menu} id="site-menu" aria-controls="site-nav" aria-expanded="false"><i data-xxd-icon="Menu" data-size="18"></i></button>
       <a class="xxd-logo site-brand" href={link("/", lang)}><span class="xxd-logo__mark" aria-hidden="true"></span><span class="site-brand__name">{L.brand}</span></a>
-      <span class="site-top__spacer"></span>
-      <!-- 右边一组工具：搜索 · 外观（主题 + 主题色）· 语言 · GitHub。宽屏窄屏同一个结构，不再按宽度搬来搬去 -->
-      <div class="site-tools">
+      <!-- 顶栏三栏和下面的导航、正文、目录同宽：搜索框左右边和正文对齐 -->
+      <div class="site-top__search">
         <button class="site-search" id="site-search" type="button" aria-label={L.search}><i data-xxd-icon="Search" data-size="16"></i><span>{L.search}</span><kbd class="xxd-kbd">⌘K</kbd></button>
+      </div>
+      <!-- 右边一组工具：外观（主题 + 主题色）· 语言 · GitHub -->
+      <div class="site-tools">
         <button class="xxd-btn site-look" data-size="sm" data-variant="ghost" data-icon-only type="button" data-xxd-popover="site-look-pop" aria-label={L.look} data-tooltip={L.look} data-tooltip-placement="bottom">
           <span class="site-look__icon" data-for="light"><i data-xxd-icon="Sun" data-size="16"></i></span>
           <span class="site-look__icon" data-for="dark"><i data-xxd-icon="Moon" data-size="16"></i></span>
@@ -138,6 +140,22 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
           </section>
         </div>
       </nav>
+      <script is:inline>
+        // 换页时导航不跳回顶部：记住滚动位置，下一页首帧前恢复；当前项不在视野里就滚到它。
+        // 当前项左边那条竖线单独做成一个元素，换页时从旧位置滑到新位置（site.css 的页面过渡）
+        (() => {
+          const body = document.querySelector("#site-nav .xxd-sidebar__body");
+          const KEY = "xxd-vps-nav-y";
+          try { const y = sessionStorage.getItem(KEY); if (y) body.scrollTop = +y; } catch {}
+          const cur = body.querySelector('[aria-current="page"]');
+          if (cur) {
+            cur.insertAdjacentHTML("afterbegin", '<span class="site-nav__mark" aria-hidden="true"></span>');
+            const b = body.getBoundingClientRect(), c = cur.getBoundingClientRect();
+            if (c.top < b.top || c.bottom > b.bottom) body.scrollTop += c.top - b.top - b.height / 3;
+          }
+          addEventListener("pagehide", () => { try { sessionStorage.setItem(KEY, String(body.scrollTop)); } catch {} });
+        })();
+      </script>
 
       <main id="main" class:list={["site-main", { "site-main--wide": wide }]}>
         <slot />
@@ -168,7 +186,12 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
             b.tabIndex = on ? 0 : -1;
           }
         };
-        for (const seg of segs) seg.addEventListener("xxd:change", (e) => { T.set({ theme: e.detail.value }); sync(); });
+        // 换主题时整页淡入淡出，不是一下子跳过去（浏览器不支持就直接换）
+        const fade = (fn) => {
+          if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return fn();
+          try { document.startViewTransition({ update: fn, types: ["theme"] }); } catch { document.startViewTransition(fn); }
+        };
+        for (const seg of segs) seg.addEventListener("xxd:change", (e) => fade(() => { T.set({ theme: e.detail.value }); sync(); }));
         // 主题色：用 xxd 的色块（ACCENT_PRESETS）
         const sw = document.getElementById("site-accent-swatches");
         const swName = document.getElementById("site-accent-name");
@@ -199,7 +222,7 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
           dot.hidden = !a;
           if (a) dot.style.background = a;
         };
-        sw.addEventListener("xxd:change", (e) => { T.set({ accent: e.detail.value }); syncAccent(); });
+        sw.addEventListener("xxd:change", (e) => fade(() => { T.set({ accent: e.detail.value }); syncAccent(); }));
         syncAccent();
         X.init(document);
         sync();
@@ -233,6 +256,24 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
         };
         openHash();
         addEventListener("hashchange", openHash);
+
+        // 导航子菜单：展开、收起时高度平滑过渡。先于组件库处理点击，自己切换 hidden 和 aria-expanded
+        const still = matchMedia("(prefers-reduced-motion: reduce)");
+        document.getElementById("site-nav").addEventListener("click", (e) => {
+          const btn = e.target.closest(".site-nav__sub");
+          const sub = btn && document.getElementById(btn.dataset.sidebarSub);
+          if (!sub || still.matches || !sub.animate) return;
+          e.stopPropagation();
+          const open = btn.getAttribute("aria-expanded") !== "true";
+          btn.setAttribute("aria-expanded", String(open));
+          sub.getAnimations().forEach((a) => a.cancel());
+          sub.hidden = false;
+          const full = { height: sub.scrollHeight + "px", opacity: 1 };
+          const none = { height: "0px", opacity: 0, marginTop: "0px", marginBottom: "0px" };
+          sub.style.overflow = "hidden";
+          const anim = sub.animate(open ? [none, full] : [full, none], { duration: 220, easing: "cubic-bezier(.25, 1, .5, 1)" });
+          anim.onfinish = () => { sub.style.overflow = ""; if (!open) sub.hidden = true; };
+        }, true);
 
         // 窄屏目录抽屉
         const nav = document.getElementById("site-nav"), scrim = document.getElementById("site-nav-scrim"), menu = document.getElementById("site-menu");
