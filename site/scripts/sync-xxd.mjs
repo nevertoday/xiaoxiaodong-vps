@@ -12,7 +12,9 @@ if (!existsSync(join(dist, "xxd.js"))) {
   process.exit(1);
 }
 const out = join(here, "../public/xxd");
-for (const f of ["boot.js", "xxd.css", "xxd.js", "icons.js"]) copyFileSync(join(dist, f), join(out, f));
+for (const f of ["boot.js", "xxd.js", "icons.js"]) copyFileSync(join(dist, f), join(out, f));
+// 样式用压缩版（xxd.min.css 存成 xxd.css）：xxd.css 是给人读的未压缩版，大三分之一
+copyFileSync(join(dist, existsSync(join(dist, "xxd.min.css")) ? "xxd.min.css" : "xxd.css"), join(out, "xxd.css"));
 const version = JSON.parse(readFileSync(join(kit, "packages/xxd-css/package.json"), "utf8")).version;
 writeFileSync(join(out, "VERSION"), `xxd-ui-kit @xxd/css ${version}\nhttps://github.com/nevertoday/xxd-ui-kit (MIT)\n`);
 console.log(`✓ 已复制 @xxd/css ${version} 到 public/xxd/`);

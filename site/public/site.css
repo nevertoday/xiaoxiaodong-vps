@@ -151,7 +151,6 @@
   .skip-card__more { margin-top: var(--space-3); }
   .site-nav__optional { margin-inline-start: auto; }
 
-  .xxd-prose .xxd-banner { margin: var(--space-4) 0; }
   /* 正文里的按钮链接：用按钮自己的颜色，不吃正文链接的颜色和下划线 */
   .xxd-prose a.xxd-btn { color: var(--btn-fg); text-decoration: none; }
   /* 表格第一列是短标签，不折行 */
@@ -163,7 +162,7 @@
   .term { border-bottom: 1px dashed var(--muted-2); cursor: help; }
 
   /* 检查点：做到这里应该看到的几条，可以打勾（只存在这个浏览器里） */
-  .checkpoint { margin: var(--space-6) 0; padding: var(--space-4); border: 1px solid var(--line-strong); }
+  .checkpoint { padding: var(--space-4); border: 1px solid var(--line-strong); }
   .checkpoint__title { display: flex; align-items: center; gap: 8px; margin: 0 0 var(--space-2); font-weight: var(--weight-strong); }
   .checkpoint ul { margin: 0; padding: 0; list-style: none; }
   .checkpoint li + li { margin-top: 6px; }
@@ -203,10 +202,8 @@
   /* ---------- 教程部件 ---------- */
   a.term { color: inherit; text-decoration: none; border-bottom: 1px dashed var(--muted-2); cursor: help; }
   a.term:hover { border-bottom-color: var(--ink); }
-  .tabs-block { margin: var(--space-4) 0; }
   .tabs-block__panel { padding-top: var(--space-3); }
   .tabs-block__panel > :first-child { margin-top: 0; }
-  .copy-block { margin: var(--space-4) 0; }
   .copy-block .xxd-code { white-space: pre-wrap; word-break: break-word; }
   .copy-block .xxd-code__head .xxd-btn { gap: 4px; }
   .wiki__one { font-size: var(--text-md); line-height: 28px; }
@@ -217,7 +214,6 @@
   .step-head .xxd-breadcrumbs { margin-bottom: var(--space-3); }
   a.xxd-badge { text-decoration: none; color: inherit; }
 
-  .shot { margin: var(--space-4) 0; }
   .shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; } /* xxd-ignore：截图是亮色的，暗色下也垫白底 */
   .shot figcaption { margin-top: 6px; color: var(--muted); font-size: var(--text-xs); line-height: 20px; }
   .shot__stamp { color: var(--muted-2); }
@@ -231,7 +227,7 @@
 
   /* ---------- 反馈与建议 ---------- */
   /* 卡片：xxd-layer 管边框、圆角、主体和下面洗色的一条；这里只排主体里的文字和二维码 */
-  .contact { margin-top: var(--space-8); }
+  .contact { margin-top: var(--read-gap-section); } /* 联系我们是正文后面单独的一节 */
   .contact__body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-6); align-items: center; padding: var(--space-5, 20px) var(--space-6); }
   .contact h2 { margin: 0 0 8px; }
   /* 首页和常见问题页一个样（以前首页被 .home h2 + p 盖成了小号灰字，常见问题页是正文字号，两边不一致） */
@@ -373,7 +369,7 @@
   .calm__left a { padding: 0 6px; border: 1px solid var(--line-strong); color: var(--ink); text-decoration: none; }
   .calm__left a:hover { border-color: var(--ink); }
 
-  .calm-page h2 { display: flex; align-items: baseline; gap: 12px; margin-top: var(--space-8); }
+  .calm-page h2 { display: flex; align-items: baseline; gap: 12px; }
   /* 组标题旁的「这一组做到了」：等格子合上后淡入 */
   .calm-done { display: inline-flex; align-items: center; gap: 4px; color: var(--success-text-strong, var(--success-strong)); font-size: var(--text-sm); font-weight: var(--weight-regular); opacity: 0; transition: opacity 300ms var(--calm-ease); }
   .calm-done.is-on { opacity: 1; transition: opacity 700ms 700ms var(--calm-ease); }
