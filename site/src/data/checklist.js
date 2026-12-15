@@ -4,8 +4,8 @@ export const CHECK_GROUPS = [
   { id: "line", title: "服务器和线路", en: { title: "Server and connection" }, items: [
     { id: "cn-optimized", text: "买的是针对中国线路优化的服务器", short: "线路优化", hint: "比如洛杉矶 CN2 GIA 机房。", href: "/guide/2-buy-server/",
       en: { text: "My server is on a route optimized for China", short: "Optimized route", hint: "For example a Los Angeles CN2 GIA data center." } },
-    { id: "same-server", text: "用的是和我同款的推荐服务器", short: "同款服务器", hint: "搬瓦工或 DMIT。", href: "/guide/2-buy-server/",
-      en: { text: "My server is the one I recommend — the same one I use", short: "Same server", hint: "BandwagonHost or DMIT." } },
+    { id: "same-server", text: "用的是和我同款的推荐服务器", short: "同款服务器", hint: "DMIT 或搬瓦工。", href: "/guide/2-buy-server/",
+      en: { text: "My server is the one I recommend — the same one I use", short: "Same server", hint: "DMIT or BandwagonHost." } },
     { id: "dns", text: "没有 DNS 泄露", short: "DNS 泄露", href: "/howto/dns-leak/",
       en: { text: "No DNS leak", short: "DNS leak" } },
     { id: "udp", text: "没有 UDP 泄露", short: "UDP 泄露", hint: "检测网站上叫「WebRTC UDP 泄露检测」。", href: "/howto/webrtc-leak/",

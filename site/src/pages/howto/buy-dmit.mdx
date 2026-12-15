@@ -4,7 +4,7 @@ slug: buy-dmit
 time: 20–30 分钟
 for: 买服务器的人
 step: 2
-description: 在 DMIT 购买服务器。DMIT 经常缺货，买不到就选搬瓦工。
+description: 在 DMIT 买服务器（首选）：洛杉矶 TINY 套餐每月 11.90 美元，下单时选 Debian 13，记下 IP、root 密码和 SSH 端口。
 ---
 import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
@@ -12,19 +12,21 @@ import Q from "../../components/Q.astro";
 import Copy from "../../components/Copy.astro";
 import Tabs from "../../components/Tabs.astro";
 
-DMIT 也是作者很喜欢用的，线路不错，可惜热门套餐经常缺货。**买不到不用等**，直接买 [搬瓦工](/howto/buy-bandwagonhost/)。
+**DMIT 是现在的首选**：洛杉矶 TINY 套餐每月 11.90 美元，比搬瓦工便宜得多；每月 1T 流量，不够可以自己加购，用完了也只是限速、不断网；IP 出问题能换。DMIT 补货不固定，**能下单就别犹豫**；真缺货了再买 [搬瓦工](/howto/buy-bandwagonhost/)。
 
 ## 1. 下单
 
-1. 打开 [DMIT](https://www.dmit.io/aff.php?aff=23544)（作者的邀请链接，佣金用于慈善相关工作；价格和库存以官网为准）。
-2. 选机房：一般选**洛杉矶**（LAX）。
-3. 选套餐和付款周期。下单页如果能选操作系统，选 **Ubuntu 24.04**。
-4. 注册账号、付款。
+1. 打开 [DMIT 洛杉矶 TINY 购买链接](https://www.dmit.io/aff.php?aff=23544&pid=253)（作者的邀请链接，佣金用于慈善相关工作；价格和库存以官网为准）。
+2. 付款周期（Billing Cycle）按月或按年都行。
+3. **VM Template**（系统）选 **Debian 13**。列表里没有 Ubuntu 24.04，Debian 13 这套方案支持。
+4. 右边的流量（Transfer）选 **1000GB @ 1Gbps**，别选 Unmetered @ 4Mbps（不限量，但速度很慢）。
+5. SSH public key 那一栏不会弄的话，选 **Generate for me**，浏览器会生成一个密钥文件，下载下来存好，它就是部署时要交给 AI 的「密钥文件」。
+6. 其他选项不用动，点 Continue，注册账号、付款。
 
 ## 2. 找到服务器信息
 
 1. 登录 DMIT 客户中心，进入「我的服务」（My Services）之类的列表，点开刚买的服务器。
-2. 在服务器详情页找到 **IP 地址**、**root 密码**（或「显示密码」按钮）。SSH 端口一般是 22。
+2. 在服务器详情页找到 **IP 地址**、**root 密码**（或「显示密码」按钮）。DMIT 的 root 密码只在控制面板里显示一次，看到就马上抄下来。SSH 端口一般是 22。
 3. 同一页一般有重装系统（Reinstall）、重置密码、控制台（Console / VNC）等按钮，以后会用到。
 
 <Callout type="ok">
@@ -34,5 +36,8 @@ DMIT 也是作者很喜欢用的，线路不错，可惜热门套餐经常缺货
 ## 卡住了？
 
 <Q q="页面显示缺货（Out of Stock）？">
-DMIT 补货时间不固定。不想等就换搬瓦工，这套方案在两家都测试过。
+DMIT 补货时间不固定，经常一上架就卖完。不想等就换 [搬瓦工](/howto/buy-bandwagonhost/)，这套方案在两家都测试过。
+</Q>
+<Q q="流量用完了怎么办？">
+不会停机，只是限速。要恢复速度，在 DMIT 客户中心这台服务器的页面里加购流量。
 </Q>

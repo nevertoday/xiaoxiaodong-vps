@@ -4,7 +4,7 @@ slug: buy-dmit
 time: 20–30 minutes
 for: People buying a server
 step: 2
-description: Buy a server from DMIT. It is often out of stock — choose BandwagonHost if so.
+description: Buy a server from DMIT (first choice). The Los Angeles TINY plan is US$11.90/month, choose Debian 13 when ordering, and note its IP, root password and SSH port.
 ---
 import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
@@ -13,19 +13,21 @@ import Copy from "../../../components/Copy.astro";
 import Tabs from "../../../components/Tabs.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 
-DMIT is another one the author really likes using. Its routes are good, but popular plans are often out of stock. **If you can't buy, don't wait** — go with [BandwagonHost](/en/howto/buy-bandwagonhost/).
+**DMIT is now the first choice**: the Los Angeles TINY plan is US$11.90/month, much cheaper than BandwagonHost; it includes 1T of traffic per month, you can buy extra traffic if needed, and running out only throttles speed instead of cutting you off; and you can request a new IP if yours runs into trouble. DMIT restocks irregularly, so **don't hesitate if you can order**; if it really is out of stock, go with [BandwagonHost](/en/howto/buy-bandwagonhost/).
 
 ## 1. Order
 
-1. Open [DMIT](https://www.dmit.io/aff.php?aff=23544) (the author's referral link; commission goes to charitable work; prices and stock as shown on the official site).
-2. Choose a location — usually **Los Angeles** (LAX).
-3. Choose a plan and billing cycle. If the order page lets you pick an OS, choose **Ubuntu 24.04**.
-4. Create an account and pay.
+1. Open the [DMIT Los Angeles TINY order link](https://www.dmit.io/aff.php?aff=23544&pid=253) (the author's referral link; commission goes to charitable work; prices and stock as shown on the official site).
+2. Under Billing Cycle, monthly or yearly both work.
+3. Under **VM Template** (OS), choose **Debian 13**. Ubuntu 24.04 is not in the list, and this setup supports Debian 13.
+4. Under Transfer on the right, choose **1000GB @ 1Gbps**; do not pick Unmetered @ 4Mbps (no cap, but very slow).
+5. If you don't know what to put in the SSH public key field, choose **Generate for me**. Your browser will generate a key file; download and save it, as this is the "key file" you'll give to the AI during deployment.
+6. Leave the other options as they are, click Continue, create an account and pay.
 
 ## 2. Find the server details
 
 1. Log in to the DMIT client area, open "My Services" (or similar) and click the new server.
-2. On the server page find the **IP address** and **root password** (or a "show password" button). The SSH port is usually 22.
+2. On the server page find the **IP address** and **root password** (or a "show password" button). DMIT only shows the root password once in the control panel, so copy it right away when you see it. The SSH port is usually 22.
 3. The same page usually has Reinstall, Reset Password and Console / VNC buttons you'll use later.
 
 <Callout type="ok">
@@ -35,5 +37,8 @@ The server is running; you've written down the IP, root password and SSH port; t
 ## Stuck?
 
 <Q q="It says Out of Stock?">
-DMIT restocks irregularly. Don't want to wait? Use BandwagonHost — this setup is tested on both.
+DMIT restocks irregularly and often sells out as soon as stock appears. Don't want to wait? Use [BandwagonHost](/en/howto/buy-bandwagonhost/); this setup is tested on both.
+</Q>
+<Q q="What if I run out of traffic?">
+The server will not shut down; it only throttles speed. To restore full speed, buy extra traffic on this server's page in the DMIT client area.
 </Q>

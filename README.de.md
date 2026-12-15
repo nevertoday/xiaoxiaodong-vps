@@ -32,23 +32,29 @@ Kein ChatGPT-Tarif? Schritt 3 auf der [Anleitungs-Website](https://vps.xiaoxiaod
 
 ### 2. Server kaufen
 
-Nehmen Sie derzeit **BandwagonHost** – ich nutze es selbst.
+**Erste Wahl ist DMIT, es ist gerade wieder auf Lager.** Ich nutze es selbst und empfehle dringend, zuerst dort zu kaufen; greifen Sie erst zu BandwagonHost, falls es wieder ausverkauft ist.
 
-Dass ich genau diese Art Server empfehle, ist eine **teuer bezahlte und schmerzhaft gelernte Lektion**: Die Leitungen sind für Verbindungen aus Festlandchina optimiert, und sie laufen so stabil, dass ich zum treuen Fan geworden bin.
+Dass ich diese beiden Anbieter empfehle, ist eine **teuer bezahlte und schmerzhaft gelernte Lektion**: Bei beiden sind die Leitungen für Verbindungen aus Festlandchina optimiert, und sie laufen so stabil, dass ich zum treuen Fan geworden bin.
 
-**[BandwagonHost kaufen](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**
+**[DMIT Los Angeles TINY kaufen (erste Wahl)](https://www.dmit.io/aff.php?aff=23544&pid=253)**
 
-Der Tarif hinter diesem Link enthält **2 TB Datenvolumen pro Monat** und 2 GB RAM, im CN2-GIA-Rechenzentrum in Los Angeles – mehr als genug für Sie und Ihre Familie.
+Warum es die erste Wahl ist:
 
-Der bisher empfohlene ~~[1-TB-Tarif](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~ ist ausverkauft und lässt sich derzeit nicht bestellen.
+- **Günstig**: **11.90 USD** pro Monat, deutlich günstiger als BandwagonHost.
+- **Genug Datenvolumen, jederzeit erweiterbar**: 1T Datenvolumen pro Monat (Upload und Download zusammen), für den persönlichen Alltag völlig ausreichend; reicht es nicht, können Sie im Kundenbereich selbst weiteres Datenvolumen dazubuchen.
+- **Kein Verbindungsabbruch bei Überschreitung**: Ist das Datenvolumen aufgebraucht, wird der Server nicht abgeschaltet, sondern nur gedrosselt; die Verbindung bleibt bestehen.
+- **IP-Wechsel bei Problemen möglich**: Wenn die IP gesperrt wird, können Sie einen Wechsel beantragen, siehe [Was tun, wenn die IP gesperrt ist](https://vps.xiaoxiaodong.ai/howto/ip-blocked/).
+- **Starke Leitung**: Läuft über die beste Premium-Leitung von DMIT (CN2 GIA), Rechenzentrum Los Angeles, 2 GB RAM.
 
-[DMIT](https://www.dmit.io/aff.php?aff=23544) nutze ich ebenfalls sehr gern, aber es ist im Moment leider ausverkauft. Warten lohnt sich nicht.
+DMIT füllt den Bestand unregelmäßig auf und ist oft sofort wieder ausverkauft. **Wenn Sie nach dem Klick bestellen können, zögern Sie nicht.**
 
-**Warum empfehle ich nur diese beiden?** BandwagonHost und DMIT sind die zwei, bei denen ich nach vielen Tests geblieben bin, und die einzigen, die ich derzeit guten Gewissens empfehlen kann. Der Tarif im Link oben ist außerdem der einzige Einstiegstarif, den die beiden gerade auf Lager haben. Viele andere Anbieter wirken anfangs gut, haben aber viele Haken: An normalen Tagen läuft es, doch wenn es angespannt wird, halten sie nicht durch – die Verbindung bricht ab oder kommt gar nicht erst zustande, und bei KI-Diensten kann das sogar Ihr Konto gefährden. Ich habe mich damit so oft herumgeärgert, dass ich es ehrlich gesagt leid bin. Kaufen Sie deshalb am besten direkt hier und sparen Sie sich die Umwege, die ich gegangen bin.
+Falls DMIT wieder ausverkauft ist, nehmen Sie **BandwagonHost**: **[BandwagonHost kaufen](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**. Dieser Tarif enthält 2T Datenvolumen pro Monat und 2 GB RAM, im Rechenzentrum Los Angeles mit CN2 GIA. Der bisher empfohlene ~~[1T-Tarif](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~ ist ausverkauft und lässt sich derzeit nicht bestellen.
+
+**Warum empfehle ich nur diese beiden?** DMIT und BandwagonHost sind die zwei, bei denen ich nach vielen Tests geblieben bin, und die einzigen, die ich derzeit guten Gewissens empfehlen kann. Viele andere Anbieter wirken anfangs gut, haben aber viele Haken: An normalen Tagen läuft es, doch wenn es angespannt wird, halten sie nicht durch – die Verbindung bricht ab oder kommt gar nicht erst zustande, und bei KI-Diensten kann das sogar Ihr Konto gefährden. Ich habe mich damit so oft herumgeärgert, dass ich es ehrlich gesagt leid bin. Kaufen Sie deshalb am besten direkt hier und sparen Sie sich die Umwege, die ich gegangen bin.
 
 > Alle Links hier sind meine Empfehlungslinks. Wenn Sie darüber kaufen, erhalte ich unter Umständen eine Provision; diese Einnahmen verwende ich für wohltätige Zwecke. Preise und Verfügbarkeit laut den offiziellen Websites.
 
-Das System muss **Ubuntu 24.04** sein: Bei BandwagonHost lässt es sich bei der Bestellung nicht auswählen; installieren Sie es daher nach der Bereitstellung einmal in KiwiVM neu ([so geht’s](https://vps.xiaoxiaodong.ai/en/guide/2-buy-server/#switch-the-os-to-ubuntu)) und verwenden Sie danach das neue root-Passwort. Sobald der Server bereit ist, notieren Sie aus dem Kundenbereich drei Dinge: **Server-IP, root-Passwort (oder Schlüsseldatei) und SSH-Port**. Bei BandwagonHost notieren Sie außerdem **VEID und API Key** (Seite „API“ im linken Menü von KiwiVM, [so finden Sie sie](https://vps.xiaoxiaodong.ai/en/howto/traffic-and-ip/)), damit der Verbrauch in Ihren Apps mit dem Kundenbereich übereinstimmt.
+Betriebssystem: Wählen Sie bei DMIT auf der Bestellseite unter VM Template **Debian 13** (Ubuntu 24.04 gibt es dort nicht); bei BandwagonHost lässt sich das System bei der Bestellung nicht auswählen, daher installieren Sie nach der Bereitstellung in KiwiVM **Ubuntu 24.04** neu ([so geht’s](https://vps.xiaoxiaodong.ai/en/guide/2-buy-server/#switch-the-os-to-ubuntu)) und verwenden danach das neue root-Passwort. Sobald der Server bereit ist, notieren Sie aus dem Kundenbereich drei Dinge: **Server-IP, root-Passwort (oder Schlüsseldatei) und SSH-Port**. Wenn Sie BandwagonHost gekauft haben, notieren Sie außerdem **VEID und API Key** (Seite „API“ im linken Menü von KiwiVM, [so finden Sie sie](https://vps.xiaoxiaodong.ai/en/howto/traffic-and-ip/)), damit der Verbrauch in Ihren Apps mit dem Kundenbereich übereinstimmt.
 
 Nach dem Kauf melden Sie sich nicht am Server an und installieren dort nichts – der nächste Schritt ist Sache von Codex.
 
