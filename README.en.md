@@ -32,29 +32,23 @@ No ChatGPT plan? Step 3 on the [tutorial website](https://vps.xiaoxiaodong.ai/en
 
 ### 2. Buy a server
 
-**Go with DMIT first; it just came back in stock.** It's what I use myself, and I strongly recommend buying it first. Only go with BandwagonHost if DMIT sells out again.
+Right now, go with **BandwagonHost** — it's what I use myself.
 
-I recommend these two because of **lessons I paid for with real money and learned the hard way**: both have routes optimized for connections from mainland China, and they are so stable they turned me into a die-hard fan.
+I recommend this kind of server because of **lessons I paid for with real money and learned the hard way**: its routes are optimized for connections from mainland China, and it's so stable it turned me into a die-hard fan.
 
-**[Buy DMIT Los Angeles TINY (First Choice)](https://www.dmit.io/aff.php?aff=23544&pid=253)**
+**[Buy BandwagonHost](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**
 
-Why it's the first choice:
+The plan in this link includes **2 TB of traffic per month** and 2 GB of RAM, in a Los Angeles CN2 GIA data center — more than enough for you and your family.
 
-- **Affordable**: **$11.90** a month, much cheaper than BandwagonHost.
-- **Enough traffic, and you can add more**: 1T of traffic per month (upload and download combined), enough for everyday personal use; if you run low, you can buy extra traffic yourself in the control panel.
-- **No cutoff if you go over**: running out of traffic won't shut down your server; speeds are just throttled, so you stay online.
-- **Replaceable IP**: if your IP gets blocked, you can request a replacement; see [What to do if your IP is blocked](https://vps.xiaoxiaodong.ai/en/howto/ip-blocked/).
-- **Great routing**: uses DMIT's best Premium network (CN2 GIA), Los Angeles data center, 2 GB of RAM.
+The ~~[1 TB plan](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~ I recommended before is out of stock and can't be ordered right now.
 
-DMIT restocks on no fixed schedule and often sells out as soon as stock appears. **If the link lets you order, don't hesitate.**
+[DMIT](https://www.dmit.io/aff.php?aff=23544) is another one I really like using, but it's out of stock at the moment. No need to wait for it.
 
-If DMIT is out of stock again, go with **BandwagonHost**: **[Buy BandwagonHost](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**. This plan includes 2T of traffic per month and 2 GB of RAM, in a Los Angeles CN2 GIA data center. The ~~[1T plan](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~ I recommended before is out of stock and can't be ordered right now.
-
-**Why only these two?** DMIT and BandwagonHost are the two I kept after a lot of testing, and the only ones I can recommend with confidence right now. Many other providers look fine at first but are full of pitfalls: they work on ordinary days, then can't hold up when things get tense; connections drop or won't connect at all, and with AI services that can even put your account at risk. I've been burned by this so many times that I'm honestly worn out by it, so my advice is to buy here and skip the detours I went through.
+**Why only these two?** BandwagonHost and DMIT are the two I kept after a lot of testing, and the only ones I can recommend with confidence right now. The plan in the link above is also the only entry-level plan either of them has in stock at the moment. Many other providers look fine at first but are full of pitfalls: they work on ordinary days, then can't hold up when things get tense — connections drop or won't connect at all, and with AI services that can even put your account at risk. I've been burned by this so many times that I'm honestly worn out by it, so my advice is to buy here and skip the detours I went through.
 
 > These are all my referral links. I may earn a commission if you buy through them, and I will use that income for charitable work. Prices and stock are as shown on the official sites.
 
-OS: on DMIT, choose **Debian 13** in VM Template on the order page (it doesn't offer Ubuntu 24.04); BandwagonHost doesn't let you pick the OS when ordering, so reinstall it as **Ubuntu 24.04** in KiwiVM after the server is ready ([how](https://vps.xiaoxiaodong.ai/en/guide/2-buy-server/#switch-the-os-to-ubuntu)), then use the new root password. Then write down three things from the control panel: **server IP, root password (or key file) and SSH port**. If you bought BandwagonHost, also note the **VEID and API key** (on the API page in KiwiVM's left menu; [how to find them](https://vps.xiaoxiaodong.ai/en/howto/traffic-and-ip/)) so the traffic your apps show matches the dashboard.
+The system must be **Ubuntu 24.04**: BandwagonHost doesn't let you pick it when ordering, so reinstall it once in KiwiVM after the server is ready ([how](https://vps.xiaoxiaodong.ai/en/guide/2-buy-server/#switch-the-os-to-ubuntu)), then use the new root password. Once the server is ready, write down three things from the control panel: **server IP, root password (or key file) and SSH port**. On BandwagonHost, also note the **VEID and API key** (on the API page in KiwiVM's left menu — [how to find them](https://vps.xiaoxiaodong.ai/en/howto/traffic-and-ip/)) so the traffic your apps show matches the dashboard.
 
 After buying, you don't log in to the server or install anything on it — the next step is Codex's job.
 

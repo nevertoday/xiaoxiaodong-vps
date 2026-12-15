@@ -32,29 +32,23 @@ Pas d'offre ChatGPT ? L'étape 3 du [site du tutoriel](https://vps.xiaoxiaodong.
 
 ### 2. Achetez un serveur
 
-**Choisissez DMIT en premier, il vient de revenir en stock.** Je l'utilise moi-même au quotidien et je vous recommande vivement de le prendre en priorité ; ne passez sur BandwagonHost que s'il est de nouveau en rupture de stock.
+En ce moment, prenez **BandwagonHost** ; c'est celui que j'utilise moi-même.
 
-Si je recommande ces deux hébergeurs, c'est **une leçon payée de ma poche et apprise à la dure** : leurs routes sont toutes deux optimisées pour les connexions depuis la Chine continentale, et elles sont si stables que je ne jure plus que par elles.
+Si je recommande ce type de serveur, c'est **une leçon payée de ma poche et apprise à la dure** : ses routes sont optimisées pour les connexions depuis la Chine continentale, et elles sont si stables que je ne jure plus que par elles.
 
-**[Acheter DMIT Los Angeles TINY (premier choix)](https://www.dmit.io/aff.php?aff=23544&pid=253)**
+**[Acheter BandwagonHost](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**
 
-Pourquoi le choisir en premier :
+L'offre de ce lien inclut **2 To de trafic par mois** et 2 Go de RAM, dans un centre de données CN2 GIA à Los Angeles : largement de quoi faire pour vous et votre famille.
 
-- **Abordable** : **11.90 $ par mois**, bien moins cher que BandwagonHost.
-- **Trafic suffisant et extensible** : 1T de trafic par mois (envoi et réception cumulés), ce qui suffit pour un usage personnel quotidien ; si besoin, vous pouvez en racheter vous-même dans le panneau.
-- **Pas de coupure en cas de dépassement** : une fois le trafic épuisé, le serveur ne s'arrête pas ; le débit est simplement limité, la connexion reste active.
-- **IP remplaçable en cas de problème** : si l'IP est bloquée, vous pouvez demander à la changer, voir [Que faire si l'IP est bloquée](https://vps.xiaoxiaodong.ai/howto/ip-blocked/).
-- **Excellente route** : utilise la meilleure ligne Premium de DMIT (CN2 GIA), centre de données à Los Angeles, 2 Go de RAM.
+L'~~[offre 1 To](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~ que je recommandais avant est en rupture de stock et ne peut pas être commandée.
 
-Les réapprovisionnements de DMIT sont irréguliers et les stocks partent souvent dès la mise en ligne. **Si le lien vous permet de commander, n'hésitez pas.**
+[DMIT](https://www.dmit.io/aff.php?aff=23544) fait aussi partie de mes préférés, mais il est malheureusement en rupture de stock. Inutile d'attendre.
 
-Si DMIT est de nouveau en rupture de stock, prenez **BandwagonHost** : **[Acheter BandwagonHost](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**. Cette offre inclut 2T de trafic par mois et 2 Go de RAM, dans un centre de données CN2 GIA à Los Angeles. L'~~[offre 1T](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~ que je recommandais avant est en rupture de stock et ne peut pas être commandée.
-
-**Pourquoi seulement ces deux-là ?** DMIT et BandwagonHost sont les deux que j'ai gardés après de nombreux tests, et les seuls que je peux recommander sereinement aujourd'hui. Beaucoup d'autres hébergeurs ont l'air bien au départ, mais cachent de nombreux pièges : ils tiennent les jours ordinaires, puis lâchent quand la situation se tend ; la connexion coupe ou ne passe plus du tout, et avec les services d'IA, cela peut même mettre votre compte en danger. Je me suis fait avoir tellement de fois que j'en suis lassé, alors je vous conseille simplement d'acheter ici et de vous épargner les détours que j'ai faits.
+**Pourquoi seulement ces deux-là ?** BandwagonHost et DMIT sont les deux que j'ai gardés après de nombreux tests, et les seuls que je peux recommander sereinement aujourd'hui. L'offre du lien ci-dessus est aussi la seule offre d'entrée de gamme encore disponible chez eux en ce moment. Beaucoup d'autres hébergeurs ont l'air bien au départ, mais cachent de nombreux pièges : ils tiennent les jours ordinaires, puis lâchent quand la situation se tend ; la connexion coupe ou ne passe plus du tout, et avec les services d'IA, cela peut même mettre votre compte en danger. Je me suis fait avoir tellement de fois que j'en suis lassé, alors je vous conseille simplement d'acheter ici et de vous épargner les détours que j'ai faits.
 
 > Ce sont tous mes liens de parrainage. Je peux toucher une commission si vous achetez par leur biais, et je consacrerai ce revenu à des actions caritatives. Prix et disponibilité selon les sites officiels.
 
-Système : sur la page de commande DMIT, sélectionnez **Debian 13** dans VM Template (il ne propose pas Ubuntu 24.04) ; BandwagonHost ne permet pas de choisir le système à la commande, réinstallez donc **Ubuntu 24.04** dans KiwiVM quand le serveur est prêt ([comment faire](https://vps.xiaoxiaodong.ai/en/guide/2-buy-server/#switch-the-os-to-ubuntu)), puis utilisez le nouveau mot de passe root. Une fois le serveur prêt, notez trois informations dans le panneau : **IP du serveur, mot de passe root (ou fichier de clé) et port SSH**. Si vous avez pris BandwagonHost, notez aussi le **VEID et l'API Key** (page « API » du menu de gauche de KiwiVM, [comment les trouver](https://vps.xiaoxiaodong.ai/en/howto/traffic-and-ip/)) pour que le trafic affiché dans vos applications corresponde au panneau.
+Le système doit être **Ubuntu 24.04** : BandwagonHost ne permet pas de le choisir à la commande, réinstallez-le donc une fois dans KiwiVM quand le serveur est prêt ([comment faire](https://vps.xiaoxiaodong.ai/en/guide/2-buy-server/#switch-the-os-to-ubuntu)), puis utilisez le nouveau mot de passe root. Une fois le serveur prêt, notez trois informations dans le panneau : **IP du serveur, mot de passe root (ou fichier de clé) et port SSH**. Chez BandwagonHost, notez aussi le **VEID et l'API Key** (page « API » du menu de gauche de KiwiVM, [comment les trouver](https://vps.xiaoxiaodong.ai/en/howto/traffic-and-ip/)) pour que le trafic affiché dans vos applications corresponde au panneau.
 
 Après l'achat, vous ne vous connectez pas au serveur et vous n'y installez rien : l'étape suivante, c'est le travail de Codex.
 

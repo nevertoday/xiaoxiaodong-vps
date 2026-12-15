@@ -45,8 +45,8 @@ export const HOWTO = [
     { slug: "claude-google-play", title: "在安卓上订阅 Claude（Google Play）", en: { title: "Subscribe to Claude on Android (Google Play)" } },
   ]},
   { group: "服务器", en: { group: "Server" }, items: [
-    { slug: "buy-dmit", title: "在 DMIT 买服务器（首选）", en: { title: "Buy a server from DMIT (first choice)" } },
     { slug: "buy-bandwagonhost", title: "在搬瓦工买服务器", en: { title: "Buy a server from BandwagonHost" } },
+    { slug: "buy-dmit", title: "在 DMIT 买服务器", en: { title: "Buy a server from DMIT" } },
     { slug: "reinstall-os", title: "后台重装系统为 Ubuntu", en: { title: "Reinstall the OS as Ubuntu" } },
     { slug: "root-password-vnc", title: "后台改 root 密码、用救援控制台", en: { title: "Change the root password and use the rescue console" } },
     { slug: "traffic-and-ip", title: "查看流量", en: { title: "Check traffic" } },

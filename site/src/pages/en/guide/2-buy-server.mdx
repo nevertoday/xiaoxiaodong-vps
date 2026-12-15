@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 step: 2
 need: Email, a payment method
-description: Rent a server (DMIT is the first choice), choose Debian 13 or Ubuntu as the OS, and note its IP, root password and SSH port (plus VEID and API key on BandwagonHost). Nothing needs installing on the server.
+description: Rent a server from a provider, switch its OS to Ubuntu in the dashboard, and note its IP, root password and SSH port (plus VEID and API key on BandwagonHost). Nothing needs installing on the server.
 ---
 import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
@@ -20,33 +20,21 @@ Nothing needs installing on the server, and you don't need the provider's web co
 
 ## Which provider
 
-**DMIT is the first choice; it is back in stock.** The author uses it and strongly recommends buying it first; only go with BandwagonHost (搬瓦工) if it sells out again. This setup has been tested on both again and again.
+We recommend **BandwagonHost** (搬瓦工). The author uses it, and this setup has been tested on it again and again.
 
-The author recommends these two because of **lessons paid for with real money and learned the hard way**: both have routes optimized for connections from mainland China, and they are so stable the author became a die-hard fan.
+The author recommends this kind of server because of **lessons paid for with real money and learned the hard way**: its routes are optimized for connections from mainland China, and it's so stable the author became a die-hard fan.
 
-<div class="xxd-cluster">
-<a class="xxd-btn" data-variant="primary" href="https://www.dmit.io/aff.php?aff=23544&pid=253" rel="noopener">Buy DMIT Los Angeles TINY (First choice)<i data-xxd-icon="ExternalLink" data-size="14"></i></a>
-</div>
-
-Why it is the first choice:
-
-- **Affordable**: **US$11.90/month**, much cheaper than BandwagonHost.
-- **Enough traffic, with top-ups**: 1T of traffic per month (upload and download combined), plenty for personal daily use; if you need more, you can buy extra traffic in the dashboard.
-- **No cutoff when you run out**: running out of traffic does not shut the server down; it only throttles speed, so you stay online.
-- **Replaceable IP**: if the IP gets blocked in China, you can request a new one. See [IP blocked in China](/en/howto/ip-blocked/).
-- **Great routes**: uses DMIT's best Premium route (CN2 GIA), Los Angeles data center, 2 GB of RAM.
-
-DMIT restocks irregularly and often sells out as soon as stock appears. **If the link lets you order, don't hesitate.**
-
-If DMIT is out of stock again, buy BandwagonHost. The plan below includes 2T of traffic per month and 2 GB of RAM, in a Los Angeles CN2 GIA data center.
+The plan in the link below includes **2 TB of traffic per month** and 2 GB of RAM, in a Los Angeles CN2 GIA data center — more than enough for you and your family.
 
 <div class="xxd-cluster">
-<a class="xxd-btn" href="https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55" rel="noopener">Buy BandwagonHost 2T plan<i data-xxd-icon="ExternalLink" data-size="14"></i></a>
-<span class="xxd-btn" aria-disabled="true">BandwagonHost 1T plan<span class="xxd-badge" data-tone="warning">Out of stock</span></span>
+<a class="xxd-btn" data-variant="primary" href="https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55" rel="noopener">Buy the 2 TB plan<i data-xxd-icon="ExternalLink" data-size="14"></i></a>
+<span class="xxd-btn" aria-disabled="true">1 TB plan<span class="xxd-badge" data-tone="warning">Out of stock</span></span>
 </div>
+
+[DMIT](https://www.dmit.io/aff.php?aff=23544&pid=253) is another one the author really likes using: when it's in stock, its Los Angeles TINY plan is US$11.90/month, cheaper than BandwagonHost; you can buy extra traffic if needed, and running out only throttles speed instead of cutting you off. Unfortunately it's often out of stock and is out again right now, so don't wait for it.
 
 <Callout type="warn" title="Why only these two">
-DMIT and BandwagonHost are the two the author kept after a lot of testing, and the only ones the author can recommend with confidence right now.
+BandwagonHost and DMIT are the two the author kept after a lot of testing, and the only ones the author can recommend with confidence right now. The plan in the link above is also the only entry-level plan either of them has in stock at the moment.
 
 Many other providers look fine at first but are full of pitfalls: they work on ordinary days, then can't hold up when things get tense — connections drop or won't connect at all, and with AI services that can even put your account at risk. The author has been burned by this many times, so the advice is simply to buy here and skip those detours.
 </Callout>
@@ -61,27 +49,25 @@ Provider pages show lots of options; only these matter:
 
 | Option | Choose | Why |
 |---|---|---|
-| Operating system | **Debian 13** on DMIT, **Ubuntu 24.04** on BandwagonHost | Only <Term k="Ubuntu" /> 22.04+ and Debian 12+ are supported. DMIT's VM Template list on the order page does not have Ubuntu 24.04, so choose Debian 13; BandwagonHost doesn't let you pick it when ordering, so switch it afterwards (see [Switch the OS to Ubuntu](#switch-the-os-to-ubuntu) below) |
+| Operating system | **Ubuntu 24.04** | Only <Term k="Ubuntu" /> 22.04+ and Debian 12+ are supported. BandwagonHost doesn't let you pick it when ordering — switch it afterwards, see [Switch the OS to Ubuntu](#switch-the-os-to-ubuntu) below |
 | Location | Los Angeles, US | Relatively close to China; all major AI services support the US |
 | Memory | 1 GB is enough | Nodes and the AI API run well on 1 GB in testing |
-| Virtualization | <Term k="KVM" /> | A full system. Both DMIT and BandwagonHost use it by default |
+| Virtualization | <Term k="KVM" /> | A full system. BandwagonHost uses it by default |
 | IP | A dedicated <Term k="公网 IP" text="public IP" /> (IPv4) | Not a <Term k="NAT" /> machine — those only get a few ports, and the certificate and nodes won't install |
-| Traffic | A few hundred GB to 1T per month | Plenty for personal daily use; the recommended DMIT TINY plan has 1T a month and lets you buy extra traffic; the BandwagonHost plan has 2T |
+| Traffic | A few hundred GB to 1 TB per month | Plenty for you and your family; the recommended BandwagonHost plan has 2 TB a month |
 
 ## Ordering
 
 1. Click the link above and choose a billing cycle (quarterly or yearly).
-2. Choose Los Angeles. On DMIT's order page: choose **Debian 13** under VM Template, and choose **1000GB @ 1Gbps** under Transfer on the right (do not pick Unmetered @ 4Mbps, which has no cap but is very slow). BandwagonHost's order page has no OS option; you switch it after the server is ready (next section).
-3. Sign up with your email and pay as the checkout page allows. Both DMIT and BandwagonHost accept **Alipay** (支付宝); DMIT also accepts WeChat Pay, PayPal and credit cards.
+2. Choose Los Angeles. BandwagonHost's order page has no OS option — you switch it after the server is ready (next section).
+3. Sign up with your email and pay as the checkout page allows. BandwagonHost accepts **Alipay** (支付宝); DMIT accepts Alipay, WeChat Pay, PayPal and credit cards.
 4. Within minutes to tens of minutes you'll get a "server ready" email, and the server appears in your service list.
 
-<Shot src="bwg-order-2t.webp" w={988} h={523} date="2026-11" alt="BandwagonHost order page: the 2 TB plan's specs, billing cycle and location" caption="BandwagonHost order page: the plan's specs at the top (2000 GB of traffic a month, 2 GB of RAM); the red boxes are Billing Cycle and Location. Prices as on the official site." />
+<Shot src="bwg-order-2t.webp" w={988} h={523} date="2026-11" alt="BandwagonHost order page: the 2 TB plan's specs, billing cycle and location" caption="Order page: the plan's specs at the top (2000 GB of traffic a month, 2 GB of RAM); the red boxes are Billing Cycle and Location. Prices as on the official site." />
 
-More detail in the how-tos: [Buy from DMIT](/en/howto/buy-dmit/), [Buy from BandwagonHost](/en/howto/buy-bandwagonhost/).
+More detail in the how-tos: [Buy from BandwagonHost](/en/howto/buy-bandwagonhost/), [Buy from DMIT](/en/howto/buy-dmit/).
 
 ## Switch the OS to Ubuntu
-
-**If you bought DMIT and picked Debian 13 when ordering, skip this section.**
 
 BandwagonHost servers come with its default OS (currently AlmaLinux), which this setup can't use, so you reinstall it as Ubuntu in the dashboard. It takes a few minutes, and a brand-new server has nothing on it to lose.
 
@@ -95,7 +81,7 @@ BandwagonHost servers come with its default OS (currently AlmaLinux), which this
 
 The IP stays the same. Missed the password? Generate a new one under Root password modification in the left menu.
 
-If you picked the wrong OS when ordering on DMIT, find "Reinstall" on the server page and choose Debian 13. More cases in [Reinstall the OS as Ubuntu](/en/howto/reinstall-os/).
+DMIT lets you pick the OS when ordering; Ubuntu 24.04 isn't in its list, so choose **Debian 13** and there's nothing to reinstall. If you got it wrong, find "Reinstall" on the server page. More cases in [Reinstall the OS as Ubuntu](/en/howto/reinstall-os/).
 
 ## Write these down
 

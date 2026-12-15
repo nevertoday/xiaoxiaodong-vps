@@ -32,29 +32,23 @@ Codex 是 OpenAI 出的 AI 应用，用 ChatGPT 付费账号登录。装在**你
 
 ### 2. 买一台服务器
 
-**首选 DMIT，它刚补货。** 我自己一直在用，强烈建议先买它；只有它又缺货了，再买搬瓦工。
+现在推荐直接买**搬瓦工**，我自己一直在用。
 
-推荐这两家，是我**真金白银砸出来的经验、头破血流换来的教训**：线路都针对国内做了优化，而且稳定到让我成了铁粉。
+推荐这种服务器，是我**真金白银砸出来的经验、头破血流换来的教训**：它的线路针对国内做了优化，而且稳定到让我成了铁粉。
 
-**[购买 DMIT 洛杉矶 TINY（首选）](https://www.dmit.io/aff.php?aff=23544&pid=253)**
+**[购买搬瓦工 BandwagonHost](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**
 
-为什么首选它：
+这个链接里的套餐每月 **2T 流量**、2G 内存，洛杉矶 CN2 GIA 机房，个人和家人日常使用绰绰有余。
 
-- **便宜**：每月 **11.90 美元**，比搬瓦工便宜得多。
-- **流量够用、还能加**：每月 1T 流量（上传下载一起算），个人日常够了；不够用可以在后台自己加购流量。
-- **超了不断网**：流量用完不会停机，只是限速，网还在。
-- **IP 出问题能换**：IP 被墙了可以申请换，见 [IP 被墙了怎么办](https://vps.xiaoxiaodong.ai/howto/ip-blocked/)。
-- **线路好**：走 DMIT 最好的 Premium 线路（CN2 GIA），洛杉矶机房，2G 内存。
+原来推荐的 ~~[1T 套餐](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~ 现在缺货，点进去买不了。
 
-DMIT 补货不固定，经常一上架就卖完。**点进去能下单，就别犹豫。**
+[DMIT](https://www.dmit.io/aff.php?aff=23544) 也是我很喜欢用的，可惜现在缺货，不用等。
 
-DMIT 又缺货了，就买**搬瓦工**：**[购买搬瓦工 BandwagonHost](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**。这个套餐每月 2T 流量、2G 内存，洛杉矶 CN2 GIA 机房。原来推荐的 ~~[1T 套餐](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~ 现在缺货，点进去买不了。
-
-**为什么只推荐这两家？** DMIT 和搬瓦工是我反复测试后留下来的两家，也是现在唯一放心推荐的。别家的服务器很多看着不错，用起来坑不少：平时还行，一到特殊时期就扛不住，掉线、连不上，连 AI 服务时还可能牵连账号。我在这些坑里折腾过很多次，实在折腾怕了，所以建议你直接在这里买，别再走一遍我走过的弯路。
+**为什么只推荐这两家？** 搬瓦工和 DMIT 是我反复测试后留下来的两家，也是现在唯一放心推荐的。上面链接里的套餐，是这两家目前唯一有货的入门款。别家的服务器很多看着不错，用起来坑不少：平时还行，一到特殊时期就扛不住，掉线、连不上，连 AI 服务时还可能牵连账号。我在这些坑里折腾过很多次，实在折腾怕了，所以建议你直接在这里买，别再走一遍我走过的弯路。
 
 > 这些都是我的邀请链接，通过它们购买我可能获得佣金，这部分收入我会用于慈善相关工作。价格和库存以官网为准。
 
-系统：DMIT 下单页的 VM Template 选 **Debian 13**（它没有 Ubuntu 24.04）；搬瓦工下单时选不了，开通后在 KiwiVM 后台重装成 **Ubuntu 24.04**（[怎么换](https://vps.xiaoxiaodong.ai/guide/2-buy-server/#把系统换成-ubuntu)），重装后用新的 root 密码。然后在后台记下三样东西：**服务器 IP、root 密码（或密钥文件）、SSH 端口**。买的是搬瓦工的话，再记下 **VEID 和 API Key**（在 KiwiVM 左侧菜单的「API」页，[怎么找](https://vps.xiaoxiaodong.ai/howto/traffic-and-ip/)），客户端显示的流量就和后台一致。
+系统要用 **Ubuntu 24.04**：搬瓦工下单时选不了，开通后在 KiwiVM 后台重装一次（[怎么换](https://vps.xiaoxiaodong.ai/guide/2-buy-server/#把系统换成-ubuntu)），重装后用新的 root 密码。然后在后台记下三样东西：**服务器 IP、root 密码（或密钥文件）、SSH 端口**。搬瓦工再记下 **VEID 和 API Key**（在 KiwiVM 左侧菜单的「API」页，[怎么找](https://vps.xiaoxiaodong.ai/howto/traffic-and-ip/)），客户端显示的流量就和后台一致。
 
 买完不用登录服务器，也不用在上面装任何东西，下一步交给 Codex。
 

@@ -32,29 +32,23 @@ ChatGPT 요금제가 없다면 [튜토리얼 웹사이트](https://vps.xiaoxiaod
 
 ### 2. 서버 구매
 
-**1순위는 DMIT입니다. 방금 재입고되었습니다.** 저도 계속 쓰고 있고, 먼저 구매하시길 강력히 추천합니다. 다시 품절되었을 때만 BandwagonHost를 구매하세요.
+지금은 **BandwagonHost**를 바로 사는 것을 추천합니다. 저도 계속 쓰고 있습니다.
 
-이 두 곳을 추천하는 건 **제 돈을 쏟아붓고 호되게 당하면서 얻은 교훈**이기 때문입니다. 회선이 모두 중국 본토에서의 연결에 맞춰 최적화되어 있고, 너무 안정적이라 저는 열성 팬이 되었습니다.
+이런 서버를 추천하는 건 **제 돈을 쏟아붓고 호되게 당하면서 얻은 교훈**이기 때문입니다. 회선이 중국 본토에서의 연결에 맞춰 최적화되어 있고, 너무 안정적이라 저는 열성 팬이 되었습니다.
 
-**[DMIT 로스앤젤레스 TINY 구매하기 (1순위)](https://www.dmit.io/aff.php?aff=23544&pid=253)**
+**[BandwagonHost 구매하기](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**
 
-1순위로 추천하는 이유:
+이 링크의 요금제는 **매월 2TB 트래픽**, 메모리 2GB, 로스앤젤레스 CN2 GIA 데이터센터로 가족이 함께 써도 넉넉합니다.
 
-- **저렴한 가격**: 매월 **11.90달러**로 BandwagonHost보다 훨씬 저렴합니다.
-- **넉넉한 트래픽, 추가 구매도 가능**: 매월 1T 트래픽(업로드·다운로드 합산)으로 개인 일상 사용에는 충분하며, 부족하면 관리 화면에서 직접 트래픽을 추가 구매할 수 있습니다.
-- **초과해도 끊기지 않음**: 트래픽을 다 써도 서버가 정지되지 않고 속도만 제한될 뿐, 인터넷은 계속 연결됩니다.
-- **IP 문제 시 교체 가능**: IP가 차단되면 교체를 신청할 수 있습니다. 자세한 내용은 [IP가 차단되었을 때 대처 방법](https://vps.xiaoxiaodong.ai/howto/ip-blocked/)을 참고하세요.
-- **우수한 회선**: DMIT 최고 등급인 Premium 회선(CN2 GIA)을 사용하며, 로스앤젤레스 데이터센터, 메모리 2GB입니다.
+전에 추천했던 ~~[1TB 요금제](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~는 현재 품절이라 구매할 수 없습니다.
 
-DMIT는 재입고 일정이 불규칙하고 올라오자마자 품절되는 경우가 많습니다. **들어가서 주문할 수 있다면 망설이지 마세요.**
+[DMIT](https://www.dmit.io/aff.php?aff=23544)도 제가 즐겨 쓰는 서버지만, 아쉽게도 현재 품절입니다. 기다릴 필요는 없습니다.
 
-DMIT가 다시 품절되었다면 **BandwagonHost**를 구매하세요: **[BandwagonHost 구매하기](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**. 이 요금제는 매월 2T 트래픽, 메모리 2GB, 로스앤젤레스 CN2 GIA 데이터센터입니다. 전에 추천했던 ~~[1T 요금제](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~는 현재 품절이라 구매할 수 없습니다.
-
-**왜 이 두 곳만 추천할까요?** DMIT와 BandwagonHost는 제가 여러 번 테스트한 끝에 남긴 두 곳이고, 지금 마음 놓고 추천할 수 있는 유일한 곳입니다. 다른 곳의 서버는 겉보기엔 괜찮아도 실제로는 함정이 많습니다. 평소엔 쓸 만하다가 상황이 민감해지면 버티지 못하고 끊기거나 아예 연결되지 않으며, AI 서비스를 쓰다가 계정에까지 문제가 생길 수 있습니다. 저는 이런 일로 몇 번이나 고생해서 이제 정말 지쳤습니다. 그래서 제가 겪은 시행착오를 반복하지 않도록 여기서 바로 구매하시길 권합니다.
+**왜 이 두 곳만 추천할까요?** BandwagonHost와 DMIT는 제가 여러 번 테스트한 끝에 남긴 두 곳이고, 지금 마음 놓고 추천할 수 있는 유일한 곳입니다. 위 링크의 요금제는 두 곳에서 현재 재고가 있는 유일한 입문용 요금제이기도 합니다. 다른 곳의 서버는 겉보기엔 괜찮아도 실제로는 함정이 많습니다. 평소엔 쓸 만하다가 상황이 민감해지면 버티지 못하고 끊기거나 아예 연결되지 않으며, AI 서비스를 쓰다가 계정에까지 문제가 생길 수 있습니다. 저는 이런 일로 몇 번이나 고생해서 이제 정말 지쳤습니다. 그래서 제가 겪은 시행착오를 반복하지 않도록 여기서 바로 구매하시길 권합니다.
 
 > 모두 제 추천 링크입니다. 이 링크로 구매하면 제가 수수료를 받을 수 있으며, 그 수입은 자선 활동에 쓰겠습니다. 가격과 재고는 공식 사이트 기준입니다.
 
-운영체제: DMIT는 주문 페이지의 VM Template에서 **Debian 13**을 고르세요(Ubuntu 24.04가 없습니다). BandwagonHost는 주문할 때 고를 수 없으니 개통 후 KiwiVM에서 **Ubuntu 24.04**로 재설치하세요([방법](https://vps.xiaoxiaodong.ai/en/guide/2-buy-server/#switch-the-os-to-ubuntu)). 재설치 후에는 새 root 비밀번호를 사용합니다. 개통되면 관리 화면에서 세 가지를 적어 두세요: **서버 IP, root 비밀번호(또는 키 파일), SSH 포트**. BandwagonHost를 구매했다면 **VEID와 API Key**도 적어 두세요(KiwiVM 왼쪽 메뉴의 「API」 페이지, [찾는 방법](https://vps.xiaoxiaodong.ai/en/howto/traffic-and-ip/)). 그래야 클라이언트에 표시되는 트래픽이 관리 화면과 일치합니다.
+운영체제는 **Ubuntu 24.04**여야 합니다. BandwagonHost는 주문할 때 고를 수 없으니 개통 후 KiwiVM에서 한 번 재설치하세요([방법](https://vps.xiaoxiaodong.ai/en/guide/2-buy-server/#switch-the-os-to-ubuntu)). 재설치 후에는 새 root 비밀번호를 사용합니다. 개통되면 관리 화면에서 세 가지를 적어 두세요: **서버 IP, root 비밀번호(또는 키 파일), SSH 포트**. BandwagonHost라면 **VEID와 API Key**도 적어 두세요(KiwiVM 왼쪽 메뉴의 「API」 페이지, [찾는 방법](https://vps.xiaoxiaodong.ai/en/howto/traffic-and-ip/)). 그래야 클라이언트에 표시되는 트래픽이 관리 화면과 일치합니다.
 
 구매한 뒤에는 서버에 로그인하거나 무언가를 설치할 필요가 없습니다. 다음 단계는 Codex가 맡습니다.
 
