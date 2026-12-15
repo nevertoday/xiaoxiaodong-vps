@@ -4,27 +4,70 @@ slug: refund-rebuy
 time: 10 分钟（等退款另算）
 for: 买错了机房、或者 IP 刚买就被墙的人
 step: 2
-description: 买错机房，或者刚买的 IP 被墙时，发邮件给搬瓦工退掉这台、重新买一台，再部署、再测一次。附几段可以直接复制的英文邮件。
+description: 买错机房、套餐，或者刚买的服务器不合适时，按 DMIT 或搬瓦工的退款规则退掉这台、重新买一台，再部署、再测一次。附可以直接复制的英文工单。
 ---
 import Callout from "../../components/Callout.astro";
 import Copy from "../../components/Copy.astro";
+import Tabs from "../../components/Tabs.astro";
 
 ## 什么时候用
 
 - 买的时候选错了机房、套餐；
-- 或者 IP 被墙了，而且买了不到一个月、流量也没怎么用（一般直接付费换 IP 更省事，见 [IP 被墙了怎么办](/howto/ip-blocked/)）。
+- 或者刚买的服务器不合适。IP 被墙的话，一般先换 IP 更省事（DMIT 刚开通就被墙可以免费换），见 [IP 被墙了怎么办](/howto/ip-blocked/)。
 
 退掉这台、重新买一台，新机器会分到新的 IP。
+
+## 1. 申请退款
+
+<Tabs id="vendor" label="选商家" items={[["dmit", "DMIT"], ["bwg", "搬瓦工"]]}>
+<div slot="dmit">
+
+DMIT 的规则写在 [退款说明](https://docs.dmit.io/zh/guide/faq/refund) 里，细则见 [服务条款](https://www.dmit.io/pages/tos) 第 19 条。退款不用说理由：
+
+- **3 天内全额退**：下单不超过 3 天，而且这台服务器用的流量**不超过 30GB**。
+- **30 天内退剩下的钱**：下单不超过 30 天，按没用完的部分退。一般按剩下的天数算；流量用得特别多时，改按剩下的流量算。
+- **只限新订单**。同一个系列的产品退款超过 3 次，就不再给退（几个关联账号合起来算）。
+- **这些情况不退**：违反条款、找支付渠道拒付、被 DDoS 攻击、「网络状况不佳」、IP 因为个人原因被封；IP 在部分地区连不上、但流量已经用了超过 3GB 的，也不退。
+- **退到哪里**：退到 DMIT 账户余额，不扣手续费，可以买别的产品；原路退回要扣支付渠道的手续费，**支付宝例外，不扣**。一般 48 小时内处理完。
+
+<Callout type="warn">
+申请退款后，DMIT 会先把这台服务器关机；确认退款后服务器会被删除，**上面的东西都找不回来**。要留的东西先备份。
+</Callout>
+
+<Callout type="tip">
+只是 IP 在国内连不上的话，先别急着退：DMIT 刚开通就分到被墙的 IP，可以提交工单**免费换**，见 [IP 被墙了怎么办](/howto/ip-blocked/)。
+</Callout>
+
+### 申请退款
+
+登录 DMIT 客户中心，[提交工单](https://www.dmit.io/submitticket.php)（Submit Ticket），写明服务器 IP 和要退款。可以直接复制下面这段，`[...]` 里换成你的服务器 IP：
+
+<Copy id="refund-dmit" title="DMIT 退款工单" code={`Hello,
+
+I purchased a VPS recently (IP: [your server IP]), and it doesn't fit my needs. I'd like to request a refund for this order under your refund policy.
+
+Please refund it to my original payment method.
+
+Thank you!
+
+Best regards`} />
+
+想退到 DMIT 账户余额、以后买别的产品，就把 `Please refund it to my original payment method.` 这句换成 `Please refund it to my DMIT account balance.`。
+
+DMIT 回复确认后，按它的提示再确认一次就行。
+
+</div>
+<div slot="bwg">
 
 <Callout type="warn">
 搬瓦工有 30 天退款保证，所以**发现不对就尽早退**，钱原路退回。按[服务条款](https://bandwagonhost.com/terms-of-service.php)，要同时满足：新订单（不是续费）、下单不超过 30 天、本月流量不到套餐额度的 10%、没有欠费和拒付、分到的 IP 不在黑名单上。退款后这台服务器会被删除，上面的东西都没了。
 </Callout>
 
-## 1. 发邮件申请退款
+### 1. 发邮件申请退款
 
 登录搬瓦工客户中心，提交工单（Submit Ticket），或者发邮件给客服，把下面**和你实际情况相符**的一段复制过去。`[...]` 里换成你的服务器 IP 或订单号。
 
-### 买错机房
+#### 买错机房
 
 <Copy id="refund-location" title="买错机房" code={`Dear BandwagonHost Support Team,
 
@@ -40,7 +83,7 @@ Thank you for your understanding and support.
 
 Best regards`} />
 
-### 简短版
+#### 简短版
 
 <Copy id="refund-short" title="简短版" code={`Hello,
 
@@ -52,7 +95,7 @@ Thank you!
 
 Best regards`} />
 
-## 2. 回复确认邮件
+### 2. 回复确认邮件
 
 提交后，搬瓦工的工作人员会发邮件跟你确认。直接回复这封邮件，再确认一次就行：
 
@@ -66,11 +109,14 @@ Best regards`} />
 
 二次确认后，退款会原路退回你付款时用的账户。
 
-## 3. 重新买一台
+</div>
+</Tabs>
 
-退款处理好以后，照 [在搬瓦工买服务器](/howto/buy-bandwagonhost/) 重新买一台，同样记下 IP、root 密码和 SSH 端口。
+## 2. 重新买一台
 
-## 4. 部署后再测一次
+退款处理好以后，照 [在 DMIT 买服务器](/howto/buy-dmit/) 或 [在搬瓦工买服务器](/howto/buy-bandwagonhost/) 重新买一台，同样记下 IP、root 密码和 SSH 端口。
+
+## 3. 部署后再测一次
 
 从[第 3 步「配置服务器」](/guide/3-deploy/)开始配置新机器，给它起一个新名字（旧的 `ssh 名字` 已经用不了了）。配好后再打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/) 测一遍，和 [第 5 步](/guide/5-verify/) 一样。
 
