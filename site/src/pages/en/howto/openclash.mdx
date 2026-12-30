@@ -26,7 +26,7 @@ Never paste this URL into an online converter, chat or issue. The backup restore
 
 <SubscriptionMap />
 
-1. Sign in to the **router**. Open Services → OpenClash → Config Subscribe and click Add.
+1. Sign in to the **OpenWrt router running OpenClash**. Open Services → OpenClash → Config Subscribe and click Add.
 2. Name it after your VPS, for example `bwg`. Paste the URL, enable the entry and turn **online subscription conversion off** to keep the original Reality parameters and rules.
 3. Save and apply, then update the subscription. Enable scheduled updates if desired. Open Config Management and select the newly downloaded profile. Check the active name if there are several.
 
@@ -42,13 +42,13 @@ Uploading a saved YAML file creates a snapshot. OpenClash needs the URL to refre
 
 ## 4. Check from a device behind the router
 
-Connect a computer to the router's LAN, disable other proxies and VPNs on that computer and open [XXD Network Check](https://check.xiaoxiaodong.ai/?lang=en). Check that the exit IP matches the server in your file, and [test DNS and WebRTC in step 5](/en/guide/5-verify/). To test both nodes individually, use the dashboard's latency check on each and restore AUTO after any manual selections.
+Connect your computer directly to the OpenWrt router or use the Wi-Fi or LAN on the router behind it. Disable other proxies and VPNs on the computer and open [XXD Network Check](https://check.xiaoxiaodong.ai/?lang=en). Check that the exit IP matches the server in your file, and [test DNS and WebRTC in step 5](/en/guide/5-verify/). To test both nodes individually, use the dashboard's latency check on each and restore AUTO after any manual selections.
 
 <Q q="Update failed or the two nodes are missing?">
 Check WAN connectivity, the router clock, the complete URL and the selected profile. Check the OpenClash log for download or parse errors. Keep URLs, node credentials and backups private.
 </Q>
 <Q q="Still seeing my home IP?">
-Check the device's default gateway and Wi-Fi. Confirm OpenClash is running, the device is included in LAN access control and the proxy group is not set to DIRECT.
+First [check that traffic goes through the R4S](/en/howto/r4s/#how-can-i-tell-which-network-im-using). Confirm OpenClash is running and the proxy group is not set to DIRECT. If you use LAN access controls, check which address the rules cover. In regular router mode, the R4S typically sees the Wi-Fi router’s WAN address. For a direct connection or AP mode, check the computer’s address.
 </Q>
 
 ## A known issue

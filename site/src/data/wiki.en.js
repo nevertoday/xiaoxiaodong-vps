@@ -62,7 +62,7 @@ export const WIKI_EN = {
     title: "WebRTC", group: "Networking basics",
     one: "WebRTC is the browser's built-in real-time audio/video feature behind web video meetings and voice calls. It reports your IP to the outside over UDP.",
     like: "Like slipping a reply card with your home address into a parcel: the parcel went through a shopper, but the reply card comes straight back to your door.",
-    here: "If the WebRTC test shows your home public IP, check that the R4S is your gateway and review UDP forwarding and routing in OpenClash. On a standalone computer, check the app’s TUN mode. Disabling WebRTC can break voice and video calls.",
+    here: "If the WebRTC test shows your home public IP, check that your traffic goes through the R4S and review UDP forwarding and routing in OpenClash. On a standalone computer, check the app’s TUN mode. Disabling WebRTC can break voice and video calls.",
     myths: [
       "\"No IP detected means it is fixed\": that usually means WebRTC has been disabled, not fixed.",
       "\"Some Chinese test sites still show a Chinese IP, so it is not fixed\": if that site uses a Chinese STUN server, Rule mode connects to it directly — that is expected.",
@@ -137,7 +137,7 @@ export const WIKI_EN = {
     title: "Software router", group: "Parts of this setup",
     one: "A small computer running a routing system such as OpenWrt can forward traffic for the devices on your network.",
     like: "A laptop plugged into the R4S uses it as a gateway. A phone still on the original router’s Wi-Fi bypasses it.",
-    here: "The R4S stays at home. Your VPS is in a data center. OpenClash on the R4S reads your 3x-ui subscription and decides which requests go directly to a site and which go through the VPS. For phones and TVs, connect a wireless access point (AP) to the R4S LAN and join that Wi-Fi.",
+    here: "The R4S stays at home. Your VPS is in a data center. OpenClash on the R4S reads your 3x-ui subscription and decides which requests go directly to a site and which go through the VPS. For phones and TVs, connect R4S LAN to the Wi-Fi router’s WAN port, then join its Wi-Fi. If the router already uses Automatic IP, you can usually keep its settings.",
     myths: [
       "The R4S has no built-in Wi-Fi. Connecting it to your home router does not switch existing wireless devices over automatically.",
       "After applying the preset, add your own subscription. When using cellular data away from home, connect using an app on your phone.",
@@ -167,7 +167,7 @@ export const WIKI_EN = {
     title: "System proxy vs TUN", group: "Parts of this setup",
     one: "A system proxy only takes over web traffic from apps that respect system settings (mainly browsers); TUN mode takes over all traffic from every app, including UDP.",
     like: "A system proxy is a guide standing at the main door — only people who choose to follow get guided. TUN reroutes every exit of the building through the guide.",
-    here: "With the R4S as the gateway, let OpenClash handle routing and leave the desktop proxy off. On a standalone computer, TUN can handle UDP traffic that a system proxy misses. Retest DNS and WebRTC after enabling it.",
+    here: "When your traffic goes through the R4S, let OpenClash handle routing and leave the desktop proxy off. On a standalone computer, TUN can handle UDP traffic that a system proxy misses. Retest DNS and WebRTC after enabling it.",
     myths: [
       "\"With TUN on, Chinese sites take a detour too\": no, routing rules still apply.",
       "\"Only one of System Proxy and TUN can be on\": both can be on without conflict; with TUN on, System Proxy can be either.",

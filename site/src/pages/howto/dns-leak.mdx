@@ -29,7 +29,7 @@ Clash YAML 自带 DNS 规则。实际查询怎么走，还要看软路由、客�
 
 ## 测出中国 DNS 怎么办
 
-1. **软路由**：检查设备的网关和 DNS 是否指向 R4S，再检查 [OpenClash](/howto/openclash/) 是否接管 DNS，更新一次订阅。
+1. 使用软路由时，先[核对接线和网关](/howto/r4s/#怎么确认接对了)。普通路由模式下，设备的 DNS 可能显示无线路由器的地址。看这台路由器的 WAN 是否从 R4S 自动获取 DNS，再检查 [OpenClash](/howto/openclash/) 是否接管 DNS。
 2. **单机客户端**：检查客户端的 DNS 和路由设置。用 [v2rayN](/howto/v2rayn/) 时确认启用了 Tun，它的订阅只提供节点。
 3. 关闭多余的代理或 VPN，重新连接后再测。
 

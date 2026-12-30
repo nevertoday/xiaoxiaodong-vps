@@ -65,7 +65,7 @@ import Copy from "../../components/Copy.astro";
 ## 卡住了？
 
 <Q q="出口 IP 显示的是我家的 IP？">
-用软路由时，[检查默认网关、当前配置和 OpenClash 运行状态](/howto/openclash/)。单机连接时，核对客户端选中的节点和连接开关。
+用软路由时，先[核对接线和网关](/howto/r4s/#怎么确认接对了)，再检查 [OpenClash 配置和运行状态](/howto/openclash/)。单机连接时，核对客户端选中的节点和连接开关。
 </Q>
 <Q q="出口 IP 是别的国外 IP，不是我的服务器？">
 你的设备可能同时开着别的代理或 VPN，或者家里的路由器也装了代理。先关掉其他代理再测。
@@ -74,7 +74,7 @@ import Copy from "../../components/Copy.astro";
 检测站发现你的出口不是 DMIT 或搬瓦工的线路。用的是这套方案搭的服务器，却弹出这个，多半是流量走了别的代理或 VPN，按上一条排查。
 </Q>
 <Q q="DNS 那一项没过？">
-用软路由时，检查电脑的 DNS 是否指向 R4S，再更新 OpenClash 订阅。单独连接时，检查客户端的 DNS 设置。详见[查 DNS 泄露](/howto/dns-leak/)。
+用软路由时，检查无线路由器和 OpenClash 的 DNS 设置。单独连接时，检查客户端的 DNS 设置。详见[查 DNS 泄露](/howto/dns-leak/)。
 </Q>
 <Q q="WebRTC 那一项没过？">
 按接入方式[检查 WebRTC 和 UDP 转发](/howto/webrtc-leak/)，完全退出浏览器再打开测试。

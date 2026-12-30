@@ -25,7 +25,7 @@ import Checkpoint from "../../components/Checkpoint.astro";
 
 ## 发现 UDP 出口泄露怎么办
 
-- **软路由**：确认电脑网关是 R4S。在 [OpenClash](/howto/openclash/) 检查局域网访问控制和 UDP 转发，再查有没有绕开软路由的 IPv6 连接。
+- 使用软路由时，先[确认电脑通过 R4S 上网](/howto/r4s/#怎么确认接对了)。在 [OpenClash](/howto/openclash/) 检查局域网访问控制和 UDP 转发，再查有没有绕开软路由的 IPv6 连接。
 - **电脑单独连接**：只开系统代理可能漏掉 UDP。检查 [v2rayN](/howto/v2rayn/) 或当前客户端的虚拟网卡（TUN）设置。
 
 完全退出浏览器，重新打开后再测。
