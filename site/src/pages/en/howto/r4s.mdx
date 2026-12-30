@@ -68,17 +68,24 @@ Back up the card and disconnect other external drives and USB sticks. To keep yo
 
 1. Install **balenaEtcher** from [etcher.io](https://etcher.io/). Once you’ve checked both downloads, **extract only `R4S.zip`** and locate `R4S.img`. The demo uses Downloads.
 2. In Etcher, click **Flash from file** on the left. In the file picker, open that folder, **select the R4S system image and click Open**. Leave `R4S-setup.tar.gz` and YAML files alone.
-3. Check the image name on the left of Etcher. Click **Change** if needed. Choose the target card next.
+3. Check that the left side shows **R4S.img**. If you picked the wrong file, click **Cancel**, then **Flash from file** to choose again.
 
 ### Choose the card, write and validate
 
-1. Insert the microSD card into the reader. Note the drives already on your computer, then plug in the reader and click **Select target**. Etcher may show the reader name instead of `SanDisk`. **Find the new drive, check its capacity against the card and select only that drive.** If unsure, stop here.
-2. Check the image on the left and the card in the middle. Click **Flash!** and authorize it. Cancel or ignore prompts to format or initialize the card.
-3. Wait through **Flashing**, **Validating** and **Finishing**. **Keep the reader connected even at 100%.** Check for a completed flash, one successful target and no errors or skipped validation. If validation failed or was skipped, flash again and finish validation before using the card.
+1. Put the microSD card in the reader. Check which drives are already connected, then plug in the reader. Click **Select target** in the middle, or **Change** if Etcher has already picked a drive.
+2. **Select only the new drive.** It may show the reader’s name instead of SanDisk. Check its capacity against the card, then click **Select 1**. If unsure, stop here.
+3. Check the image on the left and the card in the middle. Click **Flash!** and authorize it. Cancel or ignore prompts to format or initialize the card.
+4. Wait through **Flashing**, **Validating** and **Finishing**. **Don’t click Skip. Keep the reader connected even at 100%.**
+
+### How do I know it worked?
+
+Look for **Flash Completed!** and a green dot beside **1 Successful target** on the left. The product information on the right may vary.
+
+**Flash another** is for writing a second card. If validation finished without errors, close Etcher and follow the ejection steps below. If you see **Validation has been skipped** or an error, flash the card again and let validation finish.
 
 ### When can I unplug the reader?
 
-[Etcher attempts to unmount the card after success](https://github.com/balena-io/etcher/blob/3a3102c06f94fec04475baa7c0501fbc7527fc51/lib/util/child-writer.ts#L71-L77). If the system has already ejected it, skip manual ejection. If the device is still listed for ejection, follow the steps for your system.
+[Etcher attempts to unmount the card after success](https://github.com/balena-io/etcher/blob/v2.1.12/lib/util/child-writer.ts#L77-L84). If the system has already ejected it, skip manual ejection. If the device is still listed for ejection, follow the steps for your system.
 
 - **[Windows](https://support.microsoft.com/en-gb/windows/hardware/safely-remove-hardware-in-windows)** Open **Safely Remove Hardware and Eject Media** in the taskbar tray. Check hidden icons if needed. Choose **Eject** for your USB reader and wait for the safe removal notification.
 - **[Mac](https://support.apple.com/en-us/guide/mac-help/mh28068/mac)** Select the card in the Finder sidebar and choose **File → Eject**. If prompted, confirm the volumes belong to this card and eject them all. Wait for its icon to disappear.

@@ -68,17 +68,26 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 
 1. 从 [etcher.io](https://etcher.io/) 下载安装 **balenaEtcher**。确认两个文件都已下载完整后，**只解压 `R4S.zip`**，找到里面的 `R4S.img`。演示里保存在「下载」文件夹。
 2. 打开 Etcher，点左边的 **Flash from file（从文件烧录）**。在弹出的本地文件窗口进入刚才的文件夹，**选中 R4S 系统镜像，点「打开」**。不要选 `R4S-setup.tar.gz` 或 YAML。
-3. 回到 Etcher，核对左侧出现的镜像文件名。选错了点 **Change** 重选。接下来才选要写入的 TF 卡。
+3. 看左边是不是 **R4S.img**。选错文件就点下面的 **Cancel**，再点 **Flash from file** 重选。
 
 ### 选卡、写入和校验
 
-1. 把 TF 卡插进读卡器。接入电脑前，先记下电脑上已有的磁盘。接上读卡器后，点 **Select target（选择目标磁盘）**。列表里可能显示读卡器名称，不一定有 `SanDisk` 字样。**找到新出现的设备，核对卡面容量，只勾选这张卡**。无法确定就先停下。
-2. 再确认左边是固件、中央是 TF 卡，点 **Flash!**，按提示授权。系统若提示「格式化」或「初始化」，点「取消」或「忽略」。
-3. 等写入（Flashing）、校验（Validating）和收尾（Finishing）全部结束。**进度到 100% 也先别拔**。确认结果页显示烧录成功、一个目标成功，且没有失败或跳过校验的提示。校验失败或跳过时，先重新写入并完成校验，再用这张卡启动。
+1. 把 TF 卡插进读卡器。先看一眼电脑上有哪些磁盘，再插上读卡器。点中间的 **Select target**。如果已经显示了设备名，点 **Change** 检查或重选。
+2. **只勾选刚插入的那张卡。** 列表里可能显示读卡器的名字，不一定写着 SanDisk。核对卡面容量，点 **Select 1**。认不准就先停下。
+3. 再看一眼，左边是固件，中间是 TF 卡。点 **Flash!**，按提示授权。系统若提示「格式化」或「初始化」，点「取消」或「忽略」。
+4. 等写入（Flashing）、校验（Validating）和收尾（Finishing）都结束。**不要点 Skip，进度到 100% 也先别拔卡。**
+
+### 怎么知道写好了？
+
+看左边，出现 **Flash Completed!**，下面的绿点旁写着 **1 Successful target**，就表示写好了一张卡。右边是产品介绍，有时不会显示。
+
+**不用点黄色的 Flash another**，那是用来写下一张卡的。校验通过后，关掉 Etcher，按下面的方法弹出卡。
+
+如果看到 **Validation has been skipped**（跳过了校验）或提示失败，请重新写入，等校验通过再用。
 
 ### 什么时候能拔读卡器？
 
-[Etcher 会尝试在成功后自动卸载卡](https://github.com/balena-io/etcher/blob/3a3102c06f94fec04475baa7c0501fbc7527fc51/lib/util/child-writer.ts#L71-L77)。如果系统已弹出，无需重新插拔来找弹出按钮。如果系统还列出可弹出的设备，按下面的方式操作。
+[Etcher 会尝试在成功后自动卸载卡](https://github.com/balena-io/etcher/blob/v2.1.12/lib/util/child-writer.ts#L77-L84)。如果系统已弹出，无需重新插拔来找弹出按钮。如果系统还列出可弹出的设备，按下面的方式操作。
 
 - **[Windows](https://support.microsoft.com/zh-cn/windows/hardware/safely-remove-hardware-in-windows)** 在任务栏右下角打开「安全删除硬件并弹出媒体」，找不到先展开隐藏图标。选「弹出」对应的 USB 读卡器，等系统提示可以安全移除。
 - **[Mac](https://support.apple.com/zh-cn/guide/mac-help/mh28068/mac)** 在访达侧边栏选中这张卡，点「文件 → 推出」。如果询问是否推出所有宗卷，核对是这张卡后选全部推出，等卡的图标消失。

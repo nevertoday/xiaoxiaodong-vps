@@ -5,15 +5,17 @@ const lang = langOf(Astro.url.pathname);
 const en = lang === "en";
 const initial = frame(0, en);
 const chapters = [
-  { from: 0, title: en ? "Local image" : "选本地固件" },
-  { from: 3, title: en ? "Write card" : "选卡与写入" },
-  { from: 10, title: en ? "Eject card" : "弹出与取卡" },
+  { from: 0, title: en ? "File" : "选固件" },
+  { from: 3, title: en ? "Flash" : "选卡写入" },
+  { from: 9, title: en ? "Result" : "完成画面" },
+  { from: 10, title: en ? "Eject" : "安全拔卡" },
 ];
 const labels = en
   ? ["Previous", "Play", "Pause", "Replay", "Next"]
   : ["上一步", "播放", "暂停", "重播", "下一步"];
 ---
 <figure class="etcher" id="etcher" data-lang={lang}>
+  <span id="etcher-result" aria-hidden="true"></span>
   <div class="chapters" hidden role="group" aria-label={en ? "Jump to a demonstration" : "跳到演示步骤"}>
     {chapters.map(({ from, title }) => (
       <button type="button" data-seek={from} aria-current={from === 0 ? "step" : "false"}>{title}</button>
@@ -41,8 +43,9 @@ const labels = en
     </button>
   </div>
   <figcaption>
-    {en ? `${duration}-second simulation. Choose your actual firmware in Etcher. The SanDisk 32 GB microSD card, filename and slot position are examples.` : `${duration} 秒模拟演示。请在电脑上的 Etcher 里选文件。演示用闪迪（SanDisk）32 GB TF 卡，镜像名、设备名、容量和卡槽位置均为示意。`}
-    <a href={link(`/img/etcher-r4s-${lang}.gif`)} download>{en ? "Download GIF" : "下载动图 GIF"}</a>
+    <a href="https://github.com/balena-io/etcher/releases/tag/v2.1.12">Etcher 2.1.12</a> ·
+    {en ? ` ${duration}-second simulation with a 32 GB SanDisk microSD card. Choose Result to pause on the success screen. Select your file and card in Etcher on your computer.` : ` ${duration} 秒模拟演示，示例用闪迪 32 GB TF 卡。点「完成画面」可暂停对照。请在电脑上的 Etcher 里选择自己的文件和卡。`}
+    {" "}<a href={link(`/img/etcher-r4s-${lang}.gif`)} download>{en ? "Download GIF" : "下载动图 GIF"}</a>
   </figcaption>
 </figure>
 
@@ -108,7 +111,11 @@ const labels = en
   }
   prev.onclick = () => jump(step - 1);
   next.onclick = () => jump(step + 1);
-  for (const item of seek) item.onclick = () => jump(Number(item.dataset.seek), !reduce.matches);
+  const resultStep = 9;
+  for (const item of seek) item.onclick = () => {
+    const index = Number(item.dataset.seek);
+    jump(index, index !== resultStep && !reduce.matches);
+  };
   toggle.onclick = () => {
     if (seconds >= duration) { seconds = 0; draw(); }
     playing = !playing;
@@ -122,12 +129,18 @@ const labels = en
   }, { threshold: 0.35 }).observe(root);
   controls.hidden = false;
   chapters.hidden = false;
+  function showResult() {
+    if (location.hash === "#etcher-result") jump(resultStep);
+  }
+  showResult();
+  window.addEventListener("hashchange", showResult);
   buttons();
 </script>
 
 <style>
   .etcher { margin: var(--space-5) 0; scroll-margin-top: 6rem; }
-  .chapters:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); }
+  #etcher-result { display: block; scroll-margin-top: 6rem; }
+  .chapters:not([hidden]) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .chapters button { cursor: pointer; border: 0; border-bottom: 3px solid var(--line); min-height: 44px; padding: 4px; font: inherit; font-size: var(--text-sm); background: var(--wash); color: var(--muted); }
   .chapters button:hover, .chapters button[aria-current="step"] { border-bottom-color: var(--ink); color: var(--ink); background: var(--paper); font-weight: var(--weight-strong); }
   .etcher > svg { width: 100%; height: auto; display: block; }

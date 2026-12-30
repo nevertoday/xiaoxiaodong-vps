@@ -1,7 +1,7 @@
 // The interactive SVG and the downloadable GIF share this timeline. Times are in seconds.
 // Everything drawn here is illustrative. No file, drive or subscription is read.
-export const starts = [0, 3.6, 7.6, 10.8, 13.6, 18.4, 22, 25.2, 28.4, 31.2, 35.2, 40.8, 45.2, 50.8];
-export const duration = 56;
+export const starts = [0, 3.6, 7.6, 10.8, 13.6, 18.4, 22, 25.2, 28.4, 31.2, 37.2, 42.8, 47.2, 52.8];
+export const duration = 58;
 export const viewBox = "0 0 840 360";
 export const gifViewBox = "0 0 840 456";
 const cardName = "SanDisk microSD", cardSize = "32 GB";
@@ -10,12 +10,12 @@ const notes = [
   ["在下载目录选中 R4S 固件镜像", "Find the R4S image in Downloads."],
   ["核对文件名，点右下角「打开」", "Check the filename, then click Open."],
   ["确认已载入镜像，点 Select target", "Check the image and click Select target."],
-  ["核对新增设备和卡上标的容量，只选这张卡", "Check the new drive and its capacity."],
+  ["核对卡的容量，只选这张卡，点 Select 1", "Check the card size, then click Select 1."],
   ["再核对一次，点 Flash! 会清空整张卡", "Check again. Flash! erases the whole card."],
   ["正在写入，保持读卡器连接", "Writing. Keep the reader connected."],
-  ["等待校验完成，先别拔卡", "Wait for validation. Leave the card in."],
+  ["等待校验完成，不要点 Skip", "Wait for validation. Do not click Skip."],
   ["即使进度到了 100%，仍要等结果", "Even at 100%, wait for the result."],
-  ["确认校验通过、一个目标成功、无报错", "Check for one success and no errors."],
+  ["写好了，不用点 Flash another", "Done. No need to click Flash another."],
   ["已自动弹出可跳过，否则按系统弹出", "Eject if still listed. Skip if already ejected."],
   ["确认已安全弹出，再拔读卡器", "Wait until removal is safe."],
   ["先拔 USB 读卡器，再从中取出 TF 卡", "Unplug the reader, then take out the card."],
@@ -26,28 +26,42 @@ const text = (x, y, s, size = 27, color = white, anchor = "middle", bold = true)
   `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" font-weight="${bold ? 600 : 400}" fill="${color}">${s}</text>`;
 const box = (x, y, w, h, color, radius = 8) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" fill="${color}"/>`;
-const button = (x, y, w, label, enabled) =>
-  box(x - w / 2, y - 29, w, 58, enabled ? blue : "#354354") +
-  text(x, y + 9, label, 27, enabled ? dark : muted);
+const ink = "#27212a", cream = "#fbf4ee", lemon = "#ffffbc", pink = "#ffcbe3", link = "#57c6ff";
+const action = (x, y, w, label, size = 24) =>
+  box(x - w / 2, y - 25, w, 50, lemon, 0) + text(x, y + 8, label, size, ink);
 const check = (x, y) =>
   `<path transform="translate(${x} ${y})" d="M-8 0l5 5L9-7" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
 
+// The 2.1.12 app has a centered title and warm yellow actions. Outlines are tutorial cues.
+function appHeader() {
+  return `<circle cx="20" cy="23" r="7" fill="#ff6057"/><circle cx="42" cy="23" r="7" fill="#ffbd44"/>
+    <circle cx="64" cy="23" r="7" fill="#6b646c"/>` +
+    text(420, 39, "Etcher", 28, cream) + text(765, 36, "⚙", 28, cream) +
+    `<circle cx="809" cy="26" r="13" fill="${cream}"/>` + text(809, 34, "?", 21, ink);
+}
+
 function mainScreen(step) {
-  const file = step > 0, card = step >= 5;
+  const active = step === 0 ? 0 : step === 3 ? 1 : 2;
   const icons = [
-    '<path d="M-28-38H9L28-19V38H-28ZM9-38v20h19M-14 2h28M-14 16H6"/>',
-    '<path d="M-29-15l23-23h35v76h-58zM-4-27v15M7-27v15M18-27v15M-16 9h32M-16 22H0"/>',
-    '<path d="M5-40L-26 5H-3l-5 35L27-7H2Z"/>',
+    '<path d="M-24-30H8L24-14V30H-24ZM8-30v16h16M-12-1h24M-12 11H6"/>',
+    '<path d="M-26-10l9-18h34l9 18v34h-52zM-26-10h52M-12 8h13M13 8h1"/>',
+    '<path d="M5-32L-22 4H-2l-6 28L22-5H2Z"/>',
   ];
-  const active = !file ? 0 : !card ? 1 : 2;
   return icons.map((shape, i) => {
     const x = 156 + i * 264;
-    const color = i < active ? green : i === active ? blue : "#72849a";
+    const color = i > active ? "#8a828b" : cream;
     const label = ["Flash from file", "Select target", "Flash!"][i];
-    const dots = i < 2 ? `<path d="M${x + 67} 161h130" stroke="${i < active ? green : "#50647b"}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/>` : "";
-    return dots + `<g transform="translate(${x} 161)" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${shape}</g>` +
-      (i < active ? text(x, 259, i ? cardName : "R4S.img", i ? 26 : 30) + text(x, 298, i ? cardSize : "Change", 24, i ? white : blue, "middle", false)
-        : button(x, 264, 238, label, i === active));
+    const arrow = i < 2 ? `<path transform="translate(${x + 112} 107)" d="M0 0H40m-8-8 8 8-8 8" stroke="#847b86" stroke-width="3" fill="none"/>` : "";
+    const icon = `<g transform="translate(${x} 107)" fill="none" stroke="${color}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${shape}</g>`;
+    if (i < active) {
+      return arrow + icon + text(x, 191, i ? cardName : "R4S.img", i ? 25 : 28, cream) +
+        text(x, 229, i ? "Change" : "Cancel", 22, link) +
+        text(x, 272, i ? cardSize : "269 MB", 23, "#cec6d1", "middle", false);
+    }
+    if (i > active) return arrow + icon + text(x, 193, label, 25, color);
+    const options = i === 0 ? text(x, 257, "Flash from URL", 22, "#cec6d1", "middle", false) +
+      text(x, 308, "Clone drive", 22, "#cec6d1", "middle", false) : "";
+    return arrow + icon + action(x, 185, 228, label) + outline(x - 121, 153, 242, 64) + options;
   }).join("");
 }
 
@@ -74,42 +88,69 @@ function fileDialog(en, selected, confirm) {
     (confirm ? outline(558,271,240,70) : outline(36,141,768,73));
 }
 
-function targetDialog(selected, en) {
-  return box(66, 78, 708, 262, "#273444", 12) +
-    text(98, 119, "Select target", 27, white, "start") +
+function targetDialog(selected) {
+  return box(53, 63, 734, 280, cream, 6) +
+    text(85, 104, "Select target", 29, ink, "start") +
+    text(152, 142, "Name", 20, "#655f6b", "start") +
+    text(563, 142, "Size", 20, "#655f6b", "start") +
     [[cardName, cardSize], ["USB SSD", "1 TB"]].map(([name, size], i) => {
-      const y = 162 + i * 59;
+      const y = 176 + i * 54;
       const on = !i && selected;
-      return box(90, y - 26, 660, 53, on ? "#154d6a" : dark, 5) +
-        box(108, y - 13, 26, 26, on ? blue : "#627084", 4) +
-        (on ? check(121, y) : box(111, y - 10, 20, 20, dark, 2)) +
-        text(157, y + 9, name, 27, on ? white : muted, "start", on) +
-        text(721, y + 9, size, 27, on ? white : muted, "end", on);
+      return box(77, y - 24, 684, 48, on ? "#e0f2fc" : "#f2ece7", 1) +
+        box(108, y - 13, 26, 26, on ? link : "#8b8991", 3) +
+        (on ? check(121, y) : box(111, y - 10, 20, 20, cream, 1)) +
+        text(152, y + 9, name, 26, ink, "start", on) +
+        text(563, y + 9, size, 26, ink, "start", on);
     }).join("") +
-    text(103, 301, en ? "May show the reader name" : "这里也可能显示读卡器名称", 24, "#ffcf71", "start", false) +
-    button(637, 293, 226, selected ? "Select 1" : "Select", selected);
+    text(494, 308, "Cancel", 23, ink) +
+    box(573, 275, 185, 50, ink, 1) +
+    text(665, 309, selected ? "Select 1" : "Select 0", 25, cream) +
+    (selected ? outline(567, 269, 197, 62) : outline(72, 149, 694, 54));
 }
 
-function status(step, en) {
-  if (step === 9) return `<circle cx="420" cy="145" r="47" fill="${green}"/>
-    <path d="M397 144l15 16 32-34" fill="none" stroke="${dark}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` +
-    text(420, 247, "Flash Completed!", 43, green) +
-    text(420, 302, (en ? "1 Successful target" : "1 个目标成功") + "   ·   " + cardName, 30);
-  if (step === 8) return text(420, 168, "Finishing…", 44) +
-    text(420, 252, en ? "Leave the reader connected" : "正在收尾，请勿拔卡", 33, "#ffcf71");
-  return text(112, 165, step === 6 ? "Flashing…" : "Validating…", 40, white, "start") +
-    box(112, 203, 616, 22, "#39495b", 11) +
-    text(420, 287, `R4S.img   →   ${cardName}   ·   ${cardSize}`, 27, muted, "middle", false);
+// Etcher loads this optional panel from the web. Keep it subdued and leave the focus on the result.
+function infoPanel() {
+  return box(311, 0, 529, 360, "#312834", 0) + `<g opacity=".76">` +
+    text(384, 97, "Task", 17, cream, "start") + text(650, 97, "Solution", 17, cream, "start") +
+    '<path d="M384 106h235m31 0h113" stroke="#b7aab7"/>' +
+    `<circle cx="393" cy="132" r="8" fill="${lemon}"/><path d="M389 132l3 3 5-6" fill="none" stroke="${ink}" stroke-width="2"/>
+      <rect x="387" y="163" width="12" height="12" fill="none" stroke="${cream}" stroke-width="2"/>` +
+    text(411, 138, "Flash device", 17, cream, "start", false) + text(650, 138, "Etcher", 21, cream, "start") +
+    text(411, 175, "Update and manage devices", 16, cream, "start", false) + text(650, 175, "balena", 21, cream, "start") +
+    text(575, 227, "Etcher is just one tool in your kit", 21, cream) +
+    box(384, 245, 382, 4, "#837787", 2) + box(435, 258, 280, 4, "#837787", 2) +
+    `<rect x="472" y="285" width="206" height="43" stroke="#b7aab7" fill="none"/>` +
+    text(575, 313, "Find out more", 18, cream) + "</g>";
+}
+
+function status(step) {
+  if (step === 9) return infoPanel() +
+    '<path d="M131 89l9-19h33l-9 19zM131 91h33" fill="#c9bec9" stroke="#c9bec9" stroke-width="2"/>' +
+    '<circle cx="161" cy="99" r="16" fill="#45e634"/>' + check(161, 99) +
+    text(155, 138, "R4S.img", 19, cream) +
+    text(155, 196, "Flash Completed!", 27, cream) +
+    '<circle cx="40" cy="229" r="8" fill="#45e634"/>' +
+    text(57, 236, "1 Successful target", 22, cream, "start") +
+    text(155, 262, "Effective speed: 13.3 MB/s", 15, "#d7ced8", "middle", false) +
+    action(155, 309, 224, "Flash another", 21);
+  const finishing = step === 8;
+  return infoPanel() +
+    '<path d="M30 83h15l7 7v18H30zM45 83v8h7M28 134h25v18H28zM33 143h6" fill="none" stroke="#cec6d1" stroke-width="2"/>' +
+    text(68, 104, "R4S.img", 23, cream, "start") +
+    text(68, 151, cardName, 23, cream, "start") +
+    text(25, 222, ["Flashing...", "Validating...", "Finishing..."][step - 6], 21, cream, "start") +
+    (finishing ? "" : text(286, 222, step === 6 ? "Cancel" : "Skip", 18, "#cdc1ce", "end", false)) +
+    box(25, 240, 261, 17, finishing ? pink : "#100f13", 9);
 }
 
 // Mouse paths are [local time, x, y, click]. The chooser stays open until confirmation.
 const paths = [
-  [[0, 374, 307], [2.6, 230, 279, true]],
-  [[0, 230, 279], [0.8, 336, 118], [1.6, 273, 179, true]],
+  [[0, 374, 307], [2.6, 230, 193, true]],
+  [[0, 230, 193], [0.8, 336, 118], [1.6, 273, 179, true]],
   [[0, 273, 179], [0.9, 385, 306], [1.25, 385, 306], [2.4, 747, 311, true]],
-  [[0, 747, 311], [1.7, 479, 277, true]],
-  [[0, 479, 277], [1.6, 121, 162, true], [2.4, 121, 162], [4.1, 706, 301, true]],
-  [[0, 490, 321], [1, 476, 290], [1.6, 476, 290], [2.9, 738, 277, true]],
+  [[0, 747, 311], [1.7, 479, 192, true]],
+  [[0, 479, 192], [1.6, 121, 176, true], [2.4, 121, 176], [4.1, 706, 301, true]],
+  [[0, 490, 321], [1, 476, 274], [1.6, 476, 274], [2.9, 738, 195, true]],
 ];
 function cursor(path, t) {
   const end = path.findIndex(([time]) => time > t);
@@ -180,17 +221,18 @@ export function frame(seconds, en) {
   const path = paths[step];
   const note = notes[step][en ? 1 : 0];
   let drawing = "";
-  if (step === 0) drawing = mainScreen(step) + outline(30, 228, 252, 72) +
-    text(156, 336, en ? "Local file" : "从文件烧录", 25, "#ffcf71");
+  if (step === 0) drawing = mainScreen(step);
   else if (step === 1 || step === 2) drawing = fileDialog(en, step === 2 || t >= path[2][0], step === 2);
   else if (step === 3 || step === 5) drawing = mainScreen(step);
-  else if (step === 4) drawing = targetDialog(t >= path[1][0], en);
-  else if (step <= 9) drawing = status(step, en);
+  else if (step === 4) drawing = targetDialog(t >= path[1][0]);
+  else if (step <= 9) drawing = status(step);
   else if (step <= 11) drawing = ejectScreen(en, step === 11);
+  const app = step <= 9 && step !== 1 && step !== 2;
   const title = step >= 12 ? (en ? "Card transfer" : "取卡与插卡") :
     step >= 10 ? (en ? "Safe removal" : "安全弹出") :
-    step === 1 || step === 2 ? (en ? "Open local firmware" : "选择电脑里的固件") : "balenaEtcher";
-  const base = box(0, 0, 840, 360, dark, 0) + box(0, 0, 840, 62, "#253140", 0) +
+    (en ? "Open local firmware" : "选择电脑里的固件");
+  const base = app ? box(0, 0, 840, 360, ink, 0) + drawing + appHeader() :
+    box(0, 0, 840, 360, dark, 0) + box(0, 0, 840, 62, "#253140", 0) +
     text(30, 41, title, 29, white, "start") +
     text(810, 40, en ? "R4S   /   Demo" : "R4S   /   操作示意", 23, muted, "end", false) +
     drawing;
@@ -201,9 +243,12 @@ export function frame(seconds, en) {
   let overlay = path ? cursor(path, t) : "";
   if (step === 6 || step === 7) {
     const fraction = Math.min(1, t / 2.9);
-    const color = step === 6 ? blue : green;
-    overlay = box(112, 203, 616 * fraction, 22, color, 11) +
-      text(728, 165, Math.floor(100 * fraction) + "%", 38, color, "end");
+    overlay = box(25, 240, 261 * fraction, 17, pink, 9) +
+      text(211, 222, Math.floor(100 * fraction) + "%", 21, pink, "end");
+  }
+  if (step === 9) {
+    const opacity = slide(t / 0.8);
+    overlay = `<rect x="17" y="160" width="276" height="86" rx="12" fill="none" stroke="#82ed9c" stroke-width="4" opacity="${opacity}"/>`;
   }
   if (step === 12) overlay = removeReader(t, en);
   if (step === 13) overlay = insertCard(t, en);
