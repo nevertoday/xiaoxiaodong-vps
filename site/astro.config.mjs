@@ -14,6 +14,13 @@ export default defineConfig({
   build: { format: "directory" },
   // 11-04 第 1、2 步对调（先在电脑上装 AI，再买服务器），旧网址跳到新网址
   redirects: {
+    // 旧版桌面教程统一转到软路由接入和订阅迁移说明。
+    "/howto/clash-verge-windows": "/guide/4-clients/",
+    "/howto/clash-verge-mac": "/guide/4-clients/",
+    "/howto/clash-verge-tun": "/guide/4-clients/",
+    "/en/howto/clash-verge-windows": "/en/guide/4-clients/",
+    "/en/howto/clash-verge-mac": "/en/guide/4-clients/",
+    "/en/howto/clash-verge-tun": "/en/guide/4-clients/",
     "/guide/1-buy-server": "/guide/2-buy-server/",
     "/guide/2-ai-assistant": "/guide/1-ai-assistant/",
     "/en/guide/1-buy-server": "/en/guide/2-buy-server/",

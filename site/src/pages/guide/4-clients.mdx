@@ -1,112 +1,65 @@
 ---
 layout: ../../layouts/Guide.astro
 step: 4
-need: 登录信息文件里的订阅地址
-description: 用 R4S 软路由共享线路，或在电脑和手机上单独导入订阅。
+need: NanoPi R4S、可清空的 TF 卡、第 3 步的「订阅和账号」文件
+description: 下载我们提供的系统和设置包，按图装好 R4S，再填自己服务器的订阅网址。手机和电脑连上同一个 Wi-Fi 就能用。
 ---
 import Callout from "../../components/Callout.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
 import Q from "../../components/Q.astro";
-import Tabs from "../../components/Tabs.astro";
 
-## 准备在哪里用？
+**把 R4S 接在无线路由器前面，手机和电脑连上这台路由器的 Wi-Fi，就能用你刚配好的服务器。** 打开淘宝，照常走家里的宽带。打开 ChatGPT，R4S 会自动帮你走自己的服务器。手机和电脑上都不用再装代理软件。
 
-**家里多台设备一起用**，可以让 [R4S 软路由](/howto/r4s/) 统一分流。**没有软路由，或者出门在外**，点下面的电脑或手机标签，单独连接就行。同一台设备一次选一种方式。
+## 先看看要接哪两台机器
 
-打开桌面上[第 3 步](/guide/3-deploy/)生成的「订阅和账号」文件，找到「代理订阅」。按下表选一行，只复制完整的 `https://` 网址。[看图找 YAML 订阅、下载文件或找回丢失的登录信息](/guide/3-deploy/#怎么获取-yaml-文件)。
+- **R4S 软路由**是一个带两个网口的小盒子。它负责决定哪些网站走你的服务器。**现在先别接家里的网线。** 等改好密码、导入设置后，才把能上网的那根线插进它的 **WAN** 口。
+- **无线路由器**负责发 Wi-Fi。用另一根网线，从 R4S 的 **LAN** 口接到无线路由器的 **WAN** 口。手机连这台无线路由器发出的 Wi-Fi。只用一台电脑试的话，直接把 R4S 的 LAN 口接到电脑就行。
 
-| 找哪一行 | 在哪里用 |
-|---|---|
-| OpenClash / Mihomo (Clash YAML) | 路由器上的 OpenClash、安卓的 FlClash 或 Clash Meta，带分流规则 |
-| Shadowrocket（iPhone） | iPhone、iPad 的 Shadowrocket 和电脑的 v2rayN，只有节点 |
+比如客厅的 Wi-Fi 照旧，卧室多接了一台 R4S 和一台无线路由器。手机要连**卧室 Wi-Fi** 才会经过 R4S。[看动画](/howto/r4s/#r4s-flow) · [看三种接线图](/howto/r4s/#5-接上家里的网络)
 
-本项目不再推荐 Clash Verge Rev。旧文件里带这个名称的 OpenClash 那一行仍然有效，软路由可以继续用。
+## 我们提供两个文件，你再填一个网址
 
-<Tabs id="dev" label="接入方式" items={[["router", "软路由 R4S"], ["pc", "电脑"], ["ios", "iPhone / iPad"], ["android", "安卓"]]}>
-<div slot="router">
+1. **把系统装进卡里。** 下载我们提供的 `R4S.zip`，解压后用 Etcher 把里面的 `R4S.img` 写进 TF 卡。R4S 靠这张卡开机。
+2. **导入我们配好的设置。** 开机改好密码，在 R4S 管理页面点「系统 → 备份 / 升级 → 恢复备份」，上传第二个文件 `R4S-setup.tar.gz`，**不用解压**。等它重启，再按图接好网线，试试能不能打开淘宝。
+3. **告诉 R4S 用哪台服务器。** 打开第 3 步留在桌面的「订阅和账号」文件，找到 **OpenClash** 那一行。把网址填进 R4S 管理页面里的「服务 → OpenClash → 配置订阅」，点「更新订阅」。路由器会自动下载你的线路和规则。选中刚下载的配置，启动 OpenClash。
 
-### 软路由配一次，接在它后面的设备都能用
+**这两个文件要配套使用。** 如果 R4S 一直在用，先留好旧卡，换一张空卡从头做。设置包只给刚装好本教程系统的 NanoPi R4S 用，别把它导入现有系统或其他型号的路由器。
 
-1. 刚拿到 R4S，先看[用 Etcher 写卡、开机、恢复设置](/howto/r4s/)。已经装好 OpenWrt 和 OpenClash 的，跳过刷卡。
-2. [在 OpenClash 导入自己的 3x-ui YAML 订阅](/howto/openclash/)，更新后选中配置，启动服务。
-3. 先让一台电脑接在 R4S 下，关掉电脑上的代理和 VPN，再[检查出口 IP](/guide/5-verify/)。
+<a class="xxd-btn" data-variant="primary" href="/howto/r4s/">开始设置 R4S，下载两个文件</a>
 
-</div>
-<div slot="pc">
+图文教程会带你从写卡做到联网。已经跟着做完的，直接检查下面的结果，不用再导入一遍。
 
-### 只在这台电脑上用
+## 怎么知道配好了？
 
-电脑已经通过 R4S 上网，直接去[第 5 步](/guide/5-verify/)。单独连接时，Windows、Mac、Linux 都可以参考 [v2rayN 教程](/howto/v2rayn/)。
+先在一台电脑上测试。关掉原来的系统代理、虚拟网卡（TUN）和个人 VPN，再[打开网络自检](https://check.xiaoxiaodong.ai/)。把网页上显示的「出口 IP」和第 3 步文件里的服务器 IP 对一下，两个地址一样就说明这次访问经过了你的服务器。用手机测时先关掉移动数据。
 
-1. 在「订阅分组」里添加 **Shadowrocket（iPhone）** 那行的地址，选「更新全部订阅（不通过代理）」。
-2. 右键 `名字-Reality`，选「设为活动」。连不上再试 `名字-TLS`。
-3. 路由选「绕过大陆」，打开「自动配置系统代理」和「启用 Tun」。分流用的是 v2rayN 自带的规则。
-
-</div>
-<div slot="ios">
-
-### 1. 安装 Shadowrocket
-
-Shadowrocket（小火箭）在中国区 App Store 没有上架，要用**境外 Apple ID**（比如美区）在 App Store 购买下载，一次性付费，大约 3 美元。没有境外 Apple ID 的，见 [注册境外 Apple ID](/howto/apple-id/)。
-
-<Callout type="warn">
-认准开发者是 Shadow Launch Technology Limited，别装成名字相似的山寨 App。
+<Callout type="tip" title="以前跟着旧版电脑教程做过？">
+我们已停止推荐 Clash Verge Rev。原来的 VPS 可以继续用。按上面的步骤装好系统、导入设置，再从旧版「登录信息」文件中复制带 **OpenClash** 的那一行网址。网址和配置文件都要保密。
 </Callout>
 
-### 2. 导入订阅
+## 出门或暂时没有软路由
 
-1. 打开 Shadowrocket，点右上角的「+」。
-2. 「类型」选 **Subscribe**（订阅）。
-3. 「URL」粘贴登录信息文件里的 **Shadowrocket 订阅地址**，点「完成」。
-4. 列表里出现两个节点，点一下其中一个（推荐 `名字-Reality`）选中它。
+出门后，手机流量和酒店 Wi-Fi 都不经过家里的 R4S。要继续用自己的服务器，才需要在随身设备上装软件。按下表选教程，在第 3 步的文件里找对应的网址。
 
-### 3. 连接
+| 设备 | 单独连接教程 | 复制哪一行 |
+|---|---|---|
+| Windows、Mac、Linux | [v2rayN](/howto/v2rayn/) | Shadowrocket（仅节点） |
+| iPhone、iPad | [Shadowrocket](/howto/shadowrocket/) | Shadowrocket |
+| 安卓 | [FlClash 或 Clash Meta](/howto/android/) | OpenClash / Mihomo (Clash YAML) |
 
-打开最上面的连接开关，第一次会请求添加 VPN 配置，点「允许」。
-
-更多细节见 [Shadowrocket（iPhone、iPad）](/howto/shadowrocket/)。
-
-<Callout type="ok">
-iPhone 右上角状态栏出现 VPN 标志，Shadowrocket 里选中的节点显示了延迟数字。
-</Callout>
-
-</div>
-<div slot="android">
-
-### 1. 安装客户端
-
-推荐 **FlClash** 或 **Clash Meta for Android**，都是开源的，从 GitHub 官方发布页下载 APK 安装，见 [安卓客户端](/howto/android/)。
-
-### 2. 导入订阅
-
-在客户端里找「配置」或「订阅」，选「从 URL 导入」，粘贴 **Clash 订阅地址**（和 OpenClash 用的是同一个），保存后选中这份配置。
-
-### 3. 连接
-
-回到首页打开连接开关，第一次会请求创建 VPN，点「确定」。模式选「规则」。
-
-<Callout type="ok">
-手机状态栏出现钥匙或 VPN 标志，客户端里能看到两个节点。
-</Callout>
-
-</div>
-</Tabs>
-
-<Callout type="no">
-拿到订阅地址就能用你的线路。不要分享链接或截图。
-</Callout>
+回到家，连回 R4S 后面的 Wi-Fi 就可以关掉单机代理，避免两边同时分流。
 
 ## 卡住了？
 
 <Q q="更新后看不到节点？">
-先按上表核对订阅行，检查网址有没有漏掉末尾字符，或多复制了空格、反引号。用软路由的话，先确认关闭 OpenClash 也能正常上网。
+先[对照图片找出要复制的网址](/guide/3-deploy/#怎么获取-yaml-文件)。检查有没有少复制最后几个字符，或多复制了空格、反引号。[找回桌面文件](/guide/3-deploy/#yaml-recover) · [按图检查 OpenClash 设置](/howto/openclash/)
 </Q>
-<Q q="为什么手机出门就用不了？">
-只有经过 R4S 的设备才能用它的订阅。换到手机流量或其他 Wi-Fi，需要在手机上单独连接。
+<Q q="电脑能用，手机却不行？">
+先看手机连的是哪个 Wi-Fi，再[核对接线和网关](/howto/r4s/#怎么确认接对了)。如果出口 IP 正常，再[检查 DNS](/howto/dns-leak/) 和 [WebRTC](/howto/webrtc-leak/)。
 </Q>
 
-<Checkpoint id="step4-connection" items={[
-  "我在软路由或客户端导入了对应的订阅",
-  "能看到自己的两个节点，名字-Reality 和 名字-TLS",
-  "设备已经通过软路由上网，或已在本机连接",
+<Checkpoint id="step4-r4s" items={[
+  "我已装好系统、导入配套设置并填好自己的订阅网址，或已配好出门用的设备",
+  "我能看到自己的两个节点，名字-Reality 和 名字-TLS",
+  "我知道正在测试的设备通过哪条线路上网，已关掉多余的代理",
 ]} />

@@ -94,7 +94,7 @@
   .home h2 { margin: 0 0 var(--space-3); font: var(--weight-strong) var(--text-lg) / 1.4 var(--font-title); }
   .home h2 + p { margin: -6px 0 var(--space-4); color: var(--muted); font-size: var(--text-sm); line-height: 20px; }
 
-  /* 一张图看懂：国外网站走「设备 → 服务器 → 网站」，国内网站从设备直接去；小点沿线跑一圈表示流向（只动 transform / opacity，减少动效时静止）。窄屏竖排 */
+  /* 一张图看懂：按默认规则走「R4S → VPS → 网站」或从 R4S 直连；小点沿线跑一圈表示流向（只动 transform / opacity，减少动效时静止）。窄屏竖排 */
   .fm {
     display: grid; gap: var(--space-2);
     grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr) 96px minmax(0, 1fr);

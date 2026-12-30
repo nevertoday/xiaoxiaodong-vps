@@ -127,13 +127,13 @@ bash "$R" 名称 verify --full
 4. 用简短的话告诉用户：
    - 以后用 `ssh 名称` 登录；
    - 登录信息文件的路径（让用户自己打开，你不要读出来）；
-   - 家里多台设备共用线路，可看 [R4S 刷卡、开机和恢复备份](https://vps.xiaoxiaodong.ai/howto/r4s/)。已有 OpenClash 就直接[添加订阅](https://vps.xiaoxiaodong.ai/howto/openclash/)。复制 **OpenClash / Mihomo (Clash YAML)** 那行的网址，关闭在线订阅转换，更新并选用配置，启用服务。旧文件找含 OpenClash 的行。通过软路由上网的电脑无需再开代理。
-   - 单独连接时，iPhone 用 Shadowrocket，电脑可用 v2rayN，均导入 **Shadowrocket** 那行的节点订阅。安卓 FlClash 用 Clash YAML。
+   - 家里推荐用 NanoPi R4S，不再推荐 Clash Verge Rev。请用户先跟着 [R4S 图文教程](https://vps.xiaoxiaodong.ai/howto/r4s/)下载两个文件。先把 R4S.zip 解压，用 Etcher 把 R4S.img 写进备用卡，保留旧卡。新系统开机改好密码，在「恢复备份」上传未解压的 R4S-setup.tar.gz。设置包只用于刚装好配套系统的 NanoPi R4S。重启后接好网线，确认能上网，再[添加自己的订阅](https://vps.xiaoxiaodong.ai/howto/openclash/)。复制 **OpenClash / Mihomo (Clash YAML)** 那行的网址，关闭在线订阅转换，更新并选用配置，启用服务。旧文件找含 OpenClash 的行。通过软路由上网的电脑无需再开代理。
+   - 出门或暂时没有软路由，需要单独连接时，iPhone 用 Shadowrocket，电脑可用 v2rayN，均导入 **Shadowrocket** 那行的节点订阅。安卓 FlClash 用 Clash YAML。
    - CLIProxyAPI 现在是空的，要在管理中心添加自己的上游账号或供应商 Key；
    - 导入后打开 <https://check.xiaoxiaodong.ai/>（小小东网络自检，自动开始，十几秒出总分），看网络像不像一个洛杉矶本地用户：DNS、WebRTC 没泄露且能查到 IP，出口在洛杉矶、是 DMIT 或搬瓦工，ChatGPT 和 Claude 都能打开（走不走同一个节点都行），时区洛杉矶、第一语言英语，IPv6 已禁用，定位已关闭（用户自己点确认）。100 分是「无懈可击」；没过的项下面写着 Mac 和 Windows 的改法。泄露最要紧。不要拿风险分或别的网站的「信任评分」劝用户退掉重买；要出差的话，出发前在手机和电脑上都测一遍。
    - 出差到了地方，每连一个新 Wi-Fi，先用 <https://check.xiaoxiaodong.ai> 测一遍再登录、付款；
    - 用户需要帮助检查电脑上的时区、浏览器语言和 IPv6 时，可以用同一项目里的 `skills/xiaoxiaodong-computer`（测试中）。先确认电脑通过软路由或本机客户端联网。
-   - 每个客户端怎么装、怎么检查泄露、AI 接口怎么用，都有图文教程：<https://vps.xiaoxiaodong.ai>（备用 <https://nevertoday.github.io/xiaoxiaodong-vps/>）。
+   - 软路由怎么接、怎么检查泄露、AI 接口怎么用，都有图文教程：<https://vps.xiaoxiaodong.ai>（备用 <https://nevertoday.github.io/xiaoxiaodong-vps/>）。
 
 ## 以后的复核和维护
 

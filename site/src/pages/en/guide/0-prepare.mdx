@@ -16,7 +16,7 @@ After reading this page you'll know what to prepare, roughly what it costs and h
 
 ## How does the same phone take two different routes?
 
-Here’s a home network with an [R4S router](/en/howto/r4s/). The router checks the rules for each site. The example uses this guide’s default rules. If you only need one device, you can run a client on that device and skip the R4S.
+**An [R4S](/en/howto/r4s/) is a small box that chooses which sites use your server.** A separate Wi-Fi router connects your phone and computer to it. Try Taobao and ChatGPT below to see both routes on one Wi-Fi network.
 
 <R4SFlow />
 
@@ -25,39 +25,39 @@ Here’s a home network with an [R4S router](/en/howto/r4s/). The router checks 
 You only need these three to begin; you'll pick up the rest as you go.
 
 - **Server** (<Term k="VPS" />): a computer you rent in a data center abroad, running 24/7. You never see it; you control it remotely.
-- **<Term k="节点" text="Node" />**: the encrypted tunnel from your computer to that server. Websites see the server's IP, not yours.
+- **<Term k="节点" text="Node" />**: an encrypted tunnel from the router to the VPS. Sites reached through that tunnel see the VPS address.
 - **<Term k="订阅" text="Subscription" />**: a URL your router or app uses to fetch nodes. The Clash YAML subscription also includes rules that decide which sites go through the server.
 
-## First: your computer and the server
-
-Two machines are involved in setting up the VPS.
+## What do your computer, VPS and R4S each do?
 
 | | What it is | What you do |
 |---|---|---|
-| **Your computer** | The Windows or Mac you use every day | Install Codex, save the subscriptions and choose how to connect |
-| **The server** | The computer you rent in a data center abroad | Buy it and note down its IP and password. That's all |
+| **Your computer** | The Windows or Mac you use every day | Set up the VPS, save the subscription URL and sign in to the R4S |
+| **The server** | The computer you rent in a data center abroad | Rent it, note its IP and password, and set up the nodes and subscription |
+| **R4S** | A small box at home | Install our system, apply the matching preset, then add your private URL |
 
-**You don't install anything on the server, and you don't log in to it.** The AI on your computer sets everything up there remotely.
+Keep the R4S and Wi-Fi router powered on. Once set up, your phone can keep using the connection even with your computer off.
 
 ## What you need
 
-| Item | Used for | If you don't have it |
+| Item | Used for | Preparation tips |
 |---|---|---|
-| A computer (Windows or Mac) | Installing Codex and configuring your network | Required. Configuring the server also happens here, done by Codex |
+| A computer (Windows or Mac) | Setting up the VPS and R4S | Use Codex for remote server setup or follow the manual commands |
 | A way to pay on overseas websites | Buying the server | BandwagonHost, the recommended provider, accepts **Alipay** (支付宝), so Alipay is all you need; DMIT also accepts Alipay, as well as WeChat Pay, PayPal and credit cards. See [Paying on overseas websites](/en/howto/payment/) |
 | An email address that receives mail reliably | Provider account, server-ready email | Gmail is recommended — see [Create a Google account](/en/howto/gmail/) |
 | Codex (recommended; needs a paid ChatGPT plan) | Letting AI configure the server for you | Step 1 shows how to install it; chat-only AI doesn't count. Not required: in step 3 you can type the commands yourself |
-| A non-China Apple ID (for Shadowrocket) | Downloading Shadowrocket | It's not in the China App Store — see [Create a non-China Apple ID](/en/howto/apple-id/) |
+| NanoPi R4S, power supply, microSD card, card reader and Ethernet cables | Starting the R4S from the card | [See the hardware list and both downloads](/en/howto/r4s/#1-get-the-hardware-files-and-subscription-url). Keep your old card and use a spare you can erase |
+| A Wi-Fi router for wireless devices | The R4S has no built-in Wi-Fi | Try a spare router first. [See wiring options](/en/howto/r4s/#5-connect-the-home-network) |
 
-<Callout type="tip" title="Do I need a YAML file now?">
-No. [Step 3](/en/guide/3-deploy/) sets up your server and saves a login file on your desktop. On the R4S, paste the OpenClash URL from that file into the router. Updating the subscription downloads the YAML automatically. [See where to find the URL or download a copy](/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
+<Callout type="tip" title="Do I need to find my own configuration files?">
+We supply two files. The image starts the R4S and the preset applies our network settings. You also need a private URL. [Step 3](/en/guide/3-deploy/) saves it in the subscriptions and accounts file on your desktop. In step 4, the R4S uses that URL to download your connections and rules as a YAML file. [See where to find the URL](/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
 </Callout>
 
 ## Roughly what it costs
 
-- **Server**: the only required cost, paid quarterly or yearly; check the provider's site for prices. 1 vCPU and 1 GB RAM are enough.
-- **<Term k="软路由" text="Software router" /> (optional)**. For several devices, you can use an [R4S](/en/howto/r4s/) with a microSD card, reader, Ethernet cables and power supply.
-- **iPhone app**: Shadowrocket, a one-off purchase of about US$3 on the US App Store (check the store page).
+- **Server** prices vary by provider and billing period. Check the quarterly or yearly price before ordering. 1 vCPU and 1 GB RAM are enough.
+- **Router and accessories**. Budget for any missing hardware in the table above. You can reuse compatible equipment.
+- **Away from home or without a router**, you can [connect individual devices](/en/guide/4-clients/#away-from-home-or-without-a-router). Buying Shadowrocket for a standalone iPhone requires a [non-China Apple ID](/en/howto/apple-id/). You can skip the purchase on the R4S network.
 - **Codex** (optional): needs a paid ChatGPT plan. Skip the AI route and you skip this cost.
 - **Certificate, rules, AI API software**: all free. No domain needed.
 
@@ -96,9 +96,9 @@ Airports share a pool of servers among many people — cheap and easy. Your own 
 
 <Checkpoint id="step0" items={[
   "I have a Windows or Mac computer",
-  "I know nothing needs installing on the server — everything happens on my own computer",
+  "I know my computer sets up the VPS and the R4S handles routing at home",
   "I checked the provider's payment options and can pay",
   "I have an email address that receives mail reliably",
   "I've chosen a route: let AI do it, or type it myself",
-  "(Shadowrocket users) I know I'll need a non-China Apple ID",
+  "I know which Wi-Fi network to join or where to find the travel instructions",
 ]} />

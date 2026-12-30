@@ -14,7 +14,7 @@ description: 按小小东网络自检（check.xiaoxiaodong.ai）的洛杉矶人�
 ## 必须遵守
 
 1. **只动这台电脑。** 不登录服务器，不改订阅和其中的规则，不碰 `~/.ssh`。
-2. **不打开、不显示代理配置文件、订阅，也不打开桌面上的登录信息文件（我的服务器-名称-订阅和账号.md）。** 里面有节点密码和订阅地址。脚本只读几个开关的值、只比对订阅的服务器地址，你不要 `cat`、`type`、`Get-Content` 这些文件，也不要让用户把订阅链接贴给你；要导入订阅时，请用户自己打开文件复制。
+2. **不打开、不显示代理配置文件、订阅，也不打开桌面上的登录信息文件（我的服务器-名称-订阅和账号.md）。** 里面有节点密码和订阅地址。你不要 `cat`、`type`、`Get-Content` 这些文件，也不要让用户把订阅链接贴给你；要导入订阅时，请用户自己打开文件复制。
 3. **改之前先说清楚、等用户说「好」。** 第二步把要改的清单一次列给用户，一次确认就行，不要每一项都追问。清单之外的改动另外再问。
 4. **这些一律不做：** 禁用或限制浏览器的 WebRTC（扩展、`about:config`、`chrome://flags` 都不碰）；打开 Clash 的「IPv6」开关；打开「DNS 覆写」；改用「全局」模式代替修复；让用户装别的代理、VPN、加速器；劝用户打开定位。
 5. **本机代理软件**（`other-proxy` 或 `INFO clash-verge`）可能就是用户在用的客户端。先确认当前线路，只有多重代理影响测试时，才请用户在确认能恢复连接后自行暂停多余的代理。提前提醒可能断线。公司 VPN、Tailscale（`work-vpn`）只提示可能有路由冲突，不要求用户退出或卸载。
@@ -36,16 +36,14 @@ description: 按小小东网络自检（check.xiaoxiaodong.ai）的洛杉矶人�
 
 | 项目 | 是什么 | 怎么改 |
 |---|---|---|
-| clash-verge / clash-config / clash-sub | 本机运行提示，或旧版用户主动排查的配置和订阅 | 第三步，走软路由的用户跳过 |
-| tun / strict-route | 虚拟网卡模式、严格路由（只有 Windows） | 第三步，界面上点 |
-| clash-ipv6 / dns-override / clash-mode / clash-dns | Clash 的 IPv6 开关、DNS 覆写、规则模式、订阅的 DNS | 第三步，界面上点 |
+| clash-verge | 旧版桌面代理正在运行 | 按「必须遵守」第 5 条确认是否有重复代理，见第三步的迁移说明 |
 | other-proxy / work-vpn | 本机代理软件 / 公司 VPN | 见「必须遵守」第 5 条 |
 | system-ipv6 | 电脑正在用的网络开着 IPv6 | 第四步 `fix-system` |
 | timezone | 时区不是洛杉矶、自动设置开着、Windows 夏令时关着 | 第四步 `fix-system` |
 | location | 定位服务（Mac 读不到，显示 INFO） | 第五步 |
 | lang | 浏览器第一语言 | 第六步 |
 
-默认 `run status` 只提示本机有哪些代理在运行，不要求安装任何客户端。仅在用户明确仍用 Clash Verge 并要排查时才用 `run status verge` 检查旧版开关和订阅。未安装时不引导安装。
+用 `run status` 检查当前连接。没有本机代理是软路由用户的正常情况。不要引导安装、启动或继续配置 Clash Verge Rev。
 
 ## 第二步：告诉用户要改什么
 
@@ -62,9 +60,9 @@ description: 按小小东网络自检（check.xiaoxiaodong.ai）的洛杉矶人�
 
 ## 第三步：按上网方式检查连接
 
-- **软路由**。请用户确认电脑的默认网关是 R4S，OpenClash 正在运行，当前配置能看到自己的 Reality 和 TLS 节点。核对订阅时只需确认选了含 OpenClash 的那一行。通过 [OpenClash 教程](https://vps.xiaoxiaodong.ai/howto/openclash/) 检查配置、规则模式和 UDP 转发。在电脑上跳过本机 TUN 检查。
-- **单机客户端**。按用户实际使用的客户端检查节点、路由和 TUN。用 v2rayN 时核对导入的是 Shadowrocket 那一行的节点订阅，路由选「绕过大陆」。详见 [v2rayN 教程](https://vps.xiaoxiaodong.ai/howto/v2rayn/)。
-- **仅限仍在用 Clash Verge 的老用户**。本项目不再推荐新装。按 `run status verge` 报出的异常核对选中的订阅、规则模式、TUN、Windows 严格路由以及 IPv6 和 DNS 覆写开关。仅在此分支参考[旧版排查手册](../../docs/Clash-Verge-WebRTC泄露修复手册.md)，完成后用 `run status verge` 复查。
+- **在家首选 R4S 软路由**。请用户[核对接线和网关](https://vps.xiaoxiaodong.ai/howto/r4s/#怎么确认接对了)。直连或使用 AP 时，电脑的默认网关应是 R4S。无线路由器用路由模式时，电脑的网关通常是无线路由器，需要核对它的 WAN 网关是否为 R4S。按 [OpenClash 教程](https://vps.xiaoxiaodong.ai/howto/openclash/)确认服务正在运行、配置里有自己的 Reality 和 TLS 节点，检查规则模式和 UDP 转发。跳过本机 TUN 检查。
+- **出门或暂时没有软路由**。如果用户在用 v2rayN 单独连接，核对导入的是 Shadowrocket 那一行的节点订阅，路由选「绕过大陆」，检查 TUN。详见 [v2rayN 教程](https://vps.xiaoxiaodong.ai/howto/v2rayn/)。
+- **旧版电脑教程用户**。引导用户按[第 4 步](https://vps.xiaoxiaodong.ai/guide/4-clients/)迁移。原文件中带 OpenClash 的订阅网址仍可用。接好软路由后，按「必须遵守」第 5 条处理重复代理，再核对出口 IP。
 
 脚本无法确认路由器设置和实际出口。以用户看到的界面及第七步自检为准。
 

@@ -2,7 +2,7 @@
 layout: ../../../layouts/HowTo.astro
 slug: r4s
 time: About 30–60 minutes
-for: NanoPi R4S owners sharing a connection across several devices
+for: First-time NanoPi R4S users
 step: 4
 description: Flash a microSD card with balenaEtcher, boot the NanoPi R4S, restore the matching settings and connect OpenClash to your own 3x-ui YAML subscription.
 ---
@@ -17,19 +17,19 @@ import R4SNetwork from "../../../components/R4SNetwork.astro";
 import R4SWiring from "../../../components/R4SWiring.astro";
 import R4SDownloads from "../../../components/R4SDownloads.astro";
 
-**Set up the subscription once on the R4S.** Phones, computers and TVs on its network share the same rules. Try Taobao and ChatGPT in the diagram to see which request goes through your VPS with the default rules.
+**On the same Wi-Fi, Taobao uses your home broadband and ChatGPT uses your server.** The R4S chooses the route. Select Taobao and ChatGPT below to see the difference.
 
 <R4SFlow />
 
 The [NanoPi R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) runs OpenClash to choose the route. It has no built-in Wi-Fi. Set it up on a computer first, then [connect a Wi-Fi router](#5-connect-the-home-network) so your phone can use it too. A spare router often works.
 
-Already have a working OpenWrt router with OpenClash? [Go straight to the YAML subscription](/en/howto/openclash/).
+**Download two files from us, then add one URL of your own.** The first file starts the R4S. The second applies our settings. The URL tells the R4S which server is yours.
 
-<Callout type="warn" title="For a fresh NanoPi R4S installation only">
-This guide uses Kwrt 25.12.7, based on OpenWrt. The image and preset have been checked offline. The full process has yet to be tested on an R4S. Keep your old card and test with a spare. If your router is already configured, skip flashing and restoring and [add your own subscription](/en/howto/openclash/).
+<Callout type="warn" title="Used this R4S before? Keep the old card">
+Power off the R4S, keep the old card safe and start with a spare you can erase. The preset is only for a NanoPi R4S freshly installed with the Kwrt 25.12.7 image on this page. Applying it to an existing system can overwrite files. Do not use these files on other models. Both files have been checked offline. The full procedure still needs a hardware test.
 </Callout>
 
-## 1. Collect the three things you need
+## 1. Get the hardware, files and subscription URL
 
 Get the R4S and its power supply, a microSD (TF) card you can erase, a card reader, two Ethernet cables and a computer. Use a USB Ethernet adapter if needed. Save this page and the files locally before you disconnect.
 
@@ -37,17 +37,22 @@ For both Wi-Fi and a wired computer, choose a Wi-Fi router with a WAN port and a
 
 The demo uses a **SanDisk 32 GB microSD card**. The capacity is just an example. Check the size printed on your own card before selecting a drive.
 
-| What | Where to use it |
-|---|---|
-| Firmware archive `R4S.zip` | Extract it. **Select only `R4S.img` in Etcher.** |
-| Teaching preset `R4S-setup.tar.gz` | **Keep it compressed** and upload it under Restore backup in Kwrt after boot. |
-| [Your YAML subscription](#where-do-i-get-the-yaml-file) | Find the URL in the login file on your desktop. Add it in OpenClash in step 6. |
+**Download both files below.** Keep them together in a folder on your computer.
 
 <R4SDownloads />
 
+<Q group="download" q="How do I check both downloads?">
+Check that both files have finished downloading in your browser. To verify the contents, calculate each file’s SHA-256 checksum before extracting the ZIP.
+
+- **Windows** Open the folder with both files in File Explorer, type `powershell` in the address bar and press Enter. Run `Get-FileHash -Path R4S.zip,R4S-setup.tar.gz -Algorithm SHA256 | Format-List Path,Hash`.
+- **Mac** Open Terminal, type `cd` followed by a space, drag the folder into the window and press Return. Run `shasum -a 256 R4S.zip R4S-setup.tar.gz`.
+
+Open “SHA-256 checksums” above and compare each result with the entry for that filename. Uppercase and lowercase letters are equivalent. If anything differs, download that file again and check it before flashing.
+</Q>
+
 ### Where do I get the YAML file?
 
-**Find your subscription URL first. The router downloads the YAML file for you.** The firmware and preset contain no personal nodes. If you haven’t set up your VPS, complete [step 3 of the main guide](/en/guide/3-deploy/). It saves a `.md` file with your private URL on your desktop.
+**For now you only need a URL.** Both files above are the same for everyone. [Step 3 of the main guide](/en/guide/3-deploy/) saves your own URL in the subscriptions and accounts file on your desktop. Later, the R4S uses the URL to download a file containing your connections and routing rules. That file is the YAML.
 
 <YamlSource />
 
@@ -63,7 +68,7 @@ Back up the card and disconnect other external drives and USB sticks. To keep yo
 
 ### Choose the firmware on your computer
 
-1. Install **balenaEtcher** from [etcher.io](https://etcher.io/). Download both files and verify their SHA-256 checksums against the release. Extract `R4S.zip` and locate `R4S.img`. The demo uses Downloads.
+1. Install **balenaEtcher** from [etcher.io](https://etcher.io/). Once you’ve checked both downloads, **extract only `R4S.zip`** and locate `R4S.img`. The demo uses Downloads.
 2. In Etcher, click **Flash from file** on the left. In the file picker, open that folder, **select the R4S system image and click Open**. Leave `R4S-setup.tar.gz` and YAML files alone.
 3. Check the image name on the left of Etcher. Click **Change** if needed. Choose the target card next.
 
@@ -95,14 +100,16 @@ If the device is busy, close windows and apps using it and try again. A missing 
 
 ## 4. Apply the teaching preset in Kwrt
 
-1. Go to System → Backup / Flash Firmware. Click Generate archive and keep your own backup private. It may contain credentials and keys.
-2. Under **Restore backup → Upload archive**, select `R4S-setup.tar.gz` without extracting it. Avoid the firmware flashing controls and the OpenClash restore page.
-3. Expect **33 files**, including the core, rules and geographic data under `etc/openclash/` and one startup script, `etc/uci-defaults/99-r4s-setup`. Cancel if the list includes `etc/shadow` or `etc/dropbear/`, or the checksum differs. Otherwise, click Continue and leave power connected throughout the reboot.
-4. Sign in again at `http://10.0.0.1` with the password you chose. Check that MosDNS is running and OpenClash is stopped. If the preset didn't apply, check the model, firmware version and any existing subscriptions before proceeding.
+The card now has the operating system. Next, apply our settings using **the second file you downloaded**. The menu calls this “Restore backup” even on a brand-new R4S.
 
-<Callout type="tip" title="What changes?">
+1. Go to System → Backup / Flash Firmware. Click Generate archive and keep your own backup private. It may contain credentials and keys.
+2. Under **Restore backup → Upload archive**, select the original download `R4S-setup.tar.gz` without extracting it. Keep the backup you just generated separate. Avoid the firmware flashing controls and the OpenClash restore page.
+3. Expect **33 files**, including the core, rules and geographic data under `etc/openclash/` and one startup script, `etc/uci-defaults/99-r4s-setup`. Cancel if the list includes `etc/shadow` or `etc/dropbear/`, or the checksum differs. Otherwise, click Continue and leave power connected throughout the reboot.
+4. Sign in again at `http://10.0.0.1` with your new password. Under Services, check that **MosDNS is running and OpenClash is stopped**. Leave OpenClash off until you add your URL. If the status looks wrong, check the model and image version before proceeding. Avoid repeated imports.
+
+<Q q="What does the preset change?" group="preset">
 The preset uses IPv4, disables automatic WAN6 startup and LAN IPv6 advertisements, and configures MosDNS and OpenClash with Fake-IP and rule mode. It preserves your passwords, keys and MAC addresses. It contains no nodes. Start OpenClash after adding your own subscription.
-</Callout>
+</Q>
 
 ## 5. Connect the home network
 
@@ -218,7 +225,7 @@ If the original router is still in place, reconnect by cable or join its Wi-Fi. 
 </Q>
 
 <Checkpoint id="r4s" items={[
-  "I can sign in after restoring and have changed the admin password",
+  "I uploaded R4S-setup.tar.gz and can sign in after the restart with my new password",
   "With OpenClash off, my computer or phone can access the internet through the R4S",
   "With OpenClash on, I see both nodes and my VPS exit IP without a desktop proxy",
 ]} />

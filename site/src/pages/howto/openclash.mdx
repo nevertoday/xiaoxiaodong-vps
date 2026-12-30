@@ -2,19 +2,21 @@
 layout: ../../layouts/HowTo.astro
 slug: openclash
 time: 约 10 分钟
-for: 已装好 OpenClash 的 OpenWrt 路由器
+for: 已导入配套设置、准备填订阅网址的 R4S 用户
 step: 4
-description: 从登录信息文件中找到 3x-ui 的 Clash YAML 订阅链接，在 OpenClash 添加、更新、启用，检查 Reality 和 TLS 节点。
+description: 在 R4S 管理页面填入自己的订阅网址，下载服务器上的两条线路和规则，再检查是否连通。
 ---
 import Callout from "../../components/Callout.astro";
 import SubscriptionMap from "../../components/SubscriptionMap.astro";
 import Q from "../../components/Q.astro";
 
-先确认关闭 OpenClash 时，接在路由器下的电脑能正常上网。R4S 还没刷卡或恢复设置，先看 [R4S 软路由教程](/howto/r4s/)。不同版本的 [OpenClash](https://github.com/vernesong/OpenClash) 按钮名称略有差别。
+**这是设置 R4S 的最后一段。** 先按 [R4S 图文教程](/howto/r4s/)装好本页配套的系统、导入 `R4S-setup.tar.gz`，再接上家里的网络。确认不开 OpenClash 也能打开平时常用的网站，接着做下面的步骤。
 
-## 1. 找到你自己的 3x-ui YAML 订阅
+[OpenClash](https://github.com/vernesong/OpenClash) 是 R4S 管理页面里的一个工具。刚才导入的设置包已经帮你调好了选项。现在填上自己的网址，它才知道要连哪台服务器。
 
-**有订阅网址就能用，OpenClash 会下载 YAML 文件。** 还没配置 VPS 的，先按[第 3 步](/guide/3-deploy/)配置。想先存一份到电脑上，可以[下载 YAML 文件](/guide/3-deploy/#yaml-download)。
+## 1. 在电脑上找到自己的订阅网址
+
+**只需要复制一个网址。** R4S 会用它下载你的两条线路和规则，也就是 YAML 文件。桌面上没有「订阅和账号」文件，先看[第 3 步](/guide/3-deploy/)。想留一份到电脑上，也可以[下载 YAML 文件](/guide/3-deploy/#yaml-download)。
 
 用记事本或文本编辑打开桌面的 `我的服务器-名字-订阅和账号.md`，找到「代理订阅」下面的 **OpenClash / Mihomo (Clash YAML)**。旧文件也找带 **OpenClash** 的那一行。[看图找网址](/guide/3-deploy/#怎么获取-yaml-文件) · [找回文件](/guide/3-deploy/#yaml-recover) · [自己搭的 3x-ui](/guide/3-deploy/#yaml-panel)
 

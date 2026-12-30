@@ -16,12 +16,12 @@ import Checkpoint from "../../../components/Checkpoint.astro";
 ## Before testing
 
 - **Speed tests use a lot of data**: one run can be several to tens of GB — don't test often.
-- **Test from where you are**: test on a phone or computer with the app connected — that's your real experience. Testing on the server itself (often several Gbps) only shows the server's exit is fast, not what you'll get.
-- **Only this proxy on**: turn off other proxies and boosters.
+- **Test on the device you use**. At home, plug a computer into the R4S LAN port or join the Wi-Fi behind it. A test on the VPS measures only the server’s end of the connection.
+- **Test one route at a time**. For the R4S, turn off local proxies, personal VPNs and boosters. Away from home, use only the app you want to test.
 
 ## How
 
-1. Connect the app and pick a node.
+1. [Check your exit IP](/en/guide/5-verify/) to confirm the connection goes through your VPS. To compare nodes, switch between them in [OpenClash](/en/howto/openclash/), then switch back to AUTO.
 2. Open [fast.com](https://fast.com) and wait; click "Show more info" for latency and upload.
 3. Test once in the daytime and **again between 8 and 11 pm** to compare.
 

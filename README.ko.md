@@ -8,7 +8,7 @@
 
 단계별 튜토리얼 웹사이트(영어·중국어): <https://vps.xiaoxiaodong.ai/en/> (중국어판: <https://vps.xiaoxiaodong.ai>, 미러: <https://nevertoday.github.io/xiaoxiaodong-vps/en/>)
 
-방법은 간단합니다. 내 컴퓨터에 Codex를 설치하고, 해외 서버를 한 대 사서, 이 프로젝트대로 Codex가 원격으로 설정하게 한 뒤, 휴대폰과 컴퓨터에 구독을 가져오면 됩니다. **서버에는 아무것도 설치하지 않고, 서버에 로그인할 필요도 없습니다.** 회선은 나만 쓰고, 모르는 사람과 공유하지 않습니다.
+방법은 간단합니다. 내 컴퓨터에 Codex를 설치하고, 해외 서버를 한 대 사서, 이 프로젝트대로 Codex가 원격으로 설정하게 한 뒤, R4S의 OpenClash에 구독을 한 번만 등록하세요. 휴대폰과 컴퓨터에서 같은 회선을 사용할 수 있습니다. **서버에는 아무것도 설치하지 않고, 서버에 로그인할 필요도 없습니다.** 회선은 나만 쓰고, 모르는 사람과 공유하지 않습니다.
 
 ## 설정이 끝나면
 
@@ -109,10 +109,13 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 
 </details>
 
-### 4. 구독 가져오기
+### 4. R4S를 통해 연결하기
 
 - **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Etcher로 Kwrt 이미지를 카드에 기록한 다음 R4S를 부팅하고 비밀번호를 변경한 후 설정을 가져오세요.
 - [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/)에 내 VPS의 **Clash YAML** 구독 주소를 추가하세요. 온라인 변환을 끄고 구독을 업데이트한 뒤 해당 설정을 선택하고 서비스를 시작하세요.
+
+**외출 중이거나 R4S가 없는 경우**
+
 - **컴퓨터에서 직접 연결**하려면 [v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/)에 **Shadowrocket** 주소로 노드만 가져오세요. 중국 본토 우회 규칙을 선택하고 TUN을 켜세요.
 - **iPhone**: Shadowrocket에서 Shadowrocket 구독 주소를 가져오세요.
 

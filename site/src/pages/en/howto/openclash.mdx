@@ -2,7 +2,7 @@
 layout: ../../../layouts/HowTo.astro
 slug: openclash
 time: About 10 minutes
-for: OpenWrt routers with OpenClash installed
+for: R4S users who have applied the preset
 step: 4
 description: Add your VPS's 3x-ui Clash YAML subscription by URL, enable OpenClash and test Reality and TLS from a connected device.
 ---
@@ -10,9 +10,11 @@ import Callout from "../../../components/Callout.astro";
 import SubscriptionMap from "../../../components/SubscriptionMap.astro";
 import Q from "../../../components/Q.astro";
 
-Start here once you can browse through the router with OpenClash off. If you still need to flash or restore a NanoPi R4S, [start with the R4S guide](/en/howto/r4s/). The following labels may vary across [OpenClash](https://github.com/vernesong/OpenClash) versions.
+**This is the last part of setting up the R4S.** First [install the matching image, apply `R4S-setup.tar.gz` and connect the R4S](/en/howto/r4s/). Check you can browse with OpenClash off.
 
-## 1. Find your own 3x-ui YAML subscription
+[OpenClash](https://github.com/vernesong/OpenClash) is a tool in the R4S dashboard. The preset has configured it. Now add your private URL so it knows which server to use.
+
+## 1. Find the subscription URL on your computer
 
 **OpenClash downloads the YAML file using your subscription URL.** If you still need to configure the VPS, start with [step 3](/en/guide/3-deploy/). You can also [download a YAML copy](/en/guide/3-deploy/#yaml-download).
 

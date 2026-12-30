@@ -8,7 +8,7 @@ Geschäftsreise in ein Land, in dem das Internet schwer nutzbar ist? Nutzen Sie 
 
 Schritt-für-Schritt-Anleitung als Website (auf Englisch und Chinesisch): <https://vps.xiaoxiaodong.ai/en/> (chinesische Version: <https://vps.xiaoxiaodong.ai>; Spiegel: <https://nevertoday.github.io/xiaoxiaodong-vps/en/>)
 
-So geht's: Sie installieren Codex auf Ihrem eigenen Computer, kaufen einen Server im Ausland, lassen ihn von Codex mit diesem Projekt aus der Ferne einrichten und importieren ein Abo auf Handy und Computer. **Auf dem Server installieren Sie nichts, und Sie müssen sich dort auch nicht anmelden.** Die Verbindung gehört nur Ihnen und wird nicht mit Fremden geteilt.
+So geht's: Sie installieren Codex auf Ihrem eigenen Computer, kaufen einen Server im Ausland, lassen ihn von Codex mit diesem Projekt aus der Ferne einrichten und importieren Ihr Abo einmal in OpenClash auf dem R4S. Handy und Computer nutzen dann denselben Anschluss. **Auf dem Server installieren Sie nichts, und Sie müssen sich dort auch nicht anmelden.** Die Verbindung gehört nur Ihnen und wird nicht mit Fremden geteilt.
 
 ## Was Sie bekommen
 
@@ -110,10 +110,13 @@ Danach genügt es, der KI „richte meinen neuen Server mit xiaoxiaodong-vps ein
 
 </details>
 
-### 4. Abo importieren
+### 4. Über den R4S verbinden
 
 - **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Schreiben Sie das Kwrt-Image mit Etcher auf die Karte. Starten Sie den R4S, ändern Sie das Passwort und importieren Sie die Einstellungen.
 - Fügen Sie in [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/) die **Clash YAML**-Abo-URL Ihres VPS hinzu. Deaktivieren Sie die Online-Konvertierung, aktualisieren und wählen Sie das Profil und starten Sie den Dienst.
+
+**Unterwegs oder ohne R4S**
+
 - **Computer ohne Router**. Importieren Sie in [v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) mit der **Shadowrocket**-URL nur die Knoten. Wählen Sie „Bypass Mainland China“ und aktivieren Sie TUN.
 - **iPhone**: die Shadowrocket-Abo-URL in Shadowrocket importieren.
 

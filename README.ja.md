@@ -8,7 +8,7 @@
 
 手順を追ったチュートリアルサイト（英語・中国語）：<https://vps.xiaoxiaodong.ai/en/>（中国語版：<https://vps.xiaoxiaodong.ai>、ミラー：<https://nevertoday.github.io/xiaoxiaodong-vps/en/>）
 
-やり方はシンプルです。自分のパソコンに Codex を入れ、海外サーバーを 1 台買い、このプロジェクトどおりに Codex にリモートで設定してもらい、スマホとパソコンに購読を読み込むだけ。**サーバーには何もインストールせず、ログインする必要もありません。** 回線は自分専用で、知らない人とは共有しません。
+やり方はシンプルです。自分のパソコンに Codex を入れ、海外サーバーを 1 台買い、このプロジェクトどおりに Codex にリモートで設定してもらい、R4S の OpenClash に一度だけ購読を読み込みます。スマホとパソコンでこの回線を共有できます。**サーバーには何もインストールせず、ログインする必要もありません。** 回線は自分専用で、知らない人とは共有しません。
 
 ## 設定が終わると
 
@@ -110,10 +110,13 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 
 </details>
 
-### 4. 購読を読み込む
+### 4. R4S 経由で接続する
 
 - **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Etcher で Kwrt をカードに書き込み、R4S を起動してパスワードを変更してから設定をインポートします。
 - [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/) に自分の VPS の **Clash YAML** 購読 URL を追加します。オンライン変換をオフにして更新し、設定を選んでサービスを起動します。
+
+**外出先や R4S がない場合**
+
 - **パソコン単体**で使う場合は [v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) に **Shadowrocket** の URL からノードだけを読み込みます。中国本土を迂回するルールを選び、TUN を有効にします。
 - **iPhone**：Shadowrocket で Shadowrocket 購読 URL を読み込みます。
 

@@ -8,7 +8,7 @@ Travelling to a country where the internet is hard to use? Keep using the websit
 
 Step-by-step tutorial website: <https://vps.xiaoxiaodong.ai/en/> (Chinese version: <https://vps.xiaoxiaodong.ai>; mirror: <https://nevertoday.github.io/xiaoxiaodong-vps/en/>)
 
-How it works: install Codex on your own computer, buy an overseas server, let Codex set it up remotely with this project, then import a subscription on your phone and computer. **You don't install anything on the server, and you don't log in to it.** The connection is yours alone, not shared with strangers.
+Install Codex on your computer, rent a server abroad and let Codex set it up remotely. **At home, we recommend the R4S.** Install our system, apply the matching preset and add your subscription URL to the R4S. Then connect a Wi-Fi router to it. Your computer and phone can share the connection over Wi-Fi without individual proxy apps.
 
 ## What you get
 
@@ -110,14 +110,18 @@ After that, just tell the AI "use xiaoxiaodong-vps to set up my new server" and 
 
 </details>
 
-### 4. Import the subscription
+### 4. Connect through the R4S
 
 **The R4S can download YAML for you.** Find the OpenClash URL in the login file on your desktop. [See the example, download a YAML copy or recover a missing file](https://vps.xiaoxiaodong.ai/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
 
-- **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Download the [image and preset](https://github.com/nevertoday/xiaoxiaodong-vps/releases/tag/r4s-kwrt-25.12.7-1), flash the card with Etcher, connect via LAN, change the password and apply the preset before connecting WAN.
+- **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Download [both files](https://vps.xiaoxiaodong.ai/en/howto/r4s/#r4s-downloads). Extract `R4S.zip` and write `R4S.img` to a spare card using Etcher. Keep your old card.
+- Connect via LAN, change the password and upload `R4S-setup.tar.gz` under Restore backup without extracting it. Use this preset only on a NanoPi R4S freshly installed with our matching image. Connect WAN after the restart.
 - In [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/), add your VPS **Clash YAML** URL under Config Subscribe, disable online conversion, update and select the profile, then start the service. Test from a device behind the router with its local proxy off.
-- **Standalone computer**. Import the **Shadowrocket** URL into [v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) for nodes only. Select Bypass Mainland China and enable TUN.
-- **iPhone**: import the Shadowrocket subscription URL in Shadowrocket.
+- Plug your computer into the R4S LAN port. To include a phone, connect a Wi-Fi router to that port and join its Wi-Fi. [Choose a wiring diagram](https://vps.xiaoxiaodong.ai/en/howto/r4s/#5-connect-the-home-network).
+
+**Switching from the old guide?** We no longer recommend Clash Verge Rev. Reuse the URL from the OpenClash row in your old login file. Your VPS can stay as it is. Once connected to the R4S, turn off the old system proxy and TUN before checking your exit IP.
+
+Away from home or without a router, follow the [standalone connection guide](https://vps.xiaoxiaodong.ai/en/guide/4-clients/#away-from-home-or-without-a-router).
 
 Then open XXD Network Check at <https://check.xiaoxiaodong.ai/?lang=en>. In about fifteen seconds it checks how closely your network looks like a local user in Los Angeles, scored out of 100. What matters most is having no leaks: both "DNS doesn't leak, and its IP is found" and "WebRTC doesn't leak, and its IP is found" should pass (check WebRTC on a computer).
 
@@ -139,7 +143,7 @@ Please talk to me in English.
 ## Before you travel
 
 - **Set everything up and test it before you leave.** Once you're on a restricted network, downloading the project or even opening AI tools may get much harder.
-- Install the clients and import the subscriptions on both phone and computer, and check that both nodes connect.
+- Set up a separate connection on each device you plan to take. Disconnect from your home Wi-Fi and test both nodes using mobile data or a phone hotspot.
 - The same server can feel faster or slower depending on where you are and which carrier you use. That's normal. If it won't connect somewhere, try another network first (hotel Wi-Fi, mobile data, another carrier). If none work, the IP is probably blocked there; your provider can give you a new one.
 - Keep the connection to yourself and your family. Don't share it.
 

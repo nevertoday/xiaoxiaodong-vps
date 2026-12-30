@@ -8,7 +8,7 @@
 
 **图文教程网站：<https://vps.xiaoxiaodong.ai>**（从买服务器到用上，一步一步讲；还有 How-to、名词解释和常见问题。打不开时用备用地址 <https://nevertoday.github.io/xiaoxiaodong-vps/>。英文版：<https://vps.xiaoxiaodong.ai/en/>）
 
-做法很简单：在自己电脑上装好 Codex，买一台海外服务器，让 Codex 按这套方案远程配好，再把订阅导入软路由，也可以在手机和电脑上单独使用。**服务器上你什么都不用装，也不用登录它。** 线路只给你自己用，不和陌生人共享。
+在电脑上装好 Codex，买一台海外服务器，让 Codex 远程配好。**在家推荐用 R4S 软路由。** 在 R4S 上装好我们提供的系统、导入配套设置，再填自己服务器的订阅网址。接一台无线路由器发 Wi-Fi。手机和电脑连上这个 Wi-Fi 就能共用你的线路，不用逐台安装代理软件。
 
 ## 配好之后你有什么
 
@@ -109,14 +109,18 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 
 </details>
 
-### 4. 在软路由或单台设备上导入订阅
+### 4. 用 R4S 软路由上网
 
-**用 R4S 不需要提前下载 YAML。** 打开桌面的「订阅和账号」文件，找到 OpenClash 那一行。路由器会用这条网址下载配置。[看图找订阅网址、下载 YAML 或找回文件](https://vps.xiaoxiaodong.ai/guide/3-deploy/#怎么获取-yaml-文件)。
+**我们提供两个文件，你再填一个网址。** 打开桌面的「订阅和账号」文件，找到 OpenClash 那一行。等 R4S 装好系统并导入配套设置，就可以用这条网址下载自己的线路和规则。[看图找订阅网址、下载 YAML 或找回文件](https://vps.xiaoxiaodong.ai/guide/3-deploy/#怎么获取-yaml-文件)。
 
-- **[R4S 软路由](https://vps.xiaoxiaodong.ai/howto/r4s/)** 下载[配套固件和设置包](https://github.com/nevertoday/xiaoxiaodong-vps/releases/tag/r4s-kwrt-25.12.7-1)，用 Etcher 写卡，电脑直连 R4S 的 LAN 口，改好密码并导入设置后再接 WAN。
+- **[安装系统](https://vps.xiaoxiaodong.ai/howto/r4s/)**。下载[两个配套文件](https://vps.xiaoxiaodong.ai/howto/r4s/#r4s-downloads)。解压 `R4S.zip`，用 Etcher 把 `R4S.img` 写进空卡，保留旧卡。
+- **导入配套设置**。先让电脑直连 R4S 的 LAN 口。开机改好密码后，在「恢复备份」上传未解压的 `R4S-setup.tar.gz`。设置包只用于刚装好配套系统的 NanoPi R4S。等它重启后再接 WAN。
 - 在 [OpenClash](https://vps.xiaoxiaodong.ai/howto/openclash/) 的「配置订阅」里添加自己 VPS 的 **Clash YAML** 网址，关闭在线订阅转换，更新并选用配置，启用服务。先在一台电脑上关掉本机代理，核对出口 IP。
-- **电脑单独连接**时，[v2rayN](https://vps.xiaoxiaodong.ai/howto/v2rayn/) 用 **Shadowrocket** 那一行，只导入节点。路由选「绕过大陆」，开启 TUN。
-- **iPhone**：在 Shadowrocket 里导入 Shadowrocket 订阅地址。
+- **接入设备**。电脑可以直接接 R4S 的 LAN 口。要让手机也能用，就从这个口接一台无线路由器，让手机连它的 Wi-Fi。[按家里的情况选接法](https://vps.xiaoxiaodong.ai/howto/r4s/#5-接上家里的网络)。
+
+**从旧教程换过来？** 本项目不再推荐 Clash Verge Rev。旧文件里带 OpenClash 的那行订阅网址可以沿用，不用重装 VPS。接好 R4S 后，关掉电脑上旧的系统代理和 TUN，再测出口 IP。
+
+出门或暂时没有软路由时，再按[单台设备连接教程](https://vps.xiaoxiaodong.ai/guide/4-clients/#出门或暂时没有软路由)操作。
 
 导入后打开小小东网络自检 <https://check.xiaoxiaodong.ai/>，十几秒查完你的网络像不像一个洛杉矶本地用户，满分 100 分。最要紧的是没有泄露：「DNS 没有泄露，且能查到 IP」「WebRTC 没有泄露，且能查到 IP」两项都拿到分（WebRTC 电脑上看）。
 
@@ -134,12 +138,12 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 如果你不能在我的电脑上执行命令，请直接告诉我，不要让我一条条手动敲命令。
 ```
 
-本项目不再推荐 Clash Verge Rev。旧文件里带 OpenClash 的订阅地址仍然可用。更多设置见 [软路由与客户端](./docs/客户端与使用建议.md)。
+更多设置见[用 R4S 软路由上网](./docs/客户端与使用建议.md)。
 
 ## 出差前的建议
 
 - **出发前配好，并测试一遍**。到了网络受限的地方，下载项目、打开 AI 工具都可能变困难。
-- 手机和电脑都装好客户端、导入订阅，确认两个节点都能连。
+- 给要带出门的设备配好单独连接。断开家里的 Wi-Fi，用手机流量或热点确认两个节点都能连。
 - 同一台服务器，换个地方、换家运营商，速度可能不一样，这很正常。哪里连不上，先换个网络试试（酒店 Wi-Fi、手机流量、换运营商）；都不行的话，多半是这个 IP 在当地被限制了，找服务商换个新 IP 就好。
 - 线路只给自己和家人用，不要分享给别人。
 

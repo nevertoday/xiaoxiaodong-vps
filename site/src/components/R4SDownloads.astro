@@ -4,29 +4,124 @@ const en = langOf(Astro.url.pathname) === "en";
 const releases = "https://github.com/nevertoday/xiaoxiaodong-vps/releases";
 const tag = "r4s-kwrt-25.12.7-1";
 const base = `${releases}/download/${tag}`;
+const files = [
+  {
+    name: "R4S.zip", size: "97.7 MB",
+    title: en ? "First, get the system image" : "先下载系统包",
+    action: en ? "Download image" : "下载系统包",
+    instruction: en ? "Extract this ZIP." : "这个要解压。",
+    note: en ? "Write R4S.img to the card with Etcher." : "用 Etcher 把里面的 R4S.img 写进卡里。",
+  },
+  {
+    name: "R4S-setup.tar.gz", size: "20.2 MB",
+    title: en ? "Next, get our settings" : "再下载配套设置包",
+    action: en ? "Download preset" : "下载设置包",
+    instruction: en ? "Keep this file compressed." : "这个不要解压。",
+    note: en ? "After startup, upload it under Restore backup." : "等 R4S 开机后，在「恢复备份」里上传。",
+  },
+];
 ---
-<section class="r4s-downloads" aria-label={en ? "Kwrt downloads" : "下载 Kwrt 配套文件"}>
-  <div>
-    <a class="xxd-btn" data-variant="primary" href={`${base}/R4S.zip`}>
-      <i data-xxd-icon="Download"></i>{en ? "Firmware" : "下载固件"} · R4S.zip
-    </a>
-    <small>{en ? "97.7 MB · Extract the image for Etcher" : "97.7 MB · 解压后用 Etcher 写卡"}</small>
-  </div>
-  <div>
-    <a class="xxd-btn" href={`${base}/R4S-setup.tar.gz`}>
-      <i data-xxd-icon="Download"></i>{en ? "Preset" : "下载设置"} · R4S-setup.tar.gz
-    </a>
-    <small>{en ? "20.2 MB · Keep compressed for step 4" : "20.2 MB · 不解压，第 4 步上传"}</small>
-  </div>
+<section class="r4s-downloads" id="r4s-downloads" aria-label={en ? "Download both R4S files" : "下载 R4S 配套的两个文件"}>
+  <ol class="xxd-steps" data-vertical>
+    {files.map((file, i) => (
+      <li class="xxd-steps__item">
+        <span class="xxd-steps__mark" aria-hidden="true">{i + 1}</span>
+        <div class="xxd-steps__text">
+          <div class="file-info">
+            <span class="xxd-steps__title">{file.title}</span>
+            <span class="file-meta" id={`r4s-file-${i}`}>{file.name} · {file.size}</span>
+            <span class="file-help" id={`r4s-help-${i}`}><strong>{file.instruction}</strong>{en && " "}{file.note}</span>
+          </div>
+          <a class="xxd-btn" data-variant={i ? "secondary" : "primary"} data-size="lg"
+            href={`${base}/${file.name}`} download={file.name} aria-describedby={`r4s-file-${i} r4s-help-${i}`}>
+            <i data-xxd-icon="Download" data-size="22"></i>{file.action}
+          </a>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div role="status" class="download-status"></div>
   <footer>
     <a href={`${releases}/tag/${tag}`}>{en ? "Kwrt 25.12.7 release notes" : "Kwrt 25.12.7 发布说明"}</a>
     <a href={`${base}/SHA256SUMS.txt`}>{en ? "SHA-256 checksums" : "SHA-256 校验文件"}</a>
   </footer>
 </section>
 <style>
-  .r4s-downloads { margin-block: var(--space-5); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
-  .r4s-downloads div { display: grid; gap: .5rem; text-align: center; }
-  .r4s-downloads .xxd-btn { text-decoration: none; white-space: normal; height: auto; min-height: 2.75rem; }
-  .r4s-downloads small { color: var(--muted); }
-  .r4s-downloads footer { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: var(--text-sm); }
+  .r4s-downloads {
+    margin-block: var(--space-5);
+    padding: var(--space-5);
+    background: var(--wash);
+    border-radius: var(--r-md);
+  }
+  .r4s-downloads .xxd-steps { padding: 0; margin: 0; }
+  .r4s-downloads .xxd-steps__item { margin: 0; padding: 0; color: var(--ink); }
+  .r4s-downloads .xxd-steps__mark { color: var(--ink); border-color: var(--line-control); }
+  .r4s-downloads .xxd-steps__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: 0;
+    padding-bottom: var(--space-6);
+  }
+  .file-info { display: grid; gap: var(--space-1); }
+  .r4s-downloads .xxd-steps__title { font-size: var(--text-md); line-height: 1.5; font-weight: var(--weight-semibold); }
+  .file-meta { color: var(--muted); font: var(--text-xs)/1.5 var(--font-mono); overflow-wrap: anywhere; }
+  .file-help { margin-top: var(--space-1); font-size: var(--text-sm); line-height: 1.65; }
+  .r4s-downloads .xxd-btn { min-width: 9.5rem; text-decoration: none; }
+  .r4s-downloads footer, .download-status:not(:empty) {
+    margin-top: var(--space-4);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .r4s-downloads footer { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+  .download-status:not(:empty) { text-align: center; color: var(--ink); }
+  @container (max-width: 34rem) {
+    .r4s-downloads .xxd-steps__text { grid-template-columns: minmax(0, 1fr); }
+    .r4s-downloads .xxd-btn { width: 100%; min-width: 0; }
+  }
+  @media (max-width: 480px) {
+    .r4s-downloads { padding: var(--space-4) var(--space-3); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Move just the arrow of the kit's Download icon. Keep the tray still. */
+    .xxd-btn :global(svg path:first-child) { animation: download-arrow 3.6s ease-in-out infinite; }
+    .xxd-steps__item:nth-child(2) .xxd-btn :global(svg path:first-child) { animation-delay: 1.8s; }
+    .xxd-btn:is(:hover, :focus-visible, :active) :global(svg path:first-child) {
+      animation: download-press 0.7s ease-out;
+    }
+    @keyframes download-arrow {
+      0%, 24%, 100% { transform: translateY(0); opacity: 1; }
+      7% { transform: translateY(4px); opacity: 0; }
+      8% { transform: translateY(-4px); opacity: 0; }
+    }
+    @keyframes download-press {
+      0% { transform: translateY(-4px); opacity: 0.3; }
+      60% { transform: translateY(2px); opacity: 1; }
+      100% { transform: translateY(0); }
+    }
+  }
 </style>
+<script>
+  const downloads = document.querySelector("#r4s-downloads");
+  if (downloads) {
+    const buttons = Array.from(downloads.querySelectorAll<HTMLAnchorElement>("a[download]"));
+    const status = downloads.querySelector('[role="status"]')!;
+    const en = document.documentElement.lang.startsWith("en");
+    // GitHub serves the files. A click tells us which file was requested, not whether it finished.
+    const requested = new Set<string>();
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        requested.add(button.download);
+        const next = buttons.find(link => !requested.has(link.download));
+        for (const link of buttons) link.dataset.variant = link === next ? "primary" : "secondary";
+        status.textContent = next
+          ? (en ? `Check your browser’s downloads for ${button.download}. Next, get ${next.download}.`
+                : `请在浏览器下载列表里查看 ${button.download}，再下载 ${next.download}。`)
+          : (en ? "Check that both files finished downloading before writing the card."
+                : "请在浏览器下载列表里确认两个文件都已下载完成，再开始写卡。");
+      });
+    }
+  }
+</script>

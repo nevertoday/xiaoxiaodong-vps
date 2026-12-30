@@ -23,8 +23,7 @@ Change the root password in the provider's dashboard (see [Change the root passw
 ## Everyday use
 
 - **At home**. Keep [OpenClash](/en/howto/openclash/) running on the R4S in Rule mode. Devices using it can leave local proxies off.
-- **Away from home**. Use the [app for your device](/en/guide/4-clients/) and check the exit IP again.
-- **Phone**: turn on Shadowrocket's switch when needed.
+- **Away from home**, mobile data and hotel Wi-Fi bypass your R4S. Use the [app for your device](/en/guide/4-clients/#away-from-home-or-without-a-router) and check your exit IP again.
 - **Nodes**. In OpenClash, `AUTO-自动切换` prefers `name-Reality` and falls back to `name-TLS`. In apps without failover, switch manually.
 - **Updating the subscription**: enable scheduled updates in OpenClash or your app. If you hear the setup's rules were updated, tap "Update" once.
 - **Switch less**: stick to the same server rather than hopping between countries — friendlier for AI accounts.
@@ -55,10 +54,10 @@ More: [Have AI health-check your server](/en/howto/ai-health-check/).
 
 ## When something breaks, check in this order
 
-1. **Try another network**: mobile data, other Wi-Fi. If only one network fails, the problem is that network.
-2. **Try the other node**: pick it manually in the app.
+1. **Check the connection**. At home, [check the wiring and gateway](/en/howto/r4s/#how-can-i-tell-which-network-im-using). On your phone, turn off mobile data temporarily and check that you joined the Wi-Fi behind the R4S.
+2. **Test both nodes**. Check that [OpenClash](/en/howto/openclash/) is running with your profile. Test Reality and TLS in the dashboard, then switch back to AUTO. For a standalone connection, try the other node in the app.
 3. **Health-check the server** as above and see which item fails.
-4. **Everything passes but it still won't connect**: the IP is probably blocked in mainland China. BandwagonHost and DMIT can both give you a new one; afterwards, reinstall the OS and set the server up again. See [IP blocked in China](/en/howto/ip-blocked/).
+4. **Compare networks**. If you have a separate phone app set up, test the same node over mobile data. If only your home network fails, check that network first. If several networks fail, see [IP blocked in China](/en/howto/ip-blocked/).
 
 ## Before you travel
 

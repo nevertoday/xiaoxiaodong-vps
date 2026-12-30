@@ -156,11 +156,11 @@ The last lines show `验收：34/34 通过` (verification: 34/34 passed — ever
 
 ## How do I get the YAML file?
 
-**It’s normal to find only a `.md` file on your desktop.** It contains a subscription URL. Once you have OpenClash, paste that URL into the subscription field and update the subscription. OpenClash downloads the YAML configuration with your nodes and routing rules from the VPS.
+**It’s normal to find only a `.md` file on your desktop.** Find your subscription URL in it. In step 4 you’ll install the system on the R4S, apply our preset, then enter this URL. The R4S will download a YAML file containing your two connections and routing rules.
 
 <YamlSource />
 
-Next, [set up the R4S](/en/howto/r4s/) or [add the subscription](/en/howto/openclash/#2-add-and-update-the-subscription) if you already have OpenClash. For Shadowrocket on iPhone or v2rayN on a computer, use the **Shadowrocket** row instead. See [step 4](/en/guide/4-clients/).
+Once you find the URL, [continue to step 4 to get both files and set up your R4S](/en/guide/4-clients/).
 
 <Callout type="no">
 The `.md` file also holds your 3x-ui login and CLIProxyAPI keys. Keep it, the subscription URL and downloaded YAML private. Never post them, share screenshots or upload them to online converters.
@@ -187,5 +187,5 @@ Reinstalling changes the server's identity fingerprint, and sometimes the port. 
 <Checkpoint id="step3" items={[
   "Verification shows 34/34 passed",
   "ssh my-name logs me straight into the server",
-  "I found the login-info file with the OpenClash and Shadowrocket subscription URLs",
+  "I found the subscriptions and accounts file on my desktop and located the OpenClash URL",
 ]} />

@@ -1,112 +1,65 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 4
-need: The subscription URLs from your login-info file
-description: Use an R4S router or connect your computer or phone to your VPS.
+need: NanoPi R4S, a spare microSD card and the subscriptions and accounts file from step 3
+description: Install our system and preset on a NanoPi R4S, then add your own subscription URL. Share your connection over Wi-Fi.
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
-import Tabs from "../../../components/Tabs.astro";
 
-## Where will you use it?
+**Once you finish this step, your phone and computer can use your server over Wi-Fi.** Taobao uses your regular broadband. The R4S routes ChatGPT through your server. You can leave proxy apps off both devices.
 
-**At home**, the [R4S router](/en/howto/r4s/) can handle routing for computers, phones and TVs. **Away from home or without a router**, use the tab for your device. You only need one connection method at a time.
+## Which box does what?
 
-Open the desktop login file from [step 3](/en/guide/3-deploy/) and find the subscriptions table. Copy only the full `https://` URL from the matching row. [Find the YAML URL, download a copy or recover a missing file](/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
+- **The R4S** has two Ethernet ports. Leave **WAN** empty until you have changed the password and applied the preset. Then plug in your existing internet cable. The R4S decides which sites to reach through your server.
+- **The Wi-Fi router** provides wireless access. Connect the R4S **LAN** port to the Wi-Fi router’s **WAN** port, then join its Wi-Fi on your phone. For a test with just one computer, plug it straight into the R4S LAN port.
 
-| Row | Where to use it |
-|---|---|
-| OpenClash / Mihomo (Clash YAML) | OpenClash on a router, FlClash or Clash Meta on Android. Includes routing rules |
-| Shadowrocket (iPhone) | Shadowrocket on iPhone/iPad or v2rayN on a computer. Nodes only |
+Say you leave the living room Wi-Fi alone and add an R4S and a Wi-Fi router in the bedroom. Join the **bedroom Wi-Fi** to use the R4S. [Watch the animation](/en/howto/r4s/#r4s-flow) · [See three wiring options](/en/howto/r4s/#5-connect-the-home-network)
 
-We no longer recommend Clash Verge Rev. Older files may mention it on the OpenClash row. That URL still works in OpenClash.
+## Two files from us, one URL from you
 
-<Tabs id="dev" label="Connection" items={[["router", "R4S"], ["pc", "Computer"], ["ios", "iPhone / iPad"], ["android", "Android"]]}>
-<div slot="router">
+1. **Install the system on a card.** Download our `R4S.zip`, extract `R4S.img` and use Etcher to write it to the microSD card. The R4S starts from this card.
+2. **Apply our settings.** Boot the R4S, change the password and go to System → Backup / Flash Firmware → Restore backup. Upload the second file, `R4S-setup.tar.gz`, **without extracting it**. Wait for the R4S to restart, connect the cables as shown in the guide and check you can open a familiar website.
+3. **Connect your server.** Open the subscriptions and accounts file from step 3. Copy the **OpenClash** URL into Services → OpenClash → Config Subscribe on the R4S. Update the subscription to download your connections and rules. Select the new profile and start OpenClash.
 
-### Set up the router once
+**Use the two files together.** If your R4S is already in use, keep the old card and start fresh with a spare. Apply the preset only to a NanoPi R4S freshly installed with our matching image. Keep it off existing installations and other router models.
 
-1. New R4S? [Write the card with Etcher, boot and restore settings](/en/howto/r4s/). Skip flashing if you already run OpenClash on OpenWrt.
-2. [Add your 3x-ui YAML subscription in OpenClash](/en/howto/openclash/). Update it, select the profile and start the service.
-3. Connect one device through the R4S. Turn off local proxies and VPNs before [checking the exit IP](/en/guide/5-verify/).
+<a class="xxd-btn" data-variant="primary" href="/en/howto/r4s/">Set up the R4S and get both files</a>
 
-</div>
-<div slot="pc">
+The illustrated guide takes you from writing the card to getting online. If you already followed it, check the result below. You only need to import the settings once.
 
-### Connect just this computer
+## Did it work?
 
-Already connected through the R4S? Go straight to [step 5](/en/guide/5-verify/). Otherwise, one option on Windows, Mac or Linux is [v2rayN](/en/howto/v2rayn/).
+Turn off the old system proxy, TUN mode and personal VPN on one computer. [Run the network check](https://check.xiaoxiaodong.ai/?lang=en). If the exit IP matches the server IP in your step 3 file, that request went through your server. On a phone, turn off mobile data for this test.
 
-1. Add the **Shadowrocket (iPhone)** URL as a subscription group and update without a proxy.
-2. Set `name-Reality` as active. Try `name-TLS` if needed.
-3. Use “Bypass mainland China”, set the system proxy and enable TUN. v2rayN supplies its own rules.
-
-</div>
-<div slot="ios">
-
-### 1. Install Shadowrocket
-
-Shadowrocket isn't in the China App Store. Buy it from another region's App Store (for example the US) with a **non-China Apple ID** — a one-off purchase of about US$3. No such Apple ID? See [Create a non-China Apple ID](/en/howto/apple-id/).
-
-<Callout type="warn">
-Check the developer is Shadow Launch Technology Limited — avoid look-alike copycat apps.
+<Callout type="tip" title="Followed the old desktop guide?">
+We no longer recommend Clash Verge Rev. Keep your existing VPS. Install the system and preset as above, then reuse the URL from the **OpenClash** row in your old login file. Keep the URL and configuration private.
 </Callout>
 
-### 2. Import the subscription
+## Away from home or without a router
 
-1. Open Shadowrocket and tap **+** at the top right.
-2. Set **Type** to **Subscribe**.
-3. Paste the **Shadowrocket subscription URL** from the login-info file into **URL** and tap **Done**.
-4. Two nodes appear; tap one (preferably `name-Reality`) to select it.
+Your home R4S cannot route your phone’s cellular data or the hotel Wi-Fi. Install an app only on devices that need an independent connection. Follow the guide for your device and copy the matching URL from the step 3 file.
 
-### 3. Connect
+| Device | Standalone guide | Row to copy |
+|---|---|---|
+| Windows, Mac, Linux | [v2rayN](/en/howto/v2rayn/) | Shadowrocket (nodes only) |
+| iPhone, iPad | [Shadowrocket](/en/howto/shadowrocket/) | Shadowrocket |
+| Android | [FlClash or Clash Meta](/en/howto/android/) | OpenClash / Mihomo (Clash YAML) |
 
-Turn on the connection switch at the top. The first time it asks to add a VPN configuration — tap "Allow".
-
-More: [Shadowrocket (iPhone, iPad)](/en/howto/shadowrocket/).
-
-<Callout type="ok">
-A VPN icon appears in the status bar, and the selected node in Shadowrocket shows a latency number.
-</Callout>
-
-</div>
-<div slot="android">
-
-### 1. Install an app
-
-We recommend **FlClash** or **Clash Meta for Android**, both open source. Download the APK from their official GitHub releases page — see [Android apps](/en/howto/android/).
-
-### 2. Import the subscription
-
-Find "Profiles" (or "Subscriptions") in the app, choose "Import from URL", paste the **Clash subscription URL** (the same one OpenClash uses), save and select it.
-
-### 3. Connect
-
-Go back to the home screen and turn it on. The first time it asks to create a VPN connection — tap "OK". Choose Rule mode.
-
-<Callout type="ok">
-A key or VPN icon appears in the status bar, and the app shows both nodes.
-</Callout>
-
-</div>
-</Tabs>
-
-<Callout type="no">
-Keep the subscription URL private. Anyone with it can use your connection.
-</Callout>
+Back home, turn off the app’s proxy once you rejoin the Wi-Fi behind the R4S so only the router handles routing.
 
 ## Stuck?
 
 <Q q="No nodes after updating?">
-Check the row in the table above. Copy the whole URL without spaces or Markdown punctuation. For a router, first confirm it has internet access with OpenClash off.
+[Locate the URL](/en/guide/3-deploy/#how-do-i-get-the-yaml-file) or [recover the file](/en/guide/3-deploy/#yaml-recover). Check the URL for missing characters, extra spaces or backticks. Make sure you used the OpenClash row, then [check the download and active profile](/en/howto/openclash/).
 </Q>
-<Q q="Why does my phone stop using the VPS when I leave home?">
-Only devices routed through the R4S use its subscription. On cellular data or another Wi-Fi network, connect with the phone app.
+<Q q="Computer works but phone doesn’t?">
+Check which Wi-Fi network the phone joined, then [check the wiring and gateway](/en/howto/r4s/#how-can-i-tell-which-network-im-using). If the exit IP is correct, check [DNS](/en/howto/dns-leak/) and [WebRTC](/en/howto/webrtc-leak/).
 </Q>
 
-<Checkpoint id="step4-connection" items={[
-  "I imported the right subscription into the router or app",
+<Checkpoint id="step4-r4s" items={[
+  "I installed the system, applied the preset and added my URL, or set up a standalone device",
   "I see both nodes, name-Reality and name-TLS",
-  "My device is using the router or a connected local app",
+  "I know which connection I’m testing and have turned off extra proxies",
 ]} />

@@ -2,9 +2,9 @@
 layout: ../../layouts/HowTo.astro
 slug: r4s
 time: 约 30–60 分钟
-for: 想让多台设备共用一条线路的 NanoPi R4S 用户
+for: 第一次设置 NanoPi R4S 的用户
 step: 4
-description: 用 balenaEtcher 把固件写入 TF 卡，启动 NanoPi R4S，恢复配套设置，再用 OpenClash 接入自己的 3x-ui YAML 订阅。
+description: 下载我们提供的两个文件，先把系统写进 TF 卡，再把设置包导入 R4S。最后填入自己的订阅网址，让手机和电脑共用这条线路。
 ---
 import R4SFlow from "../../components/R4SFlow.astro";
 import Callout from "../../components/Callout.astro";
@@ -17,19 +17,19 @@ import R4SNetwork from "../../components/R4SNetwork.astro";
 import R4SWiring from "../../components/R4SWiring.astro";
 import R4SDownloads from "../../components/R4SDownloads.astro";
 
-**订阅只要在 R4S 上配一次，接在它后面的手机、电脑和电视就能共用。** 图里用的是本教程的默认规则。点「逛淘宝」和「用 ChatGPT」，看看哪次访问会经过你的 VPS。
+**手机连着同一个 Wi-Fi，逛淘宝走家里的宽带，用 ChatGPT 走你租的服务器。** 哪个网站走哪条路，由 R4S 自动选。点图里的「逛淘宝」和「用 ChatGPT」就能看到区别。
 
 <R4SFlow />
 
-[NanoPi R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) 上的 OpenClash 负责选路线，**无线路由器负责发 Wi-Fi**。R4S 本身没有 Wi-Fi。先用电脑配好 R4S，再按[家里的接法](#5-接上家里的网络)接上无线路由器，家里有闲置的就可以先试。
+[NanoPi R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) 是个有两个网口的小盒子。它自己不发 Wi-Fi。先用电脑把它设置好，再接一台家里闲置的无线路由器，手机连上这台路由器的 Wi-Fi 就能用。
 
-已经有能上网的 OpenWrt 和 OpenClash，直接去[导入自己的 YAML 订阅](/howto/openclash/)。
+**跟着这页做，你会下载两个文件，再填一个自己的网址。** 第一个文件让 R4S 能开机，第二个文件把我们调好的设置装进去。最后填网址，R4S 才知道该连你的哪台服务器。
 
-<Callout type="warn" title="只用于全新安装的 NanoPi R4S">
-本教程用的是基于 OpenWrt 的 Kwrt 25.12.7。固件和设置包已做离线检查，尚未在 R4S 上实测完整流程。先保留旧卡，用备用卡试。已有个人配置的路由器请跳过刷卡和恢复，直接[添加自己的订阅](/howto/openclash/)。
+<Callout type="warn" title="R4S 以前用过？先留好旧卡">
+关机断电后收好旧卡，换一张可以清空的卡来做。下面的设置包只用于刚装好本页系统（Kwrt 25.12.7）的 NanoPi R4S。直接导入原来的系统可能覆盖已有设置。其他型号也不要用这两个文件。两个文件已做离线检查，完整流程尚未在 R4S 真机上验证。
 </Callout>
 
-## 1. 先分清三样东西
+## 1. 准备设备、文件和订阅网址
 
 准备 R4S 和配套电源、一张可清空的 microSD 卡（也叫 TF 卡）、读卡器、两根网线和一台电脑。电脑没有网口的话，准备一个 USB 网卡。先把教程和文件存到本地，接线时电脑会暂时离线。
 
@@ -37,21 +37,26 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 
 本教程用 **闪迪（SanDisk）32 GB microSD 卡**演示。32 GB 只是示例，选盘前先看看自己卡面上印的容量。
 
-| 要用的东西 | 用在哪里 |
-|---|---|
-| 固件包 `R4S.zip` | 先解压，**只把 `R4S.img` 交给 Etcher** |
-| 教学设置包 `R4S-setup.tar.gz` | **保持压缩**，开机后在 Kwrt 后台的「恢复备份」里上传 |
-| [自己的 YAML 订阅](#yaml-文件从哪里来) | 在电脑桌面的「订阅和账号」文件里找，第 6 步填到 OpenClash |
+**下面两个文件都要下载。** 把它们放在同一个文件夹里，后面按文件名找。
 
 <R4SDownloads />
 
+<Q group="download" q="怎么检查两个文件有没有下载完整？">
+先在浏览器下载列表里确认两个文件都已下载完成。想再核对一次内容，可以在解压前，用电脑算出每个文件的校验值（SHA-256）。
+
+- **Windows** 打开存放两个文件的文件夹，在地址栏输入 `powershell`，按回车。在新窗口里运行 `Get-FileHash -Path R4S.zip,R4S-setup.tar.gz -Algorithm SHA256 | Format-List Path,Hash`。
+- **Mac** 打开「终端」，输入 `cd` 再按一次空格，把存放两个文件的文件夹拖进窗口，按回车。然后运行 `shasum -a 256 R4S.zip R4S-setup.tar.gz`。
+
+点上方「SHA-256 校验文件」，按文件名逐一对照。字母大小写不影响结果。如果有一处不同，先别写卡，重新下载对应的文件再核对。
+</Q>
+
 ### YAML 文件从哪里来？
 
-**先找到订阅网址，YAML 文件由路由器自动下载。** 上面的固件和设置包都不含你的节点。还没配置 VPS 的，先完成[主线第 3 步](/guide/3-deploy/)。配好后，电脑桌面会多一份 `.md` 文件，里面有你的专属网址。
+**现在只要找到一个网址，电脑上没有 `.yaml` 文件也正常。** 我们提供的两个文件人人都一样。你自己的网址来自[主线第 3 步配置的服务器](/guide/3-deploy/)，保存在桌面上的「订阅和账号」文件里。R4S 稍后会用这个网址下载线路和规则，这份下载下来的文件就叫 YAML。
 
 <YamlSource />
 
-**找到这一行就可以继续写卡。** 到[第 6 步](#6-接入自己的-vps)再把网址复制到 OpenClash，点「更新订阅」。文件和网址都要保密，不要发给别人或上传到在线转换网站。
+**找到这一行就可以继续写卡。** 先把文件留在桌面上。[接入自己的 VPS](#6-接入自己的-vps) 时再复制网址。文件和网址都要保密，不要发给别人或上传到在线转换网站。
 
 ## 2. 用 Etcher 写入系统
 
@@ -63,7 +68,7 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 
 ### 从电脑选择固件
 
-1. 从 [etcher.io](https://etcher.io/) 下载安装 **balenaEtcher**。下载两个配套文件，按发布页的 SHA-256 校验。解压 `R4S.zip`，找到 `R4S.img`。演示里保存在「下载」文件夹。
+1. 从 [etcher.io](https://etcher.io/) 下载安装 **balenaEtcher**。确认两个文件都已下载完整后，**只解压 `R4S.zip`**，找到里面的 `R4S.img`。演示里保存在「下载」文件夹。
 2. 打开 Etcher，点左边的 **Flash from file（从文件烧录）**。在弹出的本地文件窗口进入刚才的文件夹，**选中 R4S 系统镜像，点「打开」**。不要选 `R4S-setup.tar.gz` 或 YAML。
 3. 回到 Etcher，核对左侧出现的镜像文件名。选错了点 **Change** 重选。接下来才选要写入的 TF 卡。
 
@@ -95,14 +100,16 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 
 ## 4. 在 Kwrt 里导入教学设置包
 
-1. 打开「系统 → 备份 / 升级」，点「生成备份」，把自己的备份保存在本机。它可能包含密码和私钥，请勿分享。
-2. 找到 **「恢复备份 → 上传备份」**，选择未解压的 `R4S-setup.tar.gz`。不要点「刷写固件」，也不要在 OpenClash 插件内上传。
-3. 文件列表应有 **33 项**，包括 `etc/openclash/` 下的内核、规则和地理数据，以及重启时生效的脚本 `etc/uci-defaults/99-r4s-setup`。如果出现 `etc/shadow`、`etc/dropbear/` 或校验值对不上，点「取消」。确认无误后点「继续」，等路由器重启，不要断电。
-4. 重新打开 `http://10.0.0.1`，用刚才设置的密码登录。检查 MosDNS 已启动、OpenClash 尚未启动。若没有生效，核对机型、固件版本和是否已有订阅，不要反复导入。
+刚才写卡只是装好了系统。现在要把**我们提供的第二个文件**装进去。管理页面上这项操作叫「恢复备份」，第一次用 R4S 也要做。
 
-<Callout type="tip" title="教学包改了什么？">
-它沿用示例的 IPv4 网络设置，关闭 WAN6 自动启动和 LAN 的 IPv6 通告，设置 MosDNS 和 OpenClash 的 Fake-IP、规则模式。它保留本机的密码、密钥和网卡地址，不带任何人的节点。等你添加自己的订阅后再启动 OpenClash。
-</Callout>
+1. 在 R4S 管理页面点「系统 → 备份 / 升级 → 生成备份」。把刚生成的文件放到单独的文件夹，留作恢复用。它可能含密码和私钥，请勿分享。
+2. 在同一页找到 **「恢复备份 → 上传备份」**，回到最初下载文件的文件夹，选 **`R4S-setup.tar.gz`**。核对文件名，别选成上一步刚生成的个人备份，也别点「刷写固件」。
+3. 文件列表应有 **33 项**，包括 `etc/openclash/` 下的内核、规则和地理数据，以及重启时生效的脚本 `etc/uci-defaults/99-r4s-setup`。如果出现 `etc/shadow`、`etc/dropbear/` 或校验值对不上，点「取消」。确认无误后点「继续」，等路由器重启，不要断电。
+4. 重启后重新打开 `http://10.0.0.1`，用刚改的密码登录。在「服务」里查看 MosDNS 和 OpenClash 的运行状态。**MosDNS 已运行、OpenClash 未运行**，就可以去接网线了。此时还没填自己的网址，先别启动 OpenClash。状态不对时，先核对机型和系统版本，别反复上传设置包。
+
+<Q q="设置包帮我配好了什么？" group="preset">
+它帮你配好家里的网络、查找网站地址的服务（MosDNS），还有负责给网站选路线的工具（OpenClash）。它会关闭 WAN6 自动启动和 LAN 的 IPv6 通告，设置 Fake-IP 和规则模式。你刚改的密码、设备自己的密钥和网卡地址都会保留。包里没有个人线路。
+</Q>
 
 ## 5. 接上家里的网络
 
@@ -195,13 +202,17 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 
 ## 6. 接入自己的 VPS
 
-回到 **R4S 后台**（默认 `http://10.0.0.1`），在「服务 → OpenClash」查看内核状态。配套设置包已带 ARM64 内核。如果仍显示未安装，进入「插件设置 → 版本更新」，选择 `linux-arm64` 的 **Mihomo（Meta）** 内核，下载完成后确认能看到版本号。
+电脑打开 `http://10.0.0.1`，登录 R4S 管理页面。点「服务 → OpenClash」。**OpenClash 就是帮你决定哪些网站走服务器的工具**，配套设置包已经把它需要的文件放好了。
 
-1. 打开准备时找到的「订阅和账号」文件，复制 **OpenClash / Mihomo** 那行的完整网址。[看图找这一行](#yaml-文件从哪里来)。
-2. 在「服务 → OpenClash → 配置订阅」点「添加」，把网址粘贴到「订阅地址」，关闭「在线订阅转换」，保存并应用。
-3. 点「更新订阅」。在「配置文件管理」里选中刚下载的 YAML 配置，启用 OpenClash。
+1. 打开桌面上的「订阅和账号」文件，复制 **OpenClash / Mihomo** 那行的网址。从 `https://` 开始，一直选到最后一个字符。[看图找这一行](#yaml-文件从哪里来)。
+2. 在「服务 → OpenClash → 配置订阅」点「添加」。配置名填一个好认的名字，比如 `bwg`。把网址粘贴到「订阅地址」，勾选启用，关闭「在线订阅转换」，点「保存并应用」。
+3. 点「更新订阅」。等下载完成，打开「配置文件管理」，找到刚才取的名字，点「切换」或「使用」，然后启动 OpenClash。
 
-**接着按 [OpenClash 导入 3x-ui YAML 订阅](/howto/openclash/) 选节点、检查出口。** 看到自己的 `名字-Reality` 和 `名字-TLS`，再用这台电脑做[第 5 步自检](/guide/5-verify/)。
+**看到什么就算对了？** 打开 OpenClash 的控制面板，点「代理」，展开 `PROXY-代理`。如果你的服务器叫 `bwg`，这里应该能看到 `bwg-Reality` 和 `bwg-TLS`，一个是主用线路，一个是备用线路。选 `AUTO-自动切换`，再关掉电脑上原来的代理和个人 VPN，去做[第 5 步自检](/guide/5-verify/)。[看图核对订阅和节点](/howto/openclash/)
+
+<Q q="OpenClash 提示缺少内核，启动不了？">
+配套设置包里已经包含内核。先确认刚才上传的是 `R4S-setup.tar.gz`。仍提示未安装时，到「插件设置 → 版本更新」，选择 `linux-arm64` 的 **Mihomo（Meta）** 内核，下载后确认能看到版本号。
+</Q>
 
 **接了无线路由器，用手机也测一次。** 连上 R4S 后面那台路由器的 Wi-Fi，关掉手机自己的代理、VPN 和移动数据，打开[网络自检](https://check.xiaoxiaodong.ai/)，核对出口。OpenClash 会按规则分流，直连的网站仍然走家里的宽带。
 
@@ -218,7 +229,7 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 </Q>
 
 <Checkpoint id="r4s" items={[
-  "恢复后能重新登录 R4S，已经修改管理密码",
+  "我上传了 R4S-setup.tar.gz，重启后能用新密码登录",
   "关闭 OpenClash 时，电脑或手机能通过 R4S 正常上网",
   "开启后能看到自己的两个节点，关闭电脑代理后测到 VPS 出口",
 ]} />

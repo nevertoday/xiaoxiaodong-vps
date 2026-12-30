@@ -4,7 +4,7 @@ export const WIKI_EN = {
     title: "IP address", group: "Networking basics",
     one: "An IP address is a device's street address on the network. Data packets use it to know where to go and where they came from.",
     like: "Like the recipient and sender addresses on a parcel. When a website receives your request, the \"sender address\" it sees is your IP — enough to roughly tell your country and internet provider.",
-    here: "Your server has a **public IP** (four groups of numbers, such as `203.0.113.10`). Once your app connects to it, websites see the server's IP instead of your home IP. The IP is also written into the server's certificate, so visiting `https://IP` does not show a security warning.",
+    here: "Your server has a **public IP** (four groups of numbers, such as `203.0.113.10`). Sites that OpenClash routes through your VPS see the server's IP. Sites reached directly still see your home network's public IP. The IP is also written into the server's certificate, so visiting `https://IP` does not show a security warning.",
     myths: [
       "\"An IP pinpoints my front door\": usually it only reveals country, city and provider.",
       "\"A NAT machine has a public IP too, so it works\": NAT machines share one IP and each gets only a few ports, so the ports this setup needs (80, 443…) are not available.",
@@ -35,7 +35,7 @@ export const WIKI_EN = {
     title: "Proxy, VPN, node, \"airport\"", group: "Networking basics",
     one: "A proxy is a middleman that visits websites for you; a node is your tunnel to the proxy server; an \"airport\" (机场) is a shared proxy service used by many people; a VPN is a related technology that joins your whole device to another network.",
     like: "A proxy is like a personal shopper: you say what to buy, they buy it and the shop only sees them. An airport is a team of shoppers serving many customers; your own server is a personal shopper serving only your family.",
-    here: "The server you rent is the proxy server. It has two **nodes**: `name-Reality` (main, port 443) and `name-TLS` (backup, port 2443). The \"auto switch\" group in the app moves to the backup if the main one fails.",
+    here: "The server you rent is the proxy server. It has two **nodes**: `name-Reality` (main, port 443) and `name-TLS` (backup, port 2443). The `AUTO-自动切换` group in OpenClash moves to the backup if the main one fails.",
     myths: [
       "\"More nodes is better\": nodes are for switching. For personal use, two (main + backup) are enough.",
       "\"A proxy slows down every site\": with routing rules, Chinese sites skip the proxy and stay fast.",
@@ -157,7 +157,7 @@ export const WIKI_EN = {
     title: "Rule-based routing", group: "Parts of this setup",
     one: "Routing decides how each site is reached by rules: Chinese sites directly; foreign sites and AI tools through your server.",
     like: "A sorting clerk at the post office: local parcels go out directly, long-distance ones go on the private van.",
-    here: "The Clash YAML subscription ships with over a hundred rules: AI tools (ChatGPT, Claude, Gemini…) have their own group; YouTube, Netflix, Telegram, Apple, Microsoft and Google each have theirs; Chinese domains and IPs go direct; everything else goes through the proxy. Rule files are hosted on your own server and refreshed daily, so apps never need GitHub. Choose \"Rule\" mode in the app.",
+    here: "The Clash YAML subscription ships with over a hundred rules: AI tools (ChatGPT, Claude, Gemini…) have their own group; YouTube, Netflix, Telegram, Apple, Microsoft and Google each have theirs; Chinese domains and IPs go direct; everything else goes through the proxy. Rule files are hosted on your own server and refreshed daily, so apps never need GitHub. Choose \"Rule\" mode in OpenClash.",
     myths: [
       "\"Global mode is more reliable\": Global sends Chinese sites abroad too — slower, and it can trigger risk controls on Chinese sites.",
       "\"I have to write rules myself\": they are already written; just import.",

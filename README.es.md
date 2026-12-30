@@ -8,7 +8,7 @@
 
 Sitio web con el tutorial paso a paso (en inglés y chino): <https://vps.xiaoxiaodong.ai/en/> (versión en chino: <https://vps.xiaoxiaodong.ai>; espejo: <https://nevertoday.github.io/xiaoxiaodong-vps/en/>)
 
-Cómo funciona: instalas Codex en tu propio ordenador, compras un servidor en el extranjero, dejas que Codex lo configure a distancia con este proyecto e importas una suscripción en tu móvil y tu ordenador. **No instalas nada en el servidor ni tienes que entrar en él.** La conexión es solo tuya; no la compartes con desconocidos.
+Cómo funciona: instalas Codex en tu propio ordenador, compras un servidor en el extranjero, dejas que Codex lo configure a distancia con este proyecto e importas la suscripción una sola vez en OpenClash en el R4S. El móvil y el ordenador comparten la conexión. **No instalas nada en el servidor ni tienes que entrar en él.** La conexión es solo tuya; no la compartes con desconocidos.
 
 ## Qué obtienes
 
@@ -110,10 +110,13 @@ A partir de ahí, basta con decirle a la IA "usa xiaoxiaodong-vps para configura
 
 </details>
 
-### 4. Importa la suscripción
+### 4. Conéctate a través del R4S
 
 - **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Graba la imagen de Kwrt en la tarjeta con Etcher, inicia el R4S, cambia la contraseña e importa los ajustes.
 - Añade la URL de suscripción **Clash YAML** de tu VPS en [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/). Desactiva la conversión en línea, actualiza y selecciona el perfil e inicia el servicio.
+
+**Fuera de casa o sin un R4S**
+
 - **Conexión desde el ordenador**. Importa solo los nodos en [v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) con la URL de **Shadowrocket**. Selecciona «Bypass Mainland China» y activa TUN.
 - **iPhone**: importa la URL de suscripción de Shadowrocket en Shadowrocket.
 
