@@ -10,12 +10,16 @@ import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
 import EtcherDemo from "../../../components/EtcherDemo.astro";
+import Tabs from "../../../components/Tabs.astro";
+import R4SNetwork from "../../../components/R4SNetwork.astro";
 import R4SWiring from "../../../components/R4SWiring.astro";
 import R4SDownloads from "../../../components/R4SDownloads.astro";
 
 To share a subscription across a computer, phone and TV, you can set it up once on a router. Here the router is a small computer called the [NanoPi R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S). This example uses Kwrt 25.12.7, based on OpenWrt. OpenClash uses routing rules to decide which sites to visit directly and which to reach through your VPS.
 
-**Start with one computer.** Leave everyone else on your existing home router. Already have a working OpenWrt router with OpenClash? [Go straight to the YAML subscription](/en/howto/openclash/).
+**Want Wi-Fi on your phone too?** The R4S has no built-in Wi-Fi. We recommend connecting a Wi-Fi router in **access point (AP) mode** to the R4S. A spare router may work. Start with one computer, then [choose a layout](#5-connect-the-home-network) for the devices you want to connect.
+
+ Already have a working OpenWrt router with OpenClash? [Go straight to the YAML subscription](/en/howto/openclash/).
 
 <Callout type="warn" title="For a fresh NanoPi R4S installation only">
 The Kwrt 25.12.7 image and preset have been checked offline. The full process has yet to be tested on an R4S. Keep your old card and test with a spare. If your router is already configured, skip flashing and restoring and [add your own subscription](/en/howto/openclash/).
@@ -24,6 +28,8 @@ The Kwrt 25.12.7 image and preset have been checked offline. The full process ha
 ## 1. Collect the three things you need
 
 Get the R4S and its power supply, a microSD (TF) card you can erase, a card reader, two Ethernet cables and a computer. Use a USB Ethernet adapter if needed. Save this page and the files locally before you disconnect.
+
+For both Wi-Fi and a wired computer, choose a router with a spare Ethernet port that works in AP mode. Allow for three cables in total, including the one already connected to the computer.
 
 The demo uses a **SanDisk 32 GB microSD card**. The capacity is just an example. Check the size printed on your own card before selecting a drive.
 
@@ -88,13 +94,70 @@ The preset uses IPv4, disables automatic WAN6 startup and LAN IPv6 advertisement
 
 ## 5. Connect the home network
 
-Here the home router keeps handling the broadband connection. The R4S acts as a second router with a DHCP client on WAN and a DHCP server on LAN.
+**Which devices use the R4S?** Only the ones connected through it. Suppose you leave the living room router in place. Even in the bedroom, a phone on “Main Wi-Fi” still uses the original connection. Switch to “Bedroom Wi-Fi” on the access point behind the R4S and the phone’s traffic goes through the R4S.
+
+**Plug the cable that already provides internet into the R4S WAN port. Connect the R4S LAN port to a computer or an access point.** The access point (AP) shares that wired connection over Wi-Fi.
+
+**Choose “Bedroom” to leave the family network alone.** Choose “Whole home” to share the R4S with everyone, or “One PC” to try it out. Solid lines are Ethernet cables and dotted lines are Wi-Fi.
+
+<Tabs id="network" label="Choose your network layout" items={[["room","Bedroom"],["home","Whole home"],["pc","One PC"]]}>
+<div slot="room">
+
+### Keep the living room as it is and add your own Wi-Fi
+
+Your family stays on the existing router. If the computer in your bedroom already connects to a wall jack, you need two more cables and a Wi-Fi router with AP mode.
+
+<R4SNetwork layout="room" />
+
+1. Use the **existing cable** to connect the wall jack to R4S **WAN**. The jack should lead to a LAN port on your home router. Leave the computer connected to the R4S and test internet access with Wi-Fi off.
+2. **Cable 1** currently connects R4S **LAN** to your computer. [Set up the bedroom router as an AP](#how-do-i-set-up-the-access-point). Move the computer end of cable 1 to the AP.
+3. Run **cable 2** from a spare LAN port on the AP to the computer. Join “Bedroom Wi-Fi” on your phone. Skip cable 2 if the computer also uses Wi-Fi.
+
+No wall jack? Run a cable from the living room router’s **LAN** directly to R4S **WAN**. Steps 2 and 3 stay the same.
+
+</div>
+<div slot="home">
+
+### Share the connection using your existing fiber gateway
+
+Check your router’s internet connection type first. If it says **PPPoE**, leave it in place and follow the [bedroom layout](#keep-the-living-room-as-it-is-and-add-your-own-wi-fi). Switching the router that signs in to your ISP to AP mode would disconnect your home.
+
+If your **fiber gateway already connects to your ISP and assigns addresses automatically**, you can reuse the Wi-Fi router behind the R4S. Expect a brief outage. Photograph the current wiring and save your settings first.
+
+<R4SNetwork layout="home" />
+
+1. Connect an internet-enabled **LAN** port on the gateway to R4S **WAN**. Use automatic addressing (DHCP). Plug your computer into R4S LAN first to check internet access.
+2. Once it works, [put the Wi-Fi router into AP mode](#how-do-i-set-up-the-access-point) and connect it to R4S **LAN** with cable 1.
+3. Use cable 2 for the computer on a spare AP LAN port. Join “Home Wi-Fi” on phones and TVs. **Devices still on the gateway’s own Wi-Fi bypass the R4S.**
+
+</div>
+<div slot="pc">
+
+### Test with one wired computer
+
+Leave your home router in place. You can test without an access point.
 
 <R4SWiring />
 
-1. Keep the computer connected to the R4S. Connect the home router's **LAN** to the R4S **WAN**.
-2. In Network → Interfaces, check for a WAN address. WAN and LAN need separate subnets. If both use `10.0.0.x` with mask `255.255.255.0`, disconnect WAN, move the R4S LAN to an unused subnet, reconnect to the new admin address and confirm the change before reconnecting WAN.
-3. With OpenClash still off, visit a site that normally works. If it loads, basic routing works.
+1. Keep the cable from R4S **LAN** to the computer and turn off Wi-Fi on the computer.
+2. Connect a spare **LAN** port on the home router to R4S **WAN**. Only this computer uses the R4S. Your phone stays on its usual network.
+3. To add a phone later, follow the [bedroom layout](#keep-the-living-room-as-it-is-and-add-your-own-wi-fi) and put an AP between the R4S and the computer.
+
+</div>
+</Tabs>
+
+### How do I set up the access point?
+
+Skip this for a wired computer alone. Sign in to **the Wi-Fi router going behind the R4S**. In Operation Mode, choose **Access Point**. Use a distinct name like “Bedroom Wi-Fi” so you can tell the networks apart. Set a Wi-Fi password. Check the model’s AP instructions for which port takes the cable from R4S LAN.
+
+- **Only one port?** Connect a gigabit switch to R4S LAN. Plug the computer and AP into separate ports on the switch.
+- **No AP mode?** Check the manual. Some older routers require a different management address, disabling their DHCP server and using a LAN port. See [TP-Link’s instructions](https://www.tp-link.com/us/support/faq/1384/). Leave any router handling your ISP sign-in alone.
+
+### How can I tell which network I’m using?
+
+1. Leave OpenClash off. In Network → Interfaces, check for a **WAN** address. WAN and LAN need separate subnets. If both use `10.0.0.x` with mask `255.255.255.0`, disconnect WAN, move R4S LAN to an unused subnet, reconnect to the new admin address and confirm before reconnecting WAN.
+2. On the computer, check the default gateway in the network settings. If you added an AP, turn off mobile data on your phone, join the new Wi-Fi and check “Router” or “Gateway” in Wi-Fi details. **It should be the R4S LAN address, `10.0.0.1` by default.** Use the new address if you changed it.
+3. Open a site that normally works before proceeding. Devices can now use the R4S, but you still need to connect your VPS.
 
 ## 6. Connect your own VPS
 
@@ -104,19 +167,22 @@ Open the desktop file `my-server-name-subscriptions-and-accounts-en.md` and copy
 
 Follow [Import the 3x-ui YAML subscription in OpenClash](/en/howto/openclash/) to select nodes and check the exit IP. Look for your own `name-Reality` and `name-TLS` and [run step 5](/en/guide/5-verify/) on the connected computer.
 
-The R4S has no built-in Wi-Fi. Once the test passes, move the LAN cable from your computer to a wireless access point (AP). Connect phones and TVs to that AP’s Wi-Fi. To keep the computer wired, connect a switch to the R4S LAN and plug both the computer and the AP into the switch. Devices on the original router's Wi-Fi or cellular data bypass the R4S.
+**If you added an AP, check the phone too.** Join the new Wi-Fi, turn off mobile data and any local proxy or VPN, and [check the exit IP](https://check.xiaoxiaodong.ai/). OpenClash follows your routing rules. Sites set to go direct still use your home internet connection.
 
 ## Stuck?
 
 <Q q="No address, or locked out after restoring?">
 Check LAN, the Ethernet link lights and automatic addressing. If the address starts with `169.254.` or there's no gateway, unplug WAN and reconnect the computer to LAN with DHCP enabled. Once you have a `10.0.0.x` address, open `10.0.0.1` again. Leave the home router as it is.
 </Q>
+<Q q="Can the R4S sign in if my fiber terminal is in bridge mode?">
+Yes. Confirm the account, password and connection requirements with your ISP. Photograph your wiring. If your ISP uses PPPoE, connect the fiber terminal’s internet port to R4S WAN. Edit WAN under Network → Interfaces, switch the protocol to PPPoE, enter your ISP credentials, save and apply. Test with the computer connected directly to R4S LAN before adding the AP as shown in “Whole home”. If unsure, leave your current router in charge of sign-in.
+</Q>
 <Q q="How do I get back online as before?">
-Reconnect to your original router by cable or Wi-Fi. To return to the previous R4S system, shut down, disconnect power and insert the old card. Keep backups containing your private subscription out of chats and issues.
+If the original router is still in place, reconnect by cable or join its Wi-Fi. For the whole-home layout, restore the previous router mode, internet settings and wiring using your photos. To return to the previous R4S system, shut down, disconnect power and insert the old card. Keep backups containing your private subscription out of chats and issues.
 </Q>
 
 <Checkpoint id="r4s" items={[
   "I can sign in after restoring and have changed the admin password",
-  "The wired computer has internet access with OpenClash off",
+  "With OpenClash off, my device has internet access and the R4S is its gateway",
   "With OpenClash on, I see both nodes and my VPS exit IP without a desktop proxy",
 ]} />

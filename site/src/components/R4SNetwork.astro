@@ -1,0 +1,179 @@
+---
+import { langOf } from "../data/nav.js";
+interface Props { layout: "room" | "home" }
+const room = Astro.props.layout === "room";
+const en = langOf(Astro.url.pathname) === "en";
+const t = (zh: string, english: string) => en ? english : zh;
+const id = (name: string) => `net-${Astro.props.layout}-${name}`;
+const ref = (name: string) => `#${id(name)}`;
+const caption = room
+  ? t("客厅 Wi-Fi 还是原来的网络。电脑接卧室 AP 的网口，手机连「卧室 Wi-Fi」，这两台都经过 R4S。",
+      "The living room keeps its original Wi-Fi. The computer wired to the bedroom AP and the phone on Bedroom Wi-Fi both use the R4S.")
+  : t("光猫负责拨号，R4S 负责分流，无线路由器开 AP 模式。电脑接它的网口，手机连它的 Wi-Fi。",
+      "The fiber gateway handles the internet connection. The R4S routes traffic. The Wi-Fi router in AP mode connects the computer by cable and the phone over Wi-Fi.");
+const ink = "#233649", muted = "#50647a", green = "#006b58", cable = "#09816a";
+const network = t(room ? "卧室 Wi-Fi" : "家庭 Wi-Fi", room ? "Bedroom Wi-Fi" : "Home Wi-Fi");
+---
+<figure class="network">
+  {/* The desktop and phone layouts share the same device drawings. Each is centered on its cable connection. */}
+  <svg width="0" height="0" aria-hidden="true" class="library">
+    <defs>
+      <g id={id("wifi")} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path d="M-13-3Q0-14 13-3M-8 2Q0-5 8 2M-2.5 7Q0 5 2.5 7"/>
+      </g>
+      <g id={id("ont")}>
+        <path d="M-45-4l18-17h72L28-4z" fill="#fff" stroke={muted} stroke-width="2" stroke-linejoin="round"/>
+        <path d="M28-4l17-17V3L28 20z" fill="#bbccdb" stroke={muted} stroke-width="2"/>
+        <rect x="-45" y="-4" width="73" height="24" rx="3" fill="#f8fbff" stroke={muted} stroke-width="2"/>
+        <path d="M-22-16h39m-44 5h39" stroke="#9fb1c5" stroke-width="2"/>
+        {[-36,-29,-22].map(x => <circle cx={x} cy="8" r="2" fill={cable}/>)}
+        <path d="M7 3h13v10H7z" fill={ink}/>
+      </g>
+      <g id={id("router")} stroke-linejoin="round">
+        <path d="M-44 3l-11-38M-23-5l-5-35M23-5l5-35M44 3l11-38" fill="none" stroke={ink} stroke-width="5" stroke-linecap="round"/>
+        <path d="M-50 2l15-15h85L35 2z" fill="currentColor" stroke={ink} stroke-width="2"/>
+        <path d="M35 2l15-15V4L35 20z" fill="#9eb1c2" stroke={ink} stroke-width="2"/>
+        <rect x="-50" y="2" width="85" height="18" rx="3" fill="currentColor" stroke={ink} stroke-width="2"/>
+        <path d="M-32-3h22m-18-4h22" stroke="#849bad" stroke-width="2"/>
+        {[-40,-33,-26].map(x => <circle cx={x} cy="11" r="2" fill="#23ba97"/>)}
+        <path d="M16 11h11" stroke="#5d9dde" stroke-width="3"/>
+      </g>
+      <g id={id("r4s")} stroke-linejoin="round">
+        <path d="M-46-9l17-16h75L30-9z" fill="#526579" stroke={ink} stroke-width="2"/>
+        <path d="M30-9l16-16V7L30 23z" fill="#3f5367" stroke={ink} stroke-width="2"/>
+        <rect x="-46" y="-10" width="77" height="33" rx="3" fill={ink}/>
+        {Array.from({length: 11}, (_, i) => <path d={`M${-42+i*6} -9l15-15`} stroke="#8393a4" stroke-width="2"/>)}
+        {[-38,-12].map(x => (
+          <g transform={`translate(${x} -3)`}>
+            <rect width="21" height="18" rx="2" fill="#cbd8df"/>
+            <path d="M3 3h15v9h-4v3H7v-3H3z" fill="#162b3c"/>
+            <path d="M5 4h11" stroke="#ffc873" stroke-width="2" stroke-dasharray="1.4 1"/>
+          </g>
+        ))}
+        <circle cx="21" cy="6" r="2.8" fill="#50eac1"/>
+      </g>
+      <g id={id("jack")}>
+        <rect x="-26" y="-30" width="52" height="60" rx="5" fill="#fff" stroke={muted} stroke-width="2"/>
+        <rect x="-19" y="-23" width="38" height="46" rx="2" fill="#e3ebf1" stroke="#9baebf"/>
+        <path d="M-13-10h26V6H6v5H-6V6h-7z" fill={ink}/>
+        <path d="M-10-7h20" stroke="#ffd58b" stroke-width="4" stroke-dasharray="1.6 1"/>
+      </g>
+      <g id={id("display")}>
+        <path d="M0 11v12m-14 2h28" stroke={ink} stroke-width="5" stroke-linecap="round"/>
+        <rect x="-38" y="-28" width="76" height="46" rx="4" fill={ink}/>
+        <rect x="-34" y="-24" width="68" height="38" rx="1.5" fill="#d4e4f1"/>
+        <path d="M-34 8l20-17L0 0l12-12L34 2v12h-68z" fill="#a0b6cf"/>
+        <path d="M-34 12L-4 3l16 4L34-4v18h-68z" fill="currentColor"/>
+      </g>
+      <g id={id("phone")}>
+        <rect x="-16" y="-29" width="32" height="58" rx="6" fill="white" stroke={ink} stroke-width="3"/>
+        <rect x="-12" y="-24" width="24" height="47" rx="3" fill="currentColor" opacity=".13"/>
+        <path d="M-4-24h8m-9 48H5" stroke={ink} stroke-width="2" stroke-linecap="round"/>
+        <use href={ref("wifi")} transform="scale(.7)"/>
+      </g>
+      <g id={id("family")} color={muted}>
+        <use href={ref("display")} x="-9"/>
+        <use href={ref("phone")} transform="translate(34 8) scale(.72)"/>
+      </g>
+    </defs>
+  </svg>
+  {[false, true].map(small => {
+    // On a narrow screen move the two end devices below the AP, keeping the text readable.
+    const w = small ? 350 : 680;
+    const top = room ? (small ? 152 : 175) : 0;
+    const y = small ? 96 : 110;
+    const first = small ? 47 : 65, r4s = small ? 173 : 225, ap = small ? 300 : 417;
+    const font = small ? 14 : 17;
+    const rx = small ? 154 : 287;
+    const scale = small ? .72 : 1;
+    const pc = small ? 74 : 609, phone = small ? 282 : 609;
+    const device = (x:number, y:number) => `translate(${x} ${y}) scale(${scale})`;
+    return (
+      <svg class={small ? "compact" : "wide"} xmlns="http://www.w3.org/2000/svg"
+        viewBox={`0 0 ${w} ${top + (small ? 326 : 224)}`} role="img" aria-label={caption}
+        text-anchor="middle" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" fill={ink} font-size={font} font-weight="600">
+        {room && (
+          <g>
+            <rect width={w} height={top} fill="#f1f4f7"/>
+            <text x="16" y="27" text-anchor="start">{t("客厅", "Living room")}</text>
+            <text x={w-16} y="27" fill={muted} text-anchor="end" font-size={font-1}>{t("原来的接线不动", "Keep the existing setup")}</text>
+            <g transform={`translate(0 ${small ? 75 : 90})`}>
+              <path d={small ? "M70 0H131" : "M106 0H249"} stroke={muted} stroke-width="3"/>
+              <path d={small ? "M192 0H272" : "M329 0H540"} stroke={muted} stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+              <use href={ref("ont")} transform={device(small ? 43 : 85,0)}/>
+              <use href={ref("router")} transform={device(rx,0)} color="#fff"/>
+              <use href={ref("family")} transform={device(small ? 302 : 581,0)}/>
+              <g fill={muted} font-size={small ? 12 : 15}>
+                <text x={small ? 232 : 432} y="-14" font-size={small && en ? 11 : undefined}>{t("客厅 Wi-Fi","Main Wi-Fi")}</text>
+                <rect x={small ? 218 : 414} y="-9" width={small ? 28 : 36} height="19" fill="#f1f4f7"/>
+                <use href={ref("wifi")} transform={device(small ? 232 : 432,0)} color={muted}/>
+              </g>
+              <g transform={`translate(0 ${small ? 38 : 42})`}>
+                <text x={small ? 43 : 85}>{t("光猫","ONT")}</text>
+                <text x={rx + (small ? 2 : 14)}>{t("主路由", small ? "Router" : "Home router")}</text>
+                <text x={small ? 302 : 581} y="4">{t("家人的设备","Family")}</text>
+              </g>
+            </g>
+          </g>
+        )}
+        <g transform={`translate(0 ${top})`}>
+          <rect width={w} height={small ? 326 : 224} fill="#eaf7f2"/>
+          {room && (
+            <g>
+              <path d={small ? "M119-68V-21Q119-11 109-11H57Q47-11 47-1V75" : "M243-69V-30Q243-18 231-18H77Q65-18 65-6V80"}
+                stroke={muted} stroke-width="3" fill="none"/>
+              <text x={small ? 129 : 255} y={small ? -7 : -13} fill={muted} text-anchor="start" font-size={font-2}>{t("主路由 LAN 口接墙内网线","LAN to in-wall cable")}</text>
+            </g>
+          )}
+          <g fill={green}>
+            <text x={room ? (small ? 83 : 114) : 16} y="28" text-anchor="start">{room ? t("卧室","Bedroom") : t("全家共用","Whole home")}</text>
+            <text x={w-16} y="28" text-anchor="end" font-size={font-1}>{t("电脑和手机都走 R4S","PC & phone via R4S")}</text>
+          </g>
+          <g transform={`translate(0 ${y})`}>
+            <g stroke={cable} stroke-width="3.5" fill="none" stroke-linejoin="round">
+              <path d={`M${first+16} 0H${ap-28}`}/>
+              <path d={small ? "M267 9H259Q249 9 249 20V98Q249 110 237 110H86Q74 110 74 122V142" : "M461 0H477Q489 0 489-12V-32Q489-44 501-44H574"}/>
+              <path d={small ? "M333 4Q339 5 339 14V120Q339 147 315 147H292" : "M461 0H477Q489 0 489 12V41Q489 53 501 53H595"}
+                stroke-width="2.8" stroke-dasharray="4 6" stroke-linecap="round"/>
+            </g>
+            <use href={ref(room ? "jack" : "ont")} transform={device(first,0)}/>
+            <use href={ref("r4s")} transform={device(r4s,0)}/>
+            <use href={ref("router")} transform={device(ap,0)} color="#354b5f"/>
+            <use href={ref("display")} transform={device(pc,small ? 147 : -44)} color={green}/>
+            <use href={ref("phone")} transform={device(phone,small ? 147 : 53)} color={green}/>
+            <g fill={green} font-size={small ? 12 : 15}>
+              <text x={small ? 108 : 135} y="-11">{room ? t("原网线","Cable") : "LAN"}</text>
+              <text x={small ? 119 : 154} y="18">WAN</text>
+              <text x={small ? 225 : 296} y="18">LAN</text>
+              <text x={small ? 235 : 321} y="-11">{t("网线 ①","Cable 1")}</text>
+              <text x={small ? 157 : 532} y={small ? 100 : -55}>{t("网线 ②","Cable 2")}</text>
+              <text x={small ? 294 : 541} y={small ? 100 : 39} font-size={small ? (en ? 11 : 12) : (en ? 13 : 15)}>{network}</text>
+            </g>
+            <text x={first} y="48">{room ? t("墙上网口","Wall jack") : t("光猫","Gateway")}</text>
+            <text x={r4s} y="48">{t("R4S 软路由","R4S")}</text>
+            <text x={ap} y="48">{t("无线 AP","Wi-Fi AP")}</text>
+            <g fill={green} font-size={font-1}>
+              <text x={first} y="70">{room ? t("来自客厅","From LAN") : t("已拨号","Online")}</text>
+              <text x={r4s} y="70">{t("负责分流","Routes traffic")}</text>
+              <text x={small ? 294 : ap} y="70" font-size={small && en ? 12 : undefined}>{t("发出 Wi-Fi","Shares Wi-Fi")}</text>
+            </g>
+            <text x={pc} y={small ? 192 : 2}>{t("电脑","Computer")}</text>
+            <text x={phone} y={small ? 192 : 99}>{t("手机","Phone")}</text>
+          </g>
+        </g>
+      </svg>
+    );
+  })}
+  <figcaption>{caption}</figcaption>
+</figure>
+<style>
+  .network { container-type: inline-size; margin: var(--space-4) 0; }
+  .library { position: absolute; overflow: hidden; }
+  .wide, .compact { width: 100%; height: auto; display: block; }
+  .compact { display: none; }
+  @container (max-width: 540px) {
+    .wide { display: none; }
+    .compact { display: block; }
+  }
+  figcaption { color: var(--muted); margin-top: var(--space-2); font-size: var(--text-sm); line-height: 1.6; }
+</style>
