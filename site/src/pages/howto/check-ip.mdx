@@ -32,6 +32,6 @@ import Checkpoint from "../../components/Checkpoint.astro";
 
 ## 看到的不对
 
-- **出口 IP 是你家的 IP**：先[核对接线和网关](/howto/r4s/#怎么确认接对了)，再看 [OpenClash](/howto/openclash/) 运行状态。单机连接时检查客户端是否连接、是否选中了订阅。
-- **出口 IP 是别的国外 IP**：设备上可能同时开着别的代理或 VPN，或者家里路由器也有代理。
+- **自检页显示住处网络的 IP**：先[核对接线和网关](/howto/r4s/#怎么确认接对了)，再看 [OpenClash](/howto/openclash/) 运行状态。单机连接时检查客户端是否连接、是否选中了订阅。
+- **自检页显示另一个 IP**。检查是否同时开启了其他代理或 VPN，以及 OpenClash 选中的节点是否正确。
 - **DNS 或 WebRTC 有泄露**：看 [查 DNS 泄露](/howto/dns-leak/) 和 [查 WebRTC 泄露](/howto/webrtc-leak/)。这一项最要紧，先修好它。

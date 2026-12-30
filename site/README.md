@@ -33,7 +33,7 @@ npm run build      # 输出到 dist/
   - `Shot`：配图（`public/img/`），自动带截图日期。截图里的 IP、账号、所在地一律打码或换成示例地址 `203.0.113.10`，只截不用登录的公开页面
   - `R4SFlow` 在第 0 步和 R4S 教程开头演示订阅下载、直连和经 VPS 访问。它与接线图共用 `R4SDevices` 的 SVG 图形。
   - `YamlSource` 共用于第 3 步和 R4S 准备环节，演示如何找到订阅、下载 YAML 和重新导出登录信息。图中只用打码示例。
-  - `R4SWiring` 和 `SubscriptionMap` 画接线和订阅示意图。首次开机用 `<R4SWiring boot />`，电脑直连用 `<R4SWiring />`。`R4SNetwork` 的 `layout="room"` 是保留客厅网络、卧室另接无线路由器，`layout="home"` 是光猫拨号后全家接 R4S。两张图都按普通路由模式画出 R4S 的 LAN 接无线路由器的 WAN，并提供手机和桌面布局。
+  - `R4SWiring` 和 `SubscriptionMap` 画接线和订阅示意图。`<R4SWiring />` 只画首次开机、WAN 断开时的临时接线。`R4SNetwork` 的 `layout="jack"` 表示住处有墙上网口，`layout="room"` 表示保留原网络、从现有路由器接线，`layout="home"` 表示光猫已拨号。三张图都按普通路由模式画出 R4S 的 LAN 接无线路由器的 WAN，并提供手机和桌面布局。
   - `EtcherDemo` 的网页动画和下载版 GIF 共用 `src/components/etcher.mjs`。修改画面后，在 `site/` 下运行 `node scripts/etcher-gif.mjs`，把中英文 GIF 一起提交。仅重新导出时需要 FFmpeg 和中文字体。
   - 每一步和每篇 How-to 末尾自动带反馈入口（`Feedback`），在 GitHub 上新建一条带模板的 Issue
 - **How-to** 是 `src/pages/howto/<slug>.mdx`（`layout: ../../layouts/HowTo.astro`，`slug` 要和 `HOWTO` 里一致）；**Wiki** 和 **常见问题** 只改数据：`src/data/wiki.js`、`src/data/faq.js`。

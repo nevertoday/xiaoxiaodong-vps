@@ -17,7 +17,7 @@ description: 按小小东 VPS 方案，把一台全新的 Debian / Ubuntu VPS �
 
 ## 必须遵守
 
-1. **只操作用户这次给的这台服务器。** 不登录、不读取、不修改任何其他服务器；`~/.ssh/config` 里已有的条目一律不动。
+1. **只操作用户这次给的这台服务器。** 不要通过浏览器、SSH 或接口访问用户的软路由，不要索取路由器管理密码、私钥或备份。只向用户说明如何自行操作。不登录、不读取、不修改任何其他服务器；`~/.ssh/config` 里已有的条目一律不动。
 2. **不在对话里显示任何秘密。** 密码、私钥、面板密码、订阅地址、CLIProxyAPI Key 都不要打印、复述或写进命令参数。脚本已经避免输出它们；登录信息只通过 `remote.sh save` 写进本机文件，你只告诉用户文件路径。
 3. **每台服务器独立生成凭据。** 不复制别的服务器的数据库、UUID、Reality 密钥、订阅路径或 Key。
 4. **证书必须是 Let's Encrypt 签发、浏览器信任的 IP 证书。** 申请失败就停下来解决（通常是服务商安全组没放行 TCP 80），绝不改用自签名证书继续。
@@ -127,8 +127,8 @@ bash "$R" 名称 verify --full
 4. 用简短的话告诉用户：
    - 以后用 `ssh 名称` 登录；
    - 登录信息文件的路径（让用户自己打开，你不要读出来）；
-   - 家里推荐用 NanoPi R4S，不再推荐 Clash Verge Rev。请用户先跟着 [R4S 图文教程](https://vps.xiaoxiaodong.ai/howto/r4s/)下载两个文件。先把 R4S.zip 解压，用 Etcher 把 R4S.img 写进备用卡，保留旧卡。新系统开机改好密码，在「恢复备份」上传未解压的 R4S-setup.tar.gz。设置包只用于刚装好配套系统的 NanoPi R4S。重启后接好网线，确认能上网，再[添加自己的订阅](https://vps.xiaoxiaodong.ai/howto/openclash/)。复制 **OpenClash / Mihomo (Clash YAML)** 那行的网址，关闭在线订阅转换，更新并选用配置，启用服务。旧文件找含 OpenClash 的行。通过软路由上网的电脑无需再开代理。
-   - 出门或暂时没有软路由，需要单独连接时，iPhone 用 Shadowrocket，电脑可用 v2rayN，均导入 **Shadowrocket** 那行的节点订阅。安卓 FlClash 用 Clash YAML。
+   - 出差住处有可用网口且允许接个人路由器时，推荐带 NanoPi R4S 和无线路由器，不再推荐 Clash Verge Rev。请用户先跟着 [R4S 图文教程](https://vps.xiaoxiaodong.ai/howto/r4s/)下载两个文件。先把 R4S.zip 解压，用 Etcher 把 R4S.img 写进备用卡，保留旧卡。新系统开机改好密码，在「恢复备份」上传未解压的 R4S-setup.tar.gz。设置包只用于刚装好配套系统的 NanoPi R4S。重启后接好网线，确认能上网，再[添加自己的订阅](https://vps.xiaoxiaodong.ai/howto/openclash/)。复制 **OpenClash / Mihomo (Clash YAML)** 那行的网址，关闭在线订阅转换，更新并选用配置，启用服务。旧文件找含 OpenClash 的行。通过软路由上网的电脑无需再开代理。
+   - 没有可用网口或没带软路由，需要单独连接时，iPhone 用 Shadowrocket，电脑可用 v2rayN，均导入 **Shadowrocket** 那行的节点订阅。安卓 FlClash 用 Clash YAML。
    - CLIProxyAPI 现在是空的，要在管理中心添加自己的上游账号或供应商 Key；
    - 导入后打开 <https://check.xiaoxiaodong.ai/>（小小东网络自检，自动开始，十几秒出总分），看网络像不像一个洛杉矶本地用户：DNS、WebRTC 没泄露且能查到 IP，出口在洛杉矶、是 DMIT 或搬瓦工，ChatGPT 和 Claude 都能打开（走不走同一个节点都行），时区洛杉矶、第一语言英语，IPv6 已禁用，定位已关闭（用户自己点确认）。100 分是「无懈可击」；没过的项下面写着 Mac 和 Windows 的改法。泄露最要紧。不要拿风险分或别的网站的「信任评分」劝用户退掉重买；要出差的话，出发前在手机和电脑上都测一遍。
    - 出差到了地方，每连一个新 Wi-Fi，先用 <https://check.xiaoxiaodong.ai> 测一遍再登录、付款；
@@ -143,5 +143,5 @@ bash "$R" 名称 verify --full
 
 - CLIProxyAPI 和管理中心每 30 分钟自动检查新版：SHA-256 校验 → 等到没有在途请求的空闲时刻（最多推迟 24 小时）→ 原子替换并重启（约 1 秒）→ 健康检查 → 失败自动回滚，同一坏版本 24 小时内不重试。日志：`journalctl -u cliproxy-auto-update`。
 - 3x-ui 和 Xray **不自动升级**。
-- 用户说检测网站提示 **WebRTC 泄露** 时，先确认连接方式。软路由检查网关、OpenClash 的 UDP 转发和分流规则。电脑单独连接时检查客户端的 TUN 模式。按 [WebRTC 排查](https://vps.xiaoxiaodong.ai/howto/webrtc-leak/) 复测，不要禁用或限制 WebRTC。
+- 用户说检测网站提示 **WebRTC 泄露** 时，先确认连接方式。请用户本人检查网关、OpenClash 的 UDP 转发和分流规则。电脑单独连接时检查客户端的 TUN 模式。按 [WebRTC 排查](https://vps.xiaoxiaodong.ai/howto/webrtc-leak/) 复测，不要禁用或限制 WebRTC。
 - 服务器上的工具副本在 `/opt/xxd-vps/tool/`，命令 `xxd-vps verify` / `xxd-vps backup` 可直接在服务器上运行。

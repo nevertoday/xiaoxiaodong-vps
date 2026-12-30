@@ -15,33 +15,38 @@ import Checkpoint from "../../../components/Checkpoint.astro";
 
 **Finish at the latest the day before you leave.** Ticks are saved in this browser, so you can do it in several sittings.
 
-Hotel Wi-Fi and mobile data bypass the R4S at home. [Set up each device you plan to take](/en/guide/4-clients/#away-from-home-or-without-a-router), then disconnect from your home Wi-Fi to test it.
+**Check for working Ethernet and permission to use a router.** Before leaving, [set up the R4S](/en/howto/r4s/). Sign in yourself, apply the preset and add your subscription. Test your own Wi-Fi on both your computer and phone.
+
+For Wi-Fi only, a sign-in page or travel without a router, [set up each device](/en/guide/4-clients/#what-if-i-have-no-ethernet-port). Test this backup on a phone hotspot before leaving.
 
 <Checkpoint id="travel" items={[
   "AI health check shows 34/34 passed",
   "The provider's dashboard confirms the server won't expire during the trip (or auto-renew is on)",
   "Enough traffic left this month",
-  "Computer: I tested the travel app and its subscription away from my home router",
+  "Checked the available ports and network rules. If bringing the R4S, packed a Wi-Fi router, both power supplies, plug adapters and cables",
+  "Tested a backup connection on my computer using a phone hotspot",
   'Computer: check.xiaoxiaodong.ai scores 100 ("Flawless")',
-  "Phone: the app imported the subscription and the exit IP is the server when connected",
+  "With mobile data off, the phone shows the server IP on the check page via my own Wi-Fi or a standalone connection",
   "Both nodes (Reality and TLS) tested by switching manually",
   "Tested once on mobile data (not Wi-Fi)",
   "The AI tools and apps you need are downloaded and logged in",
   "Your Google account has a passkey or authenticator, and backup codes are with you (see “Secure your Google account”)",
   "The login-info file is backed up somewhere safe (encrypted USB stick or password manager), not in a chat app",
   "ssh your-name on your computer logs in to the server (in case it needs fixing)",
-  "Family members' devices are set up and tested too",
+  "Tested the websites and meeting apps I need for work",
 ]} done="All set — have a good trip!" />
 
 ## After you arrive, on every new Wi-Fi
 
-Connect to the hotel, airport or café Wi-Fi, turn on your app, and run the [Xiaoxiaodong network check](https://check.xiaoxiaodong.ai/?lang=en) first. Sign in or pay only when it says "Safe to use". If a tile says "Unsafe" or "Watch", open it and follow "What to do". If you'll use ChatGPT, Claude or Gemini, switch to that mode under the title and run it again; it judges by the exit that service sees.
+Check the network name first. On your own Wi-Fi behind the R4S, turn off other proxies. When using hotel, airport or café Wi-Fi directly, complete any required sign-in and start your standalone app.
+
+[Check the exit IP](/en/guide/5-verify/) and try your work tools. A successful check cannot establish that a public network is trustworthy.
 
 ## Can't connect after you arrive
 
-1. Try other networks first: hotel Wi-Fi, mobile data, a SIM from another carrier.
-2. Switch to the other node in the app.
-3. Still nothing? The IP is probably blocked: ask the provider for a new IP, then reinstall the OS and set the server up again (see [IP blocked in China](/en/howto/ip-blocked/)).
+1. With the R4S, [check the wiring and gateway](/en/howto/r4s/#how-can-i-tell-which-network-im-using). On hotel Wi-Fi, complete any sign-in required by the hotel.
+2. Try the other node in OpenClash or the standalone app. Test the same node on mobile data to see if only the hotel network is affected.
+3. If it fails across networks, [check your server](/en/guide/7-daily/).
 
 <Callout type="tip">
 If you travel often, keep a second server from a different provider and data center as a backup — just run the main guide again from step 2, "Buy a server".

@@ -1,19 +1,23 @@
 ---
 import { langOf } from "../data/nav.js";
 import R4SDevices from "./R4SDevices.astro";
-interface Props { layout: "room" | "home" }
+interface Props { layout: "jack" | "room" | "home" }
 const room = Astro.props.layout === "room";
+const jack = Astro.props.layout === "jack";
 const en = langOf(Astro.url.pathname) === "en";
 const t = (zh: string, english: string) => en ? english : zh;
 const id = (name: string) => `net-${Astro.props.layout}-${name}`;
 const ref = (name: string) => `#${id(name)}`;
-const caption = room
-  ? t("客厅的接线不动。墙上网口接 R4S 的 WAN，R4S 的 LAN 接卧室无线路由器的 WAN。电脑插这台路由器的 LAN，手机连它的 Wi-Fi。",
-      "Leave the living room as it is. Connect the wall jack to R4S WAN, then R4S LAN to the bedroom router’s WAN. Plug the computer into its LAN and join its Wi-Fi on your phone.")
-  : t("光猫负责拨号。光猫的 LAN 接 R4S 的 WAN，R4S 的 LAN 接无线路由器的 WAN。电脑和手机继续用这台无线路由器。",
-      "The gateway handles the ISP connection. Connect its LAN to R4S WAN, then R4S LAN to the Wi-Fi router’s WAN. Keep using that router for the computer and phone.");
+const caption = jack
+  ? t("房间墙上的网口接 R4S 的 WAN，R4S 的 LAN 接你带的无线路由器的 WAN。电脑和手机都连你自己的路由器。",
+      "Connect the wall jack to R4S WAN, then R4S LAN to your Wi-Fi router’s WAN. Connect both devices to your own router.")
+  : room
+  ? t("住处原有的 Wi-Fi 照旧。原路由器的空闲 LAN 口接 R4S 的 WAN，R4S 的 LAN 接你自己的无线路由器的 WAN。",
+      "Keep the existing Wi-Fi. Connect a spare LAN port on the existing router to R4S WAN, then R4S LAN to your Wi-Fi router’s WAN.")
+  : t("光猫已拨号。光猫的 LAN 接 R4S 的 WAN，R4S 的 LAN 接无线路由器的 WAN。电脑和手机都连这台无线路由器。",
+      "The gateway handles the ISP connection. Connect its LAN to R4S WAN, then R4S LAN to your Wi-Fi router’s WAN. Connect both devices to the Wi-Fi router.");
 const ink = "#233649", muted = "#50647a", green = "#006b58", cable = "#09816a";
-const network = t(room ? "卧室 Wi-Fi" : "家庭 Wi-Fi", room ? "Bedroom Wi-Fi" : "Home Wi-Fi");
+const network = t("你的 Wi-Fi", "Your Wi-Fi");
 ---
 <figure class="network">
   {/* The desktop and phone layouts share the same device drawings. Each is centered on its cable connection. */}
@@ -65,8 +69,8 @@ const network = t(room ? "卧室 Wi-Fi" : "家庭 Wi-Fi", room ? "Bedroom Wi-Fi"
         {room && (
           <g>
             <rect width={w} height={top} fill="#f1f4f7"/>
-            <text x="16" y="27" text-anchor="start">{t("客厅", "Living room")}</text>
-            <text x={w-16} y="27" fill={muted} text-anchor="end" font-size={font-1}>{t("原来的接线不动", "Keep the existing setup")}</text>
+            <text x="16" y="27" text-anchor="start">{t("住处原有网络", "Existing network")}</text>
+            <text x={w-16} y="27" fill={muted} text-anchor="end" font-size={font-1}>{t("保持原样", "No changes")}</text>
             <g transform={`translate(0 ${small ? 75 : 90})`}>
               <path d={small ? "M70 0H131" : "M106 0H249"} stroke={muted} stroke-width="3"/>
               <path d={small ? "M192 0H272" : "M329 0H540"} stroke={muted} stroke-width="2.5" stroke-dasharray="4 6" stroke-linecap="round"/>
@@ -74,14 +78,14 @@ const network = t(room ? "卧室 Wi-Fi" : "家庭 Wi-Fi", room ? "Bedroom Wi-Fi"
               <use href={ref("router")} transform={device(rx,0)} color="#fff"/>
               <use href={ref("family")} transform={device(small ? 302 : 581,0)}/>
               <g fill={muted} font-size={small ? 12 : 15}>
-                <text x={small ? 232 : 432} y="-14" font-size={small && en ? 11 : undefined}>{t("客厅 Wi-Fi","Main Wi-Fi")}</text>
+                <text x={small ? 232 : 432} y="-14" font-size={small && en ? 11 : undefined}>{t("原 Wi-Fi","Main Wi-Fi")}</text>
                 <rect x={small ? 218 : 414} y="-9" width={small ? 28 : 36} height="19" fill="#f1f4f7"/>
                 <use href={ref("wifi")} transform={device(small ? 232 : 432,0)} color={muted}/>
               </g>
               <g transform={`translate(0 ${small ? 38 : 42})`}>
                 <text x={small ? 43 : 85}>{t("光猫","ONT")}</text>
-                <text x={rx + (small ? 2 : 14)}>{t("主路由", small ? "Router" : "Home router")}</text>
-                <text x={small ? 302 : 581} y="4">{t("家人的设备","Family")}</text>
+                <text x={rx + (small ? 2 : 14)}>{t("主路由", small ? "Router" : "Main router")}</text>
+                <text x={small ? 302 : 581} y="4">{t("其他设备","Others")}</text>
               </g>
             </g>
           </g>
@@ -92,11 +96,11 @@ const network = t(room ? "卧室 Wi-Fi" : "家庭 Wi-Fi", room ? "Bedroom Wi-Fi"
             <g>
               <path d={small ? "M119-68V-21Q119-11 109-11H57Q47-11 47-1V75" : "M243-69V-30Q243-18 231-18H77Q65-18 65-6V80"}
                 stroke={muted} stroke-width="3" fill="none"/>
-              <text x={small ? 129 : 255} y={small ? -7 : -13} fill={muted} text-anchor="start" font-size={font-2}>{t("主路由 LAN 口接墙内网线","LAN to in-wall cable")}</text>
+              <text x={small ? 129 : 255} y={small ? -7 : -13} fill={muted} text-anchor="start" font-size={font-2}>{t("下图放大了这个网口","Port detail below")}</text>
             </g>
           )}
           <g fill={green}>
-            <text x={room ? (small ? 83 : 114) : 16} y="28" text-anchor="start">{room ? t("卧室","Bedroom") : t("全家共用","Whole home")}</text>
+            <text x={room ? (small ? 83 : 114) : 16} y="28" text-anchor="start">{t("你的网络","Your network")}</text>
             <text x={w-16} y="28" text-anchor="end" font-size={font-1}>{t("电脑和手机都走 R4S","PC & phone via R4S")}</text>
           </g>
           <g transform={`translate(0 ${y})`}>
@@ -106,24 +110,24 @@ const network = t(room ? "卧室 Wi-Fi" : "家庭 Wi-Fi", room ? "Bedroom Wi-Fi"
               <path d={small ? "M333 4Q339 5 339 14V120Q339 147 315 147H292" : "M461 0H477Q489 0 489 12V41Q489 53 501 53H595"}
                 stroke-width="2.8" stroke-dasharray="4 6" stroke-linecap="round"/>
             </g>
-            <use href={ref(room ? "jack" : "ont")} transform={device(first,0)}/>
+            <use href={ref(room || jack ? "jack" : "ont")} transform={device(first,0)} color="#fff"/>
             <use href={ref("r4s")} transform={device(r4s,0)}/>
             <use href={ref("router")} transform={device(router,0)} color="#354b5f"/>
             <use href={ref("display")} transform={device(pc,small ? 147 : -44)} color={green}/>
             <use href={ref("phone")} transform={device(phone,small ? 147 : 53)} color={green}/>
             <g fill={green} font-size={small ? 12 : 15}>
-              <text x={small ? 108 : 135} y="-11">{room ? t("原网线","Cable") : "LAN"}</text>
+              <text x={small ? 108 : 135} y="-11">{jack ? t("网线","Cable") : "LAN"}</text>
               <text x={small ? 119 : 154} y="18">WAN</text>
               <text x={small ? 234 : 319} y={small ? 15 : 18} font-size={small ? 10 : 14}>{small ? "LAN→WAN" : "LAN → WAN"}</text>
-              <text x={small ? 235 : 321} y="-11">{t("网线 ①","Cable 1")}</text>
-              <text x={small ? 157 : 514} y={small ? 100 : -55} font-size={small ? 12 : 14}>{t("LAN · 网线 ②","LAN · Cable 2")}</text>
+              <text x={small ? 235 : 321} y="-11">{t("网线","Cable")}</text>
+              <text x={small ? 157 : 514} y={small ? 100 : -55} font-size={small ? 12 : 14}>{t("LAN · 可选网线","LAN · Optional")}</text>
               <text x={small ? 294 : 541} y={small ? 100 : 39} font-size={small ? (en ? 11 : 12) : (en ? 13 : 15)}>{network}</text>
             </g>
-            <text x={first} y="48">{room ? t("墙上网口","Wall jack") : t("光猫","Gateway")}</text>
+            <text x={first} y="48">{room ? t("原路由器","Router") : jack ? t("墙上网口","Wall jack") : t("光猫","Gateway")}</text>
             <text x={r4s} y="48">{t("R4S 软路由","R4S")}</text>
             <text x={small ? 294 : router} y="48" font-size={small ? 13 : font}>{t("无线路由器","Wi-Fi router")}</text>
             <g fill={green} font-size={font-1}>
-              <text x={first} y="70">{room ? t("来自客厅","From LAN") : t("已拨号","Online")}</text>
+              <text x={first} y="70">{room ? t("空闲网口","LAN port") : jack ? t("能上网","Online") : t("已拨号","Online")}</text>
               <text x={r4s} y="70">{t("负责分流","Routes traffic")}</text>
               <text x={small ? 294 : router} y="70" font-size={small && en ? 12 : undefined}>{t("自动获取 IP","Dynamic IP")}</text>
             </g>

@@ -22,8 +22,8 @@ Open `my-server-name-subscriptions-and-accounts-en.md` (or `我的服务器-名�
 
 Copy the full `https://` URL only. It returns YAML even without a `.yaml` suffix. Leave the panel URL, password, Shadowrocket URL and individual node links alone. With this project’s setup, you can skip signing in to the panel or creating new nodes.
 
-<Callout type="no" title="Keep the subscription private">
-Never paste this URL into an online converter, chat or issue. The backup restores router settings. Each reader adds their own VPS separately.
+<Callout type="no" title="Sign in to the router yourself. Decline AI access.">
+Decline AI requests to control a signed-in browser or use SSH on the R4S. Keep passwords, private keys and the subscription URL out of chats, online converters and issues. The backup restores router settings. Each reader adds their own VPS separately.
 </Callout>
 
 ## 2. Add and update the subscription
@@ -46,13 +46,16 @@ Uploading a saved YAML file creates a snapshot. OpenClash needs the URL to refre
 
 ## 4. Check from a device behind the router
 
-Connect your computer directly to the OpenWrt router or use the Wi-Fi or LAN on the router behind it. Disable other proxies and VPNs on the computer and open [XXD Network Check](https://check.xiaoxiaodong.ai/?lang=en). Check that the exit IP matches the server in your file, and [test DNS and WebRTC in step 5](/en/guide/5-verify/). To test both nodes individually, use the dashboard's latency check on each and restore AUTO after any manual selections.
+Sign out of the dashboard. Connect the computer to your Wi-Fi router over Wi-Fi or a LAN port. Disable other proxies and VPNs on the computer and open [XXD Network Check](https://check.xiaoxiaodong.ai/?lang=en). Check that the exit IP matches the server in your file, and [test DNS and WebRTC in step 5](/en/guide/5-verify/). To test both nodes individually, use the dashboard's latency check on each and restore AUTO after any manual selections.
 
+<Q q="Does a VPS IP on the check page mean local searches go through my VPS too?">
+The check covers that connection only. If a local search engine matches a direct rule, the R4S reaches it over the network where you’re staying. Follow a result to a trade show website and the R4S checks that site’s address separately. [Learn about routing rules](/en/wiki/routing/)
+</Q>
 <Q q="Update failed or the two nodes are missing?">
 Check WAN connectivity, the router clock, the complete URL and the selected profile. Check the OpenClash log for download or parse errors. Keep URLs, node credentials and backups private.
 </Q>
-<Q q="Still seeing my home IP?">
-First [check that traffic goes through the R4S](/en/howto/r4s/#how-can-i-tell-which-network-im-using). Confirm OpenClash is running and the proxy group is not set to DIRECT. If you use LAN access controls, check which address the rules cover. In regular router mode, the R4S typically sees the Wi-Fi router’s WAN address. For a direct connection or AP mode, check the computer’s address.
+<Q q="Still seeing the local network’s public IP on the check page?">
+First [check that traffic goes through the R4S](/en/howto/r4s/#how-can-i-tell-which-network-im-using). Confirm OpenClash is running and the proxy group is not set to DIRECT. If you use LAN access controls, check which address the rules cover. In regular router mode, the R4S typically sees the Wi-Fi router’s WAN address. In AP mode, check the computer’s address.
 </Q>
 
 ## A known issue
@@ -62,5 +65,5 @@ The subscription points AI domains at overseas encrypted DNS and relies on "DNS 
 If that happens, delete those AI domains' `nameserver-policy` entries in OpenClash's config override. See the setup's [troubleshooting notes](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md) (in Chinese).
 
 <Callout type="tip">
-Reloading the router config drops proxied connections for a few seconds — do it when nobody at home is busy online.
+Reloading the router configuration can interrupt connections briefly. Wait for video meetings and file uploads to finish.
 </Callout>

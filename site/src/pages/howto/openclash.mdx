@@ -10,7 +10,7 @@ import Callout from "../../components/Callout.astro";
 import SubscriptionMap from "../../components/SubscriptionMap.astro";
 import Q from "../../components/Q.astro";
 
-**这是设置 R4S 的最后一段。** 先按 [R4S 图文教程](/howto/r4s/)装好本页配套的系统、导入 `R4S-setup.tar.gz`，再接上家里的网络。确认不开 OpenClash 也能打开平时常用的网站，接着做下面的步骤。
+**这是设置 R4S 的最后一段。** 先按 [R4S 图文教程](/howto/r4s/)装好本页配套的系统、导入 `R4S-setup.tar.gz`，再按图接好网线。确认不开 OpenClash 也能打开平时常用的网站，接着做下面的步骤。
 
 [OpenClash](https://github.com/vernesong/OpenClash) 是 R4S 管理页面里的一个工具。刚才导入的设置包已经帮你调好了选项。现在填上自己的网址，它才知道要连哪台服务器。
 
@@ -22,8 +22,8 @@ import Q from "../../components/Q.astro";
 
 只复制这一行里从 `https://` 开始的完整网址。即使末尾没有 `.yaml`，这个地址返回的也是 YAML。按本项目部署的用户无需登录面板或新建节点。面板网址、密码、Shadowrocket 订阅和单个节点链接都不要填进来。
 
-<Callout type="no" title="订阅地址只留给自己">
-不要把地址粘到在线转换网站、聊天窗口或 Issue。配套备份只用于恢复路由器设置，每个人都要填自己 VPS 的订阅。
+<Callout type="no" title="自己登录 R4S，不要授权 AI 代操作">
+不要让 AI 接管已登录的浏览器或通过 SSH 登录软路由。密码、私钥和订阅地址不要发到聊天窗口、在线转换网站或 Issue。配套备份只用于恢复路由器设置，每个人都要填自己 VPS 的订阅。
 </Callout>
 
 ## 2. 添加并更新订阅
@@ -46,13 +46,16 @@ import Q from "../../components/Q.astro";
 
 ## 4. 从接在路由器下的设备验证
 
-电脑直连软路由，或接到它后面那台无线路由器的 Wi-Fi 或 LAN 口。关闭电脑上的其他代理和 VPN，打开[小小东网络自检](https://check.xiaoxiaodong.ai/)。核对出口 IP 和文件里的服务器 IP 是否一致，再按[第 5 步](/guide/5-verify/)检查 DNS 和 WebRTC。想单独确认两个节点，可以在面板里分别点延迟测试，手动选过节点的话记得切回 AUTO。
+退出管理页面。电脑连自己的无线路由器，Wi-Fi 和 LAN 口都可以。关闭电脑上的其他代理和 VPN，打开[小小东网络自检](https://check.xiaoxiaodong.ai/)。核对出口 IP 和文件里的服务器 IP 是否一致，再按[第 5 步](/guide/5-verify/)检查 DNS 和 WebRTC。想单独确认两个节点，可以在面板里分别点延迟测试，手动选过节点的话记得切回 AUTO。
 
+<Q q="自检显示 VPS 的 IP，当地搜索引擎也会走 VPS 吗？">
+自检只测你打开自检网页的这一次连接。用当地搜索引擎查展会信息时，如果它的网址匹配「直连」规则，R4S 就通过住处的网络访问它。点进搜索结果里的展会官网，R4S 会按官网的网址重新选路线。[了解规则分流](/wiki/routing/)
+</Q>
 <Q q="更新失败，或者看不到自己的两个节点？">
 检查 WAN 能否上网、路由器时间、网址是否复制完整、当前是否选中了刚下载的配置。再看 OpenClash 日志里是下载失败还是解析失败。别把带订阅地址、节点密码的日志或备份发出来。
 </Q>
-<Q q="节点有延迟，出口却还是家里的 IP？">
-先[确认设备经过 R4S](/howto/r4s/#怎么确认接对了)，再看 OpenClash 是否运行、代理组是否误选了 DIRECT（直连）。如果开了局域网访问控制，检查规则里包含的地址。普通路由模式下，R4S 通常看到的是无线路由器的 WAN 地址。电脑直连或使用 AP 模式时，才按电脑自己的地址检查。
+<Q q="节点有延迟，出口却还是当地网络的 IP？">
+先[确认设备经过 R4S](/howto/r4s/#怎么确认接对了)，再看 OpenClash 是否运行、代理组是否误选了 DIRECT（直连）。如果开了局域网访问控制，检查规则里包含的地址。普通路由模式下，R4S 通常看到的是无线路由器的 WAN 地址。使用 AP 模式时，才按电脑自己的地址检查。
 </Q>
 
 ## 一个已知问题
@@ -62,5 +65,5 @@ import Q from "../../components/Q.astro";
 遇到时，在 OpenClash 的配置覆写里删掉这些 AI 域名的 `nameserver-policy` 条目。详见方案的 [排错说明](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md)。
 
 <Callout type="tip">
-修改路由器配置并重新加载时，正在走代理的连接会断开几秒，选家里没人用网的时候操作。
+重新加载路由器配置可能短暂断网。等视频会议或文件上传结束后再操作。
 </Callout>

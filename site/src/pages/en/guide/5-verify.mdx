@@ -12,9 +12,9 @@ import Copy from "../../../components/Copy.astro";
 
 ## What this step is
 
-**At home**, plug into the R4S LAN port or join the Wi-Fi from the router connected to it. Turn off local proxies and personal VPNs on the test device. On a phone, temporarily disable mobile data to make sure the test uses Wi-Fi.
+**Using the R4S?** Join your own Wi-Fi or plug the computer into a LAN port on your Wi-Fi router. Turn off local proxies and personal VPNs on the test device. On a phone, temporarily disable mobile data to make sure the test uses Wi-Fi.
 
-**Away from home**, connect the app on the device you want to test.
+**Using a standalone app?** Connect the app on the device you want to test.
 
 Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) in the browser. It starts automatically and takes about fifteen seconds to check whether your network looks like a local user in Los Angeles, scored out of 100:
 
@@ -55,10 +55,11 @@ Before leaving, test on both phone and computer, switching between both nodes (R
 ## Don't want to fix it yourself? Let AI get you to 100
 
 <Callout type="tip" title="In testing">
-Connect through your router or app first. Send the message below to Codex. It checks your computer and waits for your approval before changing the time zone, browser language or system IPv6. You control location settings. It leaves the router alone.
+Connect through your router or app first. Send the message below to Codex. It checks your computer and waits for your approval before changing the time zone, browser language or system IPv6. You control location settings. Sign out of the router dashboard first. Decline AI requests to access the router.
 </Callout>
 
 <Copy id="computer" title="Message for the AI" code={`Please adjust this computer to score 100 on XXD Network Check using the "XXD VPS" plan.
+Only work on this computer. Do not access my router, including any signed-in dashboard.
 
 Plan: https://github.com/nevertoday/xiaoxiaodong-vps
 First download this project to my computer and read skills/xiaoxiaodong-computer/SKILL.md in full.
@@ -69,11 +70,11 @@ Please talk to me in English.`} />
 
 ## Stuck?
 
-<Q q="The exit IP is my home IP?">
+<Q q="Why do I see the local network’s public IP?">
 For a router, [check the wiring and gateway](/en/howto/r4s/#how-can-i-tell-which-network-im-using), then [check the active profile and OpenClash status](/en/howto/openclash/). With a local app, check the active node and connection switch.
 </Q>
 <Q q="The exit IP is some other foreign IP, not my server?">
-Another proxy or VPN may be running on the device, or your home router has a proxy too. Turn other proxies off and test again.
+Another proxy or VPN may be running on the device, or another router has a proxy too. Turn other proxies off and test again.
 </Q>
 <Q q='It pops up "Not a match for the XXD setup"?'>
 The checker saw an exit that isn't a DMIT or BandwagonHost line. If you're using a server built with this setup and still see this, your traffic is likely going through another proxy or VPN — check the question above.

@@ -22,8 +22,8 @@ Change the root password in the provider's dashboard (see [Change the root passw
 
 ## Everyday use
 
-- **At home**. Keep [OpenClash](/en/howto/openclash/) running on the R4S in Rule mode. Devices using it can leave local proxies off.
-- **Away from home**, mobile data and hotel Wi-Fi bypass your R4S. Use the [app for your device](/en/guide/4-clients/#away-from-home-or-without-a-router) and check your exit IP again.
+- **On your own Wi-Fi**, keep [OpenClash](/en/howto/openclash/) running on the R4S in Rule mode. Devices using it can leave local proxies off.
+- **On mobile data or the original hotel Wi-Fi**, your devices bypass the R4S. Use the [app for your device](/en/guide/4-clients/#what-if-i-have-no-ethernet-port) and check your exit IP again.
 - **Nodes**. In OpenClash, `AUTO-自动切换` prefers `name-Reality` and falls back to `name-TLS`. In apps without failover, switch manually.
 - **Updating the subscription**: enable scheduled updates in OpenClash or your app. If you hear the setup's rules were updated, tap "Update" once.
 - **Switch less**: stick to the same server rather than hopping between countries — friendlier for AI accounts.
@@ -54,10 +54,10 @@ More: [Have AI health-check your server](/en/howto/ai-health-check/).
 
 ## When something breaks, check in this order
 
-1. **Check the connection**. At home, [check the wiring and gateway](/en/howto/r4s/#how-can-i-tell-which-network-im-using). On your phone, turn off mobile data temporarily and check that you joined the Wi-Fi behind the R4S.
+1. **Check the connection**. When using the R4S, [check the wiring and gateway](/en/howto/r4s/#how-can-i-tell-which-network-im-using). On your phone, turn off mobile data temporarily and check that you joined the Wi-Fi behind the R4S.
 2. **Test both nodes**. Check that [OpenClash](/en/howto/openclash/) is running with your profile. Test Reality and TLS in the dashboard, then switch back to AUTO. For a standalone connection, try the other node in the app.
 3. **Health-check the server** as above and see which item fails.
-4. **Compare networks**. If you have a separate phone app set up, test the same node over mobile data. If only your home network fails, check that network first. If several networks fail, see [IP blocked in China](/en/howto/ip-blocked/).
+4. **Compare networks**. If you have a separate phone app set up, test the same node over mobile data. If only the network at your accommodation fails, check that network first. If several networks fail, see [IP blocked in China](/en/howto/ip-blocked/).
 
 ## Before you travel
 

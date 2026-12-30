@@ -16,7 +16,7 @@ After reading this page you'll know what to prepare, roughly what it costs and h
 
 ## How does the same phone take two different routes?
 
-**An [R4S](/en/howto/r4s/) is a small box that chooses which sites use your server.** A separate Wi-Fi router connects your phone and computer to it. Try Taobao and ChatGPT below to see both routes on one Wi-Fi network.
+**Before a work trip abroad, check for working Ethernet and permission to use a personal router.** If available, set up an [R4S](/en/howto/r4s/) and a Wi-Fi router before you go. Pack both and join your own Wi-Fi at your destination. Try “Local search” and “ChatGPT” below to see how the R4S chooses a route.
 
 <R4SFlow />
 
@@ -34,7 +34,7 @@ You only need these three to begin; you'll pick up the rest as you go.
 |---|---|---|
 | **Your computer** | The Windows or Mac you use every day | Set up the VPS, save the subscription URL and sign in to the R4S |
 | **The server** | The computer you rent in a data center abroad | Rent it, note its IP and password, and set up the nodes and subscription |
-| **R4S** | A small box at home | Install our system, apply the matching preset, then add your private URL |
+| **R4S** | A small box you can take abroad | Install the system and preset yourself, then add your private URL |
 
 Keep the R4S and Wi-Fi router powered on. Once set up, your phone can keep using the connection even with your computer off.
 
@@ -42,12 +42,12 @@ Keep the R4S and Wi-Fi router powered on. Once set up, your phone can keep using
 
 | Item | Used for | Preparation tips |
 |---|---|---|
-| A computer (Windows or Mac) | Setting up the VPS and R4S | Use Codex for remote server setup or follow the manual commands |
+| A computer (Windows or Mac) | Setting up the VPS and R4S | Codex can configure the VPS. Sign in to the router yourself and decline AI access |
 | A way to pay on overseas websites | Buying the server | BandwagonHost, the recommended provider, accepts **Alipay** (支付宝), so Alipay is all you need; DMIT also accepts Alipay, as well as WeChat Pay, PayPal and credit cards. See [Paying on overseas websites](/en/howto/payment/) |
 | An email address that receives mail reliably | Provider account, server-ready email | Gmail is recommended — see [Create a Google account](/en/howto/gmail/) |
 | Codex (recommended; needs a paid ChatGPT plan) | Letting AI configure the server for you | Step 1 shows how to install it; chat-only AI doesn't count. Not required: in step 3 you can type the commands yourself |
 | NanoPi R4S, power supply, microSD card, card reader and Ethernet cables | Starting the R4S from the card | [See the hardware list and both downloads](/en/howto/r4s/#1-get-the-hardware-files-and-subscription-url). Keep your old card and use a spare you can erase |
-| A Wi-Fi router for wireless devices | The R4S has no built-in Wi-Fi | Try a spare router first. [See wiring options](/en/howto/r4s/#5-connect-the-home-network) |
+| Wi-Fi router and power supply | Connect your laptop and phone | Try a spare router first. [See wiring options](/en/howto/r4s/#5-connect-at-your-destination) |
 
 <Callout type="tip" title="Do I need to find my own configuration files?">
 We supply two files. The image starts the R4S and the preset applies our network settings. You also need a private URL. [Step 3](/en/guide/3-deploy/) saves it in the subscriptions and accounts file on your desktop. In step 4, the R4S uses that URL to download your connections and rules as a YAML file. [See where to find the URL](/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
@@ -57,7 +57,7 @@ We supply two files. The image starts the R4S and the preset applies our network
 
 - **Server** prices vary by provider and billing period. Check the quarterly or yearly price before ordering. 1 vCPU and 1 GB RAM are enough.
 - **Router and accessories**. Budget for any missing hardware in the table above. You can reuse compatible equipment.
-- **Away from home or without a router**, you can [connect individual devices](/en/guide/4-clients/#away-from-home-or-without-a-router). Buying Shadowrocket for a standalone iPhone requires a [non-China Apple ID](/en/howto/apple-id/). You can skip the purchase on the R4S network.
+- **Wi-Fi only or mobile data?** [Connect individual devices](/en/guide/4-clients/#what-if-i-have-no-ethernet-port). If you choose Shadowrocket, use an [overseas Apple ID](/en/howto/apple-id/). You can skip this purchase when using your own Wi-Fi behind the R4S.
 - **Codex** (optional): needs a paid ChatGPT plan. Skip the AI route and you skip this cost.
 - **Certificate, rules, AI API software**: all free. No domain needed.
 
@@ -66,7 +66,7 @@ We supply two files. The image starts the R4S and the preset applies our network
 About an hour the first time, mostly buying the server and connecting devices. Allow another 30–60 minutes for a fresh R4S setup. Letting AI configure the server takes around 10 minutes. A second server is much faster.
 
 <Callout type="warn" title="Finish before you leave">
-Many tools are hard to reach where the internet is restricted — AI tools, app download sites, sometimes even GitHub. Do the whole process before you travel, and test on both phone and computer.
+Test before you travel. Pack both devices, their power supplies and Ethernet cables. Follow the [travel checklist](/en/howto/travel-checklist/) to prepare a fallback if your hotel has no usable Ethernet port.
 </Callout>
 
 ## Two routes — pick one now
@@ -96,7 +96,7 @@ Airports share a pool of servers among many people — cheap and easy. Your own 
 
 <Checkpoint id="step0" items={[
   "I have a Windows or Mac computer",
-  "I know my computer sets up the VPS and the R4S handles routing at home",
+  "I know AI can help with the VPS and I control the router myself",
   "I checked the provider's payment options and can pay",
   "I have an email address that receives mail reliably",
   "I've chosen a route: let AI do it, or type it myself",

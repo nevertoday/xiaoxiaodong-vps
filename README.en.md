@@ -8,12 +8,12 @@ Travelling to a country where the internet is hard to use? Keep using the websit
 
 Step-by-step tutorial website: <https://vps.xiaoxiaodong.ai/en/> (Chinese version: <https://vps.xiaoxiaodong.ai>; mirror: <https://nevertoday.github.io/xiaoxiaodong-vps/en/>)
 
-Install Codex on your computer, rent a server abroad and let Codex set it up remotely. **At home, we recommend the R4S.** Install our system, apply the matching preset and add your subscription URL to the R4S. Then connect a Wi-Fi router to it. Your computer and phone can share the connection over Wi-Fi without individual proxy apps.
+**Set up and test your work connection before traveling abroad.** Rent a server (VPS) and let Codex configure it. Where Ethernet is available and personal routers are allowed, take an R4S and a Wi-Fi router. Connect your computer and phone to your own Wi-Fi. Prepare a backup on each device for Wi-Fi-only stays and cellular data.
 
 ## What you get
 
 - **Your own connection** for your computer, phone and router. A main node and a backup node: if one fails, it switches to the other automatically.
-- **Works right after import.** Routing rules for common websites and AI tools are already set. Websites in mainland China connect directly; everything else goes through your server.
+- **Built-in routing rules.** The R4S uses your subscription to decide which sites to reach directly over the local connection and which to reach through your server.
 - **CLIProxyAPI**: your own API endpoint and admin panel, updated to the latest version automatically.
   - ⚠️ **Don't connect a Claude account to CLIProxyAPI**: Anthropic's policy doesn't allow it. OpenAI has said ChatGPT accounts can be used this way — I personally love using it to make images.
 - **Secure**: the server only accepts the key on your computer, and uses a proper HTTPS certificate, so browsers never warn "not secure".
@@ -58,6 +58,7 @@ Open Codex from step 1 (any other AI tool that can run commands on your computer
 
 ```text
 Please set up my new server using the "XXD VPS" plan.
+Only manage the specified VPS. Do not access my router or ask for its password or backups.
 
 Plan: https://github.com/nevertoday/xiaoxiaodong-vps
 First download this project to my computer and read
@@ -115,13 +116,13 @@ After that, just tell the AI "use xiaoxiaodong-vps to set up my new server" and 
 **The R4S can download YAML for you.** Find the OpenClash URL in the login file on your desktop. [See the example, download a YAML copy or recover a missing file](https://vps.xiaoxiaodong.ai/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
 
 - **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Download [both files](https://vps.xiaoxiaodong.ai/en/howto/r4s/#r4s-downloads). Extract `R4S.zip` and write `R4S.img` to a spare card using Etcher. Keep your old card.
-- Connect via LAN, change the password and upload `R4S-setup.tar.gz` under Restore backup without extracting it. Use this preset only on a NanoPi R4S freshly installed with our matching image. Connect WAN after the restart.
-- In [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/), add your VPS **Clash YAML** URL under Config Subscribe, disable online conversion, update and select the profile, then start the service. Test from a device behind the router with its local proxy off.
-- Plug your computer into the R4S LAN port. To include a phone, connect a Wi-Fi router to that port and join its Wi-Fi. [Choose a wiring diagram](https://vps.xiaoxiaodong.ai/en/howto/r4s/#5-connect-the-home-network).
+- Stop any AI tasks that control your browser or computer. Decline AI requests to sign in to your router or take over a session. Leave WAN unplugged, temporarily connect your computer to LAN and sign in yourself. Change the password and upload `R4S-setup.tar.gz` in Restore backup without extracting it. Use only on a fresh matching R4S installation. Sign out after checking the restart.
+- Move the computer end of the cable to the WAN port of your Wi-Fi router. Connect R4S WAN to the available Ethernet jack. Connect both devices to your Wi-Fi router. [Choose a diagram](https://vps.xiaoxiaodong.ai/en/howto/r4s/#5-connect-at-your-destination).
+- In [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/), add your own subscription URL. Turn off online conversion, update the subscription, select the profile and start OpenClash. Sign out of the router and check your exit IP with other proxies off.
 
 **Switching from the old guide?** We no longer recommend Clash Verge Rev. Reuse the URL from the OpenClash row in your old login file. Your VPS can stay as it is. Once connected to the R4S, turn off the old system proxy and TUN before checking your exit IP.
 
-Away from home or without a router, follow the [standalone connection guide](https://vps.xiaoxiaodong.ai/en/guide/4-clients/#away-from-home-or-without-a-router).
+For Wi-Fi-only stays or travel without the R4S, see [standalone connections](https://vps.xiaoxiaodong.ai/en/guide/4-clients/#what-if-i-have-no-ethernet-port).
 
 Then open XXD Network Check at <https://check.xiaoxiaodong.ai/?lang=en>. In about fifteen seconds it checks how closely your network looks like a local user in Los Angeles, scored out of 100. What matters most is having no leaks: both "DNS doesn't leak, and its IP is found" and "WebRTC doesn't leak, and its IP is found" should pass (check WebRTC on a computer).
 

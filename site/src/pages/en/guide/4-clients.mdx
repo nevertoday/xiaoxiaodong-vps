@@ -1,21 +1,25 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 4
-need: NanoPi R4S, a spare microSD card and the subscriptions and accounts file from step 3
+need: NanoPi R4S, Wi-Fi router, spare microSD card and subscriptions file from step 3
 description: Install our system and preset on a NanoPi R4S, then add your own subscription URL. Share your connection over Wi-Fi.
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
 
-**Once you finish this step, your phone and computer can use your server over Wi-Fi.** Taobao uses your regular broadband. The R4S routes ChatGPT through your server. You can leave proxy apps off both devices.
+**Configure the R4S before you leave.** At your destination, connect the cables and join your own Wi-Fi. Check that Ethernet is available and personal routers are allowed. [Only hotel Wi-Fi or mobile data?](#what-if-i-have-no-ethernet-port)
+
+<Callout type="no" title="Don’t authorize AI to sign in to your router">
+AI can help with the rented server in step 3. Sign in to the R4S yourself. Stop AI tasks that can operate your computer or browser first. Decline requests to take over a signed-in browser or use SSH. Keep passwords, private keys, personal backups and subscription URLs private.
+</Callout>
 
 ## Which box does what?
 
-- **The R4S** has two Ethernet ports. Leave **WAN** empty until you have changed the password and applied the preset. Then plug in your existing internet cable. The R4S decides which sites to reach through your server.
-- **The Wi-Fi router** provides wireless access. Connect the R4S **LAN** port to the Wi-Fi router’s **WAN** port, then join its Wi-Fi on your phone. For a test with just one computer, plug it straight into the R4S LAN port.
+- **The R4S** chooses the route. During setup, leave WAN empty and temporarily connect your computer to LAN. Change the password, apply the preset and sign out before following the wiring diagram.
+- **The Wi-Fi router** broadcasts your Wi-Fi. Move the computer end of the cable to the Wi-Fi router’s WAN port. Connect your devices to its Wi-Fi or plug the computer into a spare LAN port on that router.
 
-Say you leave the living room Wi-Fi alone and add an R4S and a Wi-Fi router in the bedroom. Join the **bedroom Wi-Fi** to use the R4S. [Watch the animation](/en/howto/r4s/#r4s-flow) · [See three wiring options](/en/howto/r4s/#5-connect-the-home-network)
+For example, the hotel’s network is `Hotel` and your router broadcasts `Trip-WiFi`. **Join `Trip-WiFi` to use the R4S.** [Watch the animation](/en/howto/r4s/#r4s-flow) · [Choose a wiring diagram](/en/howto/r4s/#5-connect-at-your-destination)
 
 ## Two files from us, one URL from you
 
@@ -37,9 +41,11 @@ Turn off the old system proxy, TUN mode and personal VPN on one computer. [Run t
 We no longer recommend Clash Verge Rev. Keep your existing VPS. Install the system and preset as above, then reuse the URL from the **OpenClash** row in your old login file. Keep the URL and configuration private.
 </Callout>
 
-## Away from home or without a router
+<span id="away-from-home-or-without-a-router" aria-hidden="true"></span>
 
-Your home R4S cannot route your phone’s cellular data or the hotel Wi-Fi. Install an app only on devices that need an independent connection. Follow the guide for your device and copy the matching URL from the step 3 file.
+## What if I have no Ethernet port?
+
+The R4S cannot join hotel Wi-Fi on its own. If you have only Wi-Fi, need a sign-in page, cannot use a personal router or are on mobile data, set up a separate connection on each device. Test it on a phone hotspot before you leave.
 
 | Device | Standalone guide | Row to copy |
 |---|---|---|
@@ -47,7 +53,7 @@ Your home R4S cannot route your phone’s cellular data or the hotel Wi-Fi. Inst
 | iPhone, iPad | [Shadowrocket](/en/howto/shadowrocket/) | Shadowrocket |
 | Android | [FlClash or Clash Meta](/en/howto/android/) | OpenClash / Mihomo (Clash YAML) |
 
-Back home, turn off the app’s proxy once you rejoin the Wi-Fi behind the R4S so only the router handles routing.
+Turn off the local proxy when you rejoin `Trip-WiFi` so the R4S handles routing.
 
 ## Stuck?
 

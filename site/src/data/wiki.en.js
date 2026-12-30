@@ -136,11 +136,11 @@ export const WIKI_EN = {
   router: {
     title: "Software router", group: "Parts of this setup",
     one: "A small computer running a routing system such as OpenWrt can forward traffic for the devices on your network.",
-    like: "A laptop plugged into the R4S uses it as a gateway. A phone still on the original router’s Wi-Fi bypasses it.",
-    here: "The R4S stays at home. Your VPS is in a data center. OpenClash on the R4S reads your 3x-ui subscription and decides which requests go directly to a site and which go through the VPS. For phones and TVs, connect R4S LAN to the Wi-Fi router’s WAN port, then join its Wi-Fi. If the router already uses Automatic IP, you can usually keep its settings.",
+    like: "Your laptop joins your own Wi-Fi and your phone stays on the hotel Wi-Fi. Only the laptop uses the R4S.",
+    here: "Take the R4S with you. The VPS stays in a data center. OpenClash on the R4S uses your subscription to choose routes. Where permitted, connect an available Ethernet port to R4S WAN and R4S LAN to your Wi-Fi router’s WAN. Join your own Wi-Fi on both devices.",
     myths: [
-      "The R4S has no built-in Wi-Fi. Connecting it to your home router does not switch existing wireless devices over automatically.",
-      "After applying the preset, add your own subscription. When using cellular data away from home, connect using an app on your phone.",
+      "The R4S has no built-in Wi-Fi. Connecting it to an existing router does not switch existing wireless devices over automatically.",
+      "After applying the preset, add your own subscription. When using cellular data, connect using an app on your phone.",
     ],
   },
   subscription: {
@@ -155,12 +155,12 @@ export const WIKI_EN = {
   },
   routing: {
     title: "Rule-based routing", group: "Parts of this setup",
-    one: "Routing decides how each site is reached by rules: Chinese sites directly; foreign sites and AI tools through your server.",
-    like: "A sorting clerk at the post office: local parcels go out directly, long-distance ones go on the private van.",
-    here: "The Clash YAML subscription ships with over a hundred rules: AI tools (ChatGPT, Claude, Gemini…) have their own group; YouTube, Netflix, Telegram, Apple, Microsoft and Google each have theirs; Chinese domains and IPs go direct; everything else goes through the proxy. Rule files are hosted on your own server and refreshed daily, so apps never need GitHub. Choose \"Rule\" mode in OpenClash.",
+    one: "Routing rules tell the R4S which websites to reach directly and which to reach through your VPS.",
+    like: "On the same Wi-Fi, look up a trade show on a local search engine and prepare a meeting outline in ChatGPT. The two sites can take different routes.",
+    here: "When you add your YAML subscription, select Rule mode in OpenClash. If a search engine matches a DIRECT rule, it uses the connection where you’re staying. ChatGPT uses the AI group. With our default subscription, requests that match no earlier rule go to the PROXY group.",
     myths: [
-      "\"Global mode is more reliable\": Global sends Chinese sites abroad too — slower, and it can trigger risk controls on Chinese sites.",
-      "\"I have to write rules myself\": they are already written; just import.",
+      "The R4S does not automatically switch local websites to direct access when you travel. Your subscription rules still apply.",
+      "The check page shows the route to that page. Other sites can take a different route.",
     ],
   },
   tun: {

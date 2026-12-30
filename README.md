@@ -8,12 +8,12 @@
 
 **图文教程网站：<https://vps.xiaoxiaodong.ai>**（从买服务器到用上，一步一步讲；还有 How-to、名词解释和常见问题。打不开时用备用地址 <https://nevertoday.github.io/xiaoxiaodong-vps/>。英文版：<https://vps.xiaoxiaodong.ai/en/>）
 
-在电脑上装好 Codex，买一台海外服务器，让 Codex 远程配好。**在家推荐用 R4S 软路由。** 在 R4S 上装好我们提供的系统、导入配套设置，再填自己服务器的订阅网址。接一台无线路由器发 Wi-Fi。手机和电脑连上这个 Wi-Fi 就能共用你的线路，不用逐台安装代理软件。
+**海外出差前，把工作要用的网络先配好、试一遍。** 租一台服务器（VPS），可以让 Codex 帮你配置。住处有能上网的网口、允许接自己的路由器时，带上 R4S 和无线路由器。电脑和手机连自己的 Wi-Fi 就能共用一套规则。只有酒店 Wi-Fi 或手机流量时，提前在随身设备上配好备用连接。
 
 ## 配好之后你有什么
 
 - **一条自己的线路**：电脑、手机、路由器都能用。有主、备两个节点，一个连不上自动换另一个。
-- **导入就能用**：常用网站和 AI 工具的分流规则已经配好，国内网站自动直连，不用自己写规则。
+- **订阅自带分流规则**。R4S 按规则决定哪些网站用住处的网络直连，哪些通过你的服务器访问。
 - **CLIProxyAPI**：自己的 API 接口和管理后台，会自动更新到最新版。
   - ⚠️ **不要把 Claude 账号接进 CLIProxyAPI 使用**：Anthropic 的政策不允许这样用。ChatGPT 之类的 OpenAI 官方表示可以，我个人很喜欢用它来做图。
 - **安全**：服务器只能用你电脑上的密钥登录；用正规 HTTPS 证书，打开不会报"不安全"。
@@ -58,6 +58,7 @@ Codex 是 OpenAI 出的 AI 应用，用 ChatGPT 付费账号登录。装在**你
 
 ```text
 请按「小小东 VPS」方案配置我新买的服务器。
+只操作下方指定的 VPS，不要访问或登录我的软路由，不要索取软路由密码或备份。
 
 方案地址：https://github.com/nevertoday/xiaoxiaodong-vps
 请先把这个项目下载到本机，完整阅读 skills/xiaoxiaodong-vps/SKILL.md，
@@ -114,13 +115,13 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 **我们提供两个文件，你再填一个网址。** 打开桌面的「订阅和账号」文件，找到 OpenClash 那一行。等 R4S 装好系统并导入配套设置，就可以用这条网址下载自己的线路和规则。[看图找订阅网址、下载 YAML 或找回文件](https://vps.xiaoxiaodong.ai/guide/3-deploy/#怎么获取-yaml-文件)。
 
 - **[安装系统](https://vps.xiaoxiaodong.ai/howto/r4s/)**。下载[两个配套文件](https://vps.xiaoxiaodong.ai/howto/r4s/#r4s-downloads)。解压 `R4S.zip`，用 Etcher 把 `R4S.img` 写进空卡，保留旧卡。
-- **导入配套设置**。先让电脑直连 R4S 的 LAN 口。开机改好密码后，在「恢复备份」上传未解压的 `R4S-setup.tar.gz`。设置包只用于刚装好配套系统的 NanoPi R4S。等它重启后再接 WAN。
-- 在 [OpenClash](https://vps.xiaoxiaodong.ai/howto/openclash/) 的「配置订阅」里添加自己 VPS 的 **Clash YAML** 网址，关闭在线订阅转换，更新并选用配置，启用服务。先在一台电脑上关掉本机代理，核对出口 IP。
-- **接入设备**。电脑可以直接接 R4S 的 LAN 口。要让手机也能用，就从这个口接一台无线路由器，让手机连它的 Wi-Fi。[按家里的情况选接法](https://vps.xiaoxiaodong.ai/howto/r4s/#5-接上家里的网络)。
+- **自己登录，导入配套设置**。先停止能操作电脑或浏览器的 AI 任务。不要授权 AI 登录路由器或接管已登录的后台。WAN 保持断开，用电脑临时接 R4S 的 LAN 口。开机改好密码，在「恢复备份」上传未解压的 `R4S-setup.tar.gz`。设置包只用于刚装好配套系统的 NanoPi R4S。重启确认后退出后台。
+- **接入设备**。把刚才接电脑的那头网线改插自己无线路由器的 WAN 口。R4S 的 WAN 接住处提供的网口。电脑和手机连自己的无线路由器。[按住处的条件选接法](https://vps.xiaoxiaodong.ai/howto/r4s/#5-在住处接好网线)。
+- **填入订阅网址**。自己登录 R4S，在 [OpenClash](https://vps.xiaoxiaodong.ai/howto/openclash/) 的「配置订阅」里添加自己 VPS 的网址，关闭在线订阅转换，更新并选用配置，启用服务。退出管理页面，关掉电脑上的其他代理，核对出口 IP。
 
 **从旧教程换过来？** 本项目不再推荐 Clash Verge Rev。旧文件里带 OpenClash 的那行订阅网址可以沿用，不用重装 VPS。接好 R4S 后，关掉电脑上旧的系统代理和 TUN，再测出口 IP。
 
-出门或暂时没有软路由时，再按[单台设备连接教程](https://vps.xiaoxiaodong.ai/guide/4-clients/#出门或暂时没有软路由)操作。
+没有可用网口或没带软路由时，按[单台设备连接教程](https://vps.xiaoxiaodong.ai/guide/4-clients/#没有可用网口怎么办)操作。
 
 导入后打开小小东网络自检 <https://check.xiaoxiaodong.ai/>，十几秒查完你的网络像不像一个洛杉矶本地用户，满分 100 分。最要紧的是没有泄露：「DNS 没有泄露，且能查到 IP」「WebRTC 没有泄露，且能查到 IP」两项都拿到分（WebRTC 电脑上看）。
 

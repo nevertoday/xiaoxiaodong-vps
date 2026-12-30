@@ -62,7 +62,7 @@ export const HOWTO = [
     { slug: "r4s", title: "R4S 软路由从装系统到上网", en: { title: "Set up a NanoPi R4S from scratch" } },
     { slug: "openclash", title: "在 OpenClash 填入自己的订阅网址", en: { title: "Add your subscription URL in OpenClash" } },
   ]},
-  { group: "单机连接（出门时用）", en: { group: "Standalone apps for travel" }, items: [
+  { group: "单机连接（没有网口时）", en: { group: "Apps without a router" }, items: [
     { slug: "v2rayn", title: "v2rayN（电脑）", en: { title: "v2rayN (desktop)" } },
     { slug: "shadowrocket", title: "Shadowrocket（iPhone、iPad）", en: { title: "Shadowrocket (iPhone, iPad)" } },
     { slug: "android", title: "安卓客户端", en: { title: "Android apps" } },

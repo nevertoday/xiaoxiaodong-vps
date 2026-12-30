@@ -12,18 +12,18 @@ const scenes = [
       "Install the system and preset, then enter the URL from step 3 in OpenClash. Updating the subscription downloads your connections and rules from your VPS."),
   },
   {
-    name: t("逛淘宝", "Taobao"),
-    note: t("手机连上 R4S 后面的 Wi-Fi。打开淘宝，R4S 查到直连规则，就从家里的宽带直接访问淘宝。",
-      "Join the Wi-Fi router connected to the R4S. When you open Taobao, the R4S follows the direct rule and uses your home connection to reach the site."),
+    name: t("当地搜索", "Local search"),
+    note: t("用当地的搜索引擎查展会信息。假设订阅规则把这家搜索引擎设为「直连」，R4S 就用住处的网络访问它，不经过 VPS。",
+      "Look up a trade show on a local search engine. In this example, your rules mark that site as direct, so the R4S uses the hotel connection without going through your VPS."),
   },
   {
     name: t("用 ChatGPT", "ChatGPT"),
-    note: t("同一部手机，连着同一个 Wi-Fi。打开 ChatGPT，R4S 按规则把请求发给你的 VPS，再由 VPS 访问 ChatGPT。",
-      "Open ChatGPT on the same phone and Wi-Fi. This time the rule sends the request from the R4S to your VPS, which contacts ChatGPT for you."),
+    note: t("开会前，想用 ChatGPT 整理发言提纲。手机还连着刚才的 Wi-Fi，R4S 会按规则把这次请求交给你的 VPS 转发。",
+      "Now open ChatGPT to outline a presentation. On the same Wi-Fi, the R4S routes this request through your VPS."),
   },
 ];
-const description = t("R4S 用订阅网址从 VPS 下载 YAML。手机经无线路由器接入 R4S，淘宝直连，ChatGPT 经 VPS 访问。",
-  "The R4S downloads YAML from your VPS. From the same Wi-Fi, Taobao connects directly and ChatGPT goes via the VPS.");
+const description = t("出差时，手机连自己的 Wi-Fi。图中假设当地搜索引擎已设为直连，访问 ChatGPT 则经过 VPS。实际路线由订阅规则决定。",
+  "On your own travel Wi-Fi, this example assumes a direct rule for a local search engine and routes ChatGPT through your VPS. Your subscription rules determine the actual routes.");
 ---
 <figure class="flow" id="r4s-flow" aria-label={t("R4S 工作原理", "How the R4S works")}>
   <div class="choices" role="group" aria-label={t("选择演示场景", "Choose a scene")} hidden>
@@ -58,10 +58,10 @@ const description = t("R4S 用订阅网址从 VPS 下载 YAML。手机经无线�
         <rect x="-17" y="6" width="47" height="21" rx="4" fill={green}/>
         <text x="6" y="21" fill="white" font-size="16">.md</text>
       </g>
-      <g id="flow-shop" stroke={green} stroke-width="3" stroke-linejoin="round">
-        <path d="M-16-10h32l3 30h-38z" fill="#fff"/>
-        <path d="M-8-6v-8a8 8 0 0 1 16 0v8" fill="none" stroke-linecap="round"/>
-        <path d="M-6 5l4 4 8-8" fill="none" stroke-linecap="round"/>
+      <g id="flow-search" stroke={green} stroke-width="3" stroke-linecap="round">
+        <path d="M6 6l14 14" stroke-width="6"/>
+        <circle cx="-5" cy="-5" r="16.5" fill="#fff"/>
+        <path d="M-13-5a8 8 0 0 1 8-8" fill="none"/>
       </g>
       <g id="flow-chat">
         <path d="M-14-19h28q10 0 10 10V6q0 10-10 10H-4l-12 8v-8q-8-2-8-10V-9q0-10 10-10z" fill="#fff" stroke={blue} stroke-width="3" stroke-linejoin="round"/>
@@ -138,12 +138,12 @@ const description = t("R4S 用订阅网址从 VPS 下载 YAML。手机经无线�
                   <text y={small ? 45 : 49} fill="currentColor">{t("你的 VPS","Your VPS")}</text>
                 </g>
               ) : (
-                <text x={via} y={top-17} fill="currentColor">{t("宽带直连","Direct")}</text>
+                <text x={via} y={top-17} fill="currentColor">{t("按规则直连","Direct")}</text>
               )}
               <g transform={at(end,i ? bottom : top)}>
                 <circle class="arrival" r={small ? 27 : 33} fill="currentColor" opacity=".12"/>
-                <use href={i ? "#flow-chat" : "#flow-shop"} transform={at(0,0,small ? .82 : 1)}/>
-                <text y={small ? 45 : 49} fill="currentColor">{i ? "ChatGPT" : t("淘宝","Taobao")}</text>
+                <use href={i ? "#flow-chat" : "#flow-search"} transform={at(0,0,small ? .82 : 1)}/>
+                <text y={small ? 45 : 49} fill="currentColor">{i ? "ChatGPT" : t("搜索引擎","Search")}</text>
               </g>
             </g>
           ))}
