@@ -106,7 +106,7 @@ export const GLOSSARY = {
   终端: { tip: "一个只能打字的窗口，用来输入命令。Mac 叫「终端」，Windows 有 PowerShell。", wiki: "ssh", en: "A text-only window for typing commands. On Mac it is Terminal; on Windows, PowerShell or Git Bash." },
   WSL: { tip: "Windows 里自带的一套 Linux 环境。这套教程用不到它；已经在用的照常用就行。", wiki: "vps", en: "A Linux environment built into Windows. This guide doesn't need it; if you already use it, that's fine too." },
   证书: { tip: "证明「这个网站确实是它自称的那个」的电子文件。有了它，浏览器才显示安全的小锁。", wiki: "https", en: "An electronic document proving a site is who it claims to be. It is what gives browsers the padlock." },
-  分流: { tip: "按规则决定每个网站怎么走：国内的直接访问，国外和 AI 工具走你的服务器。", wiki: "routing", en: "Rules that decide how each site is reached: Chinese sites go direct; foreign sites and AI tools go through your server." },
+  分流: { tip: "根据设置，有些网站直接访问，有些网站通过你的服务器访问。", wiki: "routing", en: "Rules determine which sites you access directly and which you access through your server." },
   虚拟网卡: { tip: "TUN 模式让客户端能接管包括 WebRTC 在内的 UDP 流量。", wiki: "tun", en: "TUN mode lets an app handle UDP traffic, including WebRTC." },
   "DNS 泄露": { tip: "你访问的网站名被交给本地网络去查，别人由此知道你在哪、在看什么。", wiki: "dns-leak", en: "The names of sites you visit get looked up by your local network, revealing where you are and what you browse." },
   WebRTC: { tip: "浏览器自带的视频通话功能，会向外报告你的 IP。", wiki: "webrtc", en: "The browser's built-in video-call feature. It reports your IP to websites." },

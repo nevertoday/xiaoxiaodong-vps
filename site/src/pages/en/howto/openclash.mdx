@@ -36,8 +36,8 @@ Check that you selected [the YAML file from the OpenClash row](/en/guide/3-deplo
 <Q q="Still seeing the local public IP?">
 [Check your wiring](/en/howto/r4s/#how-can-i-tell-which-network-im-using). Confirm OpenClash says Running. Check whether `PROXY-代理` is set to DIRECT. If you use access controls, check which addresses the rules cover.
 </Q>
-<Q q="Does a server IP on the check page also apply to local searches?">
-The check covers that connection only. A local search engine matching a direct rule uses the network where you’re staying. [Learn about routing rules](/en/wiki/routing/)
+<Q q="If the check shows my server’s IP, does every site go through my server?">
+Not necessarily. The check covers that connection only. For example, a search engine set to DIRECT uses the network where you’re staying. [Learn about routing rules](/en/wiki/routing/)
 </Q>
 <Q q="Only AI sites load slowly?">
 OpenClash can change how DNS queries are routed. Check the AI domains’ `nameserver-policy` in the [troubleshooting notes](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md). Reloading the configuration may briefly interrupt connections. Wait for calls and uploads to finish first.

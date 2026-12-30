@@ -32,7 +32,7 @@ Before you travel, check that the hotel allows routers and has working Ethernet.
 - A spare microSD (TF) card and reader. This example uses a 32 GB SanDisk card.
 
 <Callout type="warn" title="For a fresh NanoPi R4S installation only">
-Power off the R4S and keep your old card. Use a spare card with the Kwrt 25.12.7 image below. Restoring our preset on an old system can overwrite settings. Both files were checked offline. The full procedure still needs a hardware test.
+Install the Kwrt 25.12.7 image below before restoring the preset. Applying it to an existing system can overwrite your settings. Both files were checked offline. The full procedure still needs a hardware test.
 </Callout>
 
 **Download both files.** Save this guide too. Your computer will briefly be offline.
@@ -59,7 +59,7 @@ Keep the file for [step 6](#6-connect-your-own-vps). Keep both the URL and file 
 ## 2. Flash the card with Etcher
 
 <Callout type="no" title="Flashing erases the entire selected drive">
-Back up the card and disconnect other external drives and USB sticks. To keep your old system, use a new card and set the old one aside.
+Back up the card and disconnect other external drives and USB sticks. If your R4S already runs a system you want to keep, flash a different microSD card.
 </Callout>
 
 <EtcherDemo />
@@ -231,7 +231,7 @@ Unplug WAN and temporarily connect the computer to R4S LAN. Check the Ethernet l
 Yes. Confirm the account, password and connection requirements with your ISP. Photograph your wiring. If your ISP uses PPPoE, connect the fiber terminal’s internet port to R4S WAN. Edit WAN under Network → Interfaces, switch the protocol to PPPoE, enter your ISP credentials, save and apply. Connect your Wi-Fi router as in the “Gateway” diagram and test it. If unsure, leave your current router in charge of sign-in.
 </Q>
 <Q q="How do I get back online as before?">
-If the original router is still in place, reconnect by cable or join its Wi-Fi. If you changed any wiring, restore the previous router mode, internet settings and wiring using your photos. To return to the previous R4S system, shut down, disconnect power and insert the old card. Keep backups containing your private subscription out of chats and issues.
+If the original router is still in place, reconnect by cable or join its Wi-Fi. If you changed any wiring, restore the previous router mode, internet settings and wiring using your photos. If another microSD card still holds your previous R4S system, shut down the R4S and disconnect power before reinserting that card. Keep backups containing your private subscription out of chats and issues.
 </Q>
 
 <Checkpoint id="r4s" items={[

@@ -3,14 +3,14 @@ import { langOf } from "../data/nav.js";
 const en = langOf(Astro.url.pathname) === "en";
 const caption = en
   ? "Temporary setup only. Insert the card with power off, leave WAN empty and connect LAN to your computer. Power on and sign in yourself."
-  : "仅在首次设置时临时直连。断电插卡，WAN 留空，LAN 接电脑。通电后由你本人登录。";
+  : "首次设置时，先别给 R4S 通电。插好 TF 卡，用网线连接 R4S 的 LAN 口和电脑。WAN 口先不接。然后通电，自己登录。";
 const ink = "#233344", wire = "#087761";
 ---
 <figure>
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 228" role="img" aria-label={caption}
     font-family="Helvetica Neue,PingFang SC,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill={ink}>
     <rect width="680" height="228" fill="#f3f6f8" />
-    <text x="103" y="42">{en ? "Power off" : "断电插卡"}</text>
+    <text x="103" y="42">{en ? "Power off" : "先断电再插卡"}</text>
     <text x="340" y="42">NanoPi R4S</text>
     <text x="577" y="42">{en ? "Computer" : "电脑"}</text>
     <g>
@@ -41,7 +41,7 @@ const ink = "#233344", wire = "#087761";
       <path d="M394 0H529" stroke={wire} stroke-width="7"/>
       {[394, 529].map(x => <rect x={x - 9} y="-8" width="18" height="16" rx="2" fill={wire}/>)}
     </g>
-    <text x="286" y="203" fill="#994018" font-size="21">{en ? "WAN empty" : "WAN 留空"}</text>
+    <text x="286" y="203" fill="#994018" font-size="21">{en ? "WAN empty" : "WAN 先不接"}</text>
     <text x="394" y="203" fill={wire}>LAN</text>
     <text x="577" y="203" fill={wire}>{en ? "Ethernet" : "有线网口"}</text>
   </svg>

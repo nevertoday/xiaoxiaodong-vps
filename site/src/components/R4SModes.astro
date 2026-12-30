@@ -1,0 +1,160 @@
+---
+import { langOf, link } from "../data/nav.js";
+import R4SDownloads from "./R4SDownloads.astro";
+interface Props { time: string; audience: string }
+const { time, audience } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const t = (zh: string, en: string) => lang === "en" ? en : zh;
+const modes = [
+  { key: "quick", icon: "Zap", title: t("老手版", "Quick setup"), detail: t("4 步配置", "4 steps") },
+  { key: "beginner", icon: "BookOpen", title: t("新手版", "Step by step"), detail: t("图文详解", "Illustrated") },
+  { key: "custom", icon: "SlidersHorizontal", title: t("高级自定义模式", "Custom setup"), detail: t("开发中", "Coming soon") },
+];
+const source = link("/guide/3-deploy/#" + t("怎么获取-yaml-文件", "how-do-i-get-the-yaml-file"), lang);
+---
+<div class="r4s-modes tabs-block">
+  <div class="xxd-tabs mode-list" role="tablist" aria-label={t("选择教程版本","Choose your guide")} data-xxd-tabs>
+    {modes.map(({ key, icon, title, detail }) => (
+      <button type="button" role="tab" id={`r4s-mode-t-${key}`} aria-controls={`r4s-mode-p-${key}`}
+        data-value={key} aria-selected={key === "beginner" ? "true" : "false"}>
+        <i data-xxd-icon={icon} data-size="24" aria-hidden="true"></i>
+        <span>{title}</span>
+        <small>{detail}</small>
+      </button>
+    ))}
+  </div>
+  <div id="r4s-mode-p-quick" class="xxd-tabpanel tabs-block__panel" role="tabpanel" aria-labelledby="r4s-mode-t-quick" hidden>
+    <div id="quick" class="xxd-prose quick">
+      <h2>{t("1. 下载固件和设置包", "1. Download both files")}</h2>
+      <p>{t("仅限 NanoPi R4S。两个文件都要下载，先装本页的系统，再导入设置包。", "NanoPi R4S only. Download both files and install this image before restoring the preset.")}</p>
+      <R4SDownloads compact />
+      <div class="row">
+        <h2>{t("2. 刷写固件","2. Flash the card")}</h2>
+        <a href="#etcher">{t("写卡动图","Watch the demo")}</a>
+      </div>
+      <p>{t("先确认 TF 卡里的文件都可以删除。解压 R4S.zip，用 Etcher 把 ", "Extract R4S.zip and use Etcher to write ")}<code>R4S.img</code>{t(" 写入 TF 卡。校验通过后，安全弹出 TF 卡，插入尚未通电的 R4S。"," to a microSD card. This erases the card. After validation, safely eject the card and insert it into the R4S before connecting power.")}</p>
+      <div class="row">
+        <h2>{t("3. 导入配套设置","3. Restore the preset")}</h2>
+        <a href={t("#4-在-kwrt-里导入教学设置包","#4-apply-the-teaching-preset-in-kwrt")}>{t("恢复步骤","Restore guide")}</a>
+      </div>
+      <p>{t("用网线把电脑接到 R4S 的 LAN 口，WAN 口先不接。给 R4S 通电后，打开 ","Leave WAN empty and connect your computer to LAN. Power on and sign in at ")}<code>10.0.0.1</code>{t("，账号和密码均为 "," with username and password ")}<code>root</code>{t("。","." )}</p>
+      <p>{t("在「系统 → 备份与更新 → 恢复配置」上传 ", "Under System → Backup / Flash Firmware → Restore backup, upload ")}<code>R4S-setup.tar.gz</code>{t("，等 R4S 重启。", " without extracting it and wait for the R4S to restart.")}</p>
+      <div class="row">
+        <h2>{t("4. 导入并启用自己的 YAML","4. Enable your YAML")}</h2>
+        <a href={source}>{t("获取 YAML","Get your YAML")}</a>
+      </div>
+      <p>{t("先在家", "At home, ")}<a href={t("#5-在住处接好网线","#5-connect-at-your-destination")}>{t("按图接好网线","connect the cables as shown")}</a>{t("，只让自己的电脑连上新 Wi-Fi。重新登录 R4S，在「服务 → OpenClash → 添加配置 → 上传文件」选自己的 ", " and connect only your computer to the new Wi-Fi. Sign back in to the R4S. Under Services → OpenClash → Add Config → Upload File, select your ")}<code>.yaml</code>{t(" 文件，点「添加配置」，再点", " file. Click Add Config, then ")}<strong>{t("「切换并启用」","Switch and enable")}</strong>{t("。", ".")}</p>
+      <p>{t("看到绿色「运行中」后，到「系统 → 管理权」修改登录密码。", "Once the status is Running in green, change your password under System → Administration. ")}<a href="https://check.xiaoxiaodong.ai/">{t("检查出口 IP","Check exit IP")}</a></p>
+      <small>{t("请自己操作，不要授权 AI 登录软路由。两个文件已检查，完整流程还没在 R4S 上实测。","Sign in yourself. Never grant AI access. Files checked offline. Hardware testing is pending.")}</small>
+    </div>
+  </div>
+  <div id="r4s-mode-p-beginner" class="xxd-tabpanel tabs-block__panel" role="tabpanel" aria-labelledby="r4s-mode-t-beginner">
+    <div id="beginner">
+      <div class="guide-meta">
+        <span class="xxd-badge">{time}</span>
+        <span class="xxd-badge">{t("适用：", "For: ")}{audience}</span>
+      </div>
+      <slot />
+    </div>
+  </div>
+  <div id="r4s-mode-p-custom" class="xxd-tabpanel tabs-block__panel" role="tabpanel" aria-labelledby="r4s-mode-t-custom" hidden>
+    <div id="custom" class="coming"><strong>{t("开发中","In development")}</strong></div>
+  </div>
+</div>
+<script is:inline>
+  (() => {
+    const tab = name => document.getElementById('r4s-mode-t-' + name);
+    const list = tab('quick').parentElement;
+    const panels = list.parentElement;
+    let navigating = false;
+    function syncMode() {
+      const hash = location.hash.slice(1);
+      let target;
+      try { target = hash && document.getElementById(decodeURIComponent(hash)); } catch { return; }
+      // A shared link to a diagram or download opens the guide containing it.
+      const panel = target && target.closest('[id^="r4s-mode-p-"]');
+      const name = panel && panels.contains(panel) ? panel.id.slice('r4s-mode-p-'.length) : 'beginner';
+      const button = tab(name);
+      if (button.getAttribute('aria-selected') === 'true') return;
+      navigating = true;
+      button.click();
+      if (button.getAttribute('aria-selected') !== 'true') {
+        for (const item of list.querySelectorAll('[role=tab]')) {
+          item.setAttribute('aria-selected', String(item === button));
+          document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+        }
+      }
+      navigating = false;
+      if (panel && hash !== name) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+    }
+    syncMode();
+    window.addEventListener('hashchange', syncMode, true);
+    list.addEventListener('xxd:change', (e) => {
+      if (e.target !== list || navigating) return;
+      const name = e.detail.value;
+      const hash = name === 'beginner' ? '' : '#' + name;
+      if (location.hash !== hash) history.pushState(null, '', location.pathname + location.search + hash);
+    });
+  })();
+</script>
+<style>
+  #quick, #beginner, #custom { scroll-margin-top: calc(var(--space-8) * 13); }
+  .r4s-modes { max-width: var(--read-width, 680px); }
+  .guide-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .quick h2 { margin: 0; font: var(--weight-strong) var(--text-lg)/1.5 var(--font-title); }
+  .quick p { margin-block: var(--space-2); font-size: var(--text-md); line-height: 1.65; }
+  .row { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; column-gap:var(--space-2); margin-top:var(--space-5); }
+  .quick .row a { font-size:var(--text-sm); color:var(--muted); }
+  .quick a { white-space:nowrap; }
+  .quick > h2:first-child { margin-top: var(--space-2); }
+  .quick small { display: block; margin-top: var(--space-5); color: var(--muted); font-size: var(--text-sm); }
+  .coming { display: grid; place-items: center; padding-block: var(--space-8); color: var(--muted); background: var(--wash); }
+  .mode-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    gap: var(--space-3);
+    border: 0;
+  }
+  .mode-list :global(.xxd-tabs__ink),
+  .mode-list > button::after { display: none; }
+  .mode-list > button {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--space-1);
+    height: auto;
+    padding: var(--space-4) var(--space-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-md);
+    background: var(--paper);
+    color: var(--ink);
+    white-space: nowrap;
+    font: var(--weight-strong) var(--text-lg)/1.4 var(--font-body);
+    transition: none;
+  }
+  .mode-list > button :global(svg) { margin-bottom: var(--space-1); }
+  .mode-list small { font: var(--weight-regular) var(--text-sm)/1.4 var(--font-body); color: var(--muted); }
+  .mode-list > button[aria-selected="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--on-ink);
+  }
+  .mode-list > button[aria-selected="true"] small { color: inherit; }
+  .mode-list > button:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+  @media (hover: hover) {
+    .mode-list > button[aria-selected="false"]:hover { border-color: var(--line-control-hover); background: var(--wash); }
+  }
+  :global(body:has(#r4s-mode-p-beginner[hidden]) .site-toc) { display: none; }
+  :global(body:has(#r4s-mode-p-custom:not([hidden])) :is(.feedback, .related)) { display: none; }
+  .quick code { white-space: nowrap; }
+  @media (max-width: 480px) {
+    .mode-list { gap: var(--space-2); }
+    .mode-list > button { font-size: var(--text-md); padding: var(--space-3) var(--space-1); }
+    .mode-list small { font-size: var(--text-xs); }
+  }
+  @media (max-width: 360px) {
+    .mode-list { gap: var(--space-1); }
+    .mode-list > button { font-size: var(--text-base); }
+    .mode-list:lang(en) > button { font-size: var(--text-sm); padding-inline: 0; }
+  }
+</style>

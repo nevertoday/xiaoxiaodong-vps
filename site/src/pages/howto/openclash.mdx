@@ -36,8 +36,8 @@ import Q from "../../components/Q.astro";
 <Q q="出口 IP 还是住处的网络？">
 先[核对接线](/howto/r4s/#怎么确认接对了)，再看 OpenClash 是否显示「运行中」。检查 `PROXY-代理` 有没有选成 DIRECT（直连）。如果开启了访问控制，也检查自己的设备是否在允许范围内。
 </Q>
-<Q q="自检显示服务器的 IP，当地搜索引擎也会走服务器吗？">
-自检只测这一次连接。当地搜索引擎如果匹配直连规则，就会用住处的网络。[了解分流规则](/wiki/routing/)
+<Q q="自检显示服务器的 IP，所有网站都会经过我的服务器吗？">
+不一定。自检只能说明你打开这个页面时经过了服务器。比如，搜索引擎设为「直连」时，搜索就直接用住处的网络。[了解分流规则](/wiki/routing/)
 </Q>
 <Q q="只有 AI 网站打开很慢？">
 可能是 OpenClash 改了 DNS 查询方式。先按[排错说明](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md)检查 AI 域名的 `nameserver-policy`。重新加载配置会短暂断网，等会议或上传结束后再操作。

@@ -19,7 +19,7 @@ import R4SNetwork from "../../components/R4SNetwork.astro";
 import R4SWiring from "../../components/R4SWiring.astro";
 import R4SDownloads from "../../components/R4SDownloads.astro";
 
-**手机和电脑都连自己的 Wi-Fi。** [R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) 负责给网站选路线，无线路由器负责发 Wi-Fi。
+**手机和电脑都连自己的 Wi-Fi。** [R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) 按你的设置决定哪些网站直接访问，哪些通过你的服务器访问。无线路由器负责提供 Wi-Fi。
 
 <R4SFlow />
 
@@ -31,8 +31,8 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 - **两根网线和一台电脑**。电脑没有网口，再准备一个 USB 网卡。
 - **一张能清空的 TF 卡和读卡器**。TF 卡也叫 microSD 卡。这里用闪迪（SanDisk）32 GB 演示。
 
-<Callout type="warn" title="只用于 NanoPi R4S 新装系统">
-用过的 R4S 先断电，留好旧卡，换一张空卡。设置包只适用于本页的 Kwrt 25.12.7，导入旧系统可能覆盖原来的设置。两个文件已离线检查，完整流程还没在真机上测试。
+<Callout type="warn" title="这两个文件只适用于 NanoPi R4S">
+请先安装本页提供的 Kwrt 25.12.7，再导入配套设置包。直接导入其他系统可能覆盖原来的设置。两个文件已检查，完整流程还没在 R4S 上实测。
 </Callout>
 
 **下面两个文件都要下载。** 先把教程也存到电脑上，接线时会短暂断网。
@@ -58,8 +58,10 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 
 ## 2. 用 Etcher 写入系统
 
-<Callout type="no" title="写入会清空选中的整块盘">
-先备份卡上的文件，拔掉其他移动硬盘和 U 盘。想保留原系统，直接用一张新卡，旧卡留着随时换回去。
+<Callout type="no" title="写入会删除所选磁盘上的全部文件">
+先备份 TF 卡里要留的文件。拔掉其他移动硬盘和 U 盘，以免选错。
+
+如果 R4S 上已有你想保留的系统，请用另一张 TF 卡安装新系统。
 </Callout>
 
 <EtcherDemo />
@@ -104,9 +106,9 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 
 <R4SWiring />
 
-1. [R4S 断电时插入写好的卡](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S)，开机后保持卡在机内。先空着 **WAN** 口，用一根网线把 **LAN** 口直连电脑。这份固件的 LAN 对应 `eth1`，WAN 对应 `eth0`。
+1. [R4S 断电时插入写好的卡](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S)，开机后保持卡在机内。用网线把电脑接到 R4S 的 **LAN** 口。**WAN** 口暂时不用接。
 2. 电脑暂时断开 Wi-Fi，以太网设为自动获取地址（DHCP）。给 R4S 接通电源，等电脑拿到地址。
-3. 在有线网络详情中查看默认网关。新系统应为 `10.0.0.1`。浏览器地址栏输入 `http://10.0.0.1`，按这份镜像的首次启动设置，用户名和初始密码均为 `root`。
+3. 在有线网络详情中查看默认网关。新系统应为 `10.0.0.1`。浏览器地址栏输入 `http://10.0.0.1`，第一次登录时，用户名和密码都是 `root`。
 4. **WAN 口继续空着，直接导入下面的设置包。** 电脑显示「无互联网」是正常的。
 
 ## 4. 在 Kwrt 里导入教学设置包
@@ -126,7 +128,7 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 </Q>
 
 <Q q="设置包帮我配好了什么？" group="preset">
-它帮你配好 R4S 的网络、查找网站地址的服务（MosDNS），还有负责给网站选路线的工具（OpenClash）。它会关闭 WAN6 自动启动和 LAN 的 IPv6 通告，设置 Fake-IP 和规则模式。设置包不会改动登录密码、设备密钥和网卡地址。包里没有个人线路。
+它会设置好 R4S 的网络。MosDNS 帮你查找网站地址，OpenClash 决定哪些网站要通过服务器访问。它会关闭 WAN6 自动启动和 LAN 的 IPv6 通告，设置 Fake-IP 和规则模式。设置包不会改动登录密码、设备密钥和网卡地址。包里没有个人线路。
 </Q>
 
 <span id="5-接上家里的网络" aria-hidden="true"></span>
@@ -216,7 +218,7 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 
 ## 6. 接入自己的 VPS
 
-**把自己的 `.yaml` 文件交给 OpenClash。** 刚才的设置包只用一次。
+**这一步只上传你自己的 `.yaml` 文件。** 不用再上传设置包。
 
 <OpenClashSetup />
 
@@ -233,7 +235,11 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 可以。先向运营商确认宽带账号、密码和接入要求，记下原来的接法。确认用 PPPoE 后，把光猫的宽带网口接到 R4S 的 WAN。在 R4S 的「网络 → 接口」里编辑 WAN，把协议切换为 PPPoE，填入宽带账号和密码，保存并应用。按「光猫已拨号」图中的接线方式接好无线路由器，再试上网。拿不准就保留原路由拨号。
 </Q>
 <Q q="想先恢复原来的上网方式？">
-退出管理页面，断开自己的设备，重新连接住处原有的 Wi-Fi。改过接线时，按照片恢复原来的接法和设置。要回到刷卡前的 R4S，关机断电后换回保留的旧卡。不要把带有自己订阅的备份传到群里或 Issue。
+退出管理页面，断开自己的设备，重新连接住处原有的 Wi-Fi。改过接线时，按照片恢复原来的接法和设置。
+
+如果你用另一张 TF 卡保留了原来的系统，可以先关闭 R4S，拔掉电源，再换回那张卡。
+
+不要把带有自己订阅的备份传到群里或 Issue。
 </Q>
 
 <Checkpoint id="r4s" items={[

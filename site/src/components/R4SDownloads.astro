@@ -1,5 +1,7 @@
 ---
 import { langOf } from "../data/nav.js";
+const { compact = false } = Astro.props;
+const prefix = compact ? "quick-r4s" : "r4s";
 const en = langOf(Astro.url.pathname) === "en";
 const releases = "https://github.com/nevertoday/xiaoxiaodong-vps/releases";
 const tag = "r4s-kwrt-25.12.7-1";
@@ -9,6 +11,7 @@ const files = [
     name: "R4S.zip", size: "97.7 MB",
     title: en ? "First, get the system image" : "先下载系统包",
     action: en ? "Download image" : "下载系统包",
+    short: en ? "Extract first" : "先解压",
     instruction: en ? "Extract this ZIP." : "这个要解压。",
     note: en ? "Write R4S.img to the card with Etcher." : "用 Etcher 把里面的 R4S.img 写进卡里。",
   },
@@ -16,25 +19,26 @@ const files = [
     name: "R4S-setup.tar.gz", size: "20.2 MB",
     title: en ? "Next, get our settings" : "再下载配套设置包",
     action: en ? "Download preset" : "下载设置包",
+    short: en ? "Keep compressed" : "不用解压",
     instruction: en ? "Keep this file compressed." : "这个不要解压。",
     note: en ? "After startup, upload it under Restore backup." : "等 R4S 开机后，在「恢复配置」里上传。",
   },
 ];
 ---
-<section class="r4s-downloads" id="r4s-downloads" aria-label={en ? "Download both R4S files" : "下载 R4S 配套的两个文件"}>
+<section class="r4s-downloads" id={`${prefix}-downloads`} class:list={{compact}} aria-label={en ? "Download both R4S files" : "下载 R4S 配套的两个文件"}>
   <ol class="xxd-steps" data-vertical>
     {files.map((file, i) => (
       <li class="xxd-steps__item">
         <span class="xxd-steps__mark" aria-hidden="true">{i + 1}</span>
         <div class="xxd-steps__text">
           <div class="file-info">
-            <span class="xxd-steps__title">{file.title}</span>
-            <span class="file-meta" id={`r4s-file-${i}`}>{file.name} · {file.size}</span>
-            <span class="file-help" id={`r4s-help-${i}`}><strong>{file.instruction}</strong>{en && " "}{file.note}</span>
+            <span class="xxd-steps__title">{compact ? file.name : file.title}</span>
+            <span class="file-meta" id={`${prefix}-file-${i}`}>{!compact && `${file.name} · `}{file.size}</span>
+            <span class="file-help" id={`${prefix}-help-${i}`}><strong>{compact ? file.short : file.instruction}</strong>{!compact && " "}{!compact && file.note}</span>
           </div>
           <a class="xxd-btn" data-variant={i ? "secondary" : "primary"} data-size="lg"
-            href={`${base}/${file.name}`} download={file.name} aria-describedby={`r4s-file-${i} r4s-help-${i}`}>
-            <i data-xxd-icon="Download" data-size="22"></i>{file.action}
+            href={`${base}/${file.name}`} download={file.name} aria-describedby={`${prefix}-file-${i} ${prefix}-help-${i}`}>
+            <i data-xxd-icon="Download" data-size="22"></i>{compact && !i ? (en ? "Download firmware" : "下载固件") : file.action}
           </a>
         </div>
       </li>
@@ -53,6 +57,13 @@ const files = [
     background: var(--wash);
     border-radius: var(--r-md);
   }
+  .compact .xxd-steps__item::after, .compact .xxd-steps__mark { display: none; }
+  .compact .xxd-steps__item { display: block; }
+  .compact .file-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+  .compact .file-help { margin-top: 0; }
+  .compact .xxd-steps__text { padding-bottom: var(--space-4); }
+  .compact .xxd-steps__item:last-child .xxd-steps__text { padding-bottom: 0; }
+  .r4s-downloads.compact { margin-block: var(--space-3); }
   .r4s-downloads .xxd-steps { padding: 0; margin: 0; }
   .r4s-downloads .xxd-steps__item { margin: 0; padding: 0; color: var(--ink); }
   .r4s-downloads .xxd-steps__mark { color: var(--ink); border-color: var(--line-control); }
@@ -65,7 +76,7 @@ const files = [
     padding-bottom: var(--space-6);
   }
   .file-info { display: grid; gap: var(--space-1); }
-  .r4s-downloads .xxd-steps__title { font-size: var(--text-md); line-height: 1.5; font-weight: var(--weight-semibold); }
+  .r4s-downloads .xxd-steps__title { font-size: var(--text-md); line-height: 1.5; font-weight: var(--weight-strong); }
   .file-meta { color: var(--muted); font: var(--text-xs)/1.5 var(--font-mono); overflow-wrap: anywhere; }
   .file-help { margin-top: var(--space-1); font-size: var(--text-sm); line-height: 1.65; }
   .r4s-downloads .xxd-btn { min-width: 9.5rem; text-decoration: none; }
@@ -104,8 +115,7 @@ const files = [
   }
 </style>
 <script>
-  const downloads = document.querySelector("#r4s-downloads");
-  if (downloads) {
+  for (const downloads of document.querySelectorAll(".r4s-downloads")) {
     const buttons = Array.from(downloads.querySelectorAll<HTMLAnchorElement>("a[download]"));
     const status = downloads.querySelector('[role="status"]')!;
     const en = document.documentElement.lang.startsWith("en");

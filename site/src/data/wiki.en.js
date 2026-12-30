@@ -140,7 +140,7 @@ export const WIKI_EN = {
     here: "Take the R4S with you. The VPS stays in a data center. OpenClash on the R4S uses your subscription to choose routes. Where permitted, connect an available Ethernet port to R4S WAN and R4S LAN to your Wi-Fi router’s WAN. Join your own Wi-Fi on both devices.",
     myths: [
       "The R4S has no built-in Wi-Fi. Connecting it to an existing router does not switch existing wireless devices over automatically.",
-      "After applying the preset, add your own subscription. When using cellular data, connect using an app on your phone.",
+      "After applying the preset, upload and enable your YAML file in OpenClash. When you switch to cellular data, your phone no longer uses the R4S.",
     ],
   },
   subscription: {
@@ -156,7 +156,7 @@ export const WIKI_EN = {
   routing: {
     title: "Rule-based routing", group: "Parts of this setup",
     one: "Routing rules tell the R4S which websites to reach directly and which to reach through your VPS.",
-    like: "On the same Wi-Fi, look up a trade show on a local search engine and prepare a meeting outline in ChatGPT. The two sites can take different routes.",
+    like: "On the same Wi-Fi, use a search engine to check when a trade show opens and prepare a meeting outline in ChatGPT. The two sites can take different routes.",
     here: "The preset uses Rule mode. OpenClash follows the rules in your uploaded YAML file. If a search engine matches a DIRECT rule, it uses the connection where you’re staying. ChatGPT uses the AI group. With our default subscription, requests that match no earlier rule go to the PROXY group.",
     myths: [
       "The R4S does not automatically switch local websites to direct access when you travel. Your subscription rules still apply.",

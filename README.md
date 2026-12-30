@@ -114,7 +114,7 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 
 **先把自己的 YAML 文件下载到电脑。** 打开桌面的「订阅和账号」，复制 OpenClash 那一行的网址，粘贴到浏览器地址栏，按回车。[看图下载或找回文件](https://vps.xiaoxiaodong.ai/guide/3-deploy/#怎么获取-yaml-文件)。
 
-- **[安装系统](https://vps.xiaoxiaodong.ai/howto/r4s/)**。下载[两个配套文件](https://vps.xiaoxiaodong.ai/howto/r4s/#r4s-downloads)。解压 `R4S.zip`，用 Etcher 把 `R4S.img` 写进空卡，保留旧卡。
+- **[安装系统](https://vps.xiaoxiaodong.ai/howto/r4s/)**。下载[两个配套文件](https://vps.xiaoxiaodong.ai/howto/r4s/#r4s-downloads)。解压 `R4S.zip`，用 Etcher 把 `R4S.img` 写入一张可以清空的 TF 卡。
 - **自己登录，导入配套设置**。先停止能操作电脑或浏览器的 AI 任务。不要授权 AI 登录路由器或接管已登录的后台。WAN 保持断开，用电脑临时接 R4S 的 LAN 口。登录后，在「恢复配置」上传未解压的 `R4S-setup.tar.gz`。设置包只用于刚装好配套系统的 NanoPi R4S。重启确认后退出后台。
 - **接入设备**。把刚才接电脑的那头网线改插自己无线路由器的 WAN 口。先在家试接。R4S 的 WAN 接主路由器的 LAN，自己的无线路由器先只连电脑。[按住处的条件选接法](https://vps.xiaoxiaodong.ai/howto/r4s/#5-在住处接好网线)。
 - **[上传 YAML，启用 OpenClash](https://vps.xiaoxiaodong.ai/howto/openclash/)**。自己登录 R4S，打开「服务 → OpenClash」，点「添加配置 → 上传文件」。选自己的 `.yaml` 文件，点「添加配置」，再点「切换并启用」。看到绿色「运行中」后，到「系统 → 管理权 → 路由器密码」改好 R4S 的登录密码。退出后用新密码登录一次，再退出后台。关掉其他代理，核对出口 IP。

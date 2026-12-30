@@ -8,13 +8,13 @@ import Callout from "../../components/Callout.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
 import Q from "../../components/Q.astro";
 
-**R4S 负责选路线，无线路由器负责发 Wi-Fi。** 手机和电脑都连你自己的 Wi-Fi，比如 `Trip-WiFi`。
+**手机和电脑都连你带的无线路由器**，比如连上 `Trip-WiFi`。R4S 会按你的设置，决定哪些网站需要通过服务器访问。
 
 先确认酒店有能上网的网口，也允许接自己的路由器。[只有酒店 Wi-Fi？](#没有可用网口怎么办)
 
 ## 出发前，在家按顺序做四件事
 
-1. **写卡。** 解压 `R4S.zip`，用 Etcher 把 `R4S.img` 写进空卡。
+1. **写卡。** 解压 `R4S.zip`，用 Etcher 把 `R4S.img` 写入一张可以清空的 TF 卡。
 2. **导入设置。** 自己登录 R4S，在「恢复配置」里上传 `R4S-setup.tar.gz`，不用解压。
 3. **启用 OpenClash。** 按图接好网线，把[下载的 YAML 文件](/guide/3-deploy/#怎么获取-yaml-文件)传到 OpenClash，点「切换并启用」。
 4. **改 R4S 的登录密码。** 看到绿色「运行中」后，打开「系统 → 管理权 → 路由器密码」，输入两次新密码，点「保存」。
@@ -47,7 +47,7 @@ R4S 不能直接连酒店 Wi-Fi。按下表给设备单独设置，出发前用�
 | iPhone、iPad | [Shadowrocket](/howto/shadowrocket/) | Shadowrocket |
 | 安卓 | [FlClash 或 Clash Meta](/howto/android/) | OpenClash / Mihomo (Clash YAML) |
 
-连回自己的 `Trip-WiFi` 时关掉单机代理，让 R4S 统一选路线。
+连回自己的 `Trip-WiFi` 后，关掉手机或电脑上的代理软件，交给 R4S 处理。
 
 ## 卡住了？
 

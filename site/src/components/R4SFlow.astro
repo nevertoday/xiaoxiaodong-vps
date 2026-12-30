@@ -8,14 +8,14 @@ const ink = "#233649", green = "#00755c", blue = "#315ab1";
 const scenes = [
   {
     id: "direct",
-    name: t("当地搜索", "Local search"),
-    note: t("用当地搜索引擎查展会信息。图里这家搜索引擎设为直连，用的是酒店的网络。",
-      "Look up a trade show. In this example the local search engine uses the hotel connection directly."),
+    name: t("查展会时间", "Show hours"),
+    note: t("你用搜索引擎查展会几点开始。按图里的设置，这次搜索直接用酒店的网络，不经过你的服务器。",
+      "Check when the trade show opens. In this example, the search engine uses the hotel connection without going through your server."),
   },
   {
     id: "proxy",
     name: t("用 ChatGPT", "ChatGPT"),
-    note: t("用 ChatGPT 整理会议提纲。R4S 自动改走你的服务器，手机不用换 Wi-Fi。",
+    note: t("接着，你用 ChatGPT 整理会议提纲。这次 R4S 会通过你的服务器访问 ChatGPT，手机不用换 Wi-Fi。",
       "Use ChatGPT to outline a meeting. The R4S sends this request through your server. You stay on the same Wi-Fi."),
   },
   {
@@ -25,8 +25,8 @@ const scenes = [
       "Upload your YAML file to the R4S and click Switch and enable. The R4S now knows which server to use."),
   },
 ];
-const description = t("同一个 Wi-Fi 下，R4S 按规则选路线。图中当地搜索引擎直连，ChatGPT 经过你的服务器。",
-  "The R4S chooses a route for each site. In this example local search connects directly and ChatGPT goes through your server.");
+const description = t("手机一直连着同一个 Wi-Fi。图中，查展会时间用酒店的网络，访问 ChatGPT 会经过你的服务器。",
+  "The R4S chooses a route for each site. In this example, the search engine uses the hotel connection directly and ChatGPT goes through your server.");
 
 ---
 <figure class="flow" id="r4s-flow" aria-label={t("R4S 工作原理", "How the R4S works")}>
