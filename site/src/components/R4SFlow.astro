@@ -7,28 +7,32 @@ const t = (zh: string, english: string) => en ? english : zh;
 const ink = "#233649", green = "#00755c", blue = "#315ab1";
 const scenes = [
   {
-    name: t("添加线路", "Add connections"),
-    note: t("装好系统、导入配套设置后，把第 3 步拿到的订阅网址填进 R4S。点「更新订阅」，它就能从你的服务器下载两条线路和上网规则。",
-      "Install the system and preset, then enter the URL from step 3 in OpenClash. Updating the subscription downloads your connections and rules from your VPS."),
-  },
-  {
+    id: "direct",
     name: t("当地搜索", "Local search"),
-    note: t("用当地的搜索引擎查展会信息。假设订阅规则把这家搜索引擎设为「直连」，R4S 就用住处的网络访问它，不经过 VPS。",
-      "Look up a trade show on a local search engine. In this example, your rules mark that site as direct, so the R4S uses the hotel connection without going through your VPS."),
+    note: t("用当地搜索引擎查展会信息。图里这家搜索引擎设为直连，用的是酒店的网络。",
+      "Look up a trade show. In this example the local search engine uses the hotel connection directly."),
   },
   {
+    id: "proxy",
     name: t("用 ChatGPT", "ChatGPT"),
-    note: t("开会前，想用 ChatGPT 整理发言提纲。手机还连着刚才的 Wi-Fi，R4S 会按规则把这次请求交给你的 VPS 转发。",
-      "Now open ChatGPT to outline a presentation. On the same Wi-Fi, the R4S routes this request through your VPS."),
+    note: t("用 ChatGPT 整理会议提纲。R4S 自动改走你的服务器，手机不用换 Wi-Fi。",
+      "Use ChatGPT to outline a meeting. The R4S sends this request through your server. You stay on the same Wi-Fi."),
+  },
+  {
+    id: "setup",
+    name: t("怎么设置", "Setup"),
+    note: t("把自己的 YAML 文件上传到 R4S，点「切换并启用」。R4S 就知道该连哪台服务器了。",
+      "Upload your YAML file to the R4S and click Switch and enable. The R4S now knows which server to use."),
   },
 ];
-const description = t("出差时，手机连自己的 Wi-Fi。图中假设当地搜索引擎已设为直连，访问 ChatGPT 则经过 VPS。实际路线由订阅规则决定。",
-  "On your own travel Wi-Fi, this example assumes a direct rule for a local search engine and routes ChatGPT through your VPS. Your subscription rules determine the actual routes.");
+const description = t("同一个 Wi-Fi 下，R4S 按规则选路线。图中当地搜索引擎直连，ChatGPT 经过你的服务器。",
+  "The R4S chooses a route for each site. In this example local search connects directly and ChatGPT goes through your server.");
+
 ---
 <figure class="flow" id="r4s-flow" aria-label={t("R4S 工作原理", "How the R4S works")}>
   <div class="choices" role="group" aria-label={t("选择演示场景", "Choose a scene")} hidden>
-    {scenes.map(({ name }, i) => (
-      <button type="button" data-scene={i} aria-pressed="false">{name}</button>
+    {scenes.map(({ name, id }) => (
+      <button type="button" data-scene={id} aria-pressed="false">{name}</button>
     ))}
     <button type="button" data-toggle>
       {["Play", "Pause", "RotateCcw"].map((icon, i) => (
@@ -56,7 +60,7 @@ const description = t("出差时，手机连自己的 Wi-Fi。图中假设当地
         <path d="M-24-32h33l15 15v49h-48z" fill="#fff" stroke={ink} stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M9-32v15h15M-16-9h28M-16-2h22" stroke={ink} stroke-width="2.5" fill="none"/>
         <rect x="-17" y="6" width="47" height="21" rx="4" fill={green}/>
-        <text x="6" y="21" fill="white" font-size="16">.md</text>
+        <text x="6" y="21" fill="white" font-size="14">.yaml</text>
       </g>
       <g id="flow-search" stroke={green} stroke-width="3" stroke-linecap="round">
         <path d="M6 6l14 14" stroke-width="6"/>
@@ -75,7 +79,7 @@ const description = t("出差时，手机连自己的 Wi-Fi。图中假设当地
     const at = (x: number, y: number, scale = 1) => `translate(${x} ${y}) scale(${scale})`;
     const file = small ? 67 : 80, box = small ? 175 : 340, vps = small ? 283 : 600;
     const left = small ? "M67 109V188Q67 207 86 207H127" : "M124 111H270";
-    const right = small ? "M283 109V188Q283 207 264 207H223" : "M553 111H410";
+    const right = small ? "M223 207H264Q283 207 283 188V109" : "M410 111H553";
     const phone = small ? 35 : 45, wifi = small ? 151 : 177, r4s = small ? 291 : 322;
     const y = small ? 67 : 119;
     const end = small ? 48 : 620, via = small ? 178 : 497;
@@ -101,21 +105,21 @@ const description = t("出差时，手机连自己的 Wi-Fi。图中假设当地
           {[left, right].map((d, i) => (
             <g color={i ? blue : green}>
               <path d={d} fill="none" stroke="currentColor" stroke-width="3"/>
-              <use href="#flow-arrow" transform={`translate(${small ? (i ? 223 : 127) : (i ? 410 : 270)} ${small ? 207 : 111}) rotate(${i * 180})`}/>
-              {pulse(d, i ? "download" : "paste")}
+              <use href="#flow-arrow" transform={`translate(${small ? (i ? 283 : 127) : (i ? 553 : 270)} ${small ? (i ? 109 : 207) : 111}) rotate(${small && i ? -90 : 0})`}/>
+              {pulse(d, i ? "connect" : "upload")}
               <text x={small ? (i ? 281 : 69) : (i ? 480 : 197)} y={small ? 158 : 85} font-size={font-1}
                 fill="currentColor" stroke="#f3f7fa" stroke-width="10" paint-order="stroke">
-                {i ? t("② 下载 YAML","② Get YAML") : t("① 粘贴网址","① Paste URL")}
+                {i ? t("② 启用","② Enable") : t("① 上传文件","① Upload")}
               </text>
             </g>
           ))}
           <g transform={at(file, small ? 51 : 111)}>
             <use href="#flow-file" transform={at(0,0,small ? .78 : 1.15)}/>
-            <text y={small ? 50 : 66}>{t("桌面文件","Desktop file")}</text>
+            <text y={small ? 50 : 66}>{t("你的文件","Your file")}</text>
           </g>
           <g transform={at(vps, small ? 51 : 111)}>
             <use href="#flow-server" transform={at(0,0,small ? .96 : 1.4)}/>
-            <text y={small ? 50 : 66}>{t("你的 VPS","Your VPS")}</text>
+            <text y={small ? 50 : 66}>{t("你的服务器","Your server")}</text>
             <text y={small ? -31 : -54} font-size={font-2} fill="#50647a">3x-ui</text>
           </g>
           <g transform={at(box,small ? 207 : 111)}>
@@ -135,10 +139,10 @@ const description = t("出差时，手机连自己的 Wi-Fi。图中假设当地
               {i ? (
                 <g transform={at(via,bottom)}>
                   <use href="#flow-server" transform={at(0,0,small ? .83 : 1)}/>
-                  <text y={small ? 45 : 49} fill="currentColor">{t("你的 VPS","Your VPS")}</text>
+                  <text y={small ? 45 : 49} fill="currentColor">{t("你的服务器","Your server")}</text>
                 </g>
               ) : (
-                <text x={via} y={top-17} fill="currentColor">{t("按规则直连","Direct")}</text>
+                <text x={via} y={top-17} fill="currentColor">{t("直接访问","Direct")}</text>
               )}
               <g transform={at(end,i ? bottom : top)}>
                 <circle class="arrival" r={small ? 27 : 33} fill="currentColor" opacity=".12"/>
@@ -154,7 +158,7 @@ const description = t("出差时，手机连自己的 Wi-Fi。图中假设当地
           <g transform={at(0,small ? 25 : 182)}>
             <text x={phone}>{t("手机","Phone")}</text>
             <text x={wifi}>{t("无线路由器","Wi-Fi router")}</text>
-            <text x={r4s}>{t("R4S 分流", "R4S rules")}</text>
+            <text x={r4s}>{t("R4S 软路由", "R4S")}</text>
           </g>
           <text x={small ? 78 : 89} y={y-13} fill="currentColor" font-size={font-2}>Wi-Fi</text>
         </g>
@@ -182,10 +186,10 @@ const description = t("出差时，手机连自己的 Wi-Fi。图中假设当地
     // Each pulse travels one normalized SVG path. The two transfers run in sequence.
     const t = elapsed / length;
     flow.style.setProperty("--progress", String(t));
-    flow.style.setProperty("--paste", String(-Math.min(1, t / .36)));
-    flow.style.setProperty("--download", String(-Math.max(0, Math.min(1, (t - .43) / .38))));
+    flow.style.setProperty("--upload", String(-Math.min(1, t / .36)));
+    flow.style.setProperty("--connect", String(-Math.max(0, Math.min(1, (t - .43) / .38))));
     flow.style.setProperty("--visit", String(-Math.min(1, t / .8)));
-    const stage = t < .36 ? "paste" : t < .43 ? "wait" : t < .81 ? "download" : "done";
+    const stage = t < .36 ? "upload" : t < .43 ? "wait" : t < .81 ? "connect" : "done";
     if (flow.dataset.stage !== stage) flow.dataset.stage = stage;
   }
   function tick(now: number) {
@@ -215,7 +219,7 @@ const description = t("出差时，手机连自己的 Wi-Fi。图中假设当地
   function select(i: number) {
     index = i;
     elapsed = 0;
-    flow.dataset.scene = String(index);
+    flow.dataset.scene = scenes[index].dataset.scene;
     scenes.forEach((button, j) => {
       button.setAttribute("aria-pressed", String(j === index));
       notes[j].style.visibility = j === index ? "visible" : "hidden";
@@ -243,7 +247,7 @@ const description = t("出差时，手机连自己的 Wi-Fi。图中假设当地
 
 <style>
   .flow { margin: var(--space-4) 0; container-type: inline-size; scroll-margin-top: 6rem; }
-  .choices:not([hidden]) { display: grid; grid-template-columns: 1fr .85fr 1.1fr auto; }
+  .choices:not([hidden]) { display: grid; grid-template-columns: 1fr 1.18fr 1fr auto; }
   button { cursor: pointer; background: var(--wash); border: none; font: inherit; font-size: var(--text-sm); color: var(--muted); min-height: 44px; padding: 4px 10px; }
   button:hover, button[aria-pressed="true"] { color: var(--ink); background: var(--paper); font-weight: var(--weight-strong); }
   button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--ink); }
@@ -252,19 +256,19 @@ const description = t("出差时，手机连自己的 Wi-Fi。图中假设当地
   [data-toggle] { min-width: 6em; }
   .library { position: absolute; overflow: hidden; }
   .wide, .compact { width: 100%; height: auto; display: block; background: #f3f7fa; }
-  .compact, .setup, .note, .flow[data-scene="0"] .browse, .flow[data-scene] .summary { display: none; }
-  .flow[data-scene="0"] .setup { display: inline; }
+  .compact, .setup, .note, .flow[data-scene="setup"] .browse, .flow[data-scene] .summary { display: none; }
+  .flow[data-scene="setup"] .setup { display: inline; }
   .browse, .progress { color: #00755c; }
-  .flow[data-scene="2"] :is(.browse, .progress) { color: #315ab1; }
-  .flow[data-scene="1"] .proxy, .flow[data-scene="2"] .direct { opacity: .32; }
+  .flow[data-scene="proxy"] :is(.browse, .progress) { color: #315ab1; }
+  .flow[data-scene="direct"] .proxy, .flow[data-scene="proxy"] .direct { opacity: .32; }
   .progress { height: 3px; background: var(--line); }
   .progress div { height: 100%; background: currentColor; transform: scaleX(var(--progress, 0)); transform-origin: left; }
   .pulse { fill: none; stroke-dasharray: .001 1.1; stroke-linecap: round; display: none; }
-  .flow[data-stage="paste"] .paste { display: inline; stroke-dashoffset: var(--paste); }
-  .flow[data-stage="download"] .download { display: inline; stroke-dashoffset: var(--download); }
-  .flow[data-scene="1"] .bypass, .flow[data-scene="2"] .via-vps { display: inline; stroke-dashoffset: var(--visit); }
+  .flow[data-stage="upload"] .upload { display: inline; stroke-dashoffset: var(--upload); }
+  .flow[data-stage="connect"] .connect { display: inline; stroke-dashoffset: var(--connect); }
+  .flow[data-scene="direct"] .bypass, .flow[data-scene="proxy"] .via-vps { display: inline; stroke-dashoffset: var(--visit); }
   .flow[data-stage="done"] .pulse { display: none; }
-  .flow[data-scene="1"][data-stage="done"] .direct .arrival, .flow[data-scene="2"][data-stage="done"] .proxy .arrival { opacity: .24; }
+  .flow[data-scene="direct"][data-stage="done"] .direct .arrival, .flow[data-scene="proxy"][data-stage="done"] .proxy .arrival { opacity: .24; }
   figcaption { display: grid; padding: var(--space-3); background: var(--wash); font-size: var(--text-sm); line-height: 1.6; }
   .flow[data-scene] .note { display: block; grid-area: 1 / 1; }
   @container (max-width: 540px) {

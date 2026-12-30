@@ -1,5 +1,6 @@
 ---
 import { langOf } from "../data/nav.js";
+import OpenClashDiagram from "./OpenClashDiagram.astro";
 import Q from "./Q.astro";
 import Copy from "./Copy.astro";
 
@@ -17,19 +18,10 @@ const prompt = t(
   `My server is set up with xiaoxiaodong-vps. In the project's skills/xiaoxiaodong-vps directory, run ${exportCommand} to export the login file locally. If it already exists, report its path without overwriting it. Do not redeploy or modify the server. Report only the file path. Keep URLs, passwords and keys out of chat.`
 );
 ---
-{en ? (
-  <ol>
-    <li>Look on the desktop of the computer you used for setup. If you named the server <code>bwg</code>, look for <code>{filename}</code>.</li>
-    <li>Right-click the file and open it with Notepad on Windows or TextEdit on Mac. Press Ctrl + F (⌘ + F on Mac) and search for <strong>OpenClash</strong>.</li>
-    <li>Under “Proxy subscriptions”, find <strong>OpenClash / Mihomo (Clash YAML)</strong>. Select the full URL from <code>https://</code> to the last character, even if it wraps onto a second line. Don’t add <code>.yaml</code>.</li>
-  </ol>
-) : (
-  <ol>
-    <li>在配置 VPS 的那台电脑上打开桌面。假设你给服务器起名叫 <code>bwg</code>，就找 <code>{filename}</code>。</li>
-    <li>右键点文件，选「打开方式」。Windows 选「记事本」，Mac 选「文本编辑」。按 Ctrl + F（Mac 用 ⌘ + F）搜索 <strong>OpenClash</strong>。</li>
-    <li>在「代理订阅」里找到 <strong>OpenClash / Mihomo (Clash YAML)</strong> 这一行。从 <code>https://</code> 开始选到网址最后一个字符。网址换行也要选全，不用自己加 <code>.yaml</code>。</li>
-  </ol>
-)}
+<ol>
+  <li>{t("打开电脑桌面的「订阅和账号」。如果服务器叫 bwg，文件名就是 ", "Open the subscriptions and accounts file on your desktop. For a server named bwg, it’s ")}<code>{filename}</code>{t("。",".")}</li>
+  <li>{t("用记事本或文本编辑打开，搜索 ", "Open it in Notepad or TextEdit and search for ")}<strong>OpenClash</strong>{t("。复制这一行从 https:// 开始的完整网址。", ". Copy the full URL starting with https:// on that row.")}</li>
+</ol>
 
 <figure class="yaml-example">
   {[false, true].map(small => {
@@ -65,19 +57,15 @@ const prompt = t(
   <figcaption>{caption}</figcaption>
 </figure>
 
-<Q id="yaml-download" group="yaml" q={t("想把 .yaml 文件下载到电脑上？", "Want a local .yaml file?")}>
-  {en ? (
-    <>
-      <p>On your own computer, paste the full URL from that row into the browser address bar and press Enter. Look in Downloads for a <code>.yaml</code> file. If the browser displays the configuration as text, save it as plain text named <code>bwg.yaml</code>. Check that the filename doesn’t end in <code>.txt</code>.</p>
-      <p>Open the file and look for <code>proxy-groups:</code>, <code>rules:</code> and your node names. If you see a login page or an error, check the URL again. The file is a snapshot. Use the subscription URL for updates.</p>
-    </>
-  ) : (
-    <>
-      <p>在自己的电脑上，把刚才那行的完整网址粘贴到浏览器地址栏，按回车。打开「下载」文件夹，找刚下载的 <code>.yaml</code> 文件。如果浏览器直接显示配置文字，可以用纯文本另存为 <code>bwg.yaml</code>，检查文件名末尾有没有多出 <code>.txt</code>。</p>
-      <p>打开文件，能找到 <code>proxy-groups:</code>、<code>rules:</code> 和自己的节点名。看到登录页或报错时，回去核对订阅地址。下载的文件只保留这次的配置，想以后更新就用订阅网址。</p>
-    </>
-  )}
+<div id="yaml-download">
+  <p><strong>{t("把网址粘贴到浏览器地址栏，按回车。","Paste the URL into the browser address bar and press Enter.")}</strong> {t("打开「下载」文件夹，找刚下载的 ", "In Downloads, look for the new ")}<code>.yaml</code>{t(" 文件。图里叫 bwg.yaml，你的文件名可能不同。"," file. We use bwg.yaml as an example. Your file may have a different name.")}</p>
+  <OpenClashDiagram step="download" />
+</div>
+<Q group="yaml" q={t("打开网址后只看到一页文字？","Seeing text instead of a download?")}>
+  <p>{t("按 Ctrl + F（Mac 用 ⌘ + F）找 ", "Press Ctrl + F (⌘ + F on Mac) to look for ")}<code>proxy-groups:</code>{t(" 和 ", " and ")}<code>rules:</code>{t("。能找到这两项和自己的节点名，就把全文另存为纯文本 ", ". If you see both and your node names, save the entire text as a plain text file named ")}<code>bwg.yaml</code>{t("，去掉多余的 .txt 后缀。", ". Remove any extra .txt extension.")}</p>
+  <p>{t("看到登录页或报错就别保存，回去核对 OpenClash 那行的网址。", "If you see a login page or an error, check the OpenClash URL before saving.")}</p>
 </Q>
+
 <Q id="yaml-recover" group="yaml" q={t("VPS 配好了，找不到「订阅和账号」文件？", "Already set up the VPS but can’t find the login file?")}>
   {en ? (
     <>
@@ -99,9 +87,9 @@ const prompt = t(
 </Q>
 <Q id="yaml-panel" group="yaml" q={t("自己搭的 3x-ui，没有这份桌面文件？", "Set up 3x-ui separately and have no desktop file?")}>
   {en ? (
-    <p>Open the relevant client’s information in your 3x-ui panel. Under Subscriptions, copy the <strong>CLASH / Mihomo</strong> link. If you only see standard or JSON subscriptions, check whether Clash subscriptions are enabled. A panel login URL or a single node link won’t work here.</p>
+    <p>Open the relevant client’s information in your 3x-ui panel. Under Subscriptions, copy the <strong>CLASH / Mihomo</strong> link. Open it in your browser to download the YAML. If you only see standard or JSON subscriptions, check whether Clash subscriptions are enabled. A panel login URL or a single node link won’t work here.</p>
   ) : (
-    <p>打开自己的 3x-ui 面板，在对应的客户端信息里找「订阅」，复制 <strong>CLASH / Mihomo</strong> 链接。只有普通订阅或 JSON 时，先确认面板是否开启 Clash 订阅。面板登录地址和单个节点链接不能直接填到这里。</p>
+    <p>打开自己的 3x-ui 面板，在对应的客户端信息里找「订阅」，复制 <strong>CLASH / Mihomo</strong> 链接。把它粘贴到浏览器地址栏，按回车下载 YAML。只有普通订阅或 JSON 时，先确认面板是否开启 Clash 订阅。面板登录地址和单个节点链接不能直接填到这里。</p>
   )}
 </Q>
 <style>

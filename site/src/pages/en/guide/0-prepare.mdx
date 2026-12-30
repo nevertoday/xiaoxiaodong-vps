@@ -10,76 +10,46 @@ import Term from "../../../components/Term.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
 
-## What this step is
+## What should I pack?
 
-After reading this page you'll know what to prepare, roughly what it costs and how long it all takes. No hands-on work yet.
+Ask the hotel if the room has working Ethernet and if you can plug in a personal router.
 
-## How does the same phone take two different routes?
+- **Yes to both?** Take two devices. The R4S picks the route. Your Wi-Fi router provides Wi-Fi.
+- **Wi-Fi only, or no personal routers?** Leave both behind. [Set up each device separately](/en/guide/4-clients/#what-if-i-have-no-ethernet-port).
 
-**Before a work trip abroad, check for working Ethernet and permission to use a personal router.** If available, set up an [R4S](/en/howto/r4s/) and a Wi-Fi router before you go. Pack both and join your own Wi-Fi at your destination. Try “Local search” and “ChatGPT” below to see how the R4S chooses a route.
+## Once you’re on your own Wi-Fi
+
+Both your laptop and phone can use your server. Your phone still works with the laptop off.
 
 <R4SFlow />
 
-## Three words to know first
-
-You only need these three to begin; you'll pick up the rest as you go.
-
-- **Server** (<Term k="VPS" />): a computer you rent in a data center abroad, running 24/7. You never see it; you control it remotely.
-- **<Term k="节点" text="Node" />**: an encrypted tunnel from the router to the VPS. Sites reached through that tunnel see the VPS address.
-- **<Term k="订阅" text="Subscription" />**: a URL your router or app uses to fetch nodes. The Clash YAML subscription also includes rules that decide which sites go through the server.
-
-## What do your computer, VPS and R4S each do?
-
-| | What it is | What you do |
-|---|---|---|
-| **Your computer** | The Windows or Mac you use every day | Set up the VPS, save the subscription URL and sign in to the R4S |
-| **The server** | The computer you rent in a data center abroad | Rent it, note its IP and password, and set up the nodes and subscription |
-| **R4S** | A small box you can take abroad | Install the system and preset yourself, then add your private URL |
-
-Keep the R4S and Wi-Fi router powered on. Once set up, your phone can keep using the connection even with your computer off.
-
 ## What you need
 
-| Item | Used for | Preparation tips |
-|---|---|---|
-| A computer (Windows or Mac) | Setting up the VPS and R4S | Codex can configure the VPS. Sign in to the router yourself and decline AI access |
-| A way to pay on overseas websites | Buying the server | BandwagonHost, the recommended provider, accepts **Alipay** (支付宝), so Alipay is all you need; DMIT also accepts Alipay, as well as WeChat Pay, PayPal and credit cards. See [Paying on overseas websites](/en/howto/payment/) |
-| An email address that receives mail reliably | Provider account, server-ready email | Gmail is recommended — see [Create a Google account](/en/howto/gmail/) |
-| Codex (recommended; needs a paid ChatGPT plan) | Letting AI configure the server for you | Step 1 shows how to install it; chat-only AI doesn't count. Not required: in step 3 you can type the commands yourself |
-| NanoPi R4S, power supply, microSD card, card reader and Ethernet cables | Starting the R4S from the card | [See the hardware list and both downloads](/en/howto/r4s/#1-get-the-hardware-files-and-subscription-url). Keep your old card and use a spare you can erase |
-| Wi-Fi router and power supply | Connect your laptop and phone | Try a spare router first. [See wiring options](/en/howto/r4s/#5-connect-at-your-destination) |
+- **To rent a server**, have your computer, [email account](/en/howto/gmail/) and a [payment method](/en/howto/payment/) the provider accepts.
+- **For the R4S**, get power supplies for both routers, two Ethernet cables, a spare microSD card and a card reader. [Full list](/en/howto/r4s/#1-get-the-hardware-files-and-subscription-url)
+- **Download your YAML file** after [step 3](/en/guide/3-deploy/). Open the **OpenClash** URL in your desktop subscriptions file. [See how to download it](/en/guide/3-deploy/#how-do-i-get-the-yaml-file)
 
-<Callout type="tip" title="Do I need to find my own configuration files?">
-We supply two files. The image starts the R4S and the preset applies our network settings. You also need a private URL. [Step 3](/en/guide/3-deploy/) saves it in the subscriptions and accounts file on your desktop. In step 4, the R4S uses that URL to download your connections and rules as a YAML file. [See where to find the URL](/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
-</Callout>
+<Q q="What are a VPS, a node and a subscription?">
+- A **<Term k="VPS" />** is the server you rent.
+- A **<Term k="节点" text="node" />** connects you to the server. You get a primary and a backup.
+- A **<Term k="订阅" text="subscription" />** is a private URL for downloading your connections and rules.
+</Q>
 
 ## Roughly what it costs
 
-- **Server** prices vary by provider and billing period. Check the quarterly or yearly price before ordering. 1 vCPU and 1 GB RAM are enough.
-- **Router and accessories**. Budget for any missing hardware in the table above. You can reuse compatible equipment.
-- **Wi-Fi only or mobile data?** [Connect individual devices](/en/guide/4-clients/#what-if-i-have-no-ethernet-port). If you choose Shadowrocket, use an [overseas Apple ID](/en/howto/apple-id/). You can skip this purchase when using your own Wi-Fi behind the R4S.
-- **Codex** (optional): needs a paid ChatGPT plan. Skip the AI route and you skip this cost.
-- **Certificate, rules, AI API software**: all free. No domain needed.
+Check the provider’s quarterly or yearly price. Buy any missing hardware. You can skip the domain name. Check account or app costs if you use Codex or [Shadowrocket](/en/howto/shadowrocket/).
 
 ## How long it takes
 
-About an hour the first time, mostly buying the server and connecting devices. Allow another 30–60 minutes for a fresh R4S setup. Letting AI configure the server takes around 10 minutes. A second server is much faster.
+Set aside two hours the first time. Try the [travel checklist](/en/howto/travel-checklist/) before you leave.
 
-<Callout type="warn" title="Finish before you leave">
-Test before you travel. Pack both devices, their power supplies and Ethernet cables. Follow the [travel checklist](/en/howto/travel-checklist/) to prepare a fallback if your hotel has no usable Ethernet port.
-</Callout>
+## Who sets up the server?
 
-## Two routes — pick one now
+- **Codex**. Start with step 1 to install it on your computer.
+- **You**. Start by [renting a server in step 2](/en/guide/2-buy-server/), then follow the commands.
 
-- **Let AI do it (recommended)**: in step 1 you install Codex on your computer. In step 3 you paste one message to it and it does the rest.
-- **Type it yourself**: you don't have a ChatGPT plan. Step 3 lists every command — copy, paste, Enter, in your own computer's terminal.
-
-Chat-only AI (chat in a web page or a phone app) can't do it for you: it can't run commands, so it just walks you through typing them one by one, which is the manual route anyway.
-
-Both routes give exactly the same result; only who does step 3 differs.
-
-<Callout type="no">
-Never post your server's IP, passwords or subscription URL in group chats or screenshots. They're like house keys — whoever has them can use your line.
+<Callout type="no" title="Sign in to the router yourself">
+Keep AI out of the router. Keep passwords, private keys and subscription URLs private.
 </Callout>
 
 ## Stuck?

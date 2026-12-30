@@ -1,51 +1,44 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 4
-need: NanoPi R4S, Wi-Fi router, spare microSD card and subscriptions file from step 3
-description: Install our system and preset on a NanoPi R4S, then add your own subscription URL. Share your connection over Wi-Fi.
+need: NanoPi R4S, Wi-Fi router, spare microSD card and YAML file from step 3
+description: Install the system, restore the preset, upload your YAML file and turn on OpenClash. Connect your devices over Wi-Fi.
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
 
-**Configure the R4S before you leave.** At your destination, connect the cables and join your own Wi-Fi. Check that Ethernet is available and personal routers are allowed. [Only hotel Wi-Fi or mobile data?](#what-if-i-have-no-ethernet-port)
+**The R4S picks the route. Your Wi-Fi router provides Wi-Fi.** Connect your laptop and phone to your own network, for example `Trip-WiFi`.
+
+Check that the hotel has Ethernet and allows personal routers. [Wi-Fi only?](#what-if-i-have-no-ethernet-port)
+
+## Three things to do before you leave
+
+1. **Write the card.** Extract `R4S.zip`. Use Etcher to write `R4S.img` to a spare card.
+2. **Apply our settings.** Change the password after startup. Upload `R4S-setup.tar.gz` under Restore backup. Leave the file compressed.
+3. **Upload your YAML file.** Connect the cables as shown. Add [the file from step 3](/en/guide/3-deploy/#how-do-i-get-the-yaml-file) in OpenClash and click Switch and enable.
 
 <Callout type="no" title="Don’t authorize AI to sign in to your router">
-AI can help with the rented server in step 3. Sign in to the R4S yourself. Stop AI tasks that can operate your computer or browser first. Decline requests to take over a signed-in browser or use SSH. Keep passwords, private keys, personal backups and subscription URLs private.
+Do this yourself. Keep passwords private and decline requests to take over a signed-in browser.
 </Callout>
 
-## Which box does what?
+<a class="xxd-btn" data-variant="primary" href="/en/howto/r4s/">Get both files and follow the guide</a>
 
-- **The R4S** chooses the route. During setup, leave WAN empty and temporarily connect your computer to LAN. Change the password, apply the preset and sign out before following the wiring diagram.
-- **The Wi-Fi router** broadcasts your Wi-Fi. Move the computer end of the cable to the Wi-Fi router’s WAN port. Connect your devices to its Wi-Fi or plug the computer into a spare LAN port on that router.
-
-For example, the hotel’s network is `Hotel` and your router broadcasts `Trip-WiFi`. **Join `Trip-WiFi` to use the R4S.** [Watch the animation](/en/howto/r4s/#r4s-flow) · [Choose a wiring diagram](/en/howto/r4s/#5-connect-at-your-destination)
-
-## Two files from us, one URL from you
-
-1. **Install the system on a card.** Download our `R4S.zip`, extract `R4S.img` and use Etcher to write it to the microSD card. The R4S starts from this card.
-2. **Apply our settings.** Boot the R4S, change the password and go to System → Backup / Flash Firmware → Restore backup. Upload the second file, `R4S-setup.tar.gz`, **without extracting it**. Wait for the R4S to restart, connect the cables as shown in the guide and check you can open a familiar website.
-3. **Connect your server.** Open the subscriptions and accounts file from step 3. Copy the **OpenClash** URL into Services → OpenClash → Config Subscribe on the R4S. Update the subscription to download your connections and rules. Select the new profile and start OpenClash.
-
-**Use the two files together.** If your R4S is already in use, keep the old card and start fresh with a spare. Apply the preset only to a NanoPi R4S freshly installed with our matching image. Keep it off existing installations and other router models.
-
-<a class="xxd-btn" data-variant="primary" href="/en/howto/r4s/">Set up the R4S and get both files</a>
-
-The illustrated guide takes you from writing the card to getting online. If you already followed it, check the result below. You only need to import the settings once.
+Already set up? [See how to connect at the hotel](/en/howto/r4s/#5-connect-at-your-destination).
 
 ## Did it work?
 
-Turn off the old system proxy, TUN mode and personal VPN on one computer. [Run the network check](https://check.xiaoxiaodong.ai/?lang=en). If the exit IP matches the server IP in your step 3 file, that request went through your server. On a phone, turn off mobile data for this test.
+Join your own Wi-Fi. Disable extra proxies and personal VPNs. On a phone, turn off mobile data. [Run the network check](https://check.xiaoxiaodong.ai/?lang=en) and compare the exit IP with your server IP from step 3.
 
-<Callout type="tip" title="Followed the old desktop guide?">
-We no longer recommend Clash Verge Rev. Keep your existing VPS. Install the system and preset as above, then reuse the URL from the **OpenClash** row in your old login file. Keep the URL and configuration private.
-</Callout>
+<Q q="Can I reuse my server from Clash Verge Rev?">
+Yes. We no longer recommend Clash Verge Rev. Use the **OpenClash** URL in your old login file to download your YAML. Upload it after installing the system and our preset.
+</Q>
 
 <span id="away-from-home-or-without-a-router" aria-hidden="true"></span>
 
 ## What if I have no Ethernet port?
 
-The R4S cannot join hotel Wi-Fi on its own. If you have only Wi-Fi, need a sign-in page, cannot use a personal router or are on mobile data, set up a separate connection on each device. Test it on a phone hotspot before you leave.
+The R4S cannot join hotel Wi-Fi directly. Set up each device below and test on a phone hotspot before you leave.
 
 | Device | Standalone guide | Row to copy |
 |---|---|---|
@@ -57,15 +50,15 @@ Turn off the local proxy when you rejoin `Trip-WiFi` so the R4S handles routing.
 
 ## Stuck?
 
-<Q q="No nodes after updating?">
-[Locate the URL](/en/guide/3-deploy/#how-do-i-get-the-yaml-file) or [recover the file](/en/guide/3-deploy/#yaml-recover). Check the URL for missing characters, extra spaces or backticks. Make sure you used the OpenClash row, then [check the download and active profile](/en/howto/openclash/).
+<Q q="No nodes after the upload?">
+[Check that OpenClash is running](/en/howto/openclash/). Confirm you uploaded [your own YAML file](/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
 </Q>
 <Q q="Computer works but phone doesn’t?">
 Check which Wi-Fi network the phone joined, then [check the wiring and gateway](/en/howto/r4s/#how-can-i-tell-which-network-im-using). If the exit IP is correct, check [DNS](/en/howto/dns-leak/) and [WebRTC](/en/howto/webrtc-leak/).
 </Q>
 
 <Checkpoint id="step4-r4s" items={[
-  "I installed the system, applied the preset and added my URL, or set up a standalone device",
+  "I installed the preset, uploaded my YAML and enabled OpenClash, or set up a standalone device",
   "I see both nodes, name-Reality and name-TLS",
   "I know which connection I’m testing and have turned off extra proxies",
 ]} />

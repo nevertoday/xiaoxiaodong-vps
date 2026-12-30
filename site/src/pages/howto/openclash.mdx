@@ -2,68 +2,41 @@
 layout: ../../layouts/HowTo.astro
 slug: openclash
 time: 约 10 分钟
-for: 已导入配套设置、准备填订阅网址的 R4S 用户
+for: 已导入配套设置的 R4S 用户
 step: 4
-description: 在 R4S 管理页面填入自己的订阅网址，下载服务器上的两条线路和规则，再检查是否连通。
+description: 把电脑里的 YAML 文件上传到 R4S，点「切换并启用」，查看 OpenClash 是否运行。附操作示意图和订阅更新方法。
 ---
-import Callout from "../../components/Callout.astro";
-import SubscriptionMap from "../../components/SubscriptionMap.astro";
+import OpenClashSetup from "../../components/OpenClashSetup.astro";
 import Q from "../../components/Q.astro";
 
-**这是设置 R4S 的最后一段。** 先按 [R4S 图文教程](/howto/r4s/)装好本页配套的系统、导入 `R4S-setup.tar.gz`，再按图接好网线。确认不开 OpenClash 也能打开平时常用的网站，接着做下面的步骤。
+**先按 [R4S 教程](/howto/r4s/) 装好系统，导入 `R4S-setup.tar.gz`，接好网线。** 确认自己的 Wi-Fi 能上网，再上传个人的 `.yaml` 文件。
 
-[OpenClash](https://github.com/vernesong/OpenClash) 是 R4S 管理页面里的一个工具。刚才导入的设置包已经帮你调好了选项。现在填上自己的网址，它才知道要连哪台服务器。
+自己操作。不要授权 AI 登录软路由、接管浏览器或通过 SSH 连接。文件、密码和订阅网址都要保密。
 
-## 1. 在电脑上找到自己的订阅网址
+## 上传 YAML，开启 OpenClash
 
-**只需要复制一个网址。** R4S 会用它下载你的两条线路和规则，也就是 YAML 文件。桌面上没有「订阅和账号」文件，先看[第 3 步](/guide/3-deploy/)。想留一份到电脑上，也可以[下载 YAML 文件](/guide/3-deploy/#yaml-download)。
+<OpenClashSetup />
 
-用记事本或文本编辑打开桌面的 `我的服务器-名字-订阅和账号.md`，找到「代理订阅」下面的 **OpenClash / Mihomo (Clash YAML)**。旧文件也找带 **OpenClash** 的那一行。[看图找网址](/guide/3-deploy/#怎么获取-yaml-文件) · [找回文件](/guide/3-deploy/#yaml-recover) · [自己搭的 3x-ui](/guide/3-deploy/#yaml-panel)
+## 怎么知道连上了？
 
-只复制这一行里从 `https://` 开始的完整网址。即使末尾没有 `.yaml`，这个地址返回的也是 YAML。按本项目部署的用户无需登录面板或新建节点。面板网址、密码、Shadowrocket 订阅和单个节点链接都不要填进来。
+退出后台。手机连上自己的 Wi-Fi，关掉移动数据、其他代理和个人 VPN。打开[网络自检](https://check.xiaoxiaodong.ai/)，看「出口 IP」。
 
-<Callout type="no" title="自己登录 R4S，不要授权 AI 代操作">
-不要让 AI 接管已登录的浏览器或通过 SSH 登录软路由。密码、私钥和订阅地址不要发到聊天窗口、在线转换网站或 Issue。配套备份只用于恢复路由器设置，每个人都要填自己 VPS 的订阅。
-</Callout>
+**和你租的服务器 IP 一样，就连上了。** 再用电脑测一次，然后[继续自检](/guide/5-verify/)。
 
-## 2. 添加并更新订阅
+## 遇到问题
 
-<SubscriptionMap />
-
-1. 登录**装有 OpenClash 的软路由后台**，打开「服务 → OpenClash → 配置订阅」，点「添加」。
-2. 配置名填好认的名字，比如 `bwg`。在「订阅地址」里粘贴网址，勾选启用，**关闭「在线订阅转换」**，保留原来的 Reality 参数和规则。
-3. 点「保存并应用」，回到列表点「更新订阅」。需要定时更新的话，在这里启用自动更新。进「配置文件管理」，找到刚下载的配置，点「切换」或「使用」，确认当前配置名是你刚填的。
-
-<Callout type="tip" title="为什么要填网址？">
-把 YAML 下载后上传，只能导入当时的配置。保留订阅地址，OpenClash 才能从 VPS 刷新订阅和读取流量信息。
-</Callout>
-
-## 3. 启用 OpenClash，选节点
-
-1. 有内核选项时选 **Mihomo（Meta）**，运行模式选 **Fake-IP（增强）**，代理模式选**规则**。应用设置，启动 OpenClash。
-2. 在「运行状态」确认内核**运行中**。打开控制面板，进入「代理」，展开 `PROXY-代理`。应能看到 `名字-Reality` 和 `名字-TLS`，前缀是你给服务器起的名字。
-3. 平时选 `AUTO-自动切换`，优先走 Reality，连不上再切到 TLS。`AI-人工智能` 是单独一组，也可以选 AUTO。
-
-## 4. 从接在路由器下的设备验证
-
-退出管理页面。电脑连自己的无线路由器，Wi-Fi 和 LAN 口都可以。关闭电脑上的其他代理和 VPN，打开[小小东网络自检](https://check.xiaoxiaodong.ai/)。核对出口 IP 和文件里的服务器 IP 是否一致，再按[第 5 步](/guide/5-verify/)检查 DNS 和 WebRTC。想单独确认两个节点，可以在面板里分别点延迟测试，手动选过节点的话记得切回 AUTO。
-
-<Q q="自检显示 VPS 的 IP，当地搜索引擎也会走 VPS 吗？">
-自检只测你打开自检网页的这一次连接。用当地搜索引擎查展会信息时，如果它的网址匹配「直连」规则，R4S 就通过住处的网络访问它。点进搜索结果里的展会官网，R4S 会按官网的网址重新选路线。[了解规则分流](/wiki/routing/)
+<Q q="提示缺少内核，启动不了？">
+配套设置包里已经有内核。先确认第 4 步用的是 `R4S-setup.tar.gz`。如果还是提示缺少内核，到「插件设置 → 版本更新」下载 `linux-arm64` 的 Mihomo（Meta）内核。看到版本号后，再打开「运行状态」里的开关。
 </Q>
-<Q q="更新失败，或者看不到自己的两个节点？">
-检查 WAN 能否上网、路由器时间、网址是否复制完整、当前是否选中了刚下载的配置。再看 OpenClash 日志里是下载失败还是解析失败。别把带订阅地址、节点密码的日志或备份发出来。
+<Q q="文件解析失败，或者看不到两个节点？">
+确认选中的是[从 OpenClash 那一行下载的 YAML 文件](/guide/3-deploy/#怎么获取-yaml-文件)。如果下载的是登录页、报错文字或单个节点链接，重新核对网址。自己搭的 3x-ui 可能有不同的节点名和数量。别把文件发给别人。
 </Q>
-<Q q="节点有延迟，出口却还是当地网络的 IP？">
-先[确认设备经过 R4S](/howto/r4s/#怎么确认接对了)，再看 OpenClash 是否运行、代理组是否误选了 DIRECT（直连）。如果开了局域网访问控制，检查规则里包含的地址。普通路由模式下，R4S 通常看到的是无线路由器的 WAN 地址。使用 AP 模式时，才按电脑自己的地址检查。
+<Q q="出口 IP 还是住处的网络？">
+先[核对接线](/howto/r4s/#怎么确认接对了)，再看 OpenClash 是否显示「运行中」。检查 `PROXY-代理` 有没有选成 DIRECT（直连）。如果开启了访问控制，也检查自己的设备是否在允许范围内。
 </Q>
-
-## 一个已知问题
-
-订阅给 AI 域名配了海外的加密 DNS，靠「DNS 查询也按规则走代理」生效。OpenClash 会强制关掉这个设置，这些 DNS 查询就变成直连海外，在部分网络下会超时，表现为 AI 网站很慢。
-
-遇到时，在 OpenClash 的配置覆写里删掉这些 AI 域名的 `nameserver-policy` 条目。详见方案的 [排错说明](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md)。
-
-<Callout type="tip">
-重新加载路由器配置可能短暂断网。等视频会议或文件上传结束后再操作。
-</Callout>
+<Q q="自检显示服务器的 IP，当地搜索引擎也会走服务器吗？">
+自检只测这一次连接。当地搜索引擎如果匹配直连规则，就会用住处的网络。[了解分流规则](/wiki/routing/)
+</Q>
+<Q q="只有 AI 网站打开很慢？">
+可能是 OpenClash 改了 DNS 查询方式。先按[排错说明](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md)检查 AI 域名的 `nameserver-policy`。重新加载配置会短暂断网，等会议或上传结束后再操作。
+</Q>

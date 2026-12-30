@@ -150,14 +150,14 @@ export const WIKI_EN = {
     here: "The subscriptions and accounts file from Step 3 has two URLs. **OpenClash / Mihomo (Clash YAML)** includes nodes and routing rules for the router. **Shadowrocket** is for iPhone and can also supply nodes to v2rayN. Keep both URLs private.",
     myths: [
       "The two URLs use different formats. OpenClash expects YAML and cannot parse the Shadowrocket feed as a full configuration.",
-      "\"Import once and forget it\": you can schedule updates or tap \"Update\" after rules change.",
+      "Uploaded YAML files don’t update automatically. Download and upload a fresh file when nodes or rules change, or use a subscription URL for scheduled updates.",
     ],
   },
   routing: {
     title: "Rule-based routing", group: "Parts of this setup",
     one: "Routing rules tell the R4S which websites to reach directly and which to reach through your VPS.",
     like: "On the same Wi-Fi, look up a trade show on a local search engine and prepare a meeting outline in ChatGPT. The two sites can take different routes.",
-    here: "When you add your YAML subscription, select Rule mode in OpenClash. If a search engine matches a DIRECT rule, it uses the connection where you’re staying. ChatGPT uses the AI group. With our default subscription, requests that match no earlier rule go to the PROXY group.",
+    here: "The preset uses Rule mode. OpenClash follows the rules in your uploaded YAML file. If a search engine matches a DIRECT rule, it uses the connection where you’re staying. ChatGPT uses the AI group. With our default subscription, requests that match no earlier rule go to the PROXY group.",
     myths: [
       "The R4S does not automatically switch local websites to direct access when you travel. Your subscription rules still apply.",
       "The check page shows the route to that page. Other sites can take a different route.",

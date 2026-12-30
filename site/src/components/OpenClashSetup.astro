@@ -1,0 +1,83 @@
+---
+import { langOf, link } from "../data/nav.js";
+import Q from "./Q.astro";
+import OpenClashDiagram from "./OpenClashDiagram.astro";
+import SubscriptionMap from "./SubscriptionMap.astro";
+
+const lang = langOf(Astro.url.pathname);
+const en = lang === "en";
+const t = (zh: string, english: string) => en ? english : zh;
+const source = link("/guide/3-deploy/#" + t("怎么获取-yaml-文件", "how-do-i-get-the-yaml-file"), lang);
+const actions = [
+  {
+    step: "add",
+    title: t("点「添加配置」", "Click Add Config"),
+    body: t("在「运行状态」页往下找「配置文件」。点「添加配置」。已有文件时，点右边的 ＋。", "On Overviews, scroll to Config File. Click Add Config. If you see a file list, use the + on its right."),
+  },
+  {
+    step: "upload",
+    title: t("选自己的 YAML 文件", "Upload your YAML file"),
+    body: t("选「上传文件」，点虚线框，从电脑里选 .yaml 文件。核对配置名称，点右下角「添加配置」。", "Choose Upload File. Click the dashed box and pick your .yaml file. Check the name, then click Add Config at the bottom right."),
+    tip: t("名字可以用 bwg。同名会覆盖旧文件。", "Use a name like bwg. A matching name replaces the old file."),
+  },
+  {
+    step: "enable",
+    title: t("点「切换并启用」", "Click Switch and enable"),
+    body: t("核对文件名。看到「文件解析完成」，点右下角的蓝色按钮，OpenClash 就会启动。", "Once the file is parsed, check its name. Click Switch and enable at the bottom right to start OpenClash with this file."),
+  },
+  {
+    step: "running",
+    title: t("确认已启动", "Look for Running"),
+    body: t("看到「配置已启用」，关闭弹窗。看页面上方的「运行状态」。变成绿色「运行中」就好了，不用再点开关。", "When you see Config enabled, close the window. Under Running Status at the top, look for Running in green. Leave the switch on."),
+  },
+  {
+    step: "nodes",
+    title: t("选「自动切换」", "Choose automatic failover"),
+    body: t("在「控制面板」点 Yacd，打开「代理」里的 PROXY-代理，选 AUTO-自动切换。第一条线路连不上时，会自动用第二条。", "Under Control Panel, open Yacd. Go to Proxies → PROXY-代理 and select AUTO-自动切换. If the first connection fails, the second takes over."),
+    tip: t("图里服务器叫 bwg。你的两条线路会用你起的名字。", "The example server is called bwg. Look for your own server name."),
+  },
+] as const;
+---
+<p>{t("电脑连上自己的 Wi-Fi，打开 ", "Join your own Wi-Fi and open ")}<code>http://10.0.0.1</code>{t("。自己登录 R4S，点「服务 → OpenClash」。", ". Sign in to the R4S yourself and select Services → OpenClash.")}</p>
+<p><a href={source}>{t("还没有 .yaml 文件？看图下载", "Need a .yaml file? Download yours here")}</a></p>
+<section class="oc-setup" aria-label={t("导入 YAML 并启用 OpenClash", "Upload YAML and start OpenClash")}>
+  <div class="oc-credit">{t("操作示意图 · 配套固件中的 OpenClash 0.48.002", "Illustrations · OpenClash 0.48.002 in the supplied firmware")}</div>
+  {actions.map(({step, title, body, ...rest}, i) => (
+    <div class="oc-action">
+      <div>
+        <strong class="oc-title"><span>{i+1}</span>{title}</strong>
+        <p>{body}</p>
+        {"tip" in rest && <small>{rest.tip}</small>}
+      </div>
+      <OpenClashDiagram step={step} />
+    </div>
+  ))}
+</section>
+<Q group="oc-help" id="oc-start" q={t("关掉弹窗后还是「未运行」，怎么办？", "Already closed the window?")}>
+  <p>{t("回到「运行状态」，在「配置文件」里选刚上传的文件，点文件名旁边的双箭头「切换」。它会启动 OpenClash。", "In Overviews, select your file under Config File. Click the two arrows (Switch) next to it. This starts OpenClash.")}</p>
+  <OpenClashDiagram step="switch" />
+  <p>{t("如果已经选用这份文件，状态仍是「未运行」，点旁边的开关打开。等它变成「运行中」。圆形箭头是重启。", "If your file is already active but the status is Not Running, turn on the switch next to it. Wait for Running. The circular arrow restarts the service.")}</p>
+</Q>
+<Q group="oc-help" id="oc-update" q={t("换了节点怎么更新？能用订阅网址吗？", "How do I update nodes or use a subscription URL?")}>
+  <p>{t("上传的文件不会自动更新。换了节点或规则，再下载一次 YAML，重新上传并启用。", "Uploaded files don’t update automatically. If nodes or rules change, download a fresh YAML file, upload it and enable it again.")}</p>
+  <p><strong>{t("想自动更新，可以改用订阅网址。", "For automatic updates, use the subscription URL instead.")}</strong></p>
+  <ol>
+    <li>{t("点「添加配置 → 订阅链接」。把", "Click Add Config → Subscribe Link. Paste ")}<a href={source}>{t("桌面文件里 OpenClash 那行的网址", "your OpenClash URL")}</a>{t("粘贴到「订阅地址」。保持「在线订阅转换」关闭。", " into Subscription URL. Leave online conversion off.")}</li>
+    <li>{t("取个新名字，比如 bwg-auto。点「添加配置」，下载完成后点「切换并启用」。", "Use a new name such as bwg-auto. Click Add Config. Once downloaded, click Switch and enable.")}</li>
+    <li>{t("去「配置订阅」，勾选「自动更新」，选好时间，点「保存配置」。", "Under Config Subscribe, turn on Auto Update, set a schedule and click Commit Settings.")}</li>
+  </ol>
+  <SubscriptionMap />
+</Q>
+<style>
+  .oc-setup { container-type: inline-size; margin-block: var(--space-4); }
+  .oc-credit, .oc-action small { display: block; font-size: var(--text-sm); color: var(--muted); line-height: 1.65; }
+  .oc-credit { padding-bottom: var(--space-2); }
+  .oc-action { display: grid; grid-template-columns: 1fr 54%; align-items: center; gap: var(--space-4); padding-block: var(--space-3); border-top: 1px solid var(--line, #dce2e7); }
+  .oc-title { display: flex; align-items: center; gap: var(--space-2); line-height: 1.5; }
+  .oc-title span { flex: none; display: grid; place-items: center; background: #116958; color: white; width: 1.55rem; height: 1.55rem; border-radius: 50%; font-size: .9rem; }
+  .oc-setup .oc-action p { margin: var(--space-2) 0 0; }
+  .oc-action small { margin-top: var(--space-2); }
+  @container (max-width: 570px) {
+    .oc-action { grid-template-columns: 100%; gap: 0; padding-top: var(--space-4); padding-bottom: 0; }
+  }
+</style>

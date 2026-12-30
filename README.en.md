@@ -113,12 +113,12 @@ After that, just tell the AI "use xiaoxiaodong-vps to set up my new server" and 
 
 ### 4. Connect through the R4S
 
-**The R4S can download YAML for you.** Find the OpenClash URL in the login file on your desktop. [See the example, download a YAML copy or recover a missing file](https://vps.xiaoxiaodong.ai/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
+**Download your YAML file first.** Open the OpenClash URL from the subscriptions and accounts file on your desktop in your browser. [See the download guide or recover the file](https://vps.xiaoxiaodong.ai/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
 
 - **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Download [both files](https://vps.xiaoxiaodong.ai/en/howto/r4s/#r4s-downloads). Extract `R4S.zip` and write `R4S.img` to a spare card using Etcher. Keep your old card.
 - Stop any AI tasks that control your browser or computer. Decline AI requests to sign in to your router or take over a session. Leave WAN unplugged, temporarily connect your computer to LAN and sign in yourself. Change the password and upload `R4S-setup.tar.gz` in Restore backup without extracting it. Use only on a fresh matching R4S installation. Sign out after checking the restart.
 - Move the computer end of the cable to the WAN port of your Wi-Fi router. Connect R4S WAN to the available Ethernet jack. Connect both devices to your Wi-Fi router. [Choose a diagram](https://vps.xiaoxiaodong.ai/en/howto/r4s/#5-connect-at-your-destination).
-- In [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/), add your own subscription URL. Turn off online conversion, update the subscription, select the profile and start OpenClash. Sign out of the router and check your exit IP with other proxies off.
+- In [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/), click Add Config → Upload File. Select your `.yaml` file, click Add Config, then Switch and enable. Look for Running. Sign out and check your exit IP with other proxies off.
 
 **Switching from the old guide?** We no longer recommend Clash Verge Rev. Reuse the URL from the OpenClash row in your old login file. Your VPS can stay as it is. Once connected to the R4S, turn off the old system proxy and TUN before checking your exit IP.
 

@@ -1,0 +1,144 @@
+---
+import { langOf } from "../data/nav.js";
+
+type Step = "download" | "restore" | "add" | "upload" | "enable" | "running" | "switch" | "nodes";
+interface Props { step: Step }
+const { step } = Astro.props;
+const en = langOf(Astro.url.pathname) === "en";
+const t = (zh: string, english: string) => en ? english : zh;
+// Labels and actions follow the LuCI views bundled with our Kwrt image (OpenClash 0.48.002-r12).
+const diagrams = {
+  download: [121, t("把自己的网址粘贴到浏览器，按回车，在下载里找 YAML 文件。","Paste your URL into the browser, press Enter and look for a YAML file in Downloads.")],
+  restore: [115, t("在系统的恢复配置里上传 R4S-setup.tar.gz。", "Upload R4S-setup.tar.gz under System, Restore backup.")],
+  add: [112, t("在配置文件下点左边的添加配置。", "Under Config File, click Add Config on the left.")],
+  upload: [207, t("选上传文件，点虚线框，选自己的 YAML，核对名称后点右下角的添加配置。", "Choose Upload File, pick your YAML in the dashed box, check the name and click Add Config.")],
+  enable: [126, t("核对 bwg.yaml，点右下角蓝色的切换并启用。", "Check bwg.yaml and click Switch and enable at the bottom right.")],
+  running: [124, t("上图是未运行，开关在左。下图显示绿色运行中，开关在右。", "Off shows Not Running, with the knob on the left. On shows Running in green, with the knob on the right.")],
+  nodes: [148, t("在 PROXY-代理 组里选 AUTO-自动切换，图中两条线路叫 bwg-Reality 和 bwg-TLS。", "In PROXY-代理, select AUTO-自动切换. The example nodes are bwg-Reality and bwg-TLS.")],
+  switch: [105, t("选中 bwg.yaml，点文件名右侧的双箭头切换。", "Select bwg.yaml and click the two arrows to its right to switch.")],
+} as const;
+const [h, label] = diagrams[step];
+const navy = "#203345", muted = "#52657a", blue = "#2359bd", green = "#006c55", line = "#d6dfe8";
+---
+{(() => {
+  const pointer = (x: number, y: number) => (
+    <g transform={`translate(${x} ${y}) rotate(-14)`}>
+      <path d="M0 0v23l6-5 4 9 5-2-4-9 8-1z" fill={navy} stroke="white" stroke-width="1.8" stroke-linejoin="round" />
+    </g>
+  );
+  const button = (x: number, y: number, w: number, title: string) => (
+    <g transform={`translate(${x} ${y})`}>
+      <rect x="-3" y="-3" width={w+6} height="40" rx="8" fill="#cddfff"/>
+      <rect width={w} height="34" rx="6" fill={blue} />
+      <text x={w/2} y="22" fill="#fff" font-weight="650" text-anchor="middle">{title}</text>
+      {pointer(w-16,24)}
+    </g>
+  );
+  const file = (x: number, y: number) => (
+    <path transform={`translate(${x} ${y})`} d="M0 0h12l6 6v17H0zM12 0v7h6M4 12h10M4 17h7" fill="white" stroke={green} stroke-width="1.7" stroke-linejoin="round" />
+  );
+  return (
+  <svg class="oc-diagram" data-oc={step} viewBox={`0 0 344 ${h}`} role="img" aria-label={label}
+    xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, PingFang SC, sans-serif" font-size="15" fill={navy}>
+    <rect width="344" height={h} fill="#f0f4f8" rx="9"/>
+    <rect x="9" y="9" width="326" height={h-18} fill="white" rx="6" stroke={line}/>
+    {step === "download" && (
+      <g>
+        <rect x="20" y="20" width="235" height="33" rx="16" fill="#f1f5f8"/>
+        <text x="36" y="42" font-family="monospace">https://•••:2096/•••</text>
+        <rect x="261" y="20" width="62" height="33" rx="6" fill={blue}/>
+        <text x="292" y="42" text-anchor="middle" fill="white" font-weight="600">{t("回车","Enter")}</text>
+        <path d="M292 59v26m-7-7 7 7 7-7M281 86v7h22v-7" fill="none" stroke={green} stroke-width="2.4" stroke-linejoin="round"/>
+        <text x="26" y="89" fill={muted}>{t("下载","Downloads")}</text>
+        {file(120,71)}<text x="147" y="89" font-weight="650" fill={green}>bwg.yaml</text>
+      </g>
+    )}
+    {step === "restore" && (
+      <g>
+        <text x="23" y="36" font-weight="650">{t("系统　/　备份与更新　/　恢复配置","System  /  Backup & Flash  /  Restore")}</text>
+        <path d="M10 48H334" stroke={line}/>
+        {file(22,62)}
+        <text x="47" y="79" font-size="14" font-weight="600">R4S-setup.tar.gz</text>
+        {button(182,56,140,t("上传备份","Upload archive"))}
+      </g>
+    )}
+    {step === "add" && (
+      <g>
+        <text x="24" y="36" font-weight="650">{t("配置文件","Config File")}</text>
+        {button(24,49,137,t("添加配置","Add Config"))}
+        <rect x="176" y="49" width="144" height="34" rx="6" stroke={line} fill="#f6f8fb"/>
+        <text x="248" y="71" text-anchor="middle" fill={muted}>{t("恢复备份","Restore Backup")}</text>
+      </g>
+    )}
+    {step === "upload" && (
+      <g>
+        <text x="91" y="35" font-weight="650" text-anchor="middle" fill={blue}>{t("上传文件","Upload File")}</text>
+        <text x="248" y="35" text-anchor="middle" fill={muted}>{t("订阅链接","Subscribe Link")}</text>
+        <path d="M20 46H324" stroke={line}/><path d="M24 46H160" stroke={blue} stroke-width="3"/>
+        <rect x="23" y="57" width="298" height="50" fill="#f1f6ff" stroke={blue} stroke-width="1.5" stroke-dasharray="5 3" rx="6"/>
+        <path d="M40 85v6h20v-6m-10 0V72m-6 6 6-6 6 6" fill="none" stroke={blue} stroke-width="2" stroke-linejoin="round"/>
+        <text x="183" y="87" fill={blue} text-anchor="middle" font-weight="600" font-size={en?14:15}>{t("点击选择文件或拖拽上传","Click to select file or drag and drop")}</text>
+        {pointer(288,90)}
+        <text x="23" y="134">{t("配置名称","Config Name")}</text>
+        <rect x="129" y="114" width="192" height="29" fill="white" stroke={line} rx="5"/>
+        <text x="141" y="134" font-weight="600">bwg</text>
+        <text x="261" y="134" fill={muted}>.yaml</text>
+        <text x="132" y="174" fill={muted}>{t("取消","Cancel")}</text>
+        {button(196,152,125,t("添加配置","Add Config"))}
+      </g>
+    )}
+    {step === "enable" && (
+      <g>
+        {file(24,24)}<text x="54" y="42" font-weight="650" font-size="17">bwg.yaml</text>
+        <path d="M10 60H334" stroke={line}/>
+        <text x="22" y="91" font-size="13" fill={green}>{t("文件解析完成","File parsed")}</text>
+        <text x="109" y="91" fill={muted}>{t("刷新","Refresh")}</text>
+        {button(175,69,148,t("切换并启用","Switch and enable"))}
+      </g>
+    )}
+    {step === "running" && (
+      <g>
+        <text x="24" y="33" font-weight="650">{t("运行状态","Running Status")}</text>
+        {[false, true].map(on => (
+          <g transform={`translate(0 ${on?92:56})`}>
+            {on && <rect x="16" y="-16" width="312" height="32" rx="6" fill="#e3f7ef"/>}
+            <circle cx="33" r="4" fill={on?green:"#b13b33"}/>
+            <text x="46" y="5" fill={on?green:muted} font-weight="600">{on?t("Meta  运行中","Meta  Running"):t("未运行","Not Running")}</text>
+            <rect x="220" y="-11" width="42" height="22" rx="11" fill={on?green:"#778695"}/>
+            <circle cx={on?251:231} r="8" fill="white"/>
+            <path d="M302 -2a8 8 0 1 0 -1 7m-5-7h7v-7" stroke={muted} stroke-width="2" fill="none"/>
+          </g>
+        ))}
+      </g>
+    )}
+    {step === "nodes" && (
+      <g>
+        <text x="23" y="36" font-weight="650">PROXY-代理</text>
+        <path d="M300 33l6-6 6 6" stroke={muted} stroke-width="2" fill="none"/>
+        {["AUTO-自动切换", "bwg-Reality", "bwg-TLS", "DIRECT"].map((name, i) => (
+          <g transform={`translate(${i%2 ? 179 : 22} ${i<2 ? 48 : 91})`}>
+            <rect width="143" height="35" rx="5" fill={i ? "#f6f8fb" : "#e3f7ef"} stroke={i ? line : green}/>
+            <text x="71.5" y="23" text-anchor="middle" fill={i ? muted : green} font-weight={i ? "500" : "700"}>{name}</text>
+          </g>
+        ))}
+        {pointer(145,70)}
+      </g>
+    )}
+    {step === "switch" && (
+      <g>
+        <text x="24" y="35" font-weight="650">{t("配置文件","Config File")}</text>
+        <rect x="24" y="45" width="169" height="32" fill="white" stroke={line} rx="6"/>
+        <text x="38" y="66" font-weight="650">bwg.yaml</text>
+        <path d="M165 58l6 6 6-6" stroke={muted} stroke-width="2" fill="none"/>
+        <rect x="202" y="44" width="36" height="34" fill="#e2ecff" stroke={blue} rx="6"/>
+        <path d="M210 60q0-6 6-6h13l-4-4m4 4-4 4m4 4q0 6-6 6h-13l4-4m-4 4 4 4" stroke={blue} fill="none" stroke-width="2" stroke-linejoin="round"/>
+        <text x="250" y="66" fill={blue} font-weight="600">{t("切换","Switch")}</text>
+        {pointer(232,68)}
+      </g>
+    )}
+  </svg>
+  );
+})()}
+<style>
+  .oc-diagram { display: block; width: 100%; height: auto; max-width: 440px; margin: var(--space-3) auto; }
+</style>

@@ -4,66 +4,39 @@ slug: openclash
 time: About 10 minutes
 for: R4S users who have applied the preset
 step: 4
-description: Add your VPS's 3x-ui Clash YAML subscription by URL, enable OpenClash and test Reality and TLS from a connected device.
+description: Upload a YAML file from your computer, click Switch and enable and check that OpenClash is running. Includes illustrations and optional subscription updates.
 ---
-import Callout from "../../../components/Callout.astro";
-import SubscriptionMap from "../../../components/SubscriptionMap.astro";
+import OpenClashSetup from "../../../components/OpenClashSetup.astro";
 import Q from "../../../components/Q.astro";
 
-**This is the last part of setting up the R4S.** First [install the matching image, apply `R4S-setup.tar.gz` and connect the R4S](/en/howto/r4s/). Check you can browse with OpenClash off.
+**Follow the [R4S guide](/en/howto/r4s/) to install the system, restore `R4S-setup.tar.gz` and connect the cables.** Check that your Wi-Fi works before uploading your own `.yaml` file.
 
-[OpenClash](https://github.com/vernesong/OpenClash) is a tool in the R4S dashboard. The preset has configured it. Now add your private URL so it knows which server to use.
+Do this yourself. Decline AI access to the router, browser session or SSH. Keep your files, passwords and subscription URL private.
 
-## 1. Find the subscription URL on your computer
+## Upload YAML and start OpenClash
 
-**OpenClash downloads the YAML file using your subscription URL.** If you still need to configure the VPS, start with [step 3](/en/guide/3-deploy/). You can also [download a YAML copy](/en/guide/3-deploy/#yaml-download).
+<OpenClashSetup />
 
-Open `my-server-name-subscriptions-and-accounts-en.md` (or `我的服务器-名字-订阅和账号.md`) locally. Under **Proxy subscriptions**, find **OpenClash / Mihomo (Clash YAML)**. In older files look for the row containing OpenClash. [See the example](/en/guide/3-deploy/#how-do-i-get-the-yaml-file) · [Recover the file](/en/guide/3-deploy/#yaml-recover) · [Separate 3x-ui setup](/en/guide/3-deploy/#yaml-panel)
+## How do I know it worked?
 
-Copy the full `https://` URL only. It returns YAML even without a `.yaml` suffix. Leave the panel URL, password, Shadowrocket URL and individual node links alone. With this project’s setup, you can skip signing in to the panel or creating new nodes.
+Sign out. Connect your phone to your own Wi-Fi. Turn off mobile data, other proxies and personal VPNs. [Check your exit IP](https://check.xiaoxiaodong.ai/?lang=en).
 
-<Callout type="no" title="Sign in to the router yourself. Decline AI access.">
-Decline AI requests to control a signed-in browser or use SSH on the R4S. Keep passwords, private keys and the subscription URL out of chats, online converters and issues. The backup restores router settings. Each reader adds their own VPS separately.
-</Callout>
+**If it matches your server IP, you’re connected.** Test on your computer, then [continue to step 5](/en/guide/5-verify/).
 
-## 2. Add and update the subscription
+## Troubleshooting
 
-<SubscriptionMap />
-
-1. Sign in to the **OpenWrt router running OpenClash**. Open Services → OpenClash → Config Subscribe and click Add.
-2. Name it after your VPS, for example `bwg`. Paste the URL, enable the entry and turn **online subscription conversion off** to keep the original Reality parameters and rules.
-3. Save and apply, then update the subscription. Enable scheduled updates if desired. Open Config Management and select the newly downloaded profile. Check the active name if there are several.
-
-<Callout type="tip" title="Use the URL">
-Uploading a saved YAML file creates a snapshot. OpenClash needs the URL to refresh the subscription and fetch traffic information from the VPS.
-</Callout>
-
-## 3. Start OpenClash and pick a node
-
-1. Where available, select the **Mihomo (Meta)** core, **Fake-IP** enhanced mode and **Rule** proxy mode. Apply and enable OpenClash.
-2. Wait for the core to show **Running**. Open the dashboard and look for `name-Reality` and `name-TLS` under `PROXY-代理`. The prefix is the name you chose for the server.
-3. Select `AUTO-自动切换` for automatic failover from Reality to TLS. The separate `AI-人工智能` group can also use AUTO.
-
-## 4. Check from a device behind the router
-
-Sign out of the dashboard. Connect the computer to your Wi-Fi router over Wi-Fi or a LAN port. Disable other proxies and VPNs on the computer and open [XXD Network Check](https://check.xiaoxiaodong.ai/?lang=en). Check that the exit IP matches the server in your file, and [test DNS and WebRTC in step 5](/en/guide/5-verify/). To test both nodes individually, use the dashboard's latency check on each and restore AUTO after any manual selections.
-
-<Q q="Does a VPS IP on the check page mean local searches go through my VPS too?">
-The check covers that connection only. If a local search engine matches a direct rule, the R4S reaches it over the network where you’re staying. Follow a result to a trade show website and the R4S checks that site’s address separately. [Learn about routing rules](/en/wiki/routing/)
+<Q q="Missing core on startup?">
+The preset includes a core. Confirm you used `R4S-setup.tar.gz` in step 4. If the core is still missing, download the `linux-arm64` Mihomo (Meta) core under Plugin Settings → Version Update. Once a version appears, turn on the switch under Running Status.
 </Q>
-<Q q="Update failed or the two nodes are missing?">
-Check WAN connectivity, the router clock, the complete URL and the selected profile. Check the OpenClash log for download or parse errors. Keep URLs, node credentials and backups private.
+<Q q="File won’t parse or nodes missing?">
+Check that you selected [the YAML file from the OpenClash row](/en/guide/3-deploy/#how-do-i-get-the-yaml-file). If you downloaded a login page, an error or a single node link, check the URL. A separate 3x-ui setup may use different names and node counts. Keep the file private.
 </Q>
-<Q q="Still seeing the local network’s public IP on the check page?">
-First [check that traffic goes through the R4S](/en/howto/r4s/#how-can-i-tell-which-network-im-using). Confirm OpenClash is running and the proxy group is not set to DIRECT. If you use LAN access controls, check which address the rules cover. In regular router mode, the R4S typically sees the Wi-Fi router’s WAN address. In AP mode, check the computer’s address.
+<Q q="Still seeing the local public IP?">
+[Check your wiring](/en/howto/r4s/#how-can-i-tell-which-network-im-using). Confirm OpenClash says Running. Check whether `PROXY-代理` is set to DIRECT. If you use access controls, check which addresses the rules cover.
 </Q>
-
-## A known issue
-
-The subscription points AI domains at overseas encrypted DNS and relies on "DNS queries also follow the rules". OpenClash forces that setting off, so those queries go directly abroad and can time out on some networks — AI sites feel slow.
-
-If that happens, delete those AI domains' `nameserver-policy` entries in OpenClash's config override. See the setup's [troubleshooting notes](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md) (in Chinese).
-
-<Callout type="tip">
-Reloading the router configuration can interrupt connections briefly. Wait for video meetings and file uploads to finish.
-</Callout>
+<Q q="Does a server IP on the check page also apply to local searches?">
+The check covers that connection only. A local search engine matching a direct rule uses the network where you’re staying. [Learn about routing rules](/en/wiki/routing/)
+</Q>
+<Q q="Only AI sites load slowly?">
+OpenClash can change how DNS queries are routed. Check the AI domains’ `nameserver-policy` in the [troubleshooting notes](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md). Reloading the configuration may briefly interrupt connections. Wait for calls and uploads to finish first.
+</Q>

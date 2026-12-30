@@ -22,7 +22,7 @@ tar -tzf R4S-setup.tar.gz
 
 LuCI 恢复时会先写入内核、规则和数据文件，再重启。重启时 Kwrt 执行一次性设置脚本。脚本核对机型和版本，跳过已启用 OpenClash、有订阅或已有配置路径的设备。这项检查不能撤销重启前已经写入的文件，所以设置包仅供新装设备使用。
 
-脚本使用本机现有的身份与认证配置。它设置 IPv4、MosDNS、OpenClash 的规则模式、Fake-IP 和数据库更新，保持 OpenClash 关闭。用户添加自己的订阅后再启动。
+脚本使用本机现有的身份与认证配置。它设置 IPv4、MosDNS、OpenClash 的规则模式、Fake-IP 和数据库更新，保持 OpenClash 关闭。用户在 OpenClash 上传自己的 YAML 文件，点「切换并启用」，再确认状态为「运行中」。
 
 ## 实机复核
 

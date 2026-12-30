@@ -4,8 +4,10 @@ slug: r4s
 time: About 30–60 minutes
 for: First-time NanoPi R4S users
 step: 4
-description: Flash a microSD card with balenaEtcher, boot the NanoPi R4S, restore the matching settings and connect OpenClash to your own 3x-ui YAML subscription.
+description: Write a microSD card with Etcher, restore the NanoPi R4S preset, upload your YAML file and start OpenClash. Follow the diagrams to connect and test your phone.
 ---
+import OpenClashDiagram from "../../../components/OpenClashDiagram.astro";
+import OpenClashSetup from "../../../components/OpenClashSetup.astro";
 import R4SFlow from "../../../components/R4SFlow.astro";
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
@@ -17,29 +19,23 @@ import R4SNetwork from "../../../components/R4SNetwork.astro";
 import R4SWiring from "../../../components/R4SWiring.astro";
 import R4SDownloads from "../../../components/R4SDownloads.astro";
 
-**If you need your usual work tools on a trip abroad, set up the R4S and a Wi-Fi router before you go.** At a hotel or apartment with working Ethernet and permission to connect your own router, plug them in and join your own Wi-Fi.
-
-Try “Local search” to look up a trade show on a local search engine. Then choose “ChatGPT” to prepare a meeting outline. **You stay on the same Wi-Fi.** The R4S follows [your subscription rules](/en/wiki/routing/). This example assumes a direct rule for that search engine. Traveling to another country doesn’t automatically add direct rules for its websites.
+**Connect your phone and computer to your own Wi-Fi.** The [R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) picks the route for each website. Your Wi-Fi router provides the wireless network.
 
 <R4SFlow />
 
-The [NanoPi R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) is a small box with two Ethernet ports. It chooses the route. It has no built-in Wi-Fi to join or broadcast a wireless network. **Wi-Fi only, a sign-in page, or no permission to use a router?** See [connecting without an Ethernet port](/en/guide/4-clients/#what-if-i-have-no-ethernet-port).
-
-**Download two files from us, then add one URL of your own.** The first file starts the R4S. The second applies our settings. The URL tells the R4S which server is yours.
-
-<Callout type="warn" title="Used this R4S before? Keep the old card">
-Power off the R4S, keep the old card safe and start with a spare you can erase. The preset is only for a NanoPi R4S freshly installed with the Kwrt 25.12.7 image on this page. Applying it to an existing system can overwrite files. Do not use these files on other models. Both files have been checked offline. The full procedure still needs a hardware test.
-</Callout>
+Before you travel, check that the hotel allows routers and has working Ethernet. [Only Wi-Fi available?](/en/guide/4-clients/#what-if-i-have-no-ethernet-port)
 
 ## 1. Get the hardware, files and subscription URL
 
-Get the R4S and its power supply, a microSD (TF) card you can erase, a card reader, two Ethernet cables and a computer. Use a USB Ethernet adapter if needed. Save this page and the files locally before you disconnect.
+- A NanoPi R4S, a Wi-Fi router with a WAN port and both power supplies.
+- Two Ethernet cables and a computer. Add a USB Ethernet adapter if needed.
+- A spare microSD (TF) card and reader. This example uses a 32 GB SanDisk card.
 
-Pack a Wi-Fi router with a WAN port and its power supply. Two cables will do if both devices use Wi-Fi. Take a third cable to plug a computer into a spare LAN port on the Wi-Fi router. Complete the setup and test it before leaving.
+<Callout type="warn" title="For a fresh NanoPi R4S installation only">
+Power off the R4S and keep your old card. Use a spare card with the Kwrt 25.12.7 image below. Restoring our preset on an old system can overwrite settings. Both files were checked offline. The full procedure still needs a hardware test.
+</Callout>
 
-The demo uses a **SanDisk 32 GB microSD card**. The capacity is just an example. Check the size printed on your own card before selecting a drive.
-
-**Download both files below.** Keep them together in a folder on your computer.
+**Download both files.** Save this guide too. Your computer will briefly be offline.
 
 <R4SDownloads />
 
@@ -54,11 +50,11 @@ Open “SHA-256 checksums” above and compare each result with the entry for th
 
 ### Where do I get the YAML file?
 
-**For now you only need a URL.** Both files above are the same for everyone. [Step 3 of the main guide](/en/guide/3-deploy/) saves your own URL in the subscriptions and accounts file on your desktop. Later, the R4S uses the URL to download a file containing your connections and routing rules. That file is the YAML.
+**Your own YAML file contains your server details and routing rules.** If you downloaded it in [step 3](/en/guide/3-deploy/#how-do-i-get-the-yaml-file), [start flashing the card](#2-flash-the-card-with-etcher).
 
 <YamlSource />
 
-**Once you find the row, you can flash the card.** In [step 6](#6-connect-your-own-vps), paste the URL into OpenClash and update the subscription. Keep both the file and the URL private. Never share them or upload them to online converters.
+Keep the file for [step 6](#6-connect-your-own-vps). Keep both the URL and file private.
 
 ## 2. Flash the card with Etcher
 
@@ -93,10 +89,8 @@ If the device is busy, close windows and apps using it and try again. A missing 
 
 ## 3. Boot and sign in
 
-<Callout type="no" title="Sign in to the router yourself. Don’t give AI access.">
-The AI in step 3 helped with your rented server. You control the R4S. Stop any AI task that can operate your computer or browser before signing in, changing the password and applying the preset yourself.
-
-Decline requests to access the dashboard, take over a signed-in browser or connect via SSH. Keep admin passwords, private keys, personal backups and subscription URLs out of chats. For help, share only the symptoms and error text with account details and URLs removed.
+<Callout type="no" title="Sign in yourself. Don’t give AI access.">
+Stop AI tasks that control your computer or browser. Decline access to the router through SSH or a signed-in browser. Keep passwords, keys, backups and subscription URLs private.
 </Callout>
 
 <R4SWiring />
@@ -108,12 +102,19 @@ Decline requests to access the dashboard, take over a signed-in browser or conne
 
 ## 4. Apply the teaching preset in Kwrt
 
-The card now has the operating system. Next, apply our settings using **the second file you downloaded**. The menu calls this “Restore backup” even on a brand-new R4S.
+**Use the second download, `R4S-setup.tar.gz`. Leave it compressed.**
 
-1. Go to System → Backup / Flash Firmware. Click Generate archive and keep your own backup private. It may contain credentials and keys.
-2. Under **Restore backup → Upload archive**, select the original download `R4S-setup.tar.gz` without extracting it. Keep the backup you just generated separate. Avoid the firmware flashing controls and the OpenClash restore page.
-3. Expect **33 files**, including the core, rules and geographic data under `etc/openclash/` and one startup script, `etc/uci-defaults/99-r4s-setup`. Cancel if the list includes `etc/shadow` or `etc/dropbear/`, or the checksum differs. Otherwise, click Continue and leave power connected throughout the reboot.
-4. Sign in again at `http://10.0.0.1` with your new password. Under Services, check that **MosDNS is running and OpenClash is stopped**. Leave OpenClash off until you add your URL. If the status looks wrong, check the model and image version before proceeding. Avoid repeated imports.
+1. Open System → Backup / Flash Firmware. Click Generate archive and keep that private backup separate.
+2. Under **Restore backup**, click **Upload archive**. Pick **`R4S-setup.tar.gz`**. Avoid the personal backup you just created and the firmware flashing controls.
+
+<OpenClashDiagram step="restore" />
+
+3. Check for **33 files** as described below. Click Continue and leave power connected until the R4S restarts.
+4. Sign back in at `http://10.0.0.1` with your new password. Under Services, check that **MosDNS is running and OpenClash is stopped**. Start OpenClash in step 6.
+
+<Q q="What should I check before clicking Continue?" group="preset">
+Confirm the model and image version. Expect 32 files under `etc/openclash/` and one script, `etc/uci-defaults/99-r4s-setup`. Cancel if you see `etc/shadow` or `etc/dropbear/`, or if the count or checksum differs. If the status looks wrong after reboot, check the model and version before trying again.
+</Q>
 
 <Q q="What does the preset change?" group="preset">
 The preset uses IPv4, disables automatic WAN6 startup and LAN IPv6 advertisements, and configures MosDNS and OpenClash with Fake-IP and rule mode. It preserves your passwords, keys and MAC addresses. It contains no nodes. Start OpenClash after adding your own subscription.
@@ -123,9 +124,9 @@ The preset uses IPv4, disables automatic WAN6 startup and LAN IPv6 advertisement
 
 ## 5. Connect at your destination
 
-**Sign out of the dashboard. Unplug the cable from your computer, leaving the R4S LAN end in place.** Plug the free end into the **WAN (Internet) port of your Wi-Fi router**. Reserve a direct computer connection for initial setup and troubleshooting. For everyday use, connect both devices to your Wi-Fi router.
+Sign out. **Move the cable from your computer to your Wi-Fi router’s WAN port.** Leave the other end in the LAN port on the R4S.
 
-Choose the connection available where you’re staying. Solid lines are cables, dotted lines are Wi-Fi. You can try the second layout at home before you travel.
+Use a second cable to connect R4S WAN as shown below. Solid lines show cables and dashed lines show Wi-Fi.
 
 <Tabs id="network" label="Choose the available connection" items={[["jack","Wall jack"],["room","Router"],["home","Gateway"]]}>
 <div slot="jack">
@@ -163,19 +164,21 @@ Connect gateway **LAN** to **R4S WAN**. Reuse your Wi-Fi router behind the R4S. 
 </div>
 </Tabs>
 
-**Connect your phone and computer to your own Wi-Fi.** For wired access, use a LAN port on your Wi-Fi router. Keep the admin page under your control even over Wi-Fi. Decline any AI request to take over.
+**Connect your devices to your own Wi-Fi.** For wired access, plug into your Wi-Fi router’s LAN port. Connect directly to the R4S only for setup or troubleshooting.
 
-- **Already using Automatic IP?** Keep your Wi-Fi name and password. You can usually skip the factory reset and AP mode.
-- **New or recently reset router?** Select Automatic IP (Dynamic IP or DHCP) in the wizard. Set an admin password and a Wi-Fi name and password. Choose a name distinct from the hotel’s network.
+- **Already using Automatic IP?** Try it as is. Usually you can skip the factory reset and AP mode.
+- **New or recently reset router?** Choose Automatic IP (DHCP). Set an admin password and a Wi-Fi name and password.
 
 ### How can I tell which network I’m using?
 
-Leave OpenClash off. Disable mobile data on your phone and join the Wi-Fi router behind the R4S, or plug your computer into a LAN port on that Wi-Fi router. Open a familiar site. If it loads, [connect your VPS](#6-connect-your-own-vps). If it fails, see [Wi-Fi router questions](#wi-fi-router-questions).
+Leave OpenClash off. Turn off mobile data on your phone, join your own Wi-Fi and open a familiar site. If it loads, [continue to step 6](#6-connect-your-own-vps). Otherwise, see [Wi-Fi router questions](#wi-fi-router-questions).
 
-To check which route your traffic takes, find your setup below.
+<Q q="How do I confirm my network uses the R4S?" group="network-help">
 
 - **Regular Wi-Fi router.** Your phone or computer usually shows the Wi-Fi router as its gateway, for example `192.168.1.1`. Check **WAN** on that router’s status page. With the defaults in this guide, expect a WAN address like `10.0.0.x` and a WAN gateway of `10.0.0.1`, the R4S.
 - **Wi-Fi router in AP mode.** Check the computer’s default gateway or the phone’s “Router” field in Wi-Fi details. Here you should see the R4S LAN address. Use the new address if you changed it.
+
+</Q>
 
 ### Wi-Fi router questions
 
@@ -200,15 +203,13 @@ On the Wi-Fi router behind the R4S, choose Access Point under Operation Mode. If
 
 ## 6. Connect your own VPS
 
-Return to the **R4S admin page** (by default `http://10.0.0.1`). Check the core status in Services → OpenClash. The preset includes an ARM64 core. If it still shows as missing, open Plugin Settings → Version Update, download the `linux-arm64` **Mihomo (Meta)** core and confirm a version appears.
+**Use your own `.yaml` file in OpenClash.** The preset was a one-time step.
 
-1. Open the login file you located earlier. Copy the full URL from the **OpenClash / Mihomo** row. [See the example](#where-do-i-get-the-yaml-file).
-2. Go to Services → OpenClash → Config Subscribe and click Add. Paste the URL into the subscription field, turn off online conversion, then save and apply.
-3. Update the subscription. In Config Management, select the downloaded YAML profile and start OpenClash.
+<OpenClashSetup />
 
-Follow [Import the 3x-ui YAML subscription in OpenClash](/en/howto/openclash/) to select nodes and check the exit IP. Look for your own `name-Reality` and `name-TLS` and [run step 5](/en/guide/5-verify/) on the connected computer.
+**Test your phone.** Sign out, join your Wi-Fi and disable mobile data, other proxies and personal VPNs. [Check the exit IP](https://check.xiaoxiaodong.ai/?lang=en). If it matches the server, [continue to step 5](/en/guide/5-verify/).
 
-**Sign out of the dashboard and test your phone too.** Join the Wi-Fi network behind the R4S, turn off mobile data and any local proxy or VPN, and [check the exit IP](https://check.xiaoxiaodong.ai/). OpenClash follows your routing rules. Sites set to go direct still use the network at your accommodation.
+[Startup errors, missing nodes or a different IP?](/en/howto/openclash/#troubleshooting)
 
 ## Stuck?
 

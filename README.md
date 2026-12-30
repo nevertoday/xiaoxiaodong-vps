@@ -112,12 +112,12 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 
 ### 4. 用 R4S 软路由上网
 
-**我们提供两个文件，你再填一个网址。** 打开桌面的「订阅和账号」文件，找到 OpenClash 那一行。等 R4S 装好系统并导入配套设置，就可以用这条网址下载自己的线路和规则。[看图找订阅网址、下载 YAML 或找回文件](https://vps.xiaoxiaodong.ai/guide/3-deploy/#怎么获取-yaml-文件)。
+**先把自己的 YAML 文件下载到电脑。** 打开桌面的「订阅和账号」，复制 OpenClash 那一行的网址，粘贴到浏览器地址栏，按回车。[看图下载或找回文件](https://vps.xiaoxiaodong.ai/guide/3-deploy/#怎么获取-yaml-文件)。
 
 - **[安装系统](https://vps.xiaoxiaodong.ai/howto/r4s/)**。下载[两个配套文件](https://vps.xiaoxiaodong.ai/howto/r4s/#r4s-downloads)。解压 `R4S.zip`，用 Etcher 把 `R4S.img` 写进空卡，保留旧卡。
-- **自己登录，导入配套设置**。先停止能操作电脑或浏览器的 AI 任务。不要授权 AI 登录路由器或接管已登录的后台。WAN 保持断开，用电脑临时接 R4S 的 LAN 口。开机改好密码，在「恢复备份」上传未解压的 `R4S-setup.tar.gz`。设置包只用于刚装好配套系统的 NanoPi R4S。重启确认后退出后台。
+- **自己登录，导入配套设置**。先停止能操作电脑或浏览器的 AI 任务。不要授权 AI 登录路由器或接管已登录的后台。WAN 保持断开，用电脑临时接 R4S 的 LAN 口。开机改好密码，在「恢复配置」上传未解压的 `R4S-setup.tar.gz`。设置包只用于刚装好配套系统的 NanoPi R4S。重启确认后退出后台。
 - **接入设备**。把刚才接电脑的那头网线改插自己无线路由器的 WAN 口。R4S 的 WAN 接住处提供的网口。电脑和手机连自己的无线路由器。[按住处的条件选接法](https://vps.xiaoxiaodong.ai/howto/r4s/#5-在住处接好网线)。
-- **填入订阅网址**。自己登录 R4S，在 [OpenClash](https://vps.xiaoxiaodong.ai/howto/openclash/) 的「配置订阅」里添加自己 VPS 的网址，关闭在线订阅转换，更新并选用配置，启用服务。退出管理页面，关掉电脑上的其他代理，核对出口 IP。
+- **[上传 YAML，启用 OpenClash](https://vps.xiaoxiaodong.ai/howto/openclash/)**。自己登录 R4S，打开「服务 → OpenClash」，点「添加配置 → 上传文件」。选自己的 `.yaml` 文件，点「添加配置」，再点「切换并启用」。看到「运行中」后，退出管理页面，关掉其他代理，核对出口 IP。
 
 **从旧教程换过来？** 本项目不再推荐 Clash Verge Rev。旧文件里带 OpenClash 的那行订阅网址可以沿用，不用重装 VPS。接好 R4S 后，关掉电脑上旧的系统代理和 TUN，再测出口 IP。
 
