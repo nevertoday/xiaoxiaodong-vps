@@ -8,15 +8,16 @@ const ink = "#233649", green = "#00755c", blue = "#315ab1";
 const scenes = [
   {
     id: "direct",
-    name: t("查展会时间", "Show hours"),
-    note: t("你用搜索引擎查展会几点开始。按图里的设置，这次搜索直接用酒店的网络，不经过你的服务器。",
-      "Check when the trade show opens. In this example, the search engine uses the hotel connection without going through your server."),
+    name: t("访问当地人常用的网站", "Browse local sites"),
+    shortName: t("访问当地网站", "Local sites"),
+    note: t("图中，R4S 用酒店的网络直接访问当地人常用的网站，不经过你的服务器。",
+      "In this example, when you open a site popular with locals, the R4S uses the hotel connection without going through your server."),
   },
   {
     id: "proxy",
     name: t("用 ChatGPT", "ChatGPT"),
-    note: t("接着，你用 ChatGPT 整理会议提纲。这次 R4S 会通过你的服务器访问 ChatGPT，手机不用换 Wi-Fi。",
-      "Use ChatGPT to outline a meeting. The R4S sends this request through your server. You stay on the same Wi-Fi."),
+    note: t("R4S 通过你的服务器访问 ChatGPT。手机不用换 Wi-Fi。",
+      "When you open ChatGPT, the R4S connects through your server. You stay on the same Wi-Fi."),
   },
   {
     id: "setup",
@@ -25,14 +26,16 @@ const scenes = [
       "Upload your YAML file to the R4S and click Switch and enable. The R4S now knows which server to use."),
   },
 ];
-const description = t("手机一直连着同一个 Wi-Fi。图中，查展会时间用酒店的网络，访问 ChatGPT 会经过你的服务器。",
-  "The R4S chooses a route for each site. In this example, the search engine uses the hotel connection directly and ChatGPT goes through your server.");
+const description = t("手机一直连着同一个 Wi-Fi。图中，R4S 直接访问当地人常用的网站，通过你的服务器访问 ChatGPT。",
+  "Your phone stays on the same Wi-Fi. In this example, the R4S connects to a local site directly and to ChatGPT through your server.");
 
 ---
 <figure class="flow" id="r4s-flow" aria-label={t("R4S 工作原理", "How the R4S works")}>
   <div class="choices" role="group" aria-label={t("选择演示场景", "Choose a scene")} hidden>
-    {scenes.map(({ name, id }) => (
-      <button type="button" data-scene={id} aria-pressed="false">{name}</button>
+    {scenes.map(({ name, shortName, id }) => (
+      <button type="button" data-scene={id} aria-pressed="false">
+        {shortName ? <><span class="full-name">{name}</span><span class="short-name">{shortName}</span></> : name}
+      </button>
     ))}
     <button type="button" data-toggle>
       {["Play", "Pause", "RotateCcw"].map((icon, i) => (
@@ -62,10 +65,10 @@ const description = t("手机一直连着同一个 Wi-Fi。图中，查展会时
         <rect x="-17" y="6" width="47" height="21" rx="4" fill={green}/>
         <text x="6" y="21" fill="white" font-size="14">.yaml</text>
       </g>
-      <g id="flow-search" stroke={green} stroke-width="3" stroke-linecap="round">
-        <path d="M6 6l14 14" stroke-width="6"/>
-        <circle cx="-5" cy="-5" r="16.5" fill="#fff"/>
-        <path d="M-13-5a8 8 0 0 1 8-8" fill="none"/>
+      <g id="flow-site" stroke={green} stroke-width="3" fill="none">
+        <circle r="21" fill="#fff"/>
+        <ellipse rx="9" ry="21"/>
+        <path d="M-21 0H21M-17-12H17M-17 12H17"/>
       </g>
       <g id="flow-chat">
         <path d="M-14-19h28q10 0 10 10V6q0 10-10 10H-4l-12 8v-8q-8-2-8-10V-9q0-10 10-10z" fill="#fff" stroke={blue} stroke-width="3" stroke-linejoin="round"/>
@@ -146,8 +149,8 @@ const description = t("手机一直连着同一个 Wi-Fi。图中，查展会时
               )}
               <g transform={at(end,i ? bottom : top)}>
                 <circle class="arrival" r={small ? 27 : 33} fill="currentColor" opacity=".12"/>
-                <use href={i ? "#flow-chat" : "#flow-search"} transform={at(0,0,small ? .82 : 1)}/>
-                <text y={small ? 45 : 49} fill="currentColor">{i ? "ChatGPT" : t("搜索引擎","Search")}</text>
+                <use href={i ? "#flow-chat" : "#flow-site"} transform={at(0,0,small ? .82 : 1)}/>
+                <text y={small ? 45 : 49} fill="currentColor">{i ? "ChatGPT" : t("当地网站","Local site")}</text>
               </g>
             </g>
           ))}
@@ -247,12 +250,13 @@ const description = t("手机一直连着同一个 Wi-Fi。图中，查展会时
 
 <style>
   .flow { margin: var(--space-4) 0; container-type: inline-size; scroll-margin-top: 6rem; }
-  .choices:not([hidden]) { display: grid; grid-template-columns: 1fr 1.18fr 1fr auto; }
+  .choices:not([hidden]) { display: grid; grid-template-columns: minmax(max-content, 1.45fr) minmax(max-content, 1.15fr) 1fr auto; }
   button { cursor: pointer; background: var(--wash); border: none; font: inherit; font-size: var(--text-sm); color: var(--muted); min-height: 44px; padding: 4px 10px; }
   button:hover, button[aria-pressed="true"] { color: var(--ink); background: var(--paper); font-weight: var(--weight-strong); }
   button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--ink); }
   button:focus-visible { outline-offset: -3px; }
-  button span:not([hidden]) { display: inline-flex; vertical-align: middle; align-items: center; gap: 5px; }
+  [data-toggle] span:not([hidden]) { display: inline-flex; vertical-align: middle; align-items: center; gap: 5px; }
+  .short-name { display: none; }
   [data-toggle] { min-width: 6em; }
   .library { position: absolute; overflow: hidden; }
   .wide, .compact { width: 100%; height: auto; display: block; background: #f3f7fa; }
@@ -276,5 +280,9 @@ const description = t("手机一直连着同一个 Wi-Fi。图中，查展会时
     .compact { display: block; max-width: 410px; margin-inline: auto; }
     button { padding-inline: 2px; font-size: 13px; }
     [data-toggle] { min-width: 4.75em; }
+  }
+  @container (max-width: 335px) {
+    .full-name { display: none; }
+    .short-name { display: inline; }
   }
 </style>

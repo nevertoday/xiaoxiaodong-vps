@@ -156,8 +156,8 @@ export const WIKI_EN = {
   routing: {
     title: "Rule-based routing", group: "Parts of this setup",
     one: "Routing rules tell the R4S which websites to reach directly and which to reach through your VPS.",
-    like: "On the same Wi-Fi, use a search engine to check when a trade show opens and prepare a meeting outline in ChatGPT. The two sites can take different routes.",
-    here: "The preset uses Rule mode. OpenClash follows the rules in your uploaded YAML file. If a search engine matches a DIRECT rule, it uses the connection where you’re staying. ChatGPT uses the AI group. With our default subscription, requests that match no earlier rule go to the PROXY group.",
+    like: "While traveling, you can open a website that locals use and then switch to ChatGPT on the same Wi-Fi. The R4S can connect to the first site directly and to ChatGPT through your server.",
+    here: "The preset uses Rule mode. OpenClash follows the rules in your uploaded YAML file. If a website matches a DIRECT rule, it uses the connection where you’re staying. ChatGPT uses the AI group. With our default subscription, requests that match no earlier rule go to the PROXY group.",
     myths: [
       "The R4S does not automatically switch local websites to direct access when you travel. Your subscription rules still apply.",
       "The check page shows the route to that page. Other sites can take a different route.",
