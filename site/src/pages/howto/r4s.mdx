@@ -6,6 +6,7 @@ for: 想让多台设备共用一条线路的 NanoPi R4S 用户
 step: 4
 description: 用 balenaEtcher 把固件写入 TF 卡，启动 NanoPi R4S，恢复配套设置，再用 OpenClash 接入自己的 3x-ui YAML 订阅。
 ---
+import R4SFlow from "../../components/R4SFlow.astro";
 import Callout from "../../components/Callout.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
 import Q from "../../components/Q.astro";
@@ -16,14 +17,16 @@ import R4SNetwork from "../../components/R4SNetwork.astro";
 import R4SWiring from "../../components/R4SWiring.astro";
 import R4SDownloads from "../../components/R4SDownloads.astro";
 
-家里的电脑、手机和电视都要用同一条线路，可以把订阅装在一台**软路由**上。这里用 [NanoPi R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) 这台小电脑做路由器。下面以基于 OpenWrt 的 Kwrt 25.12.7 为例，用 OpenClash 按规则决定哪些网站直连、哪些走你的 VPS。
+**订阅只要在 R4S 上配一次，接在它后面的手机、电脑和电视就能共用。** 图里用的是本教程的默认规则。点「逛淘宝」和「用 ChatGPT」，看看哪次访问会经过你的 VPS。
 
-**想让手机也用上？** R4S 自己不发 Wi-Fi。家里有闲置的无线路由器就可以先试。用电脑把 R4S 配好，再按[家里的接法](#5-接上家里的网络)把无线路由器接上去。
+<R4SFlow />
+
+[NanoPi R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) 上的 OpenClash 负责选路线，**无线路由器负责发 Wi-Fi**。R4S 本身没有 Wi-Fi。先用电脑配好 R4S，再按[家里的接法](#5-接上家里的网络)接上无线路由器，家里有闲置的就可以先试。
 
 已经有能上网的 OpenWrt 和 OpenClash，直接去[导入自己的 YAML 订阅](/howto/openclash/)。
 
 <Callout type="warn" title="只用于全新安装的 NanoPi R4S">
-这版 Kwrt 25.12.7 已做离线检查，尚未在 R4S 上实测完整流程。先保留旧卡，用备用卡试。已有个人配置的路由器请跳过刷卡和恢复，直接[添加自己的订阅](/howto/openclash/)。
+本教程用的是基于 OpenWrt 的 Kwrt 25.12.7。固件和设置包已做离线检查，尚未在 R4S 上实测完整流程。先保留旧卡，用备用卡试。已有个人配置的路由器请跳过刷卡和恢复，直接[添加自己的订阅](/howto/openclash/)。
 </Callout>
 
 ## 1. 先分清三样东西

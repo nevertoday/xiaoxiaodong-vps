@@ -1,0 +1,38 @@
+---
+// Drawings shared by the wiring diagrams and the subscription animation. Render inside <defs>.
+interface Props { prefix: string }
+const id = (name: string) => `${Astro.props.prefix}-${name}`;
+const ink = "#233649";
+---
+<g id={id("wifi")} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+  <path d="M-13-3Q0-14 13-3M-8 2Q0-5 8 2M-2.5 7Q0 5 2.5 7"/>
+</g>
+<g id={id("router")} stroke-linejoin="round">
+  <path d="M-44 3l-11-38M-23-5l-5-35M23-5l5-35M44 3l11-38" fill="none" stroke={ink} stroke-width="5" stroke-linecap="round"/>
+  <path d="M-50 2l15-15h85L35 2z" fill="currentColor" stroke={ink} stroke-width="2"/>
+  <path d="M35 2l15-15V4L35 20z" fill="#9eb1c2" stroke={ink} stroke-width="2"/>
+  <rect x="-50" y="2" width="85" height="18" rx="3" fill="currentColor" stroke={ink} stroke-width="2"/>
+  <path d="M-32-3h22m-18-4h22" stroke="#849bad" stroke-width="2"/>
+  {[-40,-33,-26].map(x => <circle cx={x} cy="11" r="2" fill="#23ba97"/>)}
+  <path d="M16 11h11" stroke="#5d9dde" stroke-width="3"/>
+</g>
+<g id={id("r4s")} stroke-linejoin="round">
+  <path d="M-46-9l17-16h75L30-9z" fill="#526579" stroke={ink} stroke-width="2"/>
+  <path d="M30-9l16-16V7L30 23z" fill="#3f5367" stroke={ink} stroke-width="2"/>
+  <rect x="-46" y="-10" width="77" height="33" rx="3" fill={ink}/>
+  {Array.from({length: 11}, (_, i) => <path d={`M${-42+i*6} -9l15-15`} stroke="#8393a4" stroke-width="2"/>)}
+  {[-38,-12].map(x => (
+    <g transform={`translate(${x} -3)`}>
+      <rect width="21" height="18" rx="2" fill="#cbd8df"/>
+      <path d="M3 3h15v9h-4v3H7v-3H3z" fill="#162b3c"/>
+      <path d="M5 4h11" stroke="#ffc873" stroke-width="2" stroke-dasharray="1.4 1"/>
+    </g>
+  ))}
+  <circle cx="21" cy="6" r="2.8" fill="#50eac1"/>
+</g>
+<g id={id("phone")}>
+  <rect x="-16" y="-29" width="32" height="58" rx="6" fill="white" stroke={ink} stroke-width="3"/>
+  <rect x="-12" y="-24" width="24" height="47" rx="3" fill="currentColor" opacity=".13"/>
+  <path d="M-4-24h8m-9 48H5" stroke={ink} stroke-width="2" stroke-linecap="round"/>
+  <use href={`#${id("wifi")}`} transform="scale(.7)"/>
+</g>

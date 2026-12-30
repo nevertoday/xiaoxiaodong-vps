@@ -6,6 +6,7 @@ for: NanoPi R4S owners sharing a connection across several devices
 step: 4
 description: Flash a microSD card with balenaEtcher, boot the NanoPi R4S, restore the matching settings and connect OpenClash to your own 3x-ui YAML subscription.
 ---
+import R4SFlow from "../../../components/R4SFlow.astro";
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
@@ -16,14 +17,16 @@ import R4SNetwork from "../../../components/R4SNetwork.astro";
 import R4SWiring from "../../../components/R4SWiring.astro";
 import R4SDownloads from "../../../components/R4SDownloads.astro";
 
-To share a subscription across a computer, phone and TV, you can set it up once on a router. Here the router is a small computer called the [NanoPi R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S). This example uses Kwrt 25.12.7, based on OpenWrt. OpenClash uses routing rules to decide which sites to visit directly and which to reach through your VPS.
+**Set up the subscription once on the R4S.** Phones, computers and TVs on its network share the same rules. Try Taobao and ChatGPT in the diagram to see which request goes through your VPS with the default rules.
 
-**Want Wi-Fi on your phone too?** The R4S has no built-in Wi-Fi. Try a spare Wi-Fi router if you have one. Set up the R4S with a computer first, then [choose a layout](#5-connect-the-home-network) and connect the Wi-Fi router.
+<R4SFlow />
+
+The [NanoPi R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) runs OpenClash to choose the route. It has no built-in Wi-Fi. Set it up on a computer first, then [connect a Wi-Fi router](#5-connect-the-home-network) so your phone can use it too. A spare router often works.
 
 Already have a working OpenWrt router with OpenClash? [Go straight to the YAML subscription](/en/howto/openclash/).
 
 <Callout type="warn" title="For a fresh NanoPi R4S installation only">
-The Kwrt 25.12.7 image and preset have been checked offline. The full process has yet to be tested on an R4S. Keep your old card and test with a spare. If your router is already configured, skip flashing and restoring and [add your own subscription](/en/howto/openclash/).
+This guide uses Kwrt 25.12.7, based on OpenWrt. The image and preset have been checked offline. The full process has yet to be tested on an R4S. Keep your old card and test with a spare. If your router is already configured, skip flashing and restoring and [add your own subscription](/en/howto/openclash/).
 </Callout>
 
 ## 1. Collect the three things you need

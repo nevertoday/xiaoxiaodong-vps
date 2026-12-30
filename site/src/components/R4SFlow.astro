@@ -1,0 +1,276 @@
+---
+import { langOf } from "../data/nav.js";
+import R4SDevices from "./R4SDevices.astro";
+
+const en = langOf(Astro.url.pathname) === "en";
+const t = (zh: string, english: string) => en ? english : zh;
+const ink = "#233649", green = "#00755c", blue = "#315ab1";
+const scenes = [
+  {
+    name: t("获取 YAML", "Get YAML"),
+    note: t("从第 3 步的桌面文件复制 OpenClash 订阅网址，填到 R4S 上。点「更新订阅」，它就从你的 VPS 下载包含节点和规则的 YAML。",
+      "Paste the subscription URL from your step 3 file into OpenClash on the R4S. Update the subscription to download the YAML with your nodes and rules from your VPS."),
+  },
+  {
+    name: t("逛淘宝", "Taobao"),
+    note: t("手机连上 R4S 后面的 Wi-Fi。打开淘宝，R4S 查到直连规则，就从家里的宽带直接访问淘宝。",
+      "Join the Wi-Fi router connected to the R4S. When you open Taobao, the R4S follows the direct rule and uses your home connection to reach the site."),
+  },
+  {
+    name: t("用 ChatGPT", "ChatGPT"),
+    note: t("同一部手机，连着同一个 Wi-Fi。打开 ChatGPT，R4S 按规则把请求发给你的 VPS，再由 VPS 访问 ChatGPT。",
+      "Open ChatGPT on the same phone and Wi-Fi. This time the rule sends the request from the R4S to your VPS, which contacts ChatGPT for you."),
+  },
+];
+const description = t("R4S 用订阅网址从 VPS 下载 YAML。手机经无线路由器接入 R4S，淘宝直连，ChatGPT 经 VPS 访问。",
+  "The R4S downloads YAML from your VPS. From the same Wi-Fi, Taobao connects directly and ChatGPT goes via the VPS.");
+---
+<figure class="flow" id="r4s-flow" aria-label={t("R4S 工作原理", "How the R4S works")}>
+  <div class="choices" role="group" aria-label={t("选择演示场景", "Choose a scene")} hidden>
+    {scenes.map(({ name }, i) => (
+      <button type="button" data-scene={i} aria-pressed="false">{name}</button>
+    ))}
+    <button type="button" data-toggle>
+      {["Play", "Pause", "RotateCcw"].map((icon, i) => (
+        <span hidden={i !== 0}><i data-xxd-icon={icon} data-size="16"></i>{[t("播放","Play"),t("暂停","Pause"),t("重播","Replay")][i]}</span>
+      ))}
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><div></div></div>
+
+  <svg width="0" height="0" class="library" aria-hidden="true">
+    <defs>
+      <R4SDevices prefix="flow" />
+      <g id="flow-server" stroke-linejoin="round">
+        <path d="M-31-15l13-12h49L18-15z" fill="#a4b8d2" stroke={ink} stroke-width="2"/>
+        <path d="M18-15l13-12v38L18 23z" fill="#6883a3" stroke={ink} stroke-width="2"/>
+        {[-15,4].map(y => (
+          <g transform={`translate(-31 ${y})`}>
+            <rect width="49" height="19" rx="3" fill="#fff" stroke={ink} stroke-width="2.4"/>
+            <path d="M6 7h16M6 12h16" stroke="#617f9f" stroke-width="2"/>
+            <circle cx="40" cy="9" r="3" fill={green}/>
+          </g>
+        ))}
+      </g>
+      <g id="flow-file">
+        <path d="M-24-32h33l15 15v49h-48z" fill="#fff" stroke={ink} stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M9-32v15h15M-16-9h28M-16-2h22" stroke={ink} stroke-width="2.5" fill="none"/>
+        <rect x="-17" y="6" width="47" height="21" rx="4" fill={green}/>
+        <text x="6" y="21" fill="white" font-size="16">.md</text>
+      </g>
+      <g id="flow-shop" stroke={green} stroke-width="3" stroke-linejoin="round">
+        <path d="M-16-10h32l3 30h-38z" fill="#fff"/>
+        <path d="M-8-6v-8a8 8 0 0 1 16 0v8" fill="none" stroke-linecap="round"/>
+        <path d="M-6 5l4 4 8-8" fill="none" stroke-linecap="round"/>
+      </g>
+      <g id="flow-chat">
+        <path d="M-14-19h28q10 0 10 10V6q0 10-10 10H-4l-12 8v-8q-8-2-8-10V-9q0-10 10-10z" fill="#fff" stroke={blue} stroke-width="3" stroke-linejoin="round"/>
+        {[-10,0,10].map(x => <circle cx={x} cy="-1" r="2.7" fill={blue}/>)}
+      </g>
+      <path id="flow-arrow" d="M-8-6L0 0l-8 6" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    </defs>
+  </svg>
+  {[false, true].map(small => {
+    const font = small ? 15 : 18;
+    const at = (x: number, y: number, scale = 1) => `translate(${x} ${y}) scale(${scale})`;
+    const file = small ? 67 : 80, box = small ? 175 : 340, vps = small ? 283 : 600;
+    const left = small ? "M67 109V188Q67 207 86 207H127" : "M124 111H270";
+    const right = small ? "M283 109V188Q283 207 264 207H223" : "M553 111H410";
+    const phone = small ? 35 : 45, wifi = small ? 151 : 177, r4s = small ? 291 : 322;
+    const y = small ? 67 : 119;
+    const end = small ? 48 : 620, via = small ? 178 : 497;
+    const top = small ? 152 : 57, bottom = small ? 244 : 177;
+    const base = small ? "M49 67H291V111" : "M62 119H393";
+    const junction = small ? "M291 111" : "M393 119";
+    const routes = [
+      small ? "V134Q291 152 273 152H80" : "V75Q393 57 411 57H582",
+      small ? "V226Q291 244 273 244H80" : "V159Q393 177 411 177H582",
+    ];
+    const pulse = (d: string, kind: string) => (
+      <g class:list={["pulse", kind]}>
+        <path d={d} pathLength="1" stroke="currentColor" stroke-width="25" opacity=".22"/>
+        <path d={d} pathLength="1" stroke="white" stroke-width="15"/>
+        <path d={d} pathLength="1" stroke="currentColor" stroke-width="10"/>
+      </g>
+    );
+    return (
+      <svg xmlns="http://www.w3.org/2000/svg" class={small ? "compact" : "wide"} viewBox={small ? "0 0 350 303" : "0 0 680 244"}
+        role="img" aria-label={description} font-family="Helvetica Neue, Arial, PingFang SC, sans-serif"
+        font-size={font} font-weight="600" text-anchor="middle" fill={ink}>
+        <g class="setup">
+          {[left, right].map((d, i) => (
+            <g color={i ? blue : green}>
+              <path d={d} fill="none" stroke="currentColor" stroke-width="3"/>
+              <use href="#flow-arrow" transform={`translate(${small ? (i ? 223 : 127) : (i ? 410 : 270)} ${small ? 207 : 111}) rotate(${i * 180})`}/>
+              {pulse(d, i ? "download" : "paste")}
+              <text x={small ? (i ? 281 : 69) : (i ? 480 : 197)} y={small ? 158 : 85} font-size={font-1}
+                fill="currentColor" stroke="#f3f7fa" stroke-width="10" paint-order="stroke">
+                {i ? t("② 下载 YAML","② Get YAML") : t("① 粘贴网址","① Paste URL")}
+              </text>
+            </g>
+          ))}
+          <g transform={at(file, small ? 51 : 111)}>
+            <use href="#flow-file" transform={at(0,0,small ? .78 : 1.15)}/>
+            <text y={small ? 50 : 66}>{t("桌面文件","Desktop file")}</text>
+          </g>
+          <g transform={at(vps, small ? 51 : 111)}>
+            <use href="#flow-server" transform={at(0,0,small ? .96 : 1.4)}/>
+            <text y={small ? 50 : 66}>{t("你的 VPS","Your VPS")}</text>
+            <text y={small ? -31 : -54} font-size={font-2} fill="#50647a">3x-ui</text>
+          </g>
+          <g transform={at(box,small ? 207 : 111)}>
+            <use href="#flow-r4s" transform={at(0,0,small ? .84 : 1.22)}/>
+            <text y={small ? 48 : 66}>{t("R4S 软路由","R4S router")}</text>
+            <text y={small ? 69 : 91} fill={green} font-size={font-1}>OpenClash</text>
+          </g>
+        </g>
+        <g class="browse">
+          <path d={base} stroke="currentColor" stroke-width="3" fill="none"/>
+          <use href="#flow-arrow" transform={at(small ? 106 : 117,y)}/>
+          <use href="#flow-arrow" transform={at(small ? 243 : 261,y)}/>
+          {routes.map((d,i) => (
+            <g class={i ? "proxy" : "direct"} color={i ? blue : green}>
+              <path d={junction + d} stroke="currentColor" stroke-width="3" fill="none"/>
+              <use href="#flow-arrow" transform={`translate(${small ? 80 : 582} ${i ? bottom : top}) rotate(${small ? 180 : 0})`}/>
+              {i ? (
+                <g transform={at(via,bottom)}>
+                  <use href="#flow-server" transform={at(0,0,small ? .83 : 1)}/>
+                  <text y={small ? 45 : 49} fill="currentColor">{t("你的 VPS","Your VPS")}</text>
+                </g>
+              ) : (
+                <text x={via} y={top-17} fill="currentColor">{t("宽带直连","Direct")}</text>
+              )}
+              <g transform={at(end,i ? bottom : top)}>
+                <circle class="arrival" r={small ? 27 : 33} fill="currentColor" opacity=".12"/>
+                <use href={i ? "#flow-chat" : "#flow-shop"} transform={at(0,0,small ? .82 : 1)}/>
+                <text y={small ? 45 : 49} fill="currentColor">{i ? "ChatGPT" : t("淘宝","Taobao")}</text>
+              </g>
+            </g>
+          ))}
+          <use href="#flow-phone" transform={at(phone,y,small ? .83 : 1.1)}/>
+          <use href="#flow-router" transform={at(wifi,y,small ? .67 : .86)} color="#fff"/>
+          <use href="#flow-r4s" transform={at(r4s,y,small ? .81 : 1)}/>
+          {routes.map((d,i) => pulse(base + d, i ? "via-vps" : "bypass"))}
+          <g transform={at(0,small ? 25 : 182)}>
+            <text x={phone}>{t("手机","Phone")}</text>
+            <text x={wifi}>{t("无线路由器","Wi-Fi router")}</text>
+            <text x={r4s}>{t("R4S 分流", "R4S rules")}</text>
+          </g>
+          <text x={small ? 78 : 89} y={y-13} fill="currentColor" font-size={font-2}>Wi-Fi</text>
+        </g>
+      </svg>
+    );
+  })}
+  <figcaption>
+    <span class="summary">{description}</span>
+    {scenes.map(({ note }) => <span class="note">{note}</span>)}
+  </figcaption>
+</figure>
+
+<script>
+  const flow = document.querySelector<HTMLElement>("#r4s-flow")!;
+  const choices = flow.querySelector<HTMLElement>(".choices")!;
+  const scenes = Array.from(choices.querySelectorAll<HTMLButtonElement>("[data-scene]"));
+  const toggle = choices.querySelector<HTMLButtonElement>("[data-toggle]")!;
+  const notes = flow.querySelectorAll<HTMLElement>(".note");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const length = 6500;
+  let index = 0, elapsed = 0, last = 0, frame = 0;
+  let playing = !reduce.matches, visible = false;
+
+  function render() {
+    // Each pulse travels one normalized SVG path. The two transfers run in sequence.
+    const t = elapsed / length;
+    flow.style.setProperty("--progress", String(t));
+    flow.style.setProperty("--paste", String(-Math.min(1, t / .36)));
+    flow.style.setProperty("--download", String(-Math.max(0, Math.min(1, (t - .43) / .38))));
+    flow.style.setProperty("--visit", String(-Math.min(1, t / .8)));
+    const stage = t < .36 ? "paste" : t < .43 ? "wait" : t < .81 ? "download" : "done";
+    if (flow.dataset.stage !== stage) flow.dataset.stage = stage;
+  }
+  function tick(now: number) {
+    elapsed = Math.min(length, elapsed + now - last);
+    last = now;
+    if (elapsed < length) {
+      render();
+      frame = requestAnimationFrame(tick);
+    } else if (index + 1 < scenes.length) {
+      select(index + 1);
+    } else {
+      playing = false;
+      sync();
+    }
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    const mode = elapsed >= length ? 2 : playing ? 1 : 0;
+    toggle.querySelectorAll("span").forEach((label, i) => label.hidden = i !== mode);
+    flow.querySelector("figcaption")!.setAttribute("aria-live", playing ? "off" : "polite");
+    render();
+    if (playing && visible && !document.hidden) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  function select(i: number) {
+    index = i;
+    elapsed = 0;
+    flow.dataset.scene = String(index);
+    scenes.forEach((button, j) => {
+      button.setAttribute("aria-pressed", String(j === index));
+      notes[j].style.visibility = j === index ? "visible" : "hidden";
+    });
+    sync();
+  }
+  scenes.forEach((button, i) => button.onclick = () => {
+    if (elapsed >= length && !reduce.matches) playing = true;
+    select(i);
+  });
+  toggle.onclick = () => {
+    playing = !playing;
+    if (elapsed >= length) select(0);
+    else sync();
+  };
+  reduce.addEventListener("change", () => { if (reduce.matches) { playing = false; sync(); } });
+  document.addEventListener("visibilitychange", sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+    sync();
+  }, { threshold: .35 }).observe(flow);
+  select(0);
+  choices.hidden = false;
+</script>
+
+<style>
+  .flow { margin: var(--space-4) 0; container-type: inline-size; scroll-margin-top: 6rem; }
+  .choices:not([hidden]) { display: grid; grid-template-columns: 1fr .85fr 1.1fr auto; }
+  button { cursor: pointer; background: var(--wash); border: none; font: inherit; font-size: var(--text-sm); color: var(--muted); min-height: 44px; padding: 4px 10px; }
+  button:hover, button[aria-pressed="true"] { color: var(--ink); background: var(--paper); font-weight: var(--weight-strong); }
+  button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--ink); }
+  button:focus-visible { outline-offset: -3px; }
+  button span:not([hidden]) { display: inline-flex; vertical-align: middle; align-items: center; gap: 5px; }
+  [data-toggle] { min-width: 6em; }
+  .library { position: absolute; overflow: hidden; }
+  .wide, .compact { width: 100%; height: auto; display: block; background: #f3f7fa; }
+  .compact, .setup, .note, .flow[data-scene="0"] .browse, .flow[data-scene] .summary { display: none; }
+  .flow[data-scene="0"] .setup { display: inline; }
+  .browse, .progress { color: #00755c; }
+  .flow[data-scene="2"] :is(.browse, .progress) { color: #315ab1; }
+  .flow[data-scene="1"] .proxy, .flow[data-scene="2"] .direct { opacity: .32; }
+  .progress { height: 3px; background: var(--line); }
+  .progress div { height: 100%; background: currentColor; transform: scaleX(var(--progress, 0)); transform-origin: left; }
+  .pulse { fill: none; stroke-dasharray: .001 1.1; stroke-linecap: round; display: none; }
+  .flow[data-stage="paste"] .paste { display: inline; stroke-dashoffset: var(--paste); }
+  .flow[data-stage="download"] .download { display: inline; stroke-dashoffset: var(--download); }
+  .flow[data-scene="1"] .bypass, .flow[data-scene="2"] .via-vps { display: inline; stroke-dashoffset: var(--visit); }
+  .flow[data-stage="done"] .pulse { display: none; }
+  .flow[data-scene="1"][data-stage="done"] .direct .arrival, .flow[data-scene="2"][data-stage="done"] .proxy .arrival { opacity: .24; }
+  figcaption { display: grid; padding: var(--space-3); background: var(--wash); font-size: var(--text-sm); line-height: 1.6; }
+  .flow[data-scene] .note { display: block; grid-area: 1 / 1; }
+  @container (max-width: 540px) {
+    .wide { display: none; }
+    .compact { display: block; max-width: 410px; margin-inline: auto; }
+    button { padding-inline: 2px; font-size: 13px; }
+    [data-toggle] { min-width: 4.75em; }
+  }
+</style>

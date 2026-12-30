@@ -84,6 +84,10 @@ const C = {
           </div>
         ))}
       </div>
+      <p class="fm__note">
+        <i data-xxd-icon="Play" data-size="14"></i>
+        <a class="xxd-link" href={link("/howto/r4s/#r4s-flow", lang)}>{lang === "en" ? "Watch the R4S download YAML and choose a route for each site" : "看动画，了解 R4S 怎么下载 YAML、怎么分流"}</a>
+      </p>
       <p class="fm__how-h">{C.howH}</p>
       <ol class="fm__how">{C.how.map((x) => <li>{x}</li>)}</ol>
       <p class="fm__note"><i data-xxd-icon="Info" data-size="14"></i>{C.setupNote}</p>
