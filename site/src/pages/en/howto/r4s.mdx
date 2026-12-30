@@ -9,6 +9,7 @@ description: Flash a microSD card with balenaEtcher, boot the NanoPi R4S, restor
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
+import YamlSource from "../../../components/YamlSource.astro";
 import EtcherDemo from "../../../components/EtcherDemo.astro";
 import Tabs from "../../../components/Tabs.astro";
 import R4SNetwork from "../../../components/R4SNetwork.astro";
@@ -37,9 +38,17 @@ The demo uses a **SanDisk 32 GB microSD card**. The capacity is just an example.
 |---|---|
 | Firmware archive `R4S.zip` | Extract it. **Select only `R4S.img` in Etcher.** |
 | Teaching preset `R4S-setup.tar.gz` | **Keep it compressed** and upload it under Restore backup in Kwrt after boot. |
-| Your private Clash YAML subscription URL | Generated when you set up the VPS in [step 3](/en/guide/3-deploy/). Add it in OpenClash |
+| [Your YAML subscription](#where-do-i-get-the-yaml-file) | Find the URL in the login file on your desktop. Add it in OpenClash in step 6. |
 
 <R4SDownloads />
+
+### Where do I get the YAML file?
+
+**Find your subscription URL first. The router downloads the YAML file for you.** The firmware and preset contain no personal nodes. If you haven’t set up your VPS, complete [step 3 of the main guide](/en/guide/3-deploy/). It saves a `.md` file with your private URL on your desktop.
+
+<YamlSource />
+
+**Once you find the row, you can flash the card.** In [step 6](#6-connect-your-own-vps), paste the URL into OpenClash and update the subscription. Keep both the file and the URL private. Never share them or upload them to online converters.
 
 ## 2. Flash the card with Etcher
 
@@ -185,7 +194,9 @@ On the Wi-Fi router behind the R4S, choose Access Point under Operation Mode. If
 
 Return to the **R4S admin page** (by default `http://10.0.0.1`). Check the core status in Services → OpenClash. The preset includes an ARM64 core. If it still shows as missing, open Plugin Settings → Version Update, download the `linux-arm64` **Mihomo (Meta)** core and confirm a version appears.
 
-Open the desktop file `my-server-name-subscriptions-and-accounts-en.md` and copy the complete URL from the **OpenClash / Mihomo** row. Add it under Services → OpenClash → Config Subscribe. Disable online conversion, save and update, select the downloaded profile and start OpenClash.
+1. Open the login file you located earlier. Copy the full URL from the **OpenClash / Mihomo** row. [See the example](#where-do-i-get-the-yaml-file).
+2. Go to Services → OpenClash → Config Subscribe and click Add. Paste the URL into the subscription field, turn off online conversion, then save and apply.
+3. Update the subscription. In Config Management, select the downloaded YAML profile and start OpenClash.
 
 Follow [Import the 3x-ui YAML subscription in OpenClash](/en/howto/openclash/) to select nodes and check the exit IP. Look for your own `name-Reality` and `name-TLS` and [run step 5](/en/guide/5-verify/) on the connected computer.
 

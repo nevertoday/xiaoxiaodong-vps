@@ -111,6 +111,8 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 
 ### 4. 在软路由或单台设备上导入订阅
 
+**用 R4S 不需要提前下载 YAML。** 打开桌面的「订阅和账号」文件，找到 OpenClash 那一行。路由器会用这条网址下载配置。[看图找订阅网址、下载 YAML 或找回文件](https://vps.xiaoxiaodong.ai/guide/3-deploy/#怎么获取-yaml-文件)。
+
 - **[R4S 软路由](https://vps.xiaoxiaodong.ai/howto/r4s/)** 下载[配套固件和设置包](https://github.com/nevertoday/xiaoxiaodong-vps/releases/tag/r4s-kwrt-25.12.7-1)，用 Etcher 写卡，电脑直连 R4S 的 LAN 口，改好密码并导入设置后再接 WAN。
 - 在 [OpenClash](https://vps.xiaoxiaodong.ai/howto/openclash/) 的「配置订阅」里添加自己 VPS 的 **Clash YAML** 网址，关闭在线订阅转换，更新并选用配置，启用服务。先在一台电脑上关掉本机代理，核对出口 IP。
 - **电脑单独连接**时，[v2rayN](https://vps.xiaoxiaodong.ai/howto/v2rayn/) 用 **Shadowrocket** 那一行，只导入节点。路由选「绕过大陆」，开启 TUN。

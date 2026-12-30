@@ -14,9 +14,11 @@ import Q from "../../components/Q.astro";
 
 ## 1. 找到你自己的 3x-ui YAML 订阅
 
-[第 3 步](/guide/3-deploy/)已经在 VPS 上配好了 3x-ui。用记事本或文本编辑打开桌面的 `我的服务器-名字-订阅和账号.md`，找到「代理订阅」下面的 **OpenClash / Mihomo (Clash YAML)**。旧文件也找带 **OpenClash** 的那一行。
+**有订阅网址就能用，OpenClash 会下载 YAML 文件。** 还没配置 VPS 的，先按[第 3 步](/guide/3-deploy/)配置。想先存一份到电脑上，可以[下载 YAML 文件](/guide/3-deploy/#yaml-download)。
 
-只复制这一行里从 `https://` 开始的完整网址。即使末尾没有 `.yaml`，这个地址返回的也是 YAML。无需登录面板或新建节点。面板网址、密码、Shadowrocket 订阅和单个节点链接都不要填进来。
+用记事本或文本编辑打开桌面的 `我的服务器-名字-订阅和账号.md`，找到「代理订阅」下面的 **OpenClash / Mihomo (Clash YAML)**。旧文件也找带 **OpenClash** 的那一行。[看图找网址](/guide/3-deploy/#怎么获取-yaml-文件) · [找回文件](/guide/3-deploy/#yaml-recover) · [自己搭的 3x-ui](/guide/3-deploy/#yaml-panel)
+
+只复制这一行里从 `https://` 开始的完整网址。即使末尾没有 `.yaml`，这个地址返回的也是 YAML。按本项目部署的用户无需登录面板或新建节点。面板网址、密码、Shadowrocket 订阅和单个节点链接都不要填进来。
 
 <Callout type="no" title="订阅地址只留给自己">
 不要把地址粘到在线转换网站、聊天窗口或 Issue。配套备份只用于恢复路由器设置，每个人都要填自己 VPS 的订阅。

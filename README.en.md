@@ -112,6 +112,8 @@ After that, just tell the AI "use xiaoxiaodong-vps to set up my new server" and 
 
 ### 4. Import the subscription
 
+**The R4S can download YAML for you.** Find the OpenClash URL in the login file on your desktop. [See the example, download a YAML copy or recover a missing file](https://vps.xiaoxiaodong.ai/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
+
 - **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Download the [image and preset](https://github.com/nevertoday/xiaoxiaodong-vps/releases/tag/r4s-kwrt-25.12.7-1), flash the card with Etcher, connect via LAN, change the password and apply the preset before connecting WAN.
 - In [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/), add your VPS **Clash YAML** URL under Config Subscribe, disable online conversion, update and select the profile, then start the service. Test from a device behind the router with its local proxy off.
 - **Standalone computer**. Import the **Shadowrocket** URL into [v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) for nodes only. Select Bypass Mainland China and enable TUN.

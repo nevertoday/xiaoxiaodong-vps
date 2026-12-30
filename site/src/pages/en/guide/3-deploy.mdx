@@ -8,6 +8,7 @@ import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
+import YamlSource from "../../../components/YamlSource.astro";
 import Tabs from "../../../components/Tabs.astro";
 import Copy from "../../../components/Copy.astro";
 import Cmd from "../../../components/Cmd.astro";
@@ -19,7 +20,7 @@ Configure the server you bought in step 2: install the nodes, get a <Term k="证
 Afterwards:
 
 - `ssh your-name` logs you in without a password (using a <Term k="密钥" text="key" /> instead);
-- your desktop has a new file `我的服务器-your-name-订阅和账号.md` (or `my-server-your-name-subscriptions-and-accounts-en.md` if you ask for English) with the subscription URLs and the panel and AI API logins.
+- your desktop has a new file `my-server-your-name-subscriptions-and-accounts-en.md` (or `我的服务器-your-name-订阅和账号.md` for Chinese) with the subscription URLs and the panel and AI API logins.
 
 **Pick a name first**, such as `bwg` or `la1`: letters, digits, dots and hyphens only, starting with a letter. From then on, `ssh bwg` logs you in.
 
@@ -153,16 +154,16 @@ bash $R bwg save --lang en`} />
 The last lines show `验收：34/34 通过` (verification: 34/34 passed — every item PASS), followed by a message that the login file has been saved.
 </Callout>
 
-Where the login-info file is:
+## How do I get the YAML file?
 
-- On your computer's **desktop** (both Mac and Windows).
+**It’s normal to find only a `.md` file on your desktop.** It contains a subscription URL. Once you have OpenClash, paste that URL into the subscription field and update the subscription. OpenClash downloads the YAML configuration with your nodes and routing rules from the VPS.
 
-The file contains: the OpenClash / Mihomo (Clash YAML) subscription URL, the Shadowrocket subscription URL, the 3x-ui panel login and the CLIProxyAPI address and keys. **You'll need the subscription URL in the next step.**
+<YamlSource />
 
-**How to open it**: it's a plain-text file. On Mac, right-click → "Open With" → "TextEdit"; on Windows, right-click → "Open with" → "Notepad". Copy only the complete URL starting with `https://`. Leave out the backticks and table separators.
+Next, [set up the R4S](/en/howto/r4s/) or [add the subscription](/en/howto/openclash/#2-add-and-update-the-subscription) if you already have OpenClash. For Shadowrocket on iPhone or v2rayN on a computer, use the **Shadowrocket** row instead. See [step 4](/en/guide/4-clients/).
 
 <Callout type="no">
-This file holds every password and key. Keep it only on your own computer — never post, screenshot or upload it.
+The `.md` file also holds your 3x-ui login and CLIProxyAPI keys. Keep it, the subscription URL and downloaded YAML private. Never post them, share screenshots or upload them to online converters.
 </Callout>
 
 ## Stuck?

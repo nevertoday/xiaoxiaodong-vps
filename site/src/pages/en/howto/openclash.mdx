@@ -14,9 +14,11 @@ Start here once you can browse through the router with OpenClash off. If you sti
 
 ## 1. Find your own 3x-ui YAML subscription
 
-[Step 3](/en/guide/3-deploy/) already configured 3x-ui on the VPS. Open `my-server-name-subscriptions-and-accounts-en.md` (or `我的服务器-名字-订阅和账号.md`) locally. Under **Proxy subscriptions**, find **OpenClash / Mihomo (Clash YAML)**. In older files look for the row containing OpenClash.
+**OpenClash downloads the YAML file using your subscription URL.** If you still need to configure the VPS, start with [step 3](/en/guide/3-deploy/). You can also [download a YAML copy](/en/guide/3-deploy/#yaml-download).
 
-Copy the full `https://` URL only. It returns YAML even without a `.yaml` suffix. Leave the panel URL, password, Shadowrocket URL and individual node links alone. You don't need to log in to the panel or create new nodes.
+Open `my-server-name-subscriptions-and-accounts-en.md` (or `我的服务器-名字-订阅和账号.md`) locally. Under **Proxy subscriptions**, find **OpenClash / Mihomo (Clash YAML)**. In older files look for the row containing OpenClash. [See the example](/en/guide/3-deploy/#how-do-i-get-the-yaml-file) · [Recover the file](/en/guide/3-deploy/#yaml-recover) · [Separate 3x-ui setup](/en/guide/3-deploy/#yaml-panel)
+
+Copy the full `https://` URL only. It returns YAML even without a `.yaml` suffix. Leave the panel URL, password, Shadowrocket URL and individual node links alone. With this project’s setup, you can skip signing in to the panel or creating new nodes.
 
 <Callout type="no" title="Keep the subscription private">
 Never paste this URL into an online converter, chat or issue. The backup restores router settings. Each reader adds their own VPS separately.

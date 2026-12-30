@@ -9,6 +9,7 @@ description: 用 balenaEtcher 把固件写入 TF 卡，启动 NanoPi R4S，恢�
 import Callout from "../../components/Callout.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
 import Q from "../../components/Q.astro";
+import YamlSource from "../../components/YamlSource.astro";
 import EtcherDemo from "../../components/EtcherDemo.astro";
 import Tabs from "../../components/Tabs.astro";
 import R4SNetwork from "../../components/R4SNetwork.astro";
@@ -37,9 +38,17 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 |---|---|
 | 固件包 `R4S.zip` | 先解压，**只把 `R4S.img` 交给 Etcher** |
 | 教学设置包 `R4S-setup.tar.gz` | **保持压缩**，开机后在 Kwrt 后台的「恢复备份」里上传 |
-| 你自己的 Clash YAML 订阅地址 | [第 3 步](/guide/3-deploy/) 配好 VPS 后生成，在 OpenClash 里添加 |
+| [自己的 YAML 订阅](#yaml-文件从哪里来) | 在电脑桌面的「订阅和账号」文件里找，第 6 步填到 OpenClash |
 
 <R4SDownloads />
+
+### YAML 文件从哪里来？
+
+**先找到订阅网址，YAML 文件由路由器自动下载。** 上面的固件和设置包都不含你的节点。还没配置 VPS 的，先完成[主线第 3 步](/guide/3-deploy/)。配好后，电脑桌面会多一份 `.md` 文件，里面有你的专属网址。
+
+<YamlSource />
+
+**找到这一行就可以继续写卡。** 到[第 6 步](#6-接入自己的-vps)再把网址复制到 OpenClash，点「更新订阅」。文件和网址都要保密，不要发给别人或上传到在线转换网站。
 
 ## 2. 用 Etcher 写入系统
 
@@ -185,7 +194,9 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 
 回到 **R4S 后台**（默认 `http://10.0.0.1`），在「服务 → OpenClash」查看内核状态。配套设置包已带 ARM64 内核。如果仍显示未安装，进入「插件设置 → 版本更新」，选择 `linux-arm64` 的 **Mihomo（Meta）** 内核，下载完成后确认能看到版本号。
 
-打开桌面上的 `我的服务器-名字-订阅和账号.md`，复制 **OpenClash / Mihomo** 那行的完整网址。在「服务 → OpenClash → 配置订阅」添加，关闭在线订阅转换，保存并更新。选中刚下载的配置，启用 OpenClash。
+1. 打开准备时找到的「订阅和账号」文件，复制 **OpenClash / Mihomo** 那行的完整网址。[看图找这一行](#yaml-文件从哪里来)。
+2. 在「服务 → OpenClash → 配置订阅」点「添加」，把网址粘贴到「订阅地址」，关闭「在线订阅转换」，保存并应用。
+3. 点「更新订阅」。在「配置文件管理」里选中刚下载的 YAML 配置，启用 OpenClash。
 
 **接着按 [OpenClash 导入 3x-ui YAML 订阅](/howto/openclash/) 选节点、检查出口。** 看到自己的 `名字-Reality` 和 `名字-TLS`，再用这台电脑做[第 5 步自检](/guide/5-verify/)。
 
