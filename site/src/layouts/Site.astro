@@ -249,10 +249,14 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
         addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") loadSections(); }, true);
         (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(loadSections);
 
-        // 常见问题：从搜索或链接跳到 #某个问题 时，自动展开它
+        // 从搜索或分享链接进入小节时，先切到对应设备的标签页，或展开问题
         const openHash = () => {
           const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-          if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({ block: "center" }); }
+          if (!el) return;
+          const panel = el.closest('.tabs-block__panel[hidden]');
+          if (panel) document.getElementById(panel.getAttribute("aria-labelledby"))?.click();
+          if (el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({ block: "center" }); }
+          else if (panel) el.scrollIntoView({ block: "start" });
         };
         openHash();
         addEventListener("hashchange", openHash);

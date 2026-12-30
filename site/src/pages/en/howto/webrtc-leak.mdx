@@ -4,7 +4,7 @@ slug: webrtc-leak
 time: 5 minutes
 for: Windows and Mac users
 step: 5
-description: Check whether the browser’s WebRTC exposes your real IP. The fix is Tun Mode — not disabling WebRTC.
+description: Check WebRTC for IP leaks on a router or desktop app.
 ---
 import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
@@ -20,12 +20,15 @@ Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) and check t
 | You see | Meaning |
 |---|---|
 | The item passes and the UDP address is your server IP | No leak, and WebRTC works |
-| "Leak: shows your local address" | A leak — most likely only System Proxy is on |
+| "Leak: shows your local address" | UDP may be bypassing the router or app |
 | No IP found, or WebRTC is turned off | WebRTC is disabled or restricted — **not fixed** |
 
-## A leak: turn on Tun Mode
+## If the UDP address leaks
 
-Follow [Turn on TUN mode](/en/howto/clash-verge-tun/), then **fully quit the browser** and test again.
+- **Router**. Confirm the computer uses the R4S as its gateway. In [OpenClash](/en/howto/openclash/), check LAN access control, UDP forwarding and any IPv6 route bypassing the router.
+- **Desktop app**. System proxy settings alone may leave UDP outside the proxy. Check TUN in [v2rayN](/en/howto/v2rayn/) or your app.
+
+Fully quit and reopen the browser, then retest.
 
 ## WebRTC is disabled: restore it
 
@@ -37,5 +40,3 @@ Undo any earlier "anti-leak" extensions or settings:
 <Callout type="no">
 Don't "fix" leaks with extensions or settings that disable WebRTC. That breaks video meetings and voice calls on web pages.
 </Callout>
-
-The full troubleshooting guide an AI assistant can follow (with test commands and a fault table): [Clash Verge WebRTC leak fix guide](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/docs/Clash-Verge-WebRTC泄露修复手册.md) (in Chinese).

@@ -1,0 +1,141 @@
+---
+import { langOf, link } from "../data/nav.js";
+import { duration, frame, starts, viewBox } from "./etcher.mjs";
+const lang = langOf(Astro.url.pathname);
+const en = lang === "en";
+const initial = frame(0, en);
+const chapters = [
+  { from: 0, title: en ? "Local image" : "选本地固件" },
+  { from: 3, title: en ? "Write card" : "选卡与写入" },
+  { from: 10, title: en ? "Eject card" : "弹出与取卡" },
+];
+const labels = en
+  ? ["Previous", "Play", "Pause", "Replay", "Next"]
+  : ["上一步", "播放", "暂停", "重播", "下一步"];
+---
+<figure class="etcher" id="etcher" data-lang={lang}>
+  <div class="chapters" hidden role="group" aria-label={en ? "Jump to a demonstration" : "跳到演示步骤"}>
+    {chapters.map(({ from, title }) => (
+      <button type="button" data-seek={from} aria-current={from === 0 ? "step" : "false"}>{title}</button>
+    ))}
+  </div>
+  <svg role="img" aria-label={en ? "Etcher flashing demonstration" : "Etcher 写卡操作示意"} viewBox={viewBox} xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,PingFang SC,sans-serif">
+    <g data-screen set:html={initial.base} />
+    <g data-motion set:html={initial.overlay} />
+  </svg>
+  <div class="note">
+    <span data-count>1 / {starts.length}</span>
+    <strong data-note>{initial.note}</strong>
+  </div>
+  <div class="controls" hidden>
+    <button type="button" class="xxd-btn" data-variant="ghost" data-size="sm" data-prev>
+      <i data-xxd-icon="ChevronLeft" data-size="16"></i>{labels[0]}
+    </button>
+    <button type="button" class="xxd-btn" data-variant="ghost" data-size="sm" data-toggle>
+      {["Play", "Pause", "RotateCcw"].map((icon, i) => (
+        <span hidden={i !== 0}><i data-xxd-icon={icon} data-size="16"></i>{labels[i + 1]}</span>
+      ))}
+    </button>
+    <button type="button" class="xxd-btn" data-variant="ghost" data-size="sm" data-next>
+      {labels[4]}<i data-xxd-icon="ChevronRight" data-size="16"></i>
+    </button>
+  </div>
+  <figcaption>
+    {en ? `${duration}-second simulation. Choose your actual firmware in Etcher. The SanDisk 32 GB microSD card, filename and slot position are examples.` : `${duration} 秒模拟演示。请在电脑上的 Etcher 里选文件。演示用闪迪（SanDisk）32 GB TF 卡，镜像名、设备名、容量和卡槽位置均为示意。`}
+    <a href={link(`/img/etcher-r4s-${lang}.gif`)} download>{en ? "Download GIF" : "下载动图 GIF"}</a>
+  </figcaption>
+</figure>
+
+<script>
+  import { duration, frame, starts } from "./etcher.mjs";
+  const root = document.querySelector<HTMLElement>(".etcher")!;
+  const en = root.dataset.lang === "en";
+  const screen = root.querySelector<SVGGElement>("[data-screen]")!;
+  const motion = root.querySelector("[data-motion]")!;
+  const count = root.querySelector("[data-count]")!;
+  const note = root.querySelector("[data-note]")!;
+  const chapters = root.querySelector<HTMLElement>(".chapters")!;
+  const seek = Array.from(chapters.querySelectorAll<HTMLButtonElement>("[data-seek]"));
+  const controls = root.querySelector<HTMLElement>(".controls")!;
+  const toggle = root.querySelector<HTMLButtonElement>("[data-toggle]")!;
+  const prev = root.querySelector<HTMLButtonElement>("[data-prev]")!;
+  const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let playing = !reduce.matches, visible = false, seconds = 0, step = 0, last = 0, timer = 0;
+  let background = "";
+
+  function buttons() {
+    const mode = seconds >= duration ? 2 : playing ? 1 : 0;
+    toggle.querySelectorAll<HTMLElement>(":scope > span").forEach((label, i) => label.hidden = i !== mode);
+    prev.disabled = step === 0;
+    next.disabled = step === starts.length - 1;
+    note.setAttribute("aria-live", playing ? "off" : "polite");
+    const current = seek.findLast(item => step >= Number(item.dataset.seek));
+    for (const item of seek) item.setAttribute("aria-current", item === current ? "step" : "false");
+  }
+  function draw() {
+    const scene = frame(seconds, en);
+    if (scene.step !== step || scene.base !== background) {
+      background = scene.base;
+      screen.innerHTML = background;
+      step = scene.step;
+      count.textContent = `${step + 1} / ${starts.length}`;
+      note.textContent = scene.note;
+      buttons();
+    }
+    motion.innerHTML = scene.overlay;
+  }
+  function sync() {
+    clearInterval(timer);
+    buttons();
+    if (!playing || !visible || document.hidden) return;
+    last = performance.now();
+    timer = window.setInterval(() => {
+      const now = performance.now();
+      seconds = Math.min(duration, seconds + (now - last) / 1000);
+      last = now;
+      draw();
+      if (seconds >= duration) { playing = false; sync(); }
+    }, 1000 / 24);
+  }
+  function jump(index: number, play = false) {
+    playing = play;
+    // Still frames show the selected file, checked target or fully disconnected card.
+    seconds = starts[index] + (play ? 0 : index === 12 ? 4.7 : 2);
+    if (!play && index === starts.length - 1) seconds = duration;
+    draw();
+    sync();
+  }
+  prev.onclick = () => jump(step - 1);
+  next.onclick = () => jump(step + 1);
+  for (const item of seek) item.onclick = () => jump(Number(item.dataset.seek), !reduce.matches);
+  toggle.onclick = () => {
+    if (seconds >= duration) { seconds = 0; draw(); }
+    playing = !playing;
+    sync();
+  };
+  reduce.addEventListener("change", () => { if (reduce.matches) { playing = false; sync(); } });
+  document.addEventListener("visibilitychange", sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+    sync();
+  }, { threshold: 0.35 }).observe(root);
+  controls.hidden = false;
+  chapters.hidden = false;
+  buttons();
+</script>
+
+<style>
+  .etcher { margin: var(--space-5) 0; scroll-margin-top: 6rem; }
+  .chapters:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .chapters button { cursor: pointer; border: 0; border-bottom: 3px solid var(--line); min-height: 44px; padding: 4px; font: inherit; font-size: var(--text-sm); background: var(--wash); color: var(--muted); }
+  .chapters button:hover, .chapters button[aria-current="step"] { border-bottom-color: var(--ink); color: var(--ink); background: var(--paper); font-weight: var(--weight-strong); }
+  .etcher > svg { width: 100%; height: auto; display: block; }
+  .note { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-3); background: var(--wash); font-size: var(--text-sm); line-height: 1.6; }
+  .note span { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .controls:not([hidden]) { display: flex; align-items: center; justify-content: space-around; border: 1px solid var(--line); padding-block: 3px; }
+  .controls .xxd-btn { min-height: 40px; padding-inline: 6px; gap: 3px; }
+  .controls span:not([hidden]) { display: inline-flex; align-items: center; gap: 5px; }
+  figcaption { margin-top: var(--space-2); color: var(--muted); font-size: var(--text-xs); line-height: 1.6; }
+  figcaption a { white-space: nowrap; }
+</style>

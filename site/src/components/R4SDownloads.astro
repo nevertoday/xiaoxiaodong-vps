@@ -1,0 +1,32 @@
+---
+import { langOf } from "../data/nav.js";
+const en = langOf(Astro.url.pathname) === "en";
+const releases = "https://github.com/nevertoday/xiaoxiaodong-vps/releases";
+const tag = "r4s-kwrt-25.12.7-1";
+const base = `${releases}/download/${tag}`;
+---
+<section class="r4s-downloads" aria-label={en ? "Kwrt downloads" : "下载 Kwrt 配套文件"}>
+  <div>
+    <a class="xxd-btn" data-variant="primary" href={`${base}/R4S.zip`}>
+      <i data-xxd-icon="Download"></i>{en ? "Firmware" : "下载固件"} · R4S.zip
+    </a>
+    <small>{en ? "97.7 MB · Extract the image for Etcher" : "97.7 MB · 解压后用 Etcher 写卡"}</small>
+  </div>
+  <div>
+    <a class="xxd-btn" href={`${base}/R4S-setup.tar.gz`}>
+      <i data-xxd-icon="Download"></i>{en ? "Preset" : "下载设置"} · R4S-setup.tar.gz
+    </a>
+    <small>{en ? "20.2 MB · Keep compressed for step 4" : "20.2 MB · 不解压，第 4 步上传"}</small>
+  </div>
+  <footer>
+    <a href={`${releases}/tag/${tag}`}>{en ? "Kwrt 25.12.7 release notes" : "Kwrt 25.12.7 发布说明"}</a>
+    <a href={`${base}/SHA256SUMS.txt`}>{en ? "SHA-256 checksums" : "SHA-256 校验文件"}</a>
+  </footer>
+</section>
+<style>
+  .r4s-downloads { margin-block: var(--space-5); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+  .r4s-downloads div { display: grid; gap: .5rem; text-align: center; }
+  .r4s-downloads .xxd-btn { text-decoration: none; white-space: normal; height: auto; min-height: 2.75rem; }
+  .r4s-downloads small { color: var(--muted); }
+  .r4s-downloads footer { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: var(--text-sm); }
+</style>

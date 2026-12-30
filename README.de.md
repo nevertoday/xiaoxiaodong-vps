@@ -88,7 +88,7 @@ Kann die KI das Projekt nicht herunterladen, [laden Sie das ZIP](https://github.
 
 Danach liegt auf Ihrem Schreibtisch die Datei `my-server-ihr-name-subscriptions-and-accounts-de.md` mit:
 
-- der **Clash-Abo-URL** für Computer und Router und der **Shadowrocket-Abo-URL** fürs iPhone;
+- die Abo-URL **OpenClash / Mihomo (Clash YAML)** für Router und die Abo-URL **Shadowrocket** für iPhone und v2rayN.
 - Adresse, Benutzername und Passwort des 3x-ui-Panels;
 - Adresse der CLIProxyAPI-Verwaltung, deren Anmeldeschlüssel, API-Adresse und API-Schlüssel.
 
@@ -112,16 +112,16 @@ Danach genügt es, der KI „richte meinen neuen Server mit xiaoxiaodong-vps ein
 
 ### 4. Abo importieren
 
-- **Computer (empfohlen: Clash Verge Rev)**: [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases) installieren, die Clash-Abo-URL importieren, den Modus **Regel (Rule)** wählen und den **TUN-Modus** (virtuelle Netzwerkkarte; bei Nachfrage den Dienst installieren) einschalten. Mit nur dem System-Proxy kann WebRTC im Browser Ihre echte IP verraten – siehe die [Anleitung gegen WebRTC-Lecks](./docs/Clash-Verge-WebRTC泄露修复手册.md) (auf Chinesisch, so geschrieben, dass ein KI-Assistent sie Schritt für Schritt befolgen kann).
+- **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Schreiben Sie das Kwrt-Image mit Etcher auf die Karte. Starten Sie den R4S, ändern Sie das Passwort und importieren Sie die Einstellungen.
+- Fügen Sie in [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/) die **Clash YAML**-Abo-URL Ihres VPS hinzu. Deaktivieren Sie die Online-Konvertierung, aktualisieren und wählen Sie das Profil und starten Sie den Dienst.
+- **Computer ohne Router**. Importieren Sie in [v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) mit der **Shadowrocket**-URL nur die Knoten. Wählen Sie „Bypass Mainland China“ und aktivieren Sie TUN.
 - **iPhone**: die Shadowrocket-Abo-URL in Shadowrocket importieren.
-- **Router (OpenClash)**: dieselbe Clash-Abo-URL funktioniert, so nutzen alle Geräte zu Hause die Leitung. Unter Konfigurations-Abo hinzufügen (die YAML-Datei nicht hochladen, sonst fehlt die Verbrauchsanzeige und die Regeln aktualisieren sich nicht), die Online-Abo-Konvertierung ausschalten und den Meta-Kern verwenden.
-- **Sie nutzen bereits v2rayN (Windows / Mac / Linux)**: funktioniert, aber nur als Ausweichlösung. Importieren Sie die Abo-URL aus der Zeile „Shadowrocket (iPhone)“ (nicht die Clash-Zeile), wählen Sie das Routing „Festlandchina umgehen“ und schalten Sie TUN gegen WebRTC-Lecks ein. Dieses Abo enthält nur die Knoten, ohne KI-Routing und WeChat-Direktregeln – deshalb bleibt Clash Verge Rev die Empfehlung am Computer. Siehe [v2rayN-Anleitung](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) (Englisch).
 
 Öffnen Sie dann den XXD Netz-Check unter <https://check.xiaoxiaodong.ai/?lang=de>. In etwa fünfzehn Sekunden prüft er auf einer Skala bis 100, wie sehr Ihre Verbindung nach einem lokalen Nutzer in Los Angeles aussieht. Am wichtigsten ist, dass es keine Lecks gibt: Sowohl „Kein DNS-Leak und die DNS-IP wurde gefunden“ als auch „Kein WebRTC-Leak und die WebRTC-IP wurde gefunden“ sollten Punkte bekommen (WebRTC am Computer prüfen).
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=de"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-de-dark.svg"><img src="docs/readme/check-de-light.svg" width="480" alt="100 erreichen, dann nutzen · check.xiaoxiaodong.ai"></picture></a></p>
 
-**Noch keine 100 Punkte, und Sie möchten es nicht selbst ändern? (In der Testphase)** Wenn Codex auf Ihrem Computer installiert ist, senden Sie ihm den Text unten. Es prüft zuerst alles, listet die nötigen Änderungen auf und legt erst los, wenn Sie zustimmen: Zeitzone, erste Browsersprache und System-IPv6 ändert es selbst; Schalter in Clash Verge und Standort klicken Sie selbst an – es sagt Ihnen, wo Sie klicken müssen; zum Schluss prüfen Sie die Punktzahl im XXD Netz-Check. Installieren Sie Clash Verge vorher selbst und importieren Sie Ihr Abo.
+**Noch keine 100 Punkte, und Sie möchten es nicht selbst ändern? (In der Testphase)** Stellen Sie zuerst die Verbindung über den Router oder die App her. Senden Sie dann den folgenden Text an Codex auf Ihrem Computer. Codex prüft die Einstellungen und ändert Zeitzone, Browsersprache und IPv6 nur mit Ihrer Zustimmung.
 
 ```text
 Bitte stelle diesen Computer nach dem Plan „XXD VPS“ so ein, dass er im XXD Netz-Check 100 Punkte erreicht.

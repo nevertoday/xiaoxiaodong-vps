@@ -1,0 +1,80 @@
+#!/bin/sh
+# One-time preset for a fresh NanoPi R4S running the paired Kwrt image.
+# Leave login credentials, generated keys, MAC addresses and profiles on the device.
+[ "$(cat /tmp/sysinfo/board_name)" = 'friendlyarm,nanopi-r4s' ] || exit 0
+grep -Fxq "DISTRIB_ID='Kwrt'" /etc/openwrt_release || exit 0
+grep -Fxq "DISTRIB_RELEASE='25.12.7'" /etc/openwrt_release || exit 0
+grep -Fxq "DISTRIB_REVISION='12.23.2026'" /etc/openwrt_release || exit 0
+[ "$(uci -q get mosdns.config)" = mosdns ] || exit 0
+[ "$(uci -q get openclash.config)" = openclash ] || exit 0
+[ "$(uci -q get openclash.config.enable)" = 0 ] || exit 0
+[ -z "$(uci -q get openclash.config.config_path)" ] || exit 0
+[ -z "$(uci -q get 'openclash.@config_subscribe[0]')" ] || exit 0
+[ "$(uci -q get 'openclash.@dns_servers[0].group')" = default ] || exit 0
+[ "$(uci -q get 'openclash.@dns_servers[2].group')" = nameserver ] || exit 0
+
+# Keep the original preset's IPv4-only LAN and WAN behaviour.
+uci set network.wan6.auto=0
+uci set dhcp.lan.dhcpv6=disabled
+uci set dhcp.lan.ra=disabled
+uci set dhcp.lan.ndp=disabled
+
+# MosDNS serves the local OpenClash instance. Leave dnsmasq in charge of LAN DNS.
+uci set mosdns.config.enabled=1
+uci set mosdns.config.listen_address=127.0.0.1
+uci set mosdns.config.listen_port=5335
+uci set mosdns.config.redirect=0
+uci set mosdns.config.custom_local_dns=1
+uci set mosdns.config.local_dns=119.29.29.29
+uci add_list mosdns.config.local_dns=119.28.28.28
+uci set mosdns.config.remote_dns=tls://8.8.8.8
+uci add_list mosdns.config.remote_dns=tls://1.1.1.1
+uci set mosdns.config.prefer_ipv4_cn=1
+uci set mosdns.config.apple_optimization=1
+uci set mosdns.config.custom_stream_media_dns=1
+uci -q delete mosdns.config.stream_media_dns
+uci add_list mosdns.config.stream_media_dns=tls://8.8.8.8
+uci set mosdns.config.geoip_type=geoip
+uci set mosdns.config.geo_auto_update=1
+uci set mosdns.config.geo_update_week_time=6
+uci set mosdns.config.geo_update_day_time=2
+
+# Use the two DNS groups supplied by this image. Preserve the other choices as disabled.
+i=0
+while uci -q get "openclash.@dns_servers[$i]" >/dev/null; do
+    case "$i" in
+        0|2)
+            uci set "openclash.@dns_servers[$i].type=udp"
+            uci set "openclash.@dns_servers[$i].ip=127.0.0.1"
+            uci set "openclash.@dns_servers[$i].port=5335"
+            uci set "openclash.@dns_servers[$i].enabled=1"
+            ;;
+        *) uci set "openclash.@dns_servers[$i].enabled=0" ;;
+    esac
+    i=$((i + 1))
+done
+
+uci set openclash.config.enable=0
+uci set openclash.config.core_type=Meta
+uci set openclash.config.core_version=linux-arm64
+uci set openclash.config.en_mode=fake-ip
+uci set openclash.config.operation_mode=fake-ip
+uci set openclash.config.proxy_mode=rule
+uci set openclash.config.enable_custom_dns=1
+uci set openclash.config.enable_redirect_dns=1
+uci set openclash.config.store_fakeip=1
+uci set openclash.config.enable_tcp_concurrent=1
+uci set openclash.config.enable_unified_delay=1
+uci set openclash.config.enable_meta_sniffer=1
+uci set openclash.config.enable_meta_sniffer_pure_ip=1
+uci set openclash.config.china_ip_route=1
+uci set openclash.config.disable_udp_quic=0
+uci set openclash.config.ipv6_enable=0
+uci set openclash.config.ipv6_dns=0
+for db in geo geoip geosite geoasn chnr; do
+    uci set "openclash.config.${db}_auto_update=1"
+    uci set "openclash.config.${db}_update_week_time=1"
+    uci set "openclash.config.${db}_update_day_time=0"
+done
+# Kwrt's boot service commits the staged UCI changes and removes this file.
+exit 0

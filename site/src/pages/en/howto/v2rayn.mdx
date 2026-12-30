@@ -2,20 +2,16 @@
 layout: ../../../layouts/HowTo.astro
 slug: v2rayn
 time: About 10 minutes
-for: Desktop users who already use v2rayN (Windows, Mac, Linux)
+for: Desktop users (Windows, Mac, Linux)
 step: 4
-description: Import this setup's subscription into v2rayN. It works, but Clash Verge Rev is the recommended desktop app.
+description: Use the Shadowrocket URL to load Reality and TLS in v2rayN on a computer.
 ---
 import Callout from "../../../components/Callout.astro";
-import Term from "../../../components/Term.astro";
 import Q from "../../../components/Q.astro";
 import Copy from "../../../components/Copy.astro";
-import Tabs from "../../../components/Tabs.astro";
 
-<Callout type="warn" title="On a computer, Clash Verge Rev is recommended">
-This setup is designed around Clash Verge Rev. The Clash subscription carries a full set of <Term k="分流" text="routing" /> rules: AI sites always go through your server, WeChat and other Chinese apps connect directly, the rules update daily from your own server, and the app shows this month's traffic.
-
-v2rayN only gets **the two nodes** — none of those rules — and routes with its own "bypass mainland China" preset. So: **if you haven't installed an app yet, follow [step 4](/en/guide/4-clients/) and install Clash Verge Rev.** Read on only if you're already used to v2rayN, or Clash Verge won't install on your computer.
+<Callout type="tip" title="Connecting a single computer">
+Use the **Shadowrocket (iPhone)** URL to load both nodes. v2rayN supplies its own routing rules. For the full YAML rules on a router, see [OpenClash](/en/howto/openclash/). On that network, leave the desktop proxy off.
 </Callout>
 
 ## Does it work?
@@ -54,15 +50,15 @@ At the bottom of the main window:
 
 1. "Routing": choose `V4-绕过大陆(Whitelist)` (the default) — mainland China connects directly, everything abroad (including AI sites) goes through your server.
 2. "System proxy": choose "Set system proxy".
-3. Turn on "Enable Tun". With the system proxy alone, the browser's WebRTC can reveal your real IP; Tun blocks that, just like Clash Verge's [TUN mode](/en/howto/clash-verge-tun/). On Windows run v2rayN as administrator; on Mac and Linux it asks for your system password in settings the first time.
+3. Turn on “Enable Tun” so the browser’s WebRTC traffic can also go through the proxy. On Windows run v2rayN as administrator. On Mac and Linux follow the permission prompts.
 
 <Callout type="ok">
 Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) in a browser: the exit is your server's IP, with no DNS or WebRTC leaks.
 </Callout>
 
-## How it differs from Clash Verge Rev
+## Router and desktop subscriptions
 
-| | Clash Verge Rev (recommended) | v2rayN |
+| | OpenClash (router) | v2rayN |
 |---|---|---|
 | Subscription to use | The Clash row | The Shadowrocket (iPhone) row |
 | Nodes | Reality + TLS | Reality + TLS |
@@ -77,5 +73,5 @@ Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) in a browse
 You probably used the Clash row. Switch to the "Shadowrocket (iPhone)" row and update again.
 </Q>
 <Q q="No node connects?">
-First check in settings that VLESS uses the Xray core (the default). If it still fails, import the Clash subscription into Clash Verge Rev: if that works, the problem is in v2rayN's settings; if not, have AI [health-check the server](/en/howto/ai-health-check/).
+Check that VLESS uses Xray, then try each node on another network. If both still fail, [run a server health check](/en/howto/ai-health-check/).
 </Q>

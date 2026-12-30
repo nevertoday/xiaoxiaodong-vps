@@ -13,7 +13,7 @@ import Checkpoint from "../../components/Checkpoint.astro";
 
 ## 怎么看
 
-在连着客户端的设备上，用浏览器打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)，它会自动开始检测。
+在通过软路由或客户端上网的设备上，用浏览器打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)，它会自动开始检测。
 
 | 页面上的项目 | 是什么意思 | 应该是什么 |
 |---|---|---|
@@ -32,6 +32,6 @@ import Checkpoint from "../../components/Checkpoint.astro";
 
 ## 看到的不对
 
-- **出口 IP 是你家的 IP**：流量没走代理，检查客户端是否连接、是否选中了订阅。
+- **出口 IP 是你家的 IP**：检查设备的默认网关和 [OpenClash](/howto/openclash/) 运行状态。单机连接时检查客户端是否连接、是否选中了订阅。
 - **出口 IP 是别的国外 IP**：设备上可能同时开着别的代理或 VPN，或者家里路由器也有代理。
 - **DNS 或 WebRTC 有泄露**：看 [查 DNS 泄露](/howto/dns-leak/) 和 [查 WebRTC 泄露](/howto/webrtc-leak/)。这一项最要紧，先修好它。

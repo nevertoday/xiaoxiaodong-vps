@@ -1,4 +1,6 @@
-# Clash Verge WebRTC 泄露修复手册（给 AI 助手照做）
+# Clash Verge WebRTC 泄露修复手册（旧版）
+
+> 仅供仍在使用 Clash Verge Rev 的用户排查问题。本项目不再推荐新装，请先看[软路由与客户端](./客户端与使用建议.md)。
 
 > **这份文档是做什么的**：在 Windows 或 Mac 上用 Clash Verge Rev 的人，如果检测网站提示「WebRTC 泄露」，并且显示的是国内 IP，就按这份手册修。修好后 WebRTC 照常可用（网页视频、语音不受影响），只是出口变成你的服务器 IP。
 >

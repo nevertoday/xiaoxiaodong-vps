@@ -157,9 +157,9 @@ Where the login-info file is:
 
 - On your computer's **desktop** (both Mac and Windows).
 
-The file contains: the Clash subscription URL, the Shadowrocket subscription URL, the 3x-ui panel login and the CLIProxyAPI address and keys. **You'll need the subscription URL in the next step.**
+The file contains: the OpenClash / Mihomo (Clash YAML) subscription URL, the Shadowrocket subscription URL, the 3x-ui panel login and the CLIProxyAPI address and keys. **You'll need the subscription URL in the next step.**
 
-**How to open it**: it's a plain-text file. On Mac, right-click → "Open With" → "TextEdit"; on Windows, right-click → "Open with" → "Notepad". A subscription URL is one long line starting with `https://` — copy the whole line.
+**How to open it**: it's a plain-text file. On Mac, right-click → "Open With" → "TextEdit"; on Windows, right-click → "Open with" → "Notepad". Copy only the complete URL starting with `https://`. Leave out the backticks and table separators.
 
 <Callout type="no">
 This file holds every password and key. Keep it only on your own computer — never post, screenshot or upload it.
@@ -186,5 +186,5 @@ Reinstalling changes the server's identity fingerprint, and sometimes the port. 
 <Checkpoint id="step3" items={[
   "Verification shows 34/34 passed",
   "ssh my-name logs me straight into the server",
-  "I found the login-info file with the Clash and Shadowrocket subscription URLs",
+  "I found the login-info file with the OpenClash and Shadowrocket subscription URLs",
 ]} />

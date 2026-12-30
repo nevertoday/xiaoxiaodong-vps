@@ -717,7 +717,7 @@ def cmd_xui(a):
                                                'settings': {'fingerprint': 'chrome'}}},
             'sniffing': sniff})
     ids = [int(by_port[PORT['reality']]['id']), int(by_port[PORT['tls']]['id'])]
-    for email, cid, sub, flow, note in ((c['email_clash'], c['uuid_clash'], c['sub_id_clash'], 'xtls-rprx-vision', 'OpenClash / Mihomo / Clash Verge Rev'),
+    for email, cid, sub, flow, note in ((c['email_clash'], c['uuid_clash'], c['sub_id_clash'], 'xtls-rprx-vision', 'OpenClash / Mihomo (Clash YAML)'),
                                          (c['email_mobile'], c['uuid_mobile'], c['sub_id_mobile'], '', 'Shadowrocket')):
         found = api.call('GET', 'clients/get/' + urllib.parse.quote(email))
         if found.get('success'):
@@ -1274,7 +1274,7 @@ def cmd_export(a):
 
 | {L['use']} | {L['url']} |
 | --- | --- |
-| Clash Verge Rev / OpenClash / Mihomo | `{sub}{c['clash_path']}{c['sub_id_clash']}` |
+| OpenClash / Mihomo (Clash YAML) | `{sub}{c['clash_path']}{c['sub_id_clash']}` |
 | {L['mobile']} | `{sub}{c['sub_path']}{c['sub_id_mobile']}` |
 
 {nodes}

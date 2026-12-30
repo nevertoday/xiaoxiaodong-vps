@@ -19,15 +19,15 @@ You only need these three to begin; you'll pick up the rest as you go.
 
 - **Server** (<Term k="VPS" />): a computer you rent in a data center abroad, running 24/7. You never see it; you control it remotely.
 - **<Term k="节点" text="Node" />**: the encrypted tunnel from your computer to that server. Websites see the server's IP, not yours.
-- **<Term k="订阅" text="Subscription" />**: a URL. Your app opens it to get the nodes and the rules for "which sites go through the server", and keeps them updated.
+- **<Term k="订阅" text="Subscription" />**: a URL your router or app uses to fetch nodes. The Clash YAML subscription also includes rules that decide which sites go through the server.
 
 ## First: your computer and the server
 
-The whole guide involves just two machines, and the split is simple:
+Two machines are involved in setting up the VPS.
 
 | | What it is | What you do |
 |---|---|---|
-| **Your computer** | The Windows or Mac you use every day | Install Codex and talk to it; at the end, install the apps you browse with |
+| **Your computer** | The Windows or Mac you use every day | Install Codex, save the subscriptions and choose how to connect |
 | **The server** | The computer you rent in a data center abroad | Buy it and note down its IP and password. That's all |
 
 **You don't install anything on the server, and you don't log in to it.** The AI on your computer sets everything up there remotely.
@@ -36,23 +36,23 @@ The whole guide involves just two machines, and the split is simple:
 
 | Item | Used for | If you don't have it |
 |---|---|---|
-| A computer (Windows or Mac) | Installing Codex and the apps | Required. Configuring the server also happens here, done by Codex |
+| A computer (Windows or Mac) | Installing Codex and configuring your network | Required. Configuring the server also happens here, done by Codex |
 | A way to pay on overseas websites | Buying the server | BandwagonHost, the recommended provider, accepts **Alipay** (支付宝), so Alipay is all you need; DMIT also accepts Alipay, as well as WeChat Pay, PayPal and credit cards. See [Paying on overseas websites](/en/howto/payment/) |
 | An email address that receives mail reliably | Provider account, server-ready email | Gmail is recommended — see [Create a Google account](/en/howto/gmail/) |
 | Codex (recommended; needs a paid ChatGPT plan) | Letting AI configure the server for you | Step 1 shows how to install it; chat-only AI doesn't count. Not required: in step 3 you can type the commands yourself |
-| A non-China Apple ID (iPhone only) | Downloading Shadowrocket | It's not in the China App Store — see [Create a non-China Apple ID](/en/howto/apple-id/) |
+| A non-China Apple ID (for Shadowrocket) | Downloading Shadowrocket | It's not in the China App Store — see [Create a non-China Apple ID](/en/howto/apple-id/) |
 
 ## Roughly what it costs
 
 - **Server**: the only required cost, paid quarterly or yearly; check the provider's site for prices. 1 vCPU and 1 GB RAM are enough.
-- **Computer app**: Clash Verge Rev, free.
+- **<Term k="软路由" text="Software router" /> (optional)**. For several devices, you can use an [R4S](/en/howto/r4s/) with a microSD card, reader, Ethernet cables and power supply.
 - **iPhone app**: Shadowrocket, a one-off purchase of about US$3 on the US App Store (check the store page).
 - **Codex** (optional): needs a paid ChatGPT plan. Skip the AI route and you skip this cost.
 - **Certificate, rules, AI API software**: all free. No domain needed.
 
 ## How long it takes
 
-About an hour the first time, mostly buying the server and installing apps. Letting AI configure the server takes around 10 minutes. A second server is much faster.
+About an hour the first time, mostly buying the server and connecting devices. Allow another 30–60 minutes for a fresh R4S setup. Letting AI configure the server takes around 10 minutes. A second server is much faster.
 
 <Callout type="warn" title="Finish before you leave">
 Many tools are hard to reach where the internet is restricted — AI tools, app download sites, sometimes even GitHub. Do the whole process before you travel, and test on both phone and computer.
@@ -89,5 +89,5 @@ Airports share a pool of servers among many people — cheap and easy. Your own 
   "I checked the provider's payment options and can pay",
   "I have an email address that receives mail reliably",
   "I've chosen a route: let AI do it, or type it myself",
-  "(iPhone users) I know I'll need a non-China Apple ID",
+  "(Shadowrocket users) I know I'll need a non-China Apple ID",
 ]} />

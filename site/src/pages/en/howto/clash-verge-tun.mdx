@@ -11,6 +11,10 @@ import Term from "../../../components/Term.astro";
 import Q from "../../../components/Q.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 
+<Callout type="warn" title="Legacy guide for existing users">
+We no longer recommend Clash Verge Rev. For a new setup, see [step 4](/en/guide/4-clients/) or [the R4S guide](/en/howto/r4s/).
+</Callout>
+
 ## Why
 
 Clash Verge's "System Proxy" only takes over the browser's web traffic (TCP). The browser's <Term k="WebRTC" /> reports your IP over UDP, which doesn't go through the system proxy — so test sites can see your real IP.

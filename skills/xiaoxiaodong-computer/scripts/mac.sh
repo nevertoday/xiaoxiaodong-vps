@@ -1,7 +1,7 @@
 #!/bin/bash
 # Check and set this Mac up as a Los Angeles user for check.xiaoxiaodong.ai. Nothing here talks to the network.
-# Clash Verge is the user's to install and set up; this only reads its settings.
-#   status                          read-only report, one line per item
+# Only 'status verge' reads legacy Clash Verge settings.
+#   status [verge]                  read-only report, one line per item
 #   profiles <browser>              list a browser's profiles and their languages (chrome, edge, brave, firefox)
 #   fix-system [--prompt TEXT]      time zone, automatic time zone, IPv6 on the networks in use (one admin password dialog)
 #   fix-lang <browser> [profile]    English first in one profile (default: the last used one); the browser must be closed
@@ -13,7 +13,7 @@ WANT_TZ=America/Los_Angeles
 VERGE="$HOME/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev"
 SUPPORT="$HOME/Library/Application Support"
 FIREFOX="$SUPPORT/Firefox"
-# Other proxy clients fight Clash Verge for the network: ask the user to quit them.
+# List local clients so users can check for overlapping routes.
 PROXY='clashx|clash for|mihomo.party|mihomo-party|flclash|surge|stash|quantumult|shadowrocket|v2rayu|v2rayx|v2rayn|shadowsocks|qv2ray|nekoray|nekobox|hiddify|sing-box|karing|expressvpn|nordvpn|surfshark|protonvpn|mullvad|astrill|letsvpn|快连|psiphon|lantern|uu加速|uubooster|xunyou|迅游|leigod|雷神|qiyou|奇游'
 # Work and mesh VPNs may conflict too, but they are the user's business: only mention them.
 WORKVPN='anyconnect|globalprotect|forticlient|tailscale|zerotier|wireguard|openvpn|tunnelblick'
@@ -86,7 +86,7 @@ others_status() {
   proxy=$(printf '%s\n' "$names" | grep -Ei "$PROXY" | grep -Eiv 'clash.verge|verge-mihomo' | paste -sd, - | sed 's/,/, /g')
   work=$(printf '%s\n' "$names" | grep -Ei "$WORKVPN" | paste -sd, - | sed 's/,/, /g')
   vpn=$(scutil --nc list 2>/dev/null | awk -F'"' '/\(Connected\)/{print $2}' | paste -sd, - | sed 's/,/, /g')
-  if [ -n "$proxy" ]; then line FIX other-proxy "also running: $proxy"
+  if [ -n "$proxy" ]; then line INFO other-proxy "running: $proxy"
   else line OK other-proxy "no other proxy client or game booster running"
   fi
   [ -n "$work$vpn" ] && line INFO work-vpn "running: ${work}${work:+${vpn:+, }}${vpn}"
@@ -202,14 +202,18 @@ sub_files() {
 
 # The Clash subscription in the login-info file. Read here and passed on, never printed.
 sub_url() {
-  grep -F '| Clash Verge Rev / OpenClash / Mihomo |' "$1" 2>/dev/null | head -1 | sed -n 's/.*`\(https\{0,1\}:[^`]*\)`.*/\1/p'
+  grep -F -e '| OpenClash / Mihomo (Clash YAML) |' -e '| Clash Verge Rev / OpenClash / Mihomo |' "$1" 2>/dev/null | head -1 | sed -n 's/.*`\(https\{0,1\}:[^`]*\)`.*/\1/p'
 }
 
 # --- Commands ---------------------------------------------------------------
 
 status() {
   line INFO os "macOS $(sw_vers -productVersion)"
-  clash_status
+  if [ "${1:-}" = verge ]; then
+    clash_status
+  elif pgrep -x clash-verge >/dev/null; then
+    line INFO clash-verge "running: check for overlap with the router or other clients"
+  fi
   others_status
   ipv6_status
   tz_status
@@ -284,11 +288,11 @@ fix_lang() {
 }
 
 case "${1:-status}" in
-  status) status ;;
+  status) status "${2:-}" ;;
   profiles) profiles "${2:-}" ;;
   fix-system) shift; fix_system "$@" ;;
   fix-lang) fix_lang "${2:-}" "${3:-}" ;;
   open-location) open "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices" ;;
   open-clash) open -a "Clash Verge" ;;
-  *) echo "usage: mac.sh status | profiles <browser> | fix-system [--prompt TEXT] | fix-lang <browser> [profile] | open-location | open-clash" >&2; exit 2 ;;
+  *) echo "usage: mac.sh status [verge] | profiles <browser> | fix-system [--prompt TEXT] | fix-lang <browser> [profile] | open-location | open-clash" >&2; exit 2 ;;
 esac

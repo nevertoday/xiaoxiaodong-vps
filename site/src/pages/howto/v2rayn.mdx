@@ -2,20 +2,16 @@
 layout: ../../layouts/HowTo.astro
 slug: v2rayn
 time: 约 10 分钟
-for: 已经在用 v2rayN 的电脑用户（Windows、Mac、Linux）
+for: 电脑用户（Windows、Mac、Linux）
 step: 4
-description: 在 v2rayN 里导入这套方案的订阅。能用，但电脑上首推 Clash Verge Rev。
+description: 在电脑的 v2rayN 里用 Shadowrocket 订阅地址导入 Reality 和 TLS 节点。
 ---
 import Callout from "../../components/Callout.astro";
-import Term from "../../components/Term.astro";
 import Q from "../../components/Q.astro";
 import Copy from "../../components/Copy.astro";
-import Tabs from "../../components/Tabs.astro";
 
-<Callout type="warn" title="电脑上首推 Clash Verge Rev">
-这套方案是按 Clash Verge Rev 设计的。Clash 订阅里自带一整套<Term k="分流" />规则：AI 网站固定走你的服务器、微信等国内应用直连、规则每天从你自己的服务器更新，客户端里还能看到本月流量。
-
-v2rayN 只能拿到**两个节点**，这些规则一条都没有，分流靠 v2rayN 自带的「绕过大陆」。所以：**还没装客户端的，直接按 [第 4 步](/guide/4-clients/) 装 Clash Verge Rev**；已经习惯 v2rayN、或者 Clash Verge 在你电脑上装不了，再看这一篇。
+<Callout type="tip" title="单独给电脑连接">
+这里用 **Shadowrocket（iPhone）** 那行地址拿两个节点，分流靠 v2rayN 自带的规则。要在软路由上用完整的 YAML 分流规则，看 [OpenClash](/howto/openclash/)。已经走软路由时，电脑不用再开代理。
 </Callout>
 
 ## 能不能用
@@ -54,15 +50,15 @@ Mac 版没有签名，打开时可能提示「已损坏」。装好后在终端�
 
 1. 「路由」选 `V4-绕过大陆(Whitelist)`（默认就是它）：国内直连，国外（包括 AI 网站）走你的服务器。
 2. 「系统代理」选「自动配置系统代理」。
-3. 打开「启用 Tun」。只开系统代理时，浏览器的 WebRTC 会暴露你的真实 IP，开了 Tun 才能挡住，作用和 Clash Verge 的[虚拟网卡模式](/howto/clash-verge-tun/)一样。Windows 要以管理员身份运行 v2rayN；Mac 和 Linux 第一次会要求在设置里填系统密码。
+3. 打开「启用 Tun」，让浏览器 WebRTC 用到的 UDP 也能走代理。Windows 要以管理员身份运行 v2rayN，Mac 和 Linux 按系统提示授权。
 
 <Callout type="ok">
 浏览器打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)，出口是你服务器的 IP，DNS 和 WebRTC 都没有泄露。
 </Callout>
 
-## 和 Clash Verge Rev 的区别
+## 软路由和单机订阅有什么区别
 
-| | Clash Verge Rev（首推） | v2rayN |
+| | OpenClash（软路由） | v2rayN |
 |---|---|---|
 | 用哪个订阅 | Clash 那一行 | Shadowrocket（iPhone）那一行 |
 | 节点 | Reality + TLS | Reality + TLS |
@@ -77,5 +73,5 @@ Mac 版没有签名，打开时可能提示「已损坏」。装好后在终端�
 多半是用了 Clash 那一行的地址。换成「Shadowrocket（iPhone）」那一行，再更新一次。
 </Q>
 <Q q="节点都连不上？">
-先在设置里确认 VLESS 用的是 Xray 内核（默认就是）。还不行，用 Clash Verge Rev 导入 Clash 订阅试一下：Clash Verge 能通，就是 v2rayN 这边的设置问题；也不通，让 AI 给服务器[体检](/howto/ai-health-check/)。
+先确认 VLESS 用的是 Xray 内核，再换个网络分别试两个节点。都不通的话，让 AI 给服务器[体检](/howto/ai-health-check/)。
 </Q>

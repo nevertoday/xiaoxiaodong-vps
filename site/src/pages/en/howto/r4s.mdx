@@ -1,0 +1,122 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: r4s
+time: About 30–60 minutes
+for: NanoPi R4S owners sharing a connection across several devices
+step: 4
+description: Flash a microSD card with balenaEtcher, boot the NanoPi R4S, restore the matching settings and connect OpenClash to your own 3x-ui YAML subscription.
+---
+import Callout from "../../../components/Callout.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Q from "../../../components/Q.astro";
+import EtcherDemo from "../../../components/EtcherDemo.astro";
+import R4SWiring from "../../../components/R4SWiring.astro";
+import R4SDownloads from "../../../components/R4SDownloads.astro";
+
+To share a subscription across a computer, phone and TV, you can set it up once on a router. Here the router is a small computer called the [NanoPi R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S). This example uses Kwrt 25.12.7, based on OpenWrt. OpenClash uses routing rules to decide which sites to visit directly and which to reach through your VPS.
+
+**Start with one computer.** Leave everyone else on your existing home router. Already have a working OpenWrt router with OpenClash? [Go straight to the YAML subscription](/en/howto/openclash/).
+
+<Callout type="warn" title="For a fresh NanoPi R4S installation only">
+The Kwrt 25.12.7 image and preset have been checked offline. The full process has yet to be tested on an R4S. Keep your old card and test with a spare. If your router is already configured, skip flashing and restoring and [add your own subscription](/en/howto/openclash/).
+</Callout>
+
+## 1. Collect the three things you need
+
+Get the R4S and its power supply, a microSD (TF) card you can erase, a card reader, two Ethernet cables and a computer. Use a USB Ethernet adapter if needed. Save this page and the files locally before you disconnect.
+
+The demo uses a **SanDisk 32 GB microSD card**. The capacity is just an example. Check the size printed on your own card before selecting a drive.
+
+| What | Where to use it |
+|---|---|
+| Firmware archive `R4S.zip` | Extract it. **Select only `R4S.img` in Etcher.** |
+| Teaching preset `R4S-setup.tar.gz` | **Keep it compressed** and upload it under Restore backup in Kwrt after boot. |
+| Your private Clash YAML subscription URL | Generated when you set up the VPS in [step 3](/en/guide/3-deploy/). Add it in OpenClash |
+
+<R4SDownloads />
+
+## 2. Flash the card with Etcher
+
+<Callout type="no" title="Flashing erases the entire selected drive">
+Back up the card and disconnect other external drives and USB sticks. To keep your old system, use a new card and set the old one aside.
+</Callout>
+
+<EtcherDemo />
+
+### Choose the firmware on your computer
+
+1. Install **balenaEtcher** from [etcher.io](https://etcher.io/). Download both files and verify their SHA-256 checksums against the release. Extract `R4S.zip` and locate `R4S.img`. The demo uses Downloads.
+2. In Etcher, click **Flash from file** on the left. In the file picker, open that folder, **select the R4S system image and click Open**. Leave `R4S-setup.tar.gz` and YAML files alone.
+3. Check the image name on the left of Etcher. Click **Change** if needed. Choose the target card next.
+
+### Choose the card, write and validate
+
+1. Insert the microSD card into the reader. Note the drives already on your computer, then plug in the reader and click **Select target**. Etcher may show the reader name instead of `SanDisk`. **Find the new drive, check its capacity against the card and select only that drive.** If unsure, stop here.
+2. Check the image on the left and the card in the middle. Click **Flash!** and authorize it. Cancel or ignore prompts to format or initialize the card.
+3. Wait through **Flashing**, **Validating** and **Finishing**. **Keep the reader connected even at 100%.** Check for a completed flash, one successful target and no errors or skipped validation. If validation failed or was skipped, flash again and finish validation before using the card.
+
+### When can I unplug the reader?
+
+[Etcher attempts to unmount the card after success](https://github.com/balena-io/etcher/blob/3a3102c06f94fec04475baa7c0501fbc7527fc51/lib/util/child-writer.ts#L71-L77). If the system has already ejected it, skip manual ejection. If the device is still listed for ejection, follow the steps for your system.
+
+- **[Windows](https://support.microsoft.com/en-gb/windows/hardware/safely-remove-hardware-in-windows)** Open **Safely Remove Hardware and Eject Media** in the taskbar tray. Check hidden icons if needed. Choose **Eject** for your USB reader and wait for the safe removal notification.
+- **[Mac](https://support.apple.com/en-us/guide/mac-help/mh28068/mac)** Select the card in the Finder sidebar and choose **File → Eject**. If prompted, confirm the volumes belong to this card and eject them all. Wait for its icon to disappear.
+
+If the device is busy, close windows and apps using it and try again. A missing drive letter alone does not confirm safe removal. If unsure, save your work and shut the computer down fully before disconnecting.
+
+**Once ejected, unplug the USB reader from your computer, then take the card out of the reader.** With a built-in slot, remove the card directly after ejection. If you used a full-size SD adapter, take the microSD card out of it. **Insert only the microSD card into the R4S with the power disconnected.**
+
+## 3. Boot and sign in
+
+<R4SWiring boot />
+
+1. [Insert the card with the R4S powered off](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S). Leave it in while the router runs. Leave **WAN** empty. Connect **LAN** directly to your computer. This build assigns `eth1` to LAN and `eth0` to WAN.
+2. Temporarily disconnect Wi-Fi and set Ethernet to obtain an address automatically (DHCP). Power on the R4S and wait for the computer to receive an address.
+3. Check the Ethernet default gateway. On this fresh image, expect `10.0.0.1`. Open `http://10.0.0.1` in your browser. This build's first-boot script sets both the username and initial password to `root`.
+4. **Keep WAN disconnected. Change the admin password immediately under System → Administration.** Sign out and verify the new password. A “No internet” message is normal at this stage.
+
+## 4. Apply the teaching preset in Kwrt
+
+1. Go to System → Backup / Flash Firmware. Click Generate archive and keep your own backup private. It may contain credentials and keys.
+2. Under **Restore backup → Upload archive**, select `R4S-setup.tar.gz` without extracting it. Avoid the firmware flashing controls and the OpenClash restore page.
+3. Expect **33 files**, including the core, rules and geographic data under `etc/openclash/` and one startup script, `etc/uci-defaults/99-r4s-setup`. Cancel if the list includes `etc/shadow` or `etc/dropbear/`, or the checksum differs. Otherwise, click Continue and leave power connected throughout the reboot.
+4. Sign in again at `http://10.0.0.1` with the password you chose. Check that MosDNS is running and OpenClash is stopped. If the preset didn't apply, check the model, firmware version and any existing subscriptions before proceeding.
+
+<Callout type="tip" title="What changes?">
+The preset uses IPv4, disables automatic WAN6 startup and LAN IPv6 advertisements, and configures MosDNS and OpenClash with Fake-IP and rule mode. It preserves your passwords, keys and MAC addresses. It contains no nodes. Start OpenClash after adding your own subscription.
+</Callout>
+
+## 5. Connect the home network
+
+Here the home router keeps handling the broadband connection. The R4S acts as a second router with a DHCP client on WAN and a DHCP server on LAN.
+
+<R4SWiring />
+
+1. Keep the computer connected to the R4S. Connect the home router's **LAN** to the R4S **WAN**.
+2. In Network → Interfaces, check for a WAN address. WAN and LAN need separate subnets. If both use `10.0.0.x` with mask `255.255.255.0`, disconnect WAN, move the R4S LAN to an unused subnet, reconnect to the new admin address and confirm the change before reconnecting WAN.
+3. With OpenClash still off, visit a site that normally works. If it loads, basic routing works.
+
+## 6. Connect your own VPS
+
+Check the core status in Services → OpenClash first. The preset includes an ARM64 core. If it still shows as missing, open Plugin Settings → Version Update, download the `linux-arm64` **Mihomo (Meta)** core and confirm a version appears.
+
+Open the desktop file `my-server-name-subscriptions-and-accounts-en.md` and copy the complete URL from the **OpenClash / Mihomo** row. Add it under Services → OpenClash → Config Subscribe. Disable online conversion, save and update, select the downloaded profile and start OpenClash.
+
+Follow [Import the 3x-ui YAML subscription in OpenClash](/en/howto/openclash/) to select nodes and check the exit IP. Look for your own `name-Reality` and `name-TLS` and [run step 5](/en/guide/5-verify/) on the connected computer.
+
+The R4S has no built-in Wi-Fi. Once the test passes, move the LAN cable from your computer to a wireless access point (AP). Connect phones and TVs to that AP’s Wi-Fi. To keep the computer wired, connect a switch to the R4S LAN and plug both the computer and the AP into the switch. Devices on the original router's Wi-Fi or cellular data bypass the R4S.
+
+## Stuck?
+
+<Q q="No address, or locked out after restoring?">
+Check LAN, the Ethernet link lights and automatic addressing. If the address starts with `169.254.` or there's no gateway, unplug WAN and reconnect the computer to LAN with DHCP enabled. Once you have a `10.0.0.x` address, open `10.0.0.1` again. Leave the home router as it is.
+</Q>
+<Q q="How do I get back online as before?">
+Reconnect to your original router by cable or Wi-Fi. To return to the previous R4S system, shut down, disconnect power and insert the old card. Keep backups containing your private subscription out of chats and issues.
+</Q>
+
+<Checkpoint id="r4s" items={[
+  "I can sign in after restoring and have changed the admin password",
+  "The wired computer has internet access with OpenClash off",
+  "With OpenClash on, I see both nodes and my VPS exit IP without a desktop proxy",
+]} />

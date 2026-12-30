@@ -1,0 +1,70 @@
+---
+import { langOf } from "../data/nav.js";
+interface Props { boot?: boolean }
+const { boot = false } = Astro.props;
+const en = langOf(Astro.url.pathname) === "en";
+const caption = boot
+  ? en ? "Insert the card with power off. Leave WAN empty, connect LAN to the computer, then power on." : "断电插卡，WAN 留空。用一根网线把 LAN 接到电脑，再通电。"
+  : en ? "Home LAN to R4S WAN. Keep R4S LAN connected to the computer. Check port assignments in the firmware guide." : "原路由 LAN 接 R4S 的 WAN。R4S 的 LAN 仍接电脑。网口位置以固件说明为准。";
+const ink = "#233344", wire = "#087761";
+const cables = boot ? [[394, 529]] : [[157, 286], [394, 529]];
+---
+<figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 228" role="img" aria-label={caption}
+    font-family="Helvetica Neue,PingFang SC,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill={ink}>
+    <rect width="680" height="228" fill="#f3f6f8" />
+    <text x="103" y="42">{boot ? (en ? "Power off" : "断电插卡") : (en ? "Home router" : "原路由")}</text>
+    <text x="340" y="42">NanoPi R4S</text>
+    <text x="577" y="42">{en ? "Computer" : "电脑"}</text>
+    {boot ? (
+      <g>
+        <path d="M201 25v178" stroke="#ccd6dd" stroke-dasharray="5 6" stroke-width="2"/>
+        <path d="M66 93l24-24h46v93H66v-24h6v-14h-6z" fill={ink}/>
+        {[94, 104, 114, 124].map(x => <path d={`M${x} 77v23`} stroke="#f8cf70" stroke-width="6"/>)}
+        <rect x="73" y="106" width="62" height="24" rx="3" fill="#c62936"/>
+        <text x="104" y="123" fill="#fff" font-size="15">SanDisk</text>
+        <text x="102" y="152" fill="#fff" font-size="18">32 GB</text>
+        <text x="102" y="203" font-size="22">microSD (TF)</text>
+      </g>
+    ) : (
+      <g>
+        <path d="M50 118V77m113 41V77" stroke={ink} stroke-linecap="round" stroke-width="7"/>
+        <path d="M82 79q24-20 48 0M92 90q14-11 28 0" fill="none" stroke={ink} stroke-width="5" stroke-linecap="round"/>
+        <circle cx="106" cy="99" r="3.5"/>
+        <rect x="29" y="113" width="158" height="46" rx="7" fill="#fff" stroke={ink} stroke-width="4"/>
+        {[48, 62, 76].map(x => <circle cx={x} cy="136" r="4" fill={wire}/>)}
+        <text x="157" y="203" fill={wire}>LAN</text>
+      </g>
+    )}
+    {/* Logical port assignments only. The physical position can vary by firmware. */}
+    <rect x="250" y="81" width="180" height="80" rx="7" fill={ink}/>
+    {Array.from({ length: 16 }, (_, i) => <path d={`M${265 + i * 10} 76v24`} stroke="#526174" stroke-width="6" stroke-linecap="round"/>)}
+    <circle cx="340" cy="136" r="4" fill="#adf4d7"/>
+    <path d="M528 153V79a5 5 0 0 1 5-5h98a5 5 0 0 1 5 5v74" fill="#fff" stroke={ink} stroke-width="5"/>
+    <path d="M506 152h152l-9 12H515z"/>
+    <path d="M564 112h36m-13-13 13 13-13 13" fill="none" stroke={wire} stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    {([...(boot ? [] : [157]), 286, 394, 529]).map(x => (
+      <g transform={`translate(${x} 136)`}>
+        <rect x="-20" y="-16" width="40" height="32" fill="#fff" stroke={ink} stroke-width="3"/>
+        <path d="M-15-10h30V6H6v5H-6V6h-9z"/>
+        <path d="M-10-9v5m5-5v5m5-5v5m5-5v5m5-5v5" stroke="#ffd684" stroke-width="2.5"/>
+      </g>
+    ))}
+    {cables.map(([from, to]) => (
+      <g transform="translate(0 136)">
+        <path d={`M${from} 0H${to}`} stroke="#f3f6f8" stroke-width="13"/>
+        <path d={`M${from} 0H${to}`} stroke={wire} stroke-width="7"/>
+        {[from, to].map(x => <rect x={x - 9} y="-8" width="18" height="16" rx="2" fill={wire}/>)}
+      </g>
+    ))}
+    <text x="286" y="203" fill={boot ? "#994018" : wire} font-size={boot ? "21" : "24"}>{boot ? (en ? "WAN empty" : "WAN 留空") : "WAN"}</text>
+    <text x="394" y="203" fill={wire}>LAN</text>
+    <text x="577" y="203" fill={wire}>{en ? "Ethernet" : "有线网口"}</text>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>
+<style>
+  figure { margin: var(--space-5) 0; }
+  svg { width: 100%; display: block; height: auto; }
+  figcaption { margin-top: var(--space-2); color: var(--muted); font-size: var(--text-sm); line-height: 1.6; }
+</style>

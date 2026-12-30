@@ -88,7 +88,7 @@ Si l'IA n'arrive pas à télécharger le projet, [téléchargez le ZIP](https://
 
 À la fin, un fichier `my-server-votre-nom-subscriptions-and-accounts-fr.md` apparaît sur votre bureau, avec :
 
-- l'**URL d'abonnement Clash** pour ordinateur et routeur, et l'**URL d'abonnement Shadowrocket** pour iPhone ;
+- l’URL **OpenClash / Mihomo (Clash YAML)** pour le routeur et l’URL **Shadowrocket** pour iPhone et v2rayN.
 - l'adresse, l'utilisateur et le mot de passe du panneau 3x-ui ;
 - l'adresse du panneau CLIProxyAPI, sa clé de connexion, l'adresse de l'API et la clé API.
 
@@ -112,16 +112,16 @@ Ensuite, il suffit de dire à l'IA « utilise xiaoxiaodong-vps pour configurer m
 
 ### 4. Importez l'abonnement
 
-- **Ordinateur (recommandé : Clash Verge Rev)** : installez [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases), importez l'URL d'abonnement Clash, choisissez le mode **Règles (Rule)** et activez le **mode TUN** (carte réseau virtuelle ; installez le service si on vous le demande). Avec le seul proxy système, le WebRTC du navigateur peut révéler votre vraie IP : voir le [guide de correction des fuites WebRTC](./docs/Clash-Verge-WebRTC泄露修复手册.md) (en chinois, rédigé pour qu'un assistant IA puisse le suivre pas à pas).
+- **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Écrivez l’image de Kwrt sur la carte avec Etcher, démarrez le R4S, changez le mot de passe et importez les réglages.
+- Ajoutez l’URL d’abonnement **Clash YAML** de votre VPS dans [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/). Désactivez la conversion en ligne, actualisez et sélectionnez le profil, puis démarrez le service.
+- **Connexion sur ordinateur**. Dans [v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/), importez uniquement les nœuds avec l’URL **Shadowrocket**. Choisissez « Bypass Mainland China » et activez TUN.
 - **iPhone** : importez l'URL d'abonnement Shadowrocket dans Shadowrocket.
-- **Routeur (OpenClash)** : la même URL d'abonnement Clash fonctionne, tous les appareils de la maison passent par la ligne. Ajoutez-la dans l'abonnement de configuration (n'importez pas le fichier YAML, sinon la consommation ne s'affiche pas et les règles ne se mettent pas à jour), désactivez la conversion d'abonnement en ligne et utilisez le cœur Meta.
-- **Vous utilisez déjà v2rayN (Windows / Mac / Linux)** : ça fonctionne, mais seulement en solution de repli. Importez l'URL de la ligne « Shadowrocket (iPhone) » (pas celle de Clash), choisissez le routage « contourner la Chine continentale » et activez TUN contre les fuites WebRTC. Cet abonnement ne contient que les nœuds, sans les règles IA ni WeChat en direct : sur ordinateur, Clash Verge Rev reste recommandé. Voir le [guide v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) (en anglais).
 
 Ouvrez ensuite le Test réseau XXD sur <https://check.xiaoxiaodong.ai/?lang=fr>. En une quinzaine de secondes, il vérifie si votre connexion ressemble à celle d'un utilisateur local à Los Angeles, sur 100 points. Le plus important est qu'il n'y ait aucune fuite : les deux critères « Aucune fuite DNS et son IP est détectée » et « Aucune fuite WebRTC et son IP est détectée » doivent obtenir leurs points (vérifiez WebRTC sur ordinateur).
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=fr"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-fr-dark.svg"><img src="docs/readme/check-fr-light.svg" width="480" alt="Obtenez 100 avant usage · check.xiaoxiaodong.ai"></picture></a></p>
 
-**Pas encore 100 points et pas envie de tout régler vous-même ? (En test)** Si Codex est installé sur votre ordinateur, envoyez-lui le texte ci-dessous. Il vérifie d'abord votre configuration, vous liste ce qu'il faut changer et attend votre accord avant d'agir : il modifie lui-même le fuseau horaire, la langue principale du navigateur et l'IPv6 du système ; pour les options de Clash Verge et la localisation, vous cliquez vous-même et il vous indique où cliquer ; enfin, vous confirmez le score sur le Test réseau XXD. Installez d'abord Clash Verge et importez l'abonnement vous-même.
+**Pas encore 100 points et pas envie de tout régler vous-même ? (En test)** Connectez-vous via le routeur ou l’application, puis envoyez le texte ci-dessous à Codex sur votre ordinateur. Il vérifiera les réglages et demandera votre accord avant de modifier le fuseau horaire, la langue du navigateur ou IPv6.
 
 ```text
 Merci de configurer mon ordinateur selon le plan « XXD VPS » pour obtenir 100 points au Test réseau XXD.

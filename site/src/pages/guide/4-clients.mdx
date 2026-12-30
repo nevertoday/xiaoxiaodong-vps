@@ -2,70 +2,45 @@
 layout: ../../layouts/Guide.astro
 step: 4
 need: 登录信息文件里的订阅地址
-description: 在电脑、手机、路由器上装客户端，导入订阅。
+description: 用 R4S 软路由共享线路，或在电脑和手机上单独导入订阅。
 ---
 import Callout from "../../components/Callout.astro";
-import Term from "../../components/Term.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
 import Q from "../../components/Q.astro";
 import Tabs from "../../components/Tabs.astro";
-import Shot from "../../components/Shot.astro";
 
-## 这一步做什么
+## 准备在哪里用？
 
-在你要用的每台设备上装一个客户端，把<Term k="订阅" />地址导进去。导入以后，客户端会自动拿到两个<Term k="节点" />和全部<Term k="分流" />规则。
+**家里多台设备一起用**，可以让 [R4S 软路由](/howto/r4s/) 统一分流。**没有软路由，或者出门在外**，点下面的电脑或手机标签，单独连接就行。同一台设备一次选一种方式。
 
-登录信息文件里有两个订阅地址，**别弄混**：
+打开[第 3 步](/guide/3-deploy/)生成的文件，找到「代理订阅」。按下表选一行，只复制完整的 `https://` 网址。
 
-| 订阅地址 | 给谁用 |
+| 找哪一行 | 在哪里用 |
 |---|---|
-| Clash Verge Rev / OpenClash / Mihomo 那一行 | 电脑（Windows、Mac）、安卓、路由器 |
-| Shadowrocket（iPhone）那一行 | iPhone、iPad |
+| OpenClash / Mihomo (Clash YAML) | 路由器上的 OpenClash、安卓的 FlClash 或 Clash Meta，带分流规则 |
+| Shadowrocket（iPhone） | iPhone、iPad 的 Shadowrocket 和电脑的 v2rayN，只有节点 |
 
-<Tabs id="dev" label="你的设备" items={[["pc", "Windows / Mac"], ["ios", "iPhone / iPad"], ["android", "安卓"], ["router", "路由器"]]}>
+本项目不再推荐 Clash Verge Rev。旧文件里带这个名称的 OpenClash 那一行仍然有效，软路由可以继续用。
+
+<Tabs id="dev" label="接入方式" items={[["router", "软路由 R4S"], ["pc", "电脑"], ["ios", "iPhone / iPad"], ["android", "安卓"]]}>
+<div slot="router">
+
+### 软路由配一次，接在它后面的设备都能用
+
+1. 刚拿到 R4S，先看[用 Etcher 写卡、开机、恢复设置](/howto/r4s/)。已经装好 OpenWrt 和 OpenClash 的，跳过刷卡。
+2. [在 OpenClash 导入自己的 3x-ui YAML 订阅](/howto/openclash/)，更新后选中配置，启动服务。
+3. 先让一台电脑接在 R4S 下，关掉电脑上的代理和 VPN，再[检查出口 IP](/guide/5-verify/)。
+
+</div>
 <div slot="pc">
 
-### 1. 安装 Clash Verge Rev
+### 只在这台电脑上用
 
-到官方发布页 [github.com/clash-verge-rev/clash-verge-rev/releases](https://github.com/clash-verge-rev/clash-verge-rev/releases) 下载最新版，按自己的系统和芯片选安装包。怎么选见 [Windows](/howto/clash-verge-windows/) 和 [Mac](/howto/clash-verge-mac/) 两篇 How-to。
+电脑已经通过 R4S 上网，直接去[第 5 步](/guide/5-verify/)。单独连接时，Windows、Mac、Linux 都可以参考 [v2rayN 教程](/howto/v2rayn/)。
 
-<Shot src="clash-verge-download-zh.gif" w={924} h={606} alt="在 Clash Verge Rev 发布页找到安装包的四个步骤" caption="动图：在官方发布页找到该下载的安装包。图里的版本号是录制时的，建议下载最新版使用。" />
-
-<Callout type="warn">
-认准 **Clash Verge Rev**。旧的 Clash for Windows 已经停更，打不开这份订阅。
-</Callout>
-
-### 2. 导入订阅
-
-1. 打开 Clash Verge，点左侧「订阅」。
-2. 在上方「订阅文件链接」输入框里，粘贴**Clash 订阅地址**，点「导入」。
-3. 导入后，点一下新出现的那张订阅卡片，让它变成选中状态。
-
-### 3. 选规则模式，打开虚拟网卡模式
-
-1. 点左侧「代理」，上方模式选「规则」。
-2. 点左侧「设置」，打开「<Term k="虚拟网卡" text="虚拟网卡模式" />」。第一次会提示需要服务模式，点「安装服务」，Windows 点「是」，Mac 输入开机密码。
-3. Windows 用户：点「虚拟网卡模式」旁边的齿轮，打开「严格路由」，保存。
-
-为什么要开虚拟网卡模式，以及更多细节，见 [打开虚拟网卡模式（TUN）](/howto/clash-verge-tun/)。
-
-<Callout type="tip">
-电脑上**首推 Clash Verge Rev**。已经在用 v2rayN 的也能用，但只拿到节点、没有这套分流规则，见 [v2rayN（备选）](/howto/v2rayn/)。
-</Callout>
-
-<Callout type="ok">
-首页显示「TUN 模式已启用」，「代理」页面能看到两个节点：`名字-Reality` 和 `名字-TLS`。
-</Callout>
-
-<Callout type="tip" title="Windows 和 Mac 都要用？">
-可以，两台电脑导入同一个 Clash 订阅、用同样的设置就行。但一台配好了，不代表另一台也好了，**两台要各自仔细核对一遍**：
-
-- 都是「规则」模式，「虚拟网卡模式」打开，服务装好了；
-- **只有 Windows** 多一步：「严格路由」打开；
-- 「DNS 覆写」都是关闭的；
-- 「IPv6」开关都关着，系统里的 IPv6 也都关了；
-- 各自完全退出浏览器再打开，各自打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/) 测一次。
-</Callout>
+1. 在「订阅分组」里添加 **Shadowrocket（iPhone）** 那行的地址，选「更新全部订阅（不通过代理）」。
+2. 右键 `名字-Reality`，选「设为活动」。连不上再试 `名字-TLS`。
+3. 路由选「绕过大陆」，打开「自动配置系统代理」和「启用 Tun」。分流用的是 v2rayN 自带的规则。
 
 </div>
 <div slot="ios">
@@ -104,7 +79,7 @@ iPhone 右上角状态栏出现 VPN 标志，Shadowrocket 里选中的节点显�
 
 ### 2. 导入订阅
 
-在客户端里找「配置」或「订阅」，选「从 URL 导入」，粘贴 **Clash 订阅地址**（和电脑用的是同一个），保存后选中这份配置。
+在客户端里找「配置」或「订阅」，选「从 URL 导入」，粘贴 **Clash 订阅地址**（和 OpenClash 用的是同一个），保存后选中这份配置。
 
 ### 3. 连接
 
@@ -115,36 +90,23 @@ iPhone 右上角状态栏出现 VPN 标志，Shadowrocket 里选中的节点显�
 </Callout>
 
 </div>
-<div slot="router">
-
-路由器上用 **OpenClash**（需要刷了 OpenWrt 系统的路由器），家里所有设备不用装客户端就能用。这是进阶内容，见 [OpenClash 路由器（进阶）](/howto/openclash/)。
-
-用的同样是 **Clash 订阅地址**。规则文件从你自己的服务器下载，路由器不需要能访问 GitHub。
-
-</div>
 </Tabs>
 
 <Callout type="no">
-不要把订阅地址发给别人，也不要截图分享。订阅地址就是你线路的钥匙。
+拿到订阅地址就能用你的线路。不要分享链接或截图。
 </Callout>
 
 ## 卡住了？
 
-<Q q="导入时报错，或者导入后看不到节点？">
-先确认粘贴的是对的那个订阅地址（电脑用 Clash 订阅，iPhone 用 Shadowrocket 订阅）。再确认地址完整、没有多出空格。还不行，就在浏览器里打开这个地址看看：能打开、显示一大段文字，说明服务器没问题，问题在客户端；打不开，说明你当前的网络连不上服务器。
+<Q q="更新后看不到节点？">
+先按上表核对订阅行，检查网址有没有漏掉末尾字符，或多复制了空格、反引号。用软路由的话，先确认关闭 OpenClash 也能正常上网。
 </Q>
-<Q q="打开虚拟网卡模式后，所有网站都打不开了？">
-先退出电脑上其他的 VPN、游戏加速器、公司 VPN，它们会抢同一张虚拟网卡。Windows 防火墙弹窗时点「允许」。还不行就先关掉「严格路由」再试。
-</Q>
-<Q q="提示「TUN 模式需要服务模式」，但装服务失败？">
-Windows 可以右键 Clash Verge，选「以管理员身份运行」，再打开虚拟网卡模式。更多情况见 [打开虚拟网卡模式（TUN）](/howto/clash-verge-tun/)。
-</Q>
-<Q q="手机和电脑能同时连吗？">
-能。你和家人的多台设备可以同时用同一个订阅。
+<Q q="为什么手机出门就用不了？">
+只有经过 R4S 的设备才能用它的订阅。换到手机流量或其他 Wi-Fi，需要在手机上单独连接。
 </Q>
 
-<Checkpoint id="step4" items={[
-  "电脑：Clash Verge Rev 导入了 Clash 订阅，选了「规则」模式，打开了虚拟网卡模式",
-  "手机：Shadowrocket 或安卓客户端导入了对应的订阅，并且已经连接",
-  "客户端里能看到两个节点：名字-Reality 和 名字-TLS",
+<Checkpoint id="step4-connection" items={[
+  "我在软路由或客户端导入了对应的订阅",
+  "能看到自己的两个节点，名字-Reality 和 名字-TLS",
+  "设备已经通过软路由上网，或已在本机连接",
 ]} />

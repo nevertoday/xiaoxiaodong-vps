@@ -55,14 +55,14 @@ export const WIKI_EN = {
     title: "TCP and UDP", group: "Networking basics",
     one: "TCP and UDP are two ways to send data: TCP is reliable and ordered; UDP is fast but does not guarantee delivery.",
     like: "TCP is registered mail — signed for and resent if lost. UDP is a postcard — sent and forgotten, but quick.",
-    here: "Web pages and AI chats mostly use TCP; video calls, games and the browser's WebRTC use UDP. Both nodes forward UDP. But Clash Verge's \"System Proxy\" mode only takes over TCP, so to stop WebRTC leaks you need \"Tun Mode\".",
+    here: "Both nodes support UDP, which is common in video calls, games and WebRTC. Check UDP forwarding on the router or UDP support in your standalone app.",
     myths: ["\"UDP is insecure\": UDP is just a transport; security depends on what runs over it."],
   },
   webrtc: {
     title: "WebRTC", group: "Networking basics",
     one: "WebRTC is the browser's built-in real-time audio/video feature behind web video meetings and voice calls. It reports your IP to the outside over UDP.",
     like: "Like slipping a reply card with your home address into a parcel: the parcel went through a shopper, but the reply card comes straight back to your door.",
-    here: "If Clash Verge only has \"System Proxy\" on, the browser's WebRTC bypasses the proxy and shows websites your real IP. The right fix is turning on \"Tun Mode\" so UDP also goes through the server — WebRTC keeps working. **Do not** use extensions that disable WebRTC instead; that breaks video and voice on web pages.",
+    here: "If the WebRTC test shows your home public IP, check that the R4S is your gateway and review UDP forwarding and routing in OpenClash. On a standalone computer, check the app’s TUN mode. Disabling WebRTC can break voice and video calls.",
     myths: [
       "\"No IP detected means it is fixed\": that usually means WebRTC has been disabled, not fixed.",
       "\"Some Chinese test sites still show a Chinese IP, so it is not fixed\": if that site uses a Chinese STUN server, Rule mode connects to it directly — that is expected.",
@@ -133,21 +133,31 @@ export const WIKI_EN = {
     here: "Its address, username and password are in the login-info file on your desktop. You normally **don't need** to log in — nodes and subscriptions are already set up. Use it to check traffic or troubleshoot. Avoid editing nodes by hand; if something breaks, have AI repair it according to the setup.",
     myths: ["\"The panel needs regular maintenance\": once set up, it basically runs itself."],
   },
+  router: {
+    title: "Software router", group: "Parts of this setup",
+    one: "A small computer running a routing system such as OpenWrt can forward traffic for the devices on your network.",
+    like: "A laptop plugged into the R4S uses it as a gateway. A phone still on the original router’s Wi-Fi bypasses it.",
+    here: "The R4S stays at home. Your VPS is in a data center. OpenClash on the R4S reads your 3x-ui subscription and decides which requests go directly to a site and which go through the VPS. For phones and TVs, connect a wireless access point (AP) to the R4S LAN and join that Wi-Fi.",
+    myths: [
+      "The R4S has no built-in Wi-Fi. Connecting it to your home router does not switch existing wireless devices over automatically.",
+      "After applying the preset, add your own subscription. When using cellular data away from home, connect using an app on your phone.",
+    ],
+  },
   subscription: {
     title: "Subscription", group: "Parts of this setup",
-    one: "A subscription is a URL. Your app opens it to fetch the nodes and routing rules, and refreshes it periodically.",
+    one: "A subscription is a URL your router or app uses to fetch nodes. Some formats also include routing rules.",
     like: "A self-updating digital menu: when the kitchen changes a dish, you refresh and see it — no need to copy it out again.",
-    here: "There are two subscription URLs: the **Clash subscription** for computers (Clash Verge) and routers (OpenClash), with full routing rules; and the **Shadowrocket subscription** for iPhone. Both are in the login-info file on your desktop. A subscription URL is the key to your line — never share it.",
+    here: "The subscriptions and accounts file from Step 3 has two URLs. **OpenClash / Mihomo (Clash YAML)** includes nodes and routing rules for the router. **Shadowrocket** is for iPhone and can also supply nodes to v2rayN. Keep both URLs private.",
     myths: [
-      "\"The two URLs are interchangeable\": the formats differ; the Shadowrocket URL fails in Clash Verge.",
-      "\"Import once and forget it\": apps refresh automatically; you can also tap \"Update\" after rules change.",
+      "The two URLs use different formats. OpenClash expects YAML and cannot parse the Shadowrocket feed as a full configuration.",
+      "\"Import once and forget it\": you can schedule updates or tap \"Update\" after rules change.",
     ],
   },
   routing: {
     title: "Rule-based routing", group: "Parts of this setup",
     one: "Routing decides how each site is reached by rules: Chinese sites directly; foreign sites and AI tools through your server.",
     like: "A sorting clerk at the post office: local parcels go out directly, long-distance ones go on the private van.",
-    here: "The subscription ships with over a hundred rules: AI tools (ChatGPT, Claude, Gemini…) have their own group; YouTube, Netflix, Telegram, Apple, Microsoft and Google each have theirs; Chinese domains and IPs go direct; everything else goes through the proxy. Rule files are hosted on your own server and refreshed daily, so apps never need GitHub. Choose \"Rule\" mode in the app.",
+    here: "The Clash YAML subscription ships with over a hundred rules: AI tools (ChatGPT, Claude, Gemini…) have their own group; YouTube, Netflix, Telegram, Apple, Microsoft and Google each have theirs; Chinese domains and IPs go direct; everything else goes through the proxy. Rule files are hosted on your own server and refreshed daily, so apps never need GitHub. Choose \"Rule\" mode in the app.",
     myths: [
       "\"Global mode is more reliable\": Global sends Chinese sites abroad too — slower, and it can trigger risk controls on Chinese sites.",
       "\"I have to write rules myself\": they are already written; just import.",
@@ -157,7 +167,7 @@ export const WIKI_EN = {
     title: "System proxy vs TUN", group: "Parts of this setup",
     one: "A system proxy only takes over web traffic from apps that respect system settings (mainly browsers); TUN mode takes over all traffic from every app, including UDP.",
     like: "A system proxy is a guide standing at the main door — only people who choose to follow get guided. TUN reroutes every exit of the building through the guide.",
-    here: "This setup recommends turning on \"Tun Mode\" in Clash Verge: it stops the browser's WebRTC from exposing your real IP, and apps that ignore the system proxy still follow the rules. The first time, \"Install Service\" when prompted. Also turn off the \"IPv6\" switch in Clash Verge's settings and turn IPv6 off in the system: with only the switch off, IPv6 traffic bypasses TUN; with only the system off and the switch on, WeChat may fail to send images.",
+    here: "With the R4S as the gateway, let OpenClash handle routing and leave the desktop proxy off. On a standalone computer, TUN can handle UDP traffic that a system proxy misses. Retest DNS and WebRTC after enabling it.",
     myths: [
       "\"With TUN on, Chinese sites take a detour too\": no, routing rules still apply.",
       "\"Only one of System Proxy and TUN can be on\": both can be on without conflict; with TUN on, System Proxy can be either.",

@@ -1,7 +1,7 @@
 # Check and set this Windows PC up as a Los Angeles user for check.xiaoxiaodong.ai. Nothing here talks to the network.
-# Clash Verge is the user's to install and set up; this only reads its settings.
+# Only 'status verge' reads legacy Clash Verge settings.
 # Run with: powershell -NoProfile -ExecutionPolicy Bypass -File windows.ps1 <command>
-#   status                          read-only report, one line per item
+#   status [verge]                  read-only report, one line per item
 #   profiles <browser>              list a browser's profiles and their languages (chrome, edge, brave, firefox)
 #   fix-system                      time zone, automatic time zone, IPv6 on the adapters in use (one Windows admin prompt)
 #   fix-lang <browser> [profile]    English first in one profile (default: the last used one); the browser must be closed
@@ -15,7 +15,7 @@ param(
 $ErrorActionPreference = 'Continue'
 $WantTz = 'Pacific Standard Time'
 $Verge = Join-Path $env:APPDATA 'io.github.clash-verge-rev.clash-verge-rev'
-# Other proxy clients fight Clash Verge for the network: ask the user to quit them.
+# List local clients so users can check for overlapping routes.
 $ProxyNames = '^(clash for windows|clash-win\d*|clashx|mihomo-party|flclash|v2rayn|v2rayu|shadowsocks|qv2ray|nekoray|nekobox|hiddify|sing-box|karing|expressvpn.*|nordvpn.*|surfshark.*|protonvpn.*|mullvad.*|astrill.*|letsvpn|psiphon.*|lantern|uu|uubooster|xunyou.*|leigod.*|qiyou.*)$'
 # Work and mesh VPNs may conflict too, but they are the user's business: only mention them.
 $WorkNames = '^(vpnui|vpnagent|pangps|pangpa|forticlient|fortitray|tailscale.*|zerotier.*|wireguard|openvpn.*)$'
@@ -110,7 +110,7 @@ function Others-Status {
   $proxy = @($names | Where-Object { $_ -match $ProxyNames -and $_ -notmatch 'clash-verge|verge-mihomo' })
   $work = @($names | Where-Object { $_ -match $WorkNames })
   $work += @(Get-VpnConnection -ErrorAction SilentlyContinue | Where-Object ConnectionStatus -eq 'Connected' | Select-Object -ExpandProperty Name)
-  if ($proxy.Count) { Line FIX other-proxy ('also running: ' + ($proxy -join ', ')) }
+  if ($proxy.Count) { Line INFO other-proxy ('running: ' + ($proxy -join ', ')) }
   else { Line OK other-proxy 'no other proxy client or game booster running' }
   if ($work.Count) { Line INFO work-vpn ('running: ' + ($work -join ', ')) }
 }
@@ -317,7 +317,7 @@ function Sub-Files {
 # The Clash subscription in the login-info file. Read here and passed on, never printed.
 function Sub-Url($File) {
   foreach ($l in [IO.File]::ReadAllLines($File, [Text.Encoding]::UTF8)) {
-    if ($l.Contains('| Clash Verge Rev / OpenClash / Mihomo |') -and $l -match '`(https?://[^`]+)`') { return $Matches[1] }
+    if (($l.Contains('| OpenClash / Mihomo (Clash YAML) |') -or $l.Contains('| Clash Verge Rev / OpenClash / Mihomo |')) -and $l -match '`(https?://[^`]+)`') { return $Matches[1] }
   }
   ''
 }
@@ -364,7 +364,11 @@ function Fix-System {
 switch ($Command) {
   'status' {
     Line INFO os ('Windows ' + [Environment]::OSVersion.Version)
-    Clash-Status; Others-Status; Ipv6-Status; Tz-Status; Location-Status; Lang-Status
+    if ($Arg1 -eq 'verge') { Clash-Status }
+    elseif (Get-Process -Name 'clash-verge' -ErrorAction SilentlyContinue) {
+      Line INFO clash-verge 'running: check for overlap with the router or other clients'
+    }
+    Others-Status; Ipv6-Status; Tz-Status; Location-Status; Lang-Status
   }
   'profiles' { Show-Profiles $Arg1 }
   'fix-system' { Fix-System }
@@ -372,5 +376,5 @@ switch ($Command) {
   'fix-lang' { Fix-Lang $Arg1 $Arg2 }
   'open-location' { Start-Process 'ms-settings:privacy-location' }
   'open-clash' { $e = Clash-Exe; if ($e) { Start-Process $e } else { Line FAIL clash-verge 'Clash Verge is not installed' } }
-  default { Write-Error 'usage: windows.ps1 status | profiles <browser> | fix-system | fix-lang <browser> [profile] | open-location | open-clash' }
+  default { Write-Error 'usage: windows.ps1 status [verge] | profiles <browser> | fix-system | fix-lang <browser> [profile] | open-location | open-clash' }
 }

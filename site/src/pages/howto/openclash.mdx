@@ -1,37 +1,55 @@
 ---
 layout: ../../layouts/HowTo.astro
 slug: openclash
-time: 30 分钟以上
-for: 有 OpenWrt 路由器、愿意折腾的人
+time: 约 10 分钟
+for: 已装好 OpenClash 的 OpenWrt 路由器
 step: 4
-description: 在 OpenWrt 路由器的 OpenClash 里使用 Clash 订阅，全家设备不用装客户端。进阶内容。
+description: 从登录信息文件中找到 3x-ui 的 Clash YAML 订阅链接，在 OpenClash 添加、更新、启用，检查 Reality 和 TLS 节点。
 ---
 import Callout from "../../components/Callout.astro";
-import Term from "../../components/Term.astro";
+import SubscriptionMap from "../../components/SubscriptionMap.astro";
 import Q from "../../components/Q.astro";
-import Copy from "../../components/Copy.astro";
-import Tabs from "../../components/Tabs.astro";
 
-<Callout type="warn" title="这是进阶内容">
-需要路由器已经刷了 OpenWrt 并装好了 OpenClash。路由器配置出错会影响全家上网。没有这方面经验的话，每台设备装客户端更简单、更可靠。
+先确认关闭 OpenClash 时，接在路由器下的电脑能正常上网。R4S 还没刷卡或恢复设置，先看 [R4S 软路由教程](/howto/r4s/)。不同版本的 [OpenClash](https://github.com/vernesong/OpenClash) 按钮名称略有差别。
+
+## 1. 找到你自己的 3x-ui YAML 订阅
+
+[第 3 步](/guide/3-deploy/)已经在 VPS 上配好了 3x-ui。用记事本或文本编辑打开桌面的 `我的服务器-名字-订阅和账号.md`，找到「代理订阅」下面的 **OpenClash / Mihomo (Clash YAML)**。旧文件也找带 **OpenClash** 的那一行。
+
+只复制这一行里从 `https://` 开始的完整网址。即使末尾没有 `.yaml`，这个地址返回的也是 YAML。无需登录面板或新建节点。面板网址、密码、Shadowrocket 订阅和单个节点链接都不要填进来。
+
+<Callout type="no" title="订阅地址只留给自己">
+不要把地址粘到在线转换网站、聊天窗口或 Issue。配套备份只用于恢复路由器设置，每个人都要填自己 VPS 的订阅。
 </Callout>
 
-## 好处
+## 2. 添加并更新订阅
 
-家里所有设备（电视、平板、游戏机）不用装客户端就能按规则分流。订阅里的规则文件从你自己的服务器下载，路由器不需要能访问 GitHub。
+<SubscriptionMap />
 
-## 步骤
+1. 登录**路由器后台**，打开「服务 → OpenClash → 配置订阅」，点「添加」。
+2. 配置名填好认的名字，比如 `bwg`。在「订阅地址」里粘贴网址，勾选启用，**关闭「在线订阅转换」**，保留原来的 Reality 参数和规则。
+3. 点「保存并应用」，回到列表点「更新订阅」。需要定时更新的话，在这里启用自动更新。进「配置文件管理」，找到刚下载的配置，点「切换」或「使用」，确认当前配置名是你刚填的。
 
-1. 在 OpenClash 的配置订阅页面添加一个订阅，地址填登录信息文件里的 **Clash 订阅地址**。**关闭「在线订阅转换」**，否则 Reality 节点的参数会丢失，所有节点都连不上。
-2. 更新订阅，在配置文件管理里选中它。内核选 **Meta**，老的 Clash 内核不支持 VLESS + Reality。
-3. 运行模式选 fake-ip（增强）模式，启动 OpenClash。
-4. 在一台设备上打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)，确认出口 IP 是你的服务器。
-
-<Callout type="tip" title="用订阅，别上传 yaml 文件">
-把订阅内容另存成 yaml 再上传也能用，但上传的文件不带订阅地址：OpenClash 显示不了流量用量进度条，规则和节点也不会自动更新。
+<Callout type="tip" title="为什么要填网址？">
+把 YAML 下载后上传，只能导入当时的配置。保留订阅地址，OpenClash 才能从 VPS 刷新订阅和读取流量信息。
 </Callout>
 
-OpenClash 的界面各版本差别较大，具体按钮以你的版本为准，可以参考 [OpenClash 项目](https://github.com/vernesong/OpenClash) 的说明。
+## 3. 启用 OpenClash，选节点
+
+1. 有内核选项时选 **Mihomo（Meta）**，运行模式选 **Fake-IP（增强）**，代理模式选**规则**。应用设置，启动 OpenClash。
+2. 在「运行状态」确认内核**运行中**。打开控制面板，进入「代理」，展开 `PROXY-代理`。应能看到 `名字-Reality` 和 `名字-TLS`，前缀是你给服务器起的名字。
+3. 平时选 `AUTO-自动切换`，优先走 Reality，连不上再切到 TLS。`AI-人工智能` 是单独一组，也可以选 AUTO。
+
+## 4. 从接在路由器下的设备验证
+
+电脑接路由器 LAN，关闭电脑上的其他代理和 VPN，打开[小小东网络自检](https://check.xiaoxiaodong.ai/)。核对出口 IP 和文件里的服务器 IP 是否一致，再按[第 5 步](/guide/5-verify/)检查 DNS 和 WebRTC。想单独确认两个节点，可以在面板里分别点延迟测试，手动选过节点的话记得切回 AUTO。
+
+<Q q="更新失败，或者看不到自己的两个节点？">
+检查 WAN 能否上网、路由器时间、网址是否复制完整、当前是否选中了刚下载的配置。再看 OpenClash 日志里是下载失败还是解析失败。别把带订阅地址、节点密码的日志或备份发出来。
+</Q>
+<Q q="节点有延迟，出口却还是家里的 IP？">
+先查电脑默认网关和所连的 Wi-Fi，再看 OpenClash 是否运行、局域网访问控制是否包含这台电脑、代理组是否误选了 DIRECT（直连）。
+</Q>
 
 ## 一个已知问题
 

@@ -8,7 +8,7 @@
 
 **图文教程网站：<https://vps.xiaoxiaodong.ai>**（从买服务器到用上，一步一步讲；还有 How-to、名词解释和常见问题。打不开时用备用地址 <https://nevertoday.github.io/xiaoxiaodong-vps/>。英文版：<https://vps.xiaoxiaodong.ai/en/>）
 
-做法很简单：在自己电脑上装好 Codex，买一台海外服务器，让 Codex 按这套方案远程配好，手机和电脑导入订阅就能用。**服务器上你什么都不用装，也不用登录它。** 线路只给你自己用，不和陌生人共享。
+做法很简单：在自己电脑上装好 Codex，买一台海外服务器，让 Codex 按这套方案远程配好，再把订阅导入软路由，也可以在手机和电脑上单独使用。**服务器上你什么都不用装，也不用登录它。** 线路只给你自己用，不和陌生人共享。
 
 ## 配好之后你有什么
 
@@ -87,7 +87,7 @@ AI 下载不了项目时，手动[下载 ZIP](https://github.com/nevertoday/xiao
 
 完成后，桌面上会多一个文件 `我的服务器-你的名字-订阅和账号.md`，里面有：
 
-- 电脑和路由器用的 **Clash 订阅地址**、iPhone 用的 **Shadowrocket 订阅地址**；
+- 软路由用的 **OpenClash / Mihomo (Clash YAML)** 订阅地址和 iPhone、v2rayN 用的 **Shadowrocket** 订阅地址。
 - 3x-ui 面板的地址、账号、密码；
 - CLIProxyAPI 管理后台地址、登录 Key、API 地址和 API Key。
 
@@ -109,18 +109,18 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 
 </details>
 
-### 4. 导入订阅
+### 4. 在软路由或单台设备上导入订阅
 
-- **电脑（首推 Clash Verge Rev）**：安装 [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases)，导入 Clash 订阅地址，选 **规则模式**，打开 **虚拟网卡模式**（TUN，第一次会提示安装服务，按提示装上）。只开系统代理时，浏览器的 WebRTC 会暴露你的真实 IP，详见 [WebRTC 泄露修复手册](./docs/Clash-Verge-WebRTC泄露修复手册.md)（可以直接交给 AI 助手照做）。
+- **[R4S 软路由](https://vps.xiaoxiaodong.ai/howto/r4s/)** 下载[配套固件和设置包](https://github.com/nevertoday/xiaoxiaodong-vps/releases/tag/r4s-kwrt-25.12.7-1)，用 Etcher 写卡，电脑直连 R4S 的 LAN 口，改好密码并导入设置后再接 WAN。
+- 在 [OpenClash](https://vps.xiaoxiaodong.ai/howto/openclash/) 的「配置订阅」里添加自己 VPS 的 **Clash YAML** 网址，关闭在线订阅转换，更新并选用配置，启用服务。先在一台电脑上关掉本机代理，核对出口 IP。
+- **电脑单独连接**时，[v2rayN](https://vps.xiaoxiaodong.ai/howto/v2rayn/) 用 **Shadowrocket** 那一行，只导入节点。路由选「绕过大陆」，开启 TUN。
 - **iPhone**：在 Shadowrocket 里导入 Shadowrocket 订阅地址。
-- **软路由（OpenClash）**：同一个 Clash 订阅地址就能用，家里所有设备都走这条线路。在「配置订阅」里添加地址（别上传 yaml 文件，否则看不到流量用量，规则也不会自动更新），关闭「在线订阅转换」，内核选 Meta。
-- **已经在用 v2rayN（Windows / Mac / Linux）**：也能用，但只是备选。导入「Shadowrocket（iPhone）」那一行的订阅地址（不是 Clash 那一行），路由选「绕过大陆」，打开 TUN 防 WebRTC 泄露。这个订阅只有节点，没有 AI 分流、微信直连这些规则，所以电脑上仍然首推 Clash Verge Rev。详见 [v2rayN 教程](https://vps.xiaoxiaodong.ai/howto/v2rayn/)。
 
 导入后打开小小东网络自检 <https://check.xiaoxiaodong.ai/>，十几秒查完你的网络像不像一个洛杉矶本地用户，满分 100 分。最要紧的是没有泄露：「DNS 没有泄露，且能查到 IP」「WebRTC 没有泄露，且能查到 IP」两项都拿到分（WebRTC 电脑上看）。
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-zh-dark.svg"><img src="docs/readme/check-zh-light.svg" width="480" alt="测到 100 分再用 · check.xiaoxiaodong.ai"></picture></a></p>
 
-**没到 100 分，又不想自己改？（测试中）** 电脑上装了 Codex 的话，把下面这段话发给它。它会先检查，把要改的地方列给你，你同意后再动手：时区、浏览器第一语言、系统 IPv6 由它来改；Clash Verge 的开关和定位由你自己点，它告诉你点哪里；最后在检测站确认得分。Clash Verge 要先自己装好、导入订阅。
+**没到 100 分，又不想自己改？（测试中）** 先通过软路由或客户端连上线路，再把下面这段话发给电脑上的 Codex。它会列出需要调整的时区、浏览器语言和 IPv6 设置，等你同意后再改，最后到检测站复查。
 
 ```text
 请按「小小东 VPS」方案，把我这台电脑调到小小东网络自检 100 分。
@@ -132,7 +132,7 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 如果你不能在我的电脑上执行命令，请直接告诉我，不要让我一条条手动敲命令。
 ```
 
-更详细的设置见 [客户端与使用建议](./docs/客户端与使用建议.md)。
+本项目不再推荐 Clash Verge Rev。旧文件里带 OpenClash 的订阅地址仍然可用。更多设置见 [软路由与客户端](./docs/客户端与使用建议.md)。
 
 ## 出差前的建议
 

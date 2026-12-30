@@ -1,38 +1,55 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: openclash
-time: 30 minutes or more
-for: People with an OpenWrt router who enjoy tinkering
+time: About 10 minutes
+for: OpenWrt routers with OpenClash installed
 step: 4
-description: Use the Clash subscription in OpenClash on an OpenWrt router so every device is covered. Advanced.
+description: Add your VPS's 3x-ui Clash YAML subscription by URL, enable OpenClash and test Reality and TLS from a connected device.
 ---
 import Callout from "../../../components/Callout.astro";
-import Term from "../../../components/Term.astro";
+import SubscriptionMap from "../../../components/SubscriptionMap.astro";
 import Q from "../../../components/Q.astro";
-import Copy from "../../../components/Copy.astro";
-import Tabs from "../../../components/Tabs.astro";
-import Checkpoint from "../../../components/Checkpoint.astro";
 
-<Callout type="warn" title="Advanced">
-Your router must already run OpenWrt with OpenClash installed. A router misconfiguration affects everyone's internet at home. Without experience, installing the app on each device is simpler and more reliable.
+Start here once you can browse through the router with OpenClash off. If you still need to flash or restore a NanoPi R4S, [start with the R4S guide](/en/howto/r4s/). The following labels may vary across [OpenClash](https://github.com/vernesong/OpenClash) versions.
+
+## 1. Find your own 3x-ui YAML subscription
+
+[Step 3](/en/guide/3-deploy/) already configured 3x-ui on the VPS. Open `my-server-name-subscriptions-and-accounts-en.md` (or `我的服务器-名字-订阅和账号.md`) locally. Under **Proxy subscriptions**, find **OpenClash / Mihomo (Clash YAML)**. In older files look for the row containing OpenClash.
+
+Copy the full `https://` URL only. It returns YAML even without a `.yaml` suffix. Leave the panel URL, password, Shadowrocket URL and individual node links alone. You don't need to log in to the panel or create new nodes.
+
+<Callout type="no" title="Keep the subscription private">
+Never paste this URL into an online converter, chat or issue. The backup restores router settings. Each reader adds their own VPS separately.
 </Callout>
 
-## Benefits
+## 2. Add and update the subscription
 
-Every device at home — TVs, tablets, consoles — follows the routing rules without installing an app. Rule files come from your own server, so the router never needs GitHub.
+<SubscriptionMap />
 
-## Steps
+1. Sign in to the **router**. Open Services → OpenClash → Config Subscribe and click Add.
+2. Name it after your VPS, for example `bwg`. Paste the URL, enable the entry and turn **online subscription conversion off** to keep the original Reality parameters and rules.
+3. Save and apply, then update the subscription. Enable scheduled updates if desired. Open Config Management and select the newly downloaded profile. Check the active name if there are several.
 
-1. Add a subscription on OpenClash's config subscription page, using the **Clash subscription URL** from the login-info file. **Turn off online subscription conversion** — it drops the Reality parameters and every node stops working.
-2. Update the subscription and select it in config management. Use the **Meta** core; the old Clash core doesn't support VLESS + Reality.
-3. Choose fake-ip (enhanced) mode and start OpenClash.
-4. On a device, open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) and check the exit IP is your server.
-
-<Callout type="tip" title="Subscribe — don't upload a yaml file">
-Saving the subscription as a yaml file and uploading it works, but the uploaded file has no subscription URL: OpenClash can't show the data-usage bar, and rules and nodes never update automatically.
+<Callout type="tip" title="Use the URL">
+Uploading a saved YAML file creates a snapshot. OpenClash needs the URL to refresh the subscription and fetch traffic information from the VPS.
 </Callout>
 
-OpenClash's interface differs a lot between versions; follow your version's labels and the [OpenClash project](https://github.com/vernesong/OpenClash).
+## 3. Start OpenClash and pick a node
+
+1. Where available, select the **Mihomo (Meta)** core, **Fake-IP** enhanced mode and **Rule** proxy mode. Apply and enable OpenClash.
+2. Wait for the core to show **Running**. Open the dashboard and look for `name-Reality` and `name-TLS` under `PROXY-代理`. The prefix is the name you chose for the server.
+3. Select `AUTO-自动切换` for automatic failover from Reality to TLS. The separate `AI-人工智能` group can also use AUTO.
+
+## 4. Check from a device behind the router
+
+Connect a computer to the router's LAN, disable other proxies and VPNs on that computer and open [XXD Network Check](https://check.xiaoxiaodong.ai/?lang=en). Check that the exit IP matches the server in your file, and [test DNS and WebRTC in step 5](/en/guide/5-verify/). To test both nodes individually, use the dashboard's latency check on each and restore AUTO after any manual selections.
+
+<Q q="Update failed or the two nodes are missing?">
+Check WAN connectivity, the router clock, the complete URL and the selected profile. Check the OpenClash log for download or parse errors. Keep URLs, node credentials and backups private.
+</Q>
+<Q q="Still seeing my home IP?">
+Check the device's default gateway and Wi-Fi. Confirm OpenClash is running, the device is included in LAN access control and the proxy group is not set to DIRECT.
+</Q>
 
 ## A known issue
 

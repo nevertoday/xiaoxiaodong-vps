@@ -1,6 +1,6 @@
 ---
 name: xiaoxiaodong-vps
-description: 按小小东 VPS 方案，把一台全新的 Debian / Ubuntu VPS 配置成自用代理节点 + CLIProxyAPI 服务器：ssh 名称免密登录、3x-ui（Reality 443 + TLS 2443）、OpenClash / Clash Verge Rev / Shadowrocket 订阅与 AI 分流、Let's Encrypt IP 证书自动续期、CLIProxyAPI 与 30 分钟自动更新、SSH/防火墙加固、备份与验收。用户只需提供服务器 IP、SSH 登录方式和想用的 ssh 名称。Use when the user runs /xiaoxiaodong-vps or $xiaoxiaodong-vps, or asks to 配置服务器、部署 VPS、搭节点、装 3x-ui、装 CLIProxyAPI、复刻小小东的服务器方案、新买的搬瓦工/DMIT 配一下、以后 ssh xxx 能登录, or to re-check / repair a server set up this way.
+description: 按小小东 VPS 方案，把一台全新的 Debian / Ubuntu VPS 配置成自用代理节点 + CLIProxyAPI 服务器：ssh 名称免密登录、3x-ui（Reality 443 + TLS 2443）、OpenClash / Mihomo / Shadowrocket 订阅与 AI 分流、Let's Encrypt IP 证书自动续期、CLIProxyAPI 与 30 分钟自动更新、SSH/防火墙加固、备份与验收。用户只需提供服务器 IP、SSH 登录方式和想用的 ssh 名称。Use when the user runs /xiaoxiaodong-vps or $xiaoxiaodong-vps, or asks to 配置服务器、部署 VPS、搭节点、装 3x-ui、装 CLIProxyAPI、复刻小小东的服务器方案、新买的搬瓦工/DMIT 配一下、以后 ssh xxx 能登录, or to re-check / repair a server set up this way.
 ---
 
 # 小小东 VPS
@@ -127,11 +127,12 @@ bash "$R" 名称 verify --full
 4. 用简短的话告诉用户：
    - 以后用 `ssh 名称` 登录；
    - 登录信息文件的路径（让用户自己打开，你不要读出来）；
-   - 电脑装 Clash Verge Rev，导入文件里的 **Clash 订阅**，选"规则"模式并打开"虚拟网卡模式"（TUN，第一次按提示安装服务；只开系统代理时，浏览器的 WebRTC 会暴露真实 IP）；iPhone 用 Shadowrocket 导入 **Shadowrocket 订阅**；路由器 OpenClash 用 Clash 订阅；
+   - 家里多台设备共用线路，可看 [R4S 刷卡、开机和恢复备份](https://vps.xiaoxiaodong.ai/howto/r4s/)。已有 OpenClash 就直接[添加订阅](https://vps.xiaoxiaodong.ai/howto/openclash/)。复制 **OpenClash / Mihomo (Clash YAML)** 那行的网址，关闭在线订阅转换，更新并选用配置，启用服务。旧文件找含 OpenClash 的行。通过软路由上网的电脑无需再开代理。
+   - 单独连接时，iPhone 用 Shadowrocket，电脑可用 v2rayN，均导入 **Shadowrocket** 那行的节点订阅。安卓 FlClash 用 Clash YAML。
    - CLIProxyAPI 现在是空的，要在管理中心添加自己的上游账号或供应商 Key；
    - 导入后打开 <https://check.xiaoxiaodong.ai/>（小小东网络自检，自动开始，十几秒出总分），看网络像不像一个洛杉矶本地用户：DNS、WebRTC 没泄露且能查到 IP，出口在洛杉矶、是 DMIT 或搬瓦工，ChatGPT 和 Claude 都能打开（走不走同一个节点都行），时区洛杉矶、第一语言英语，IPv6 已禁用，定位已关闭（用户自己点确认）。100 分是「无懈可击」；没过的项下面写着 Mac 和 Windows 的改法。泄露最要紧。不要拿风险分或别的网站的「信任评分」劝用户退掉重买；要出差的话，出发前在手机和电脑上都测一遍。
    - 出差到了地方，每连一个新 Wi-Fi，先用 <https://check.xiaoxiaodong.ai> 测一遍再登录、付款；
-   - 不想自己改电脑上的时区、浏览器语言、IPv6 这些设置，可以让 AI 用同一个项目里的 `skills/xiaoxiaodong-computer`（测试中）帮他调到 100 分；Clash Verge 要先自己装好、导入订阅；
+   - 用户需要帮助检查电脑上的时区、浏览器语言和 IPv6 时，可以用同一项目里的 `skills/xiaoxiaodong-computer`（测试中）。先确认电脑通过软路由或本机客户端联网。
    - 每个客户端怎么装、怎么检查泄露、AI 接口怎么用，都有图文教程：<https://vps.xiaoxiaodong.ai>（备用 <https://nevertoday.github.io/xiaoxiaodong-vps/>）。
 
 ## 以后的复核和维护
@@ -142,5 +143,5 @@ bash "$R" 名称 verify --full
 
 - CLIProxyAPI 和管理中心每 30 分钟自动检查新版：SHA-256 校验 → 等到没有在途请求的空闲时刻（最多推迟 24 小时）→ 原子替换并重启（约 1 秒）→ 健康检查 → 失败自动回滚，同一坏版本 24 小时内不重试。日志：`journalctl -u cliproxy-auto-update`。
 - 3x-ui 和 Xray **不自动升级**。
-- 用户说检测网站提示 **WebRTC 泄露**、显示国内 IP：这是客户端只开了系统代理造成的，服务器和订阅都不用改。按仓库里的 `docs/Clash-Verge-WebRTC泄露修复手册.md`（<https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/docs/Clash-Verge-WebRTC泄露修复手册.md>）一步步带用户修。只用虚拟网卡模式，不要禁用或限制 WebRTC。
+- 用户说检测网站提示 **WebRTC 泄露** 时，先确认连接方式。软路由检查网关、OpenClash 的 UDP 转发和分流规则。电脑单独连接时检查客户端的 TUN 模式。按 [WebRTC 排查](https://vps.xiaoxiaodong.ai/howto/webrtc-leak/) 复测，不要禁用或限制 WebRTC。
 - 服务器上的工具副本在 `/opt/xxd-vps/tool/`，命令 `xxd-vps verify` / `xxd-vps backup` 可直接在服务器上运行。

@@ -10,6 +10,10 @@ import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
 import Q from "../../components/Q.astro";
 
+<Callout type="warn" title="旧版教程，仅供已安装的用户排查">
+本项目不再推荐 Clash Verge Rev。新用户请看[第 4 步](/guide/4-clients/)或 [R4S 软路由教程](/howto/r4s/)。
+</Callout>
+
 ## 为什么要开
 
 Clash Verge 的「系统代理」只接管浏览器的网页流量（TCP）。浏览器的 <Term k="WebRTC" /> 用 UDP 向外报告你的 IP，这部分不走系统代理，检测网站就能看到你的真实 IP。

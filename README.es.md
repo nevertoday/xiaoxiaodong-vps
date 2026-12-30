@@ -88,7 +88,7 @@ Si la IA no puede descargar el proyecto, [descarga el ZIP](https://github.com/ne
 
 Al terminar aparecerá en tu escritorio el archivo `my-server-tu-nombre-subscriptions-and-accounts-es.md` con:
 
-- la **URL de suscripción de Clash** para ordenador y router, y la **URL de suscripción de Shadowrocket** para iPhone;
+- la URL de **OpenClash / Mihomo (Clash YAML)** para el router y la de **Shadowrocket** para iPhone y v2rayN.
 - la dirección, el usuario y la contraseña del panel 3x-ui;
 - la dirección del panel de CLIProxyAPI, su clave de acceso, la dirección de la API y la clave de API.
 
@@ -112,16 +112,16 @@ A partir de ahí, basta con decirle a la IA "usa xiaoxiaodong-vps para configura
 
 ### 4. Importa la suscripción
 
-- **Ordenador (recomendado: Clash Verge Rev)**: instala [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases), importa la URL de suscripción de Clash, elige el modo **Regla (Rule)** y activa el **modo TUN** (tarjeta de red virtual; instala el servicio cuando lo pida). Con solo el proxy del sistema, el WebRTC del navegador puede revelar tu IP real: consulta la [guía para corregir fugas de WebRTC](./docs/Clash-Verge-WebRTC泄露修复手册.md) (en chino, escrita para que un asistente de IA pueda seguirla paso a paso).
+- **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Graba la imagen de Kwrt en la tarjeta con Etcher, inicia el R4S, cambia la contraseña e importa los ajustes.
+- Añade la URL de suscripción **Clash YAML** de tu VPS en [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/). Desactiva la conversión en línea, actualiza y selecciona el perfil e inicia el servicio.
+- **Conexión desde el ordenador**. Importa solo los nodos en [v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) con la URL de **Shadowrocket**. Selecciona «Bypass Mainland China» y activa TUN.
 - **iPhone**: importa la URL de suscripción de Shadowrocket en Shadowrocket.
-- **Router (OpenClash)**: la misma URL de suscripción de Clash funciona, así todos los dispositivos de casa usan la línea. Añádela en la suscripción de configuración (no subas el archivo YAML, o no verás el uso de datos y las reglas no se actualizarán solas), desactiva la conversión de suscripción en línea y usa el núcleo Meta.
-- **Si ya usas v2rayN (Windows / Mac / Linux)**: funciona, pero solo como alternativa. Importa la URL de la fila «Shadowrocket (iPhone)» (no la de Clash), elige el enrutamiento «evitar China continental» y activa TUN contra las fugas de WebRTC. Esa suscripción solo trae los nodos, sin las reglas de IA ni de WeChat directo, así que en el ordenador seguimos recomendando Clash Verge Rev. Consulta la [guía de v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) (en inglés).
 
 Después abre el Chequeo de red de XXD en <https://check.xiaoxiaodong.ai/?lang=es>. En unos quince segundos comprueba cuánto se parece tu conexión a la de un usuario local en Los Ángeles, sobre 100 puntos. Lo más importante es que no haya fugas: tanto «DNS no tiene fugas y se detecta su IP» como «WebRTC no tiene fugas y se detecta su IP» deben sumar puntos (WebRTC míralo en el ordenador).
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=es"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-es-dark.svg"><img src="docs/readme/check-es-light.svg" width="480" alt="Saca 100 antes de usarlo · check.xiaoxiaodong.ai"></picture></a></p>
 
-**¿No llegas a 100 puntos y no quieres ajustarlo tú? (en pruebas)** Si tienes Codex instalado en tu ordenador, envíale el texto de abajo. Primero revisará todo, te mostrará la lista de cambios y solo actuará cuando tú digas que sí: Codex cambia la zona horaria, el idioma principal del navegador y el IPv6 del sistema; los interruptores de Clash Verge y la ubicación los cambias tú (te dirá dónde pulsar); y al final confirma la puntuación en el Chequeo de red de XXD. Antes debes tener Clash Verge instalado y la suscripción importada.
+**¿No llegas a 100 puntos y no quieres ajustarlo tú? (en pruebas)** Conéctate primero por el router o la aplicación. Envía el siguiente texto a Codex en tu ordenador. Revisará la configuración y te pedirá permiso antes de cambiar la zona horaria, el idioma del navegador o IPv6.
 
 ```text
 Ajusta este ordenador con el plan "XXD VPS" para sacar 100 puntos en el Chequeo de red de XXD, por favor.

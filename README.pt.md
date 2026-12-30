@@ -88,7 +88,7 @@ Se a IA não conseguir baixar o projeto, [baixe o ZIP](https://github.com/nevert
 
 No final, aparece na sua área de trabalho o arquivo `my-server-seu-nome-subscriptions-and-accounts-pt.md` com:
 
-- a **URL de assinatura do Clash** para computador e roteador, e a **URL de assinatura do Shadowrocket** para iPhone;
+- a URL de **OpenClash / Mihomo (Clash YAML)** para o roteador e a de **Shadowrocket** para iPhone e v2rayN.
 - endereço, usuário e senha do painel 3x-ui;
 - endereço do painel do CLIProxyAPI, a chave de acesso dele, o endereço da API e a chave de API.
 
@@ -112,16 +112,16 @@ Depois disso, basta dizer à IA "use xiaoxiaodong-vps para configurar meu servid
 
 ### 4. Importe a assinatura
 
-- **Computador (recomendado: Clash Verge Rev)**: instale o [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases), importe a URL de assinatura do Clash, escolha o modo **Regra (Rule)** e ligue o **modo TUN** (placa de rede virtual; instale o serviço quando solicitado). Só com o proxy do sistema, o WebRTC do navegador pode revelar seu IP real — veja o [guia de correção de vazamento de WebRTC](./docs/Clash-Verge-WebRTC泄露修复手册.md) (em chinês, escrito para que um assistente de IA possa segui-lo passo a passo).
+- **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Grave a imagem do Kwrt no cartão com o Etcher, inicie o R4S, altere a senha e importe as configurações.
+- Adicione a URL de assinatura **Clash YAML** do seu VPS no [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/). Desative a conversão on-line, atualize e selecione o perfil e inicie o serviço.
+- **Conexão pelo computador**. Importe apenas os nós no [v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) com a URL do **Shadowrocket**. Selecione “Bypass Mainland China” e ative o TUN.
 - **iPhone**: importe a URL de assinatura do Shadowrocket no Shadowrocket.
-- **Roteador (OpenClash)**: a mesma URL de assinatura do Clash funciona, e todos os aparelhos de casa usam a linha. Adicione-a na assinatura de configuração (não envie o arquivo YAML, senão o uso de dados não aparece e as regras não se atualizam sozinhas), desative a conversão de assinatura online e use o núcleo Meta.
-- **Já usa o v2rayN (Windows / Mac / Linux)**: funciona, mas só como alternativa. Importe a URL da linha "Shadowrocket (iPhone)" (não a do Clash), escolha o roteamento "ignorar China continental" e ative o TUN contra vazamentos de WebRTC. Essa assinatura traz só os nós, sem as regras de IA nem de WeChat direto, por isso no computador continuamos recomendando o Clash Verge Rev. Veja o [guia do v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) (em inglês).
 
 Depois abra a Verificação de rede do XXD em <https://check.xiaoxiaodong.ai/?lang=pt>. Em uns quinze segundos ela avalia, de 0 a 100, o quanto a sua conexão parece a de um usuário local em Los Angeles. O mais importante é não haver vazamentos: tanto "O DNS não vaza e o IP dele foi encontrado" quanto "O WebRTC não vaza e o IP dele foi encontrado" devem pontuar (confira o WebRTC no computador).
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=pt"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-pt-dark.svg"><img src="docs/readme/check-pt-light.svg" width="480" alt="Chegue a 100 antes de usar · check.xiaoxiaodong.ai"></picture></a></p>
 
-**Não chegou a 100 e não quer ajustar você mesmo? (em testes)** Se você tem o Codex instalado no computador, envie o texto abaixo para ele. Ele primeiro verifica tudo, lista o que precisa mudar e só altera depois que você concordar: o fuso horário, o idioma principal do navegador e o IPv6 do sistema ele mesmo ajusta; as opções e a localização no Clash Verge você mesmo clica, e ele diz onde clicar; no fim, a pontuação é confirmada no site de verificação. Antes disso, instale o Clash Verge e importe a assinatura você mesmo.
+**Não chegou a 100 e não quer ajustar você mesmo? (em testes)** Conecte-se pelo roteador ou pelo aplicativo e envie o texto abaixo ao Codex no computador. Ele verifica as configurações e pede sua autorização antes de alterar o fuso horário, o idioma do navegador ou o IPv6.
 
 ```text
 Por favor, ajuste este meu computador com o plano "XXD VPS" para chegar a 100 na Verificação de rede do XXD.

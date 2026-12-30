@@ -31,6 +31,8 @@ npm run build      # 输出到 dist/
   - `Tabs`：按设备或路线切换（`items={[["win","Windows"],["mac","Mac"]]}`，内容放在 `<div slot="win">` 里）
   - `Copy`：带复制按钮的命令或话术块
   - `Shot`：配图（`public/img/`），自动带截图日期。截图里的 IP、账号、所在地一律打码或换成示例地址 `203.0.113.10`，只截不用登录的公开页面
+  - `R4SWiring` 和 `SubscriptionMap` 画接线和订阅示意图。首次开机用 `<R4SWiring boot />`，接入家庭网络用 `<R4SWiring />`。
+  - `EtcherDemo` 的网页动画和下载版 GIF 共用 `src/components/etcher.mjs`。修改画面后，在 `site/` 下运行 `node scripts/etcher-gif.mjs`，把中英文 GIF 一起提交。仅重新导出时需要 FFmpeg 和中文字体。
   - 每一步和每篇 How-to 末尾自动带反馈入口（`Feedback`），在 GitHub 上新建一条带模板的 Issue
 - **How-to** 是 `src/pages/howto/<slug>.mdx`（`layout: ../../layouts/HowTo.astro`，`slug` 要和 `HOWTO` 里一致）；**Wiki** 和 **常见问题** 只改数据：`src/data/wiki.js`、`src/data/faq.js`。
 - **搜索**（⌘K）自动收录主线每一步、每篇 How-to、每个 Wiki 条目和每条常见问题。

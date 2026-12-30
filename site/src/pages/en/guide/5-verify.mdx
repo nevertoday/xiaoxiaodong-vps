@@ -1,7 +1,7 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 5
-need: A connected app
+need: A device connected through your router or app
 description: Confirm with the Xiaoxiaodong network check that your traffic goes through your server, with no DNS or WebRTC leaks, and your network looks like a local user in Los Angeles.
 ---
 import Callout from "../../../components/Callout.astro";
@@ -12,7 +12,7 @@ import Copy from "../../../components/Copy.astro";
 
 ## What this step is
 
-On a device with the app connected, open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) in the browser. It starts automatically and takes about fifteen seconds to check whether your network looks like a local user in Los Angeles, scored out of 100:
+For an R4S test, connect through its LAN or downstream Wi-Fi and turn off proxies and VPNs on the device. For an app test, connect the app first. Open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) in the browser. It starts automatically and takes about fifteen seconds to check whether your network looks like a local user in Los Angeles, scored out of 100:
 
 1. <Term k="DNS 泄露" text="DNS" /> doesn't leak, and its IP is found;
 2. <Term k="WebRTC" /> doesn't leak, and its IP is found;
@@ -51,7 +51,7 @@ Before leaving, test on both phone and computer, switching between both nodes (R
 ## Don't want to fix it yourself? Let AI get you to 100
 
 <Callout type="tip" title="In testing">
-If you have Codex on your computer, send it the text below. It checks first, lists what needs to change, and only makes changes after you agree: it changes your time zone, your browser's primary language and system IPv6; you click the Clash Verge switches and location settings yourself (it tells you where to click); then confirm your score on XXD Network Check. Install Clash Verge and import your subscription first.
+Connect through your router or app first. Send the message below to Codex. It checks your computer and waits for your approval before changing the time zone, browser language or system IPv6. You control location settings. It leaves the router alone.
 </Callout>
 
 <Copy id="computer" title="Message for the AI" code={`Please adjust this computer to score 100 on XXD Network Check using the "XXD VPS" plan.
@@ -66,7 +66,7 @@ Please talk to me in English.`} />
 ## Stuck?
 
 <Q q="The exit IP is my home IP?">
-Traffic isn't going through the proxy. Computer: check Clash Verge has the profile selected, Rule mode and Tun Mode on. Phone: check Shadowrocket's switch is on.
+On a router, [check the gateway, active profile and OpenClash status](/en/howto/openclash/). With a local app, check the active node and connection switch.
 </Q>
 <Q q="The exit IP is some other foreign IP, not my server?">
 Another proxy or VPN may be running on the device, or your home router has a proxy too. Turn other proxies off and test again.
@@ -75,10 +75,10 @@ Another proxy or VPN may be running on the device, or your home router has a pro
 The checker saw an exit that isn't a DMIT or BandwagonHost line. If you're using a server built with this setup and still see this, your traffic is likely going through another proxy or VPN — check the question above.
 </Q>
 <Q q="The DNS item failed?">
-First "Update" the subscription in your app to get the latest rules (this was fixed in the setup). Still failing? See [Check for DNS leaks](/en/howto/dns-leak/).
+Check that the computer uses the R4S for DNS and refresh the OpenClash subscription. On a standalone device, check the app’s DNS settings. See [Check for DNS leaks](/en/howto/dns-leak/).
 </Q>
 <Q q="The WebRTC item failed?">
-Most likely only System Proxy is on, not Tun Mode. Turn it on as in [Turn on TUN mode](/en/howto/clash-verge-tun/), fully quit and reopen the browser, and test again. Don't "fix" it with an extension that disables WebRTC: that still fails this item and breaks web video and voice.
+Check [WebRTC and UDP routing](/en/howto/webrtc-leak/) for your connection method. Restart the browser before retesting.
 </Q>
 <Q q="The time zone item failed?">
 Set your computer's time zone to Los Angeles:

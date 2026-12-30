@@ -88,7 +88,7 @@ If the AI can't download the project, [download the ZIP](https://github.com/neve
 
 When it's done, a new file `my-server-your-name-subscriptions-and-accounts-en.md` appears on your desktop with:
 
-- the **Clash subscription URL** for computer and router, and the **Shadowrocket subscription URL** for iPhone;
+- the **OpenClash / Mihomo (Clash YAML)** URL for routers and the **Shadowrocket** URL for iPhone and v2rayN.
 - the 3x-ui panel address, username and password;
 - the CLIProxyAPI admin address, admin login key, API address and API key.
 
@@ -112,16 +112,16 @@ After that, just tell the AI "use xiaoxiaodong-vps to set up my new server" and 
 
 ### 4. Import the subscription
 
-- **Computer (Clash Verge Rev recommended)**: install [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases), import the Clash subscription URL, choose **Rule** mode and turn on **TUN mode** (Virtual Network Interface; install the service when prompted). With System Proxy alone, the browser's WebRTC can reveal your real IP — see the [WebRTC leak fix guide](./docs/Clash-Verge-WebRTC泄露修复手册.md) (in Chinese, written so an AI assistant can follow it step by step).
+- **[NanoPi R4S](https://vps.xiaoxiaodong.ai/en/howto/r4s/)** Download the [image and preset](https://github.com/nevertoday/xiaoxiaodong-vps/releases/tag/r4s-kwrt-25.12.7-1), flash the card with Etcher, connect via LAN, change the password and apply the preset before connecting WAN.
+- In [OpenClash](https://vps.xiaoxiaodong.ai/en/howto/openclash/), add your VPS **Clash YAML** URL under Config Subscribe, disable online conversion, update and select the profile, then start the service. Test from a device behind the router with its local proxy off.
+- **Standalone computer**. Import the **Shadowrocket** URL into [v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) for nodes only. Select Bypass Mainland China and enable TUN.
 - **iPhone**: import the Shadowrocket subscription URL in Shadowrocket.
-- **Router (OpenClash)**: the same Clash subscription URL works, so every device at home uses the line. Add it under Config Subscribe (don't upload the YAML file, or the usage bar won't show and rules won't auto-update), turn off online subscription conversion, and use the Meta core.
-- **Already using v2rayN (Windows / Mac / Linux)**: it works, but only as a fallback. Import the subscription URL from the "Shadowrocket (iPhone)" row (not the Clash row), pick the "bypass mainland China" routing, and turn on TUN against WebRTC leaks. That subscription has only the nodes — none of the AI routing or WeChat-direct rules — so Clash Verge Rev remains the recommended desktop app. See the [v2rayN guide](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/).
 
 Then open XXD Network Check at <https://check.xiaoxiaodong.ai/?lang=en>. In about fifteen seconds it checks how closely your network looks like a local user in Los Angeles, scored out of 100. What matters most is having no leaks: both "DNS doesn't leak, and its IP is found" and "WebRTC doesn't leak, and its IP is found" should pass (check WebRTC on a computer).
 
 <p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-en-dark.svg"><img src="docs/readme/check-en-light.svg" width="480" alt="Score 100 before you use it · check.xiaoxiaodong.ai"></picture></a></p>
 
-**Didn't score 100 and don't want to fix it yourself? (In testing)** If you have Codex on your computer, send it the text below. It checks first, lists what needs to change, and only makes changes after you agree: it changes your time zone, your browser's primary language and system IPv6; you click the Clash Verge switches and location settings yourself (it tells you where to click); then confirm your score on XXD Network Check. Install Clash Verge and import your subscription first.
+**Didn't score 100 and don't want to fix it yourself? (In testing)** Connect through your router or app first. Send the text below to Codex on your computer. It will check your settings and ask before changing the time zone, browser language or IPv6.
 
 ```text
 Please adjust this computer to score 100 on XXD Network Check using the "XXD VPS" plan.

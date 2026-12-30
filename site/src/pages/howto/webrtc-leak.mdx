@@ -4,7 +4,7 @@ slug: webrtc-leak
 time: 5 分钟
 for: Windows、Mac 用户
 step: 5
-description: 检查浏览器的 WebRTC 有没有暴露真实 IP；正确的修法是打开虚拟网卡模式，不是禁用 WebRTC。
+description: 通过软路由或电脑客户端上网时，检查浏览器 WebRTC 有没有暴露本地公网 IP。
 ---
 import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
@@ -20,12 +20,15 @@ import Checkpoint from "../../components/Checkpoint.astro";
 | 看到的 | 结论 |
 |---|---|
 | 这一项拿到分，UDP 出口是服务器 IP | 没有泄露，WebRTC 也正常 |
-| 「有泄露：露出了本地地址」 | 有泄露：多半只开了系统代理 |
+| 「有泄露：露出了本地地址」 | UDP 可能绕开了软路由或客户端 |
 | 查不到 IP、WebRTC 被关掉了 | WebRTC 被禁用或限制了，**不算修好** |
 
-## 有泄露：打开虚拟网卡模式
+## 发现 UDP 出口泄露怎么办
 
-按 [打开虚拟网卡模式（TUN）](/howto/clash-verge-tun/) 操作，完成后**完全退出浏览器**再测。
+- **软路由**：确认电脑网关是 R4S。在 [OpenClash](/howto/openclash/) 检查局域网访问控制和 UDP 转发，再查有没有绕开软路由的 IPv6 连接。
+- **电脑单独连接**：只开系统代理可能漏掉 UDP。检查 [v2rayN](/howto/v2rayn/) 或当前客户端的虚拟网卡（TUN）设置。
+
+完全退出浏览器，重新打开后再测。
 
 ## WebRTC 被禁用了：恢复它
 
@@ -37,5 +40,3 @@ import Checkpoint from "../../components/Checkpoint.astro";
 <Callout type="no">
 不要用禁用 WebRTC 的扩展或设置来「修」泄露。那样网页上的视频会议、语音通话会坏掉。
 </Callout>
-
-给 AI 助手照做的完整排查手册（带检测命令和故障表）：[Clash Verge WebRTC 泄露修复手册](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/docs/Clash-Verge-WebRTC泄露修复手册.md)。

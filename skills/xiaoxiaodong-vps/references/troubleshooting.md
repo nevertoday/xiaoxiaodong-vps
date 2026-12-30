@@ -51,12 +51,12 @@
 **导入订阅后连不上**
 1. Clash 类客户端用 **Clash 订阅**，Shadowrocket 用 **Shadowrocket 订阅**，不要混用。
 2. 在同一订阅里换另一个节点（Reality ↔ TLS）试试。
-3. 确认客户端版本较新（Clash Verge Rev 用最新版；旧的 Clash for Windows 不支持 Reality）。
+3. 确认 OpenClash 使用支持 Reality 的 Mihomo（Meta）内核，已选用最新下载的配置。
 4. 在服务器上跑 `xxd-vps verify`，看节点结构那一项是否 PASS。
 
-**Clash for Windows 报 `yaml: unmarshal errors ... cannot unmarshal !!seq into string`**：客户端太旧，不支持 Mihomo 的配置字段。改用 Clash Verge Rev。
+**旧客户端报 `yaml: unmarshal errors ... cannot unmarshal !!seq into string`** 时，先确认客户端支持 Mihomo 的配置字段。OpenClash 用 Clash YAML 那行，v2rayN 用 Shadowrocket 那行的节点订阅。
 
-**检测网站提示 WebRTC 泄露，UDP 出口是国内 IP**：Clash Verge 只开了系统代理。系统代理只接管 TCP，浏览器 WebRTC 的 UDP 直接从本地出去。改开「虚拟网卡模式」（TUN），Windows 再开「严格路由」；Clash 设置里的「IPv6」关闭，电脑系统里的 IPv6 也关掉（修复手册 4.5 节）：只关开关，IPv6 会绕过虚拟网卡；只关系统、开关开着，微信这类软件会去连 IPv6，图片发不出去。这个开关会覆盖订阅里的 `ipv6: false`，订阅不用改。节点本身支持 UDP（订阅里 `udp: true`），STUN 实测出口就是服务器 IP。不要用禁用或限制 WebRTC 的扩展代替。完整步骤、检测命令和故障表见仓库 `docs/Clash-Verge-WebRTC泄露修复手册.md`。
+**检测网站提示 WebRTC 泄露** 时，先确认设备走的是哪条线路。软路由检查默认网关、OpenClash 的 UDP 转发和分流规则。电脑单独连接时检查客户端是否启用了 TUN。按 [WebRTC 排查](https://vps.xiaoxiaodong.ai/howto/webrtc-leak/) 复测，不要禁用 WebRTC。
 
 **国内连不上（超时），国外网络正常**
 - 先在用户电脑上测：`curl -sS -o /dev/null -w '%{http_code}\n' --max-time 10 https://IP:2096/`。超时说明用户的网络到这个 IP 不通，与配置无关。
@@ -73,7 +73,7 @@
 
 **浏览器打开订阅地址提示"不是私密连接"**：证书不对或过期。`ssh 名称 'xxd-vps verify'` 看证书项；如果续期失败，查 `journalctl -u xxd-vps-cert-renew`，通常是 80 端口被安全组拦了。
 
-**OpenClash 里 AI 网站很慢或解析超时**：订阅给 AI 域名配置了 1.1.1.1 / 8.8.8.8 的 DoH，并靠 `respect-rules` 让这些查询走代理。OpenClash 会强制关闭 `respect-rules`，查询就变成直连海外 DoH，在部分网络会超时（Clash Verge Rev 不受影响）。遇到时，在 OpenClash 的配置覆写里删掉这些 AI 域名的 `nameserver-policy` 条目，只保留 `rule-set:cn-domain`。
+**OpenClash 里 AI 网站很慢或解析超时**：订阅给 AI 域名配置了 1.1.1.1 / 8.8.8.8 的 DoH，并靠 `respect-rules` 让这些查询走代理。OpenClash 会强制关闭 `respect-rules`，查询就变成直连海外 DoH，在部分网络会超时。遇到时，在 OpenClash 的配置覆写里删掉这些 AI 域名的 `nameserver-policy` 条目，只保留 `rule-set:cn-domain`。
 
 ## CLIProxyAPI
 

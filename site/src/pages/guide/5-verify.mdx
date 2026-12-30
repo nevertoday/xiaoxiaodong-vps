@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Guide.astro
 step: 5
-need: 已经连上的客户端
+need: 已通过软路由或客户端连接的设备
 description: 用小小东网络自检确认：流量走了你的服务器，没有 DNS 和 WebRTC 泄露，整个网络像一个洛杉矶本地用户。
 ---
 import Callout from "../../components/Callout.astro";
@@ -12,7 +12,7 @@ import Copy from "../../components/Copy.astro";
 
 ## 这一步做什么
 
-在已经连上客户端的设备上，用浏览器打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)。它会自动开始，十几秒查完你的网络像不像一个洛杉矶本地用户，满分 100 分：
+测 R4S 时，电脑接它的 LAN 或下游 Wi-Fi，关掉本机代理和 VPN。测单机客户端时，先在设备上连接。用浏览器打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)。它会自动开始，十几秒查完你的网络像不像一个洛杉矶本地用户，满分 100 分：
 
 1. <Term k="DNS 泄露" text="DNS" /> 没有泄露，且能查到 IP；
 2. <Term k="WebRTC" /> 没有泄露，且能查到 IP；
@@ -51,7 +51,7 @@ import Copy from "../../components/Copy.astro";
 ## 不想自己改？让 AI 帮你调到 100 分
 
 <Callout type="tip" title="测试中">
-电脑上装了 Codex 的话，把下面这段话发给它。它会先检查，把要改的地方列给你，你同意后再动手：时区、浏览器第一语言、系统 IPv6 由它来改；Clash Verge 的开关和定位由你自己点，它告诉你点哪里；最后在检测站确认得分。Clash Verge 要先自己装好、导入订阅。
+先通过软路由或客户端连通。把下面这段话发给电脑上的 Codex，它会先检查，等你同意后再改时区、浏览器第一语言或系统 IPv6。定位开关由你自己点。它不会改路由器。
 </Callout>
 
 <Copy id="computer" title="复制给 AI 的话" code={`请按「小小东 VPS」方案，把我这台电脑调到小小东网络自检 100 分。
@@ -65,7 +65,7 @@ import Copy from "../../components/Copy.astro";
 ## 卡住了？
 
 <Q q="出口 IP 显示的是我家的 IP？">
-说明流量没走代理。电脑：确认 Clash Verge 选中了订阅、模式是「规则」、虚拟网卡模式已打开。手机：确认 Shadowrocket 的连接开关是开的。
+用软路由时，[检查默认网关、当前配置和 OpenClash 运行状态](/howto/openclash/)。单机连接时，核对客户端选中的节点和连接开关。
 </Q>
 <Q q="出口 IP 是别的国外 IP，不是我的服务器？">
 你的设备可能同时开着别的代理或 VPN，或者家里的路由器也装了代理。先关掉其他代理再测。
@@ -74,10 +74,10 @@ import Copy from "../../components/Copy.astro";
 检测站发现你的出口不是 DMIT 或搬瓦工的线路。用的是这套方案搭的服务器，却弹出这个，多半是流量走了别的代理或 VPN，按上一条排查。
 </Q>
 <Q q="DNS 那一项没过？">
-先在客户端里「更新」一次订阅，拿到最新规则（方案已经修过这个问题）。还没过，看 [查 DNS 泄露](/howto/dns-leak/)。
+用软路由时，检查电脑的 DNS 是否指向 R4S，再更新 OpenClash 订阅。单独连接时，检查客户端的 DNS 设置。详见[查 DNS 泄露](/howto/dns-leak/)。
 </Q>
 <Q q="WebRTC 那一项没过？">
-多半是只开了系统代理、没开虚拟网卡模式。按 [打开虚拟网卡模式（TUN）](/howto/clash-verge-tun/) 打开，再完全退出浏览器重新打开测试。不要装禁用 WebRTC 的浏览器扩展来「修复」：那样这一项也过不了，网页的视频和语音还会坏掉。
+按接入方式[检查 WebRTC 和 UDP 转发](/howto/webrtc-leak/)，完全退出浏览器再打开测试。
 </Q>
 <Q q="时区那一项没过？">
 把电脑时区改成洛杉矶：

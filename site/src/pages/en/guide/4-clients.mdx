@@ -2,70 +2,45 @@
 layout: ../../../layouts/Guide.astro
 step: 4
 need: The subscription URLs from your login-info file
-description: Install an app on your computer, phone or router and import the subscription.
+description: Use an R4S router or connect your computer or phone to your VPS.
 ---
 import Callout from "../../../components/Callout.astro";
-import Term from "../../../components/Term.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
 import Tabs from "../../../components/Tabs.astro";
-import Shot from "../../../components/Shot.astro";
 
-## What this step is
+## Where will you use it?
 
-Install an app on each device you'll use and import the <Term k="订阅" text="subscription" /> URL. The app then picks up both <Term k="节点" text="nodes" /> and all the <Term k="分流" text="routing" /> rules.
+**At home**, the [R4S router](/en/howto/r4s/) can handle routing for computers, phones and TVs. **Away from home or without a router**, use the tab for your device. You only need one connection method at a time.
 
-The login-info file has two subscription URLs — **don't mix them up**:
+In the file from [step 3](/en/guide/3-deploy/), find the subscriptions table. Copy only the full `https://` URL from the matching row.
 
-| Subscription URL | For |
+| Row | Where to use it |
 |---|---|
-| The Clash Verge Rev / OpenClash / Mihomo row | Computers (Windows, Mac), Android, routers |
-| The Shadowrocket (iPhone) row | iPhone, iPad |
+| OpenClash / Mihomo (Clash YAML) | OpenClash on a router, FlClash or Clash Meta on Android. Includes routing rules |
+| Shadowrocket (iPhone) | Shadowrocket on iPhone/iPad or v2rayN on a computer. Nodes only |
 
-<Tabs id="dev" label="Your device" items={[["pc", "Windows / Mac"], ["ios", "iPhone / iPad"], ["android", "Android"], ["router", "Router"]]}>
+We no longer recommend Clash Verge Rev. Older files may mention it on the OpenClash row. That URL still works in OpenClash.
+
+<Tabs id="dev" label="Connection" items={[["router", "R4S"], ["pc", "Computer"], ["ios", "iPhone / iPad"], ["android", "Android"]]}>
+<div slot="router">
+
+### Set up the router once
+
+1. New R4S? [Write the card with Etcher, boot and restore settings](/en/howto/r4s/). Skip flashing if you already run OpenClash on OpenWrt.
+2. [Add your 3x-ui YAML subscription in OpenClash](/en/howto/openclash/). Update it, select the profile and start the service.
+3. Connect one device through the R4S. Turn off local proxies and VPNs before [checking the exit IP](/en/guide/5-verify/).
+
+</div>
 <div slot="pc">
 
-### 1. Install Clash Verge Rev
+### Connect just this computer
 
-Download the latest version from the official releases page [github.com/clash-verge-rev/clash-verge-rev/releases](https://github.com/clash-verge-rev/clash-verge-rev/releases), choosing the file for your system and chip. Which file: see the [Windows](/en/howto/clash-verge-windows/) and [Mac](/en/howto/clash-verge-mac/) how-tos.
+Already connected through the R4S? Go straight to [step 5](/en/guide/5-verify/). Otherwise, one option on Windows, Mac or Linux is [v2rayN](/en/howto/v2rayn/).
 
-<Shot src="clash-verge-download-en.gif" w={924} h={606} alt="Four steps to find the installer on the Clash Verge Rev releases page" caption="Animation: finding the right installer on the official releases page. The version shown is from when it was recorded; download the latest one." />
-
-<Callout type="warn">
-Make sure it's **Clash Verge Rev**. The old Clash for Windows is discontinued and can't open this subscription.
-</Callout>
-
-### 2. Import the subscription
-
-1. Open Clash Verge and click **Profiles** on the left.
-2. Paste the **Clash subscription URL** into the "Profile URL" box at the top and click **Import**.
-3. Click the new profile card so it becomes the selected one.
-
-### 3. Choose Rule mode and turn on Tun Mode
-
-1. Click **Proxies** on the left and choose **Rule** mode at the top.
-2. Click **Settings** on the left and turn on **<Term k="虚拟网卡" text="Tun Mode" />**. The first time it says the service is required — click **Install Service**; on Windows click "Yes", on Mac enter your login password.
-3. Windows only: click the gear next to Tun Mode, turn on **Strict Route** and save.
-
-Why Tun Mode, and more details: [Turn on TUN mode](/en/howto/clash-verge-tun/).
-
-<Callout type="tip">
-On a computer, **Clash Verge Rev is recommended**. If you already use v2rayN it works too, but it gets only the nodes, not this setup's routing rules — see [v2rayN (alternative)](/en/howto/v2rayn/).
-</Callout>
-
-<Callout type="ok">
-Home shows "TUN Mode Enabled", and Proxies lists both nodes: `name-Reality` and `name-TLS`.
-</Callout>
-
-<Callout type="tip" title="Using both Windows and Mac?">
-That's fine — import the same Clash subscription and use the same settings on both. But one computer being set up doesn't mean the other is, so **check each one carefully**:
-
-- both are in Rule mode, with Tun Mode on and the service installed;
-- **Windows only** has one extra step: Strict Route on;
-- DNS Overwrite is off on both;
-- the IPv6 switch is off and IPv6 is off in the system on both;
-- fully quit and reopen the browser on each, and run a check on each at [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en).
-</Callout>
+1. Add the **Shadowrocket (iPhone)** URL as a subscription group and update without a proxy.
+2. Set `name-Reality` as active. Try `name-TLS` if needed.
+3. Use “Bypass mainland China”, set the system proxy and enable TUN. v2rayN supplies its own rules.
 
 </div>
 <div slot="ios">
@@ -104,7 +79,7 @@ We recommend **FlClash** or **Clash Meta for Android**, both open source. Downlo
 
 ### 2. Import the subscription
 
-Find "Profiles" (or "Subscriptions") in the app, choose "Import from URL", paste the **Clash subscription URL** (the same one your computer uses), save and select it.
+Find "Profiles" (or "Subscriptions") in the app, choose "Import from URL", paste the **Clash subscription URL** (the same one OpenClash uses), save and select it.
 
 ### 3. Connect
 
@@ -115,36 +90,23 @@ A key or VPN icon appears in the status bar, and the app shows both nodes.
 </Callout>
 
 </div>
-<div slot="router">
-
-On a router, use **OpenClash** (the router must run OpenWrt), so every device at home is covered without installing apps. This is advanced — see [OpenClash on a router (advanced)](/en/howto/openclash/).
-
-It uses the same **Clash subscription URL**. Rule files are downloaded from your own server, so the router never needs GitHub.
-
-</div>
 </Tabs>
 
 <Callout type="no">
-Don't share your subscription URL or screenshots of it. The URL is the key to your line.
+Keep the subscription URL private. Anyone with it can use your connection.
 </Callout>
 
 ## Stuck?
 
-<Q q="Import fails, or no nodes appear?">
-Check you pasted the right URL (Clash subscription for computers, Shadowrocket subscription for iPhone), complete and without extra spaces. Still stuck? Open the URL in a browser: if a long block of text appears, the server is fine and the issue is in the app; if it doesn't open, your current network can't reach the server.
+<Q q="No nodes after updating?">
+Check the row in the table above. Copy the whole URL without spaces or Markdown punctuation. For a router, first confirm it has internet access with OpenClash off.
 </Q>
-<Q q="With Tun Mode on, no site loads?">
-Quit other VPNs, game boosters and company VPNs first — they fight over the same virtual network interface. Allow Clash Verge if Windows Firewall asks. Still failing? Turn off Strict Route and try again.
-</Q>
-<Q q="“TUN Mode Service Required”, but installing the service fails?">
-On Windows, right-click Clash Verge and "Run as administrator", then turn on Tun Mode. More cases: [Turn on TUN mode](/en/howto/clash-verge-tun/).
-</Q>
-<Q q="Can my phone and computer connect at the same time?">
-Yes. You and your family can use the same subscription on several devices at once.
+<Q q="Why does my phone stop using the VPS when I leave home?">
+Only devices routed through the R4S use its subscription. On cellular data or another Wi-Fi network, connect with the phone app.
 </Q>
 
-<Checkpoint id="step4" items={[
-  "Computer: Clash Verge Rev imported the Clash subscription, Rule mode chosen, Tun Mode on",
-  "Phone: Shadowrocket or an Android app imported the right subscription and is connected",
-  "The app shows two nodes: name-Reality and name-TLS",
+<Checkpoint id="step4-connection" items={[
+  "I imported the right subscription into the router or app",
+  "I see both nodes, name-Reality and name-TLS",
+  "My device is using the router or a connected local app",
 ]} />

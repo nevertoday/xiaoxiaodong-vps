@@ -13,7 +13,7 @@ import Checkpoint from "../../../components/Checkpoint.astro";
 
 ## How
 
-On a device with the app connected, open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) in the browser — it starts checking automatically.
+On a device connected through your router or app, open [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/?lang=en) in the browser — it starts checking automatically.
 
 | Item on the page | Meaning | It should be |
 |---|---|---|
@@ -32,6 +32,6 @@ To look up the profile of a single IP, use "IP lookup" at the top of the page an
 
 ## If it looks wrong
 
-- **The exit IP is your home IP**: traffic isn't going through the proxy — check the app is connected with the profile selected.
+- **The exit IP is your home IP**: check your default gateway and [OpenClash](/en/howto/openclash/) status. With a standalone app, check the connection and active profile.
 - **The exit IP is some other foreign IP**: another proxy or VPN may be running, or your home router has one.
 - **DNS or WebRTC leaks**: see [Check for DNS leaks](/en/howto/dns-leak/) and [Check for WebRTC leaks](/en/howto/webrtc-leak/). This matters most — fix it first.

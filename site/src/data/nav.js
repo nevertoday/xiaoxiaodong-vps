@@ -20,7 +20,7 @@ export const STEPS = [
   { n: 1, slug: "1-ai-assistant", title: "在电脑上装 Codex", minutes: "10 分钟", ready: true, sum: "在你自己的电脑上装 Codex，登录后测一句；没有 ChatGPT 账号也能走手动路线", en: { title: "Install Codex on your computer", minutes: "10 minutes", sum: "Install Codex on your own computer, sign in and send one test; no ChatGPT plan? Take the manual route" } },
   { n: 2, slug: "2-buy-server", title: "买服务器", minutes: "20–30 分钟", ready: true, sum: "选商家和套餐，在后台把系统换成 Ubuntu，记下 IP 和密码；服务器上什么都不用装", en: { title: "Buy a server", minutes: "20–30 minutes", sum: "Pick a provider and plan, switch the OS to Ubuntu in the dashboard, note the IP and password; nothing to install on the server" } },
   { n: 3, slug: "3-deploy", title: "配置服务器", minutes: "约 10 分钟", ready: true, sum: "把信息发给电脑上的 AI，它远程配好；或者自己照着敲命令", en: { title: "Configure the server", minutes: "About 10 minutes", sum: "Give the details to the AI on your computer and it sets the server up remotely — or type the commands yourself" } },
-  { n: 4, slug: "4-clients", title: "装客户端", minutes: "10 分钟", ready: true, sum: "电脑 Clash Verge、iPhone Shadowrocket、安卓、路由器", en: { title: "Install the apps", minutes: "10 minutes", sum: "Clash Verge on computers, Shadowrocket on iPhone, Android, routers" } },
+  { n: 4, slug: "4-clients", title: "软路由与客户端", minutes: "10–60 分钟", ready: true, sum: "用 R4S 软路由接入订阅，或在电脑、手机上单独连接", en: { title: "Routers and apps", minutes: "10–60 minutes", sum: "Set up an R4S router or connect a computer or phone directly" } },
   { n: 5, slug: "5-verify", title: "检查通没通", minutes: "5 分钟", ready: true, sum: "看出口 IP，查 DNS 和 WebRTC 泄露", en: { title: "Check it works", minutes: "5 minutes", sum: "Check your exit IP, DNS leaks and WebRTC leaks" } },
   { n: 6, slug: "6-ai-api", title: "用自己的 AI 接口", minutes: "15 分钟", ready: true, optional: true, deeper: "https://cpa.xiaoxiaodong.ai", sum: "CLIProxyAPI 是什么、怎么加账号、怎么接到工具里", en: { title: "Use your own AI API", minutes: "15 minutes", sum: "What CLIProxyAPI is, adding accounts, connecting tools" } },
   { n: 7, slug: "7-daily", title: "日常使用和维护", minutes: "随用随看", ready: true, sum: "体检服务器、出差前检查、流量和续费", en: { title: "Everyday use and upkeep", minutes: "Whenever needed", sum: "Health checks, before you travel, traffic and renewals" } },
@@ -58,14 +58,14 @@ export const HOWTO = [
     { slug: "install-skill", title: "安装 xiaoxiaodong-vps skill", en: { title: "Install the xiaoxiaodong-vps skill" } },
     { slug: "ai-health-check", title: "让 AI 给服务器体检", en: { title: "Have AI health-check your server" } },
   ]},
+  { group: "软路由", en: { group: "Routers" }, items: [
+    { slug: "r4s", title: "R4S 软路由刷机与恢复设置", en: { title: "Flash and restore a NanoPi R4S" } },
+    { slug: "openclash", title: "OpenClash 导入 3x-ui YAML 订阅", en: { title: "Import 3x-ui YAML in OpenClash" } },
+  ]},
   { group: "客户端", en: { group: "Apps" }, items: [
-    { slug: "clash-verge-windows", title: "Clash Verge Rev（Windows）", en: { title: "Clash Verge Rev (Windows)" } },
-    { slug: "clash-verge-mac", title: "Clash Verge Rev（Mac）", en: { title: "Clash Verge Rev (Mac)" } },
-    { slug: "clash-verge-tun", title: "打开虚拟网卡模式（TUN）", en: { title: "Turn on TUN mode" } },
+    { slug: "v2rayn", title: "v2rayN（电脑）", en: { title: "v2rayN (desktop)" } },
     { slug: "shadowrocket", title: "Shadowrocket（iPhone、iPad）", en: { title: "Shadowrocket (iPhone, iPad)" } },
     { slug: "android", title: "安卓客户端", en: { title: "Android apps" } },
-    { slug: "v2rayn", title: "v2rayN（备选，电脑）", en: { title: "v2rayN (alternative, desktop)" } },
-    { slug: "openclash", title: "OpenClash 路由器（进阶）", en: { title: "OpenClash on a router (advanced)" } },
   ]},
   { group: "检测", en: { group: "Checks" }, items: [
     { slug: "check-ip", title: "看出口 IP", en: { title: "Check your exit IP" } },
@@ -80,6 +80,11 @@ export const HOWTO = [
   ]},
   { group: "出行", en: { group: "Travel" }, items: [
     { slug: "travel-checklist", title: "出差前检查清单", en: { title: "Before-you-travel checklist" } },
+  ]},
+  { group: "旧版教程（不再推荐）", en: { group: "Legacy guides (no longer recommended)" }, items: [
+    { slug: "clash-verge-windows", title: "Clash Verge Rev（Windows，旧版）", en: { title: "Clash Verge Rev (Windows, legacy)" } },
+    { slug: "clash-verge-mac", title: "Clash Verge Rev（Mac，旧版）", en: { title: "Clash Verge Rev (Mac, legacy)" } },
+    { slug: "clash-verge-tun", title: "Clash Verge TUN 排查（旧版）", en: { title: "Clash Verge TUN checks (legacy)" } },
   ]},
 ];
 export const howtoHref = (slug, lang = "zh") => link(`/howto/${slug}/`, lang);
@@ -100,13 +105,14 @@ export const GLOSSARY = {
   端口: { tip: "一台服务器上的不同「房间号」。SSH 默认是 22。", wiki: "port", en: "Numbered \"rooms\" on one server. SSH uses 22 by default." },
   NAT: { tip: "多台机器共用一个公网 IP，每台只分到几个端口。这套方案不能用 NAT 机器。", wiki: "ip", en: "Several machines share one public IP and each gets only a few ports. This setup cannot run on NAT machines." },
   KVM: { tip: "一种虚拟化方式，给你一台完整的独立系统。买的时候选 KVM。", wiki: "vps", en: "A virtualization type that gives you a complete, independent system. Choose KVM when buying." },
-  订阅: { tip: "一个网址，客户端打开它就能拿到节点和分流规则，以后会自动更新。", wiki: "subscription", en: "A URL your app opens to fetch the nodes and routing rules. It updates itself later." },
+  软路由: { tip: "用小电脑运行路由系统，为接在它后面的设备转发网络流量。", wiki: "router", en: "A computer running routing software to forward traffic for the devices behind it." },
+  订阅: { tip: "软路由或客户端用来获取节点的网址，有些格式还包含分流规则。", wiki: "subscription", en: "A URL your router or app uses to fetch nodes. Some formats also include routing rules." },
   节点: { tip: "你的电脑连到服务器的那条加密通道。", wiki: "proxy", en: "The encrypted tunnel from your device to your server." },
   终端: { tip: "一个只能打字的窗口，用来输入命令。Mac 叫「终端」，Windows 有 PowerShell。", wiki: "ssh", en: "A text-only window for typing commands. On Mac it is Terminal; on Windows, PowerShell or Git Bash." },
   WSL: { tip: "Windows 里自带的一套 Linux 环境。这套教程用不到它；已经在用的照常用就行。", wiki: "vps", en: "A Linux environment built into Windows. This guide doesn't need it; if you already use it, that's fine too." },
   证书: { tip: "证明「这个网站确实是它自称的那个」的电子文件。有了它，浏览器才显示安全的小锁。", wiki: "https", en: "An electronic document proving a site is who it claims to be. It is what gives browsers the padlock." },
   分流: { tip: "按规则决定每个网站怎么走：国内的直接访问，国外和 AI 工具走你的服务器。", wiki: "routing", en: "Rules that decide how each site is reached: Chinese sites go direct; foreign sites and AI tools go through your server." },
-  虚拟网卡: { tip: "TUN 模式：让电脑上所有软件的流量都先经过 Clash，包括浏览器的 WebRTC。", wiki: "tun", en: "TUN mode: every app's traffic passes through Clash first — including the browser's WebRTC." },
+  虚拟网卡: { tip: "TUN 模式让客户端能接管包括 WebRTC 在内的 UDP 流量。", wiki: "tun", en: "TUN mode lets an app handle UDP traffic, including WebRTC." },
   "DNS 泄露": { tip: "你访问的网站名被交给本地网络去查，别人由此知道你在哪、在看什么。", wiki: "dns-leak", en: "The names of sites you visit get looked up by your local network, revealing where you are and what you browse." },
   WebRTC: { tip: "浏览器自带的视频通话功能，会向外报告你的 IP。", wiki: "webrtc", en: "The browser's built-in video-call feature. It reports your IP to websites." },
   "API Key": { tip: "调用接口时出示的「门禁卡」，谁拿到谁就能用，要保密。", wiki: "api", en: "The \"key card\" you show when calling an API. Whoever holds it can use it — keep it secret." },

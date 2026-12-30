@@ -54,7 +54,7 @@
 
 - 3x-ui 固定 **v3.8.5**，Xray 内核固定 **v26.7.28**，都用 SHA-256 校验安装包。
 - 3x-ui 自带的新版 Xray（26.9.x 起）会拒绝不带 ML-KEM 的 TLS ClientHello，**Shadowrocket 因此连不上**。26.7.28 已在生产环境同时验证过 Shadowrocket 和 Mihomo。
-- 3x-ui 和 Xray 都不自动升级。要升级，先在一台测试机上用真实的 Shadowrocket、Clash Verge Rev 实测，再改脚本里的版本号和校验值。
+- 3x-ui 和 Xray 都不自动升级。要升级，先在一台测试机上用真实的 Shadowrocket、OpenClash 实测，再改脚本里的版本号和校验值。
 
 ### 两个入口
 
@@ -69,7 +69,7 @@
 
 | 身份 | 用在 | 443 Reality | 2443 TLS |
 | --- | --- | --- | --- |
-| `名称-openclash` | Clash Verge Rev、OpenClash、Mihomo | `xtls-rprx-vision` | 不带 flow |
+| `名称-openclash` | OpenClash、Mihomo | `xtls-rprx-vision` | 不带 flow |
 | `名称-shadowrocket` | Shadowrocket | 不带 flow | 不带 flow |
 
 分开的原因：桌面端和路由器用 vision 流控；Shadowrocket 在生产环境里一直用不带 flow 的身份，单独一套最省心。两套身份有各自的 UUID 和订阅 ID，任何一个泄露都可以单独停掉，不影响另一个。

@@ -17,7 +17,7 @@ import Checkpoint from "../../../components/Checkpoint.astro";
 
 A <Term k="DNS 泄露" text="DNS leak" />: when you visit a foreign site, its name is first looked up with Chinese DNS, letting test sites see your province and provider.
 
-This setup's subscription already handles it: unlisted foreign sites aren't looked up locally — they're handed straight to the server.
+The Clash YAML includes DNS rules. The actual DNS path depends on the router, app and browser settings.
 
 ## How to test
 
@@ -29,10 +29,9 @@ The item passes: the DNS exit isn't in China (usually overseas DNS such as Cloud
 
 ## If Chinese DNS shows up
 
-1. **Update the subscription**: tap "Update" on it in your app to get the latest rules (the setup fixed this in October 2026).
-2. **Turn on Tun Mode** on computers, and check Clash Verge's **DNS Overwrite** is **off** (it replaces the subscription's DNS settings).
-3. **Turn off other proxies**: other proxies or boosters on the device skew the result.
-4. On Windows, with Tun Mode on, also turn on **Strict Route** so Windows can't bypass Clash for DNS.
+1. **Router**. Confirm the device uses the R4S as its gateway and DNS server. Check DNS handling and update the subscription in [OpenClash](/en/howto/openclash/).
+2. **Local app**. Check its DNS settings and routing mode. In [v2rayN](/en/howto/v2rayn/), check TUN. Its subscription only supplies nodes.
+3. Turn off any extra proxies or VPNs, reconnect and test again.
 
 <Callout type="tip">
 Using Chinese DNS for Chinese sites is normal — that's for speed. The test is about foreign sites.
