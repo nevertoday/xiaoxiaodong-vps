@@ -36,6 +36,12 @@ const actions = [
     body: t("在「控制面板」点 Yacd，打开「代理」里的 PROXY-代理，选 AUTO-自动切换。第一条线路连不上时，会自动用第二条。", "Under Control Panel, open Yacd. Go to Proxies → PROXY-代理 and select AUTO-自动切换. If the first connection fails, the second takes over."),
     tip: t("图里服务器叫 bwg。你的两条线路会用你起的名字。", "The example server is called bwg. Look for your own server name."),
   },
+  {
+    step: "password",
+    title: t("最后，改 R4S 的登录密码", "Change the R4S login password"),
+    body: t("确认 OpenClash 显示「运行中」后，回到 R4S 后台，点「系统 → 管理权 → 路由器密码」。两栏填同一个新密码，点「保存」。退出后，用 root 和新密码登录一次。", "Once OpenClash shows Running, return to the R4S and open System → Administration → Router Password. Enter the same new password twice and click Save. Sign out, then sign in as root with the new password."),
+    tip: t("这只会改 R4S 的登录密码，Wi-Fi 密码不变。已经改过就跳过。", "Your Wi-Fi password stays the same. Skip this step if you already changed the R4S password."),
+  },
 ] as const;
 ---
 <p>{t("电脑连上自己的 Wi-Fi，打开 ", "Join your own Wi-Fi and open ")}<code>http://10.0.0.1</code>{t("。自己登录 R4S，点「服务 → OpenClash」。", ". Sign in to the R4S yourself and select Services → OpenClash.")}</p>

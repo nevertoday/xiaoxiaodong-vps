@@ -98,7 +98,7 @@ Stop AI tasks that control your computer or browser. Decline access to the route
 1. [Insert the card with the R4S powered off](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S). Leave it in while the router runs. Leave **WAN** empty. Connect **LAN** directly to your computer. This build assigns `eth1` to LAN and `eth0` to WAN.
 2. Temporarily disconnect Wi-Fi and set Ethernet to obtain an address automatically (DHCP). Power on the R4S and wait for the computer to receive an address.
 3. Check the Ethernet default gateway. On this fresh image, expect `10.0.0.1`. Open `http://10.0.0.1` in your browser. This build's first-boot script sets both the username and initial password to `root`.
-4. **Keep WAN disconnected. Change the admin password immediately under System → Administration.** Sign out and verify the new password. A “No internet” message is normal at this stage.
+4. **Leave WAN unplugged and restore the preset below.** A “No internet” message is normal at this stage.
 
 ## 4. Apply the teaching preset in Kwrt
 
@@ -110,7 +110,7 @@ Stop AI tasks that control your computer or browser. Decline access to the route
 <OpenClashDiagram step="restore" />
 
 3. Check for **33 files** as described below. Click Continue and leave power connected until the R4S restarts.
-4. Sign back in at `http://10.0.0.1` with your new password. Under Services, check that **MosDNS is running and OpenClash is stopped**. Start OpenClash in step 6.
+4. Sign back in at `http://10.0.0.1` with the same password. Under Services, check that **MosDNS is running and OpenClash is stopped**. Start OpenClash in step 6.
 
 <Q q="What should I check before clicking Continue?" group="preset">
 Confirm the model and image version. Expect 32 files under `etc/openclash/` and one script, `etc/uci-defaults/99-r4s-setup`. Cancel if you see `etc/shadow` or `etc/dropbear/`, or if the count or checksum differs. If the status looks wrong after reboot, check the model and version before trying again.
@@ -122,13 +122,17 @@ The preset uses IPv4, disables automatic WAN6 startup and LAN IPv6 advertisement
 
 <span id="5-connect-the-home-network" aria-hidden="true"></span>
 
-## 5. Connect at your destination
+<span id="5-connect-at-your-destination" aria-hidden="true"></span>
+
+## 5. Connect the cables and test your network
+
+**For the first test at home, choose Router.** While the initial password is in use, connect only your computer to the travel router. Finish step 6 before using hotel Ethernet or letting others join.
 
 Sign out. **Move the cable from your computer to your Wi-Fi router’s WAN port.** Leave the other end in the LAN port on the R4S.
 
 Use a second cable to connect R4S WAN as shown below. Solid lines show cables and dashed lines show Wi-Fi.
 
-<Tabs id="network" label="Choose the available connection" items={[["jack","Wall jack"],["room","Router"],["home","Gateway"]]}>
+<Tabs id="network" label="Choose the available connection" items={[["room","Router"],["jack","Wall jack"],["home","Gateway"]]}>
 <div slot="jack">
 
 ### Hotel room with working Ethernet
@@ -142,13 +146,13 @@ Connect the wall jack to **R4S WAN**. Join your own network, for example `Trip-W
 </div>
 <div slot="room">
 
-### Apartment with an existing router
+### Home or apartment with an existing router
 
-Get permission and leave the current cables and settings in place. Connect a spare **LAN** port on that router to **R4S WAN**.
+Connect a spare **LAN** port on the main router to **R4S WAN**. Leave existing cables in place. Ask permission before connecting to an apartment router.
 
 <R4SNetwork layout="room" />
 
-Everyone else can keep using the apartment Wi-Fi. Use your own router’s Wi-Fi. To test at home, use a spare LAN port on the main router or a wall jack wired to that port.
+Everyone else can keep using the original Wi-Fi. A wall jack wired to a LAN port on the main router also works.
 
 </div>
 <div slot="home">
@@ -164,14 +168,14 @@ Connect gateway **LAN** to **R4S WAN**. Reuse your Wi-Fi router behind the R4S. 
 </div>
 </Tabs>
 
-**Connect your devices to your own Wi-Fi.** For wired access, plug into your Wi-Fi router’s LAN port. Connect directly to the R4S only for setup or troubleshooting.
+**Connect your computer to your travel router’s Wi-Fi.** For wired access, plug into your Wi-Fi router’s LAN port. Connect directly to the R4S only for setup or troubleshooting.
 
 - **Already using Automatic IP?** Try it as is. Usually you can skip the factory reset and AP mode.
 - **New or recently reset router?** Choose Automatic IP (DHCP). Set an admin password and a Wi-Fi name and password.
 
 ### How can I tell which network I’m using?
 
-Leave OpenClash off. Turn off mobile data on your phone, join your own Wi-Fi and open a familiar site. If it loads, [continue to step 6](#6-connect-your-own-vps). Otherwise, see [Wi-Fi router questions](#wi-fi-router-questions).
+Leave OpenClash off. On your computer, turn off other proxies and VPNs and open a familiar site. If it loads, [continue to step 6](#6-connect-your-own-vps). Otherwise, see [Wi-Fi router questions](#wi-fi-router-questions).
 
 <Q q="How do I confirm my network uses the R4S?" group="network-help">
 
@@ -224,7 +228,8 @@ If the original router is still in place, reconnect by cable or join its Wi-Fi. 
 </Q>
 
 <Checkpoint id="r4s" items={[
-  "I uploaded R4S-setup.tar.gz and can sign in after the restart with my new password",
-  "With OpenClash off, my computer or phone can access the internet through the R4S",
+  "I uploaded R4S-setup.tar.gz and can sign in after the restart",
+  "With OpenClash off, my computer can access the internet through the R4S",
+  "Once OpenClash showed Running, I changed the R4S login password and signed in with it",
   "With OpenClash on, I see both nodes and my VPS exit IP without a desktop proxy",
 ]} />

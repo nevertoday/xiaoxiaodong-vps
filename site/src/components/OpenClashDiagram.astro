@@ -1,7 +1,7 @@
 ---
 import { langOf } from "../data/nav.js";
 
-type Step = "download" | "restore" | "add" | "upload" | "enable" | "running" | "switch" | "nodes";
+type Step = "download" | "restore" | "add" | "upload" | "enable" | "running" | "switch" | "nodes" | "password";
 interface Props { step: Step }
 const { step } = Astro.props;
 const en = langOf(Astro.url.pathname) === "en";
@@ -15,6 +15,7 @@ const diagrams = {
   enable: [126, t("核对 bwg.yaml，点右下角蓝色的切换并启用。", "Check bwg.yaml and click Switch and enable at the bottom right.")],
   running: [124, t("上图是未运行，开关在左。下图显示绿色运行中，开关在右。", "Off shows Not Running, with the knob on the left. On shows Running in green, with the knob on the right.")],
   nodes: [148, t("在 PROXY-代理 组里选 AUTO-自动切换，图中两条线路叫 bwg-Reality 和 bwg-TLS。", "In PROXY-代理, select AUTO-自动切换. The example nodes are bwg-Reality and bwg-TLS.")],
+  password: [195, t("在系统的管理权里打开路由器密码。在密码和确认密码两栏输入相同的新密码，点保存。", "Under System, Administration, Router Password, enter the same new password in both fields and click Save.")],
   switch: [105, t("选中 bwg.yaml，点文件名右侧的双箭头切换。", "Select bwg.yaml and click the two arrows to its right to switch.")],
 } as const;
 const [h, label] = diagrams[step];
@@ -122,6 +123,20 @@ const navy = "#203345", muted = "#52657a", blue = "#2359bd", green = "#006c55", 
           </g>
         ))}
         {pointer(145,70)}
+      </g>
+    )}
+    {step === "password" && (
+      <g>
+        <text x="22" y="35" font-size={en ? 13 : 15} font-weight="650">{t("系统　/　管理权　/　路由器密码","System  /  Administration  /  Router Password")}</text>
+        <path d="M10 47H334" stroke={line}/>
+        {[t("密码","Password"), t("确认密码","Confirmation")].map((title, i) => (
+          <g transform={`translate(22 ${57 + 38*i})`}>
+            <text y="20">{title}</text>
+            <rect x="108" width="192" height="29" rx="5" fill="#f6f8fb" stroke={line}/>
+            <text x="121" y="20" fill={muted} letter-spacing="2">••••••••••••</text>
+          </g>
+        ))}
+        {button(211,134,111,t("保存","Save"))}
       </g>
     )}
     {step === "switch" && (

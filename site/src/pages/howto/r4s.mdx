@@ -90,7 +90,7 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 ## 3. 第一次开机，进管理页面
 
 <Callout type="no" title="软路由由你自己登录，不要授权 AI 代操作">
-先停止能操作电脑或浏览器的 AI 任务。自己登录、改密码、上传文件。不要让 AI 接管后台或通过 SSH 登录，也不要发给它密码、私钥、备份或订阅网址。
+先停止能操作电脑或浏览器的 AI 任务。自己登录、上传文件。不要让 AI 接管后台或通过 SSH 登录，也不要发给它密码、私钥、备份或订阅网址。
 </Callout>
 
 <R4SWiring />
@@ -98,7 +98,7 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 1. [R4S 断电时插入写好的卡](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S)，开机后保持卡在机内。先空着 **WAN** 口，用一根网线把 **LAN** 口直连电脑。这份固件的 LAN 对应 `eth1`，WAN 对应 `eth0`。
 2. 电脑暂时断开 Wi-Fi，以太网设为自动获取地址（DHCP）。给 R4S 接通电源，等电脑拿到地址。
 3. 在有线网络详情中查看默认网关。新系统应为 `10.0.0.1`。浏览器地址栏输入 `http://10.0.0.1`，按这份镜像的首次启动设置，用户名和初始密码均为 `root`。
-4. **保持 WAN 断开，立即到「系统 → 管理权」更改管理员密码。** 退出后用新密码重新登录。此时电脑显示「无互联网」是正常的。
+4. **WAN 口继续空着，直接导入下面的设置包。** 电脑显示「无互联网」是正常的。
 
 ## 4. 在 Kwrt 里导入教学设置包
 
@@ -110,25 +110,29 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 <OpenClashDiagram step="restore" />
 
 3. 看到 **33 项**，核对下方说明，点「继续」。等 R4S 重启，别断电。
-4. 用新密码重新登录 `http://10.0.0.1`。在「服务」里确认 **MosDNS 已运行、OpenClash 未运行**。第 6 步再开 OpenClash。
+4. 用刚才的密码重新登录 `http://10.0.0.1`。在「服务」里确认 **MosDNS 已运行、OpenClash 未运行**。第 6 步再开 OpenClash。
 
 <Q q="点「继续」前要核对什么？" group="preset">
 确认机型和系统版本与本页一致。列表应有 32 个 `etc/openclash/` 下的文件和一个 `etc/uci-defaults/99-r4s-setup`。如果看到 `etc/shadow`、`etc/dropbear/`，或文件数量、校验值不对，点「取消」。重启后状态不对时，先核对机型和系统版本，别反复上传。
 </Q>
 
 <Q q="设置包帮我配好了什么？" group="preset">
-它帮你配好 R4S 的网络、查找网站地址的服务（MosDNS），还有负责给网站选路线的工具（OpenClash）。它会关闭 WAN6 自动启动和 LAN 的 IPv6 通告，设置 Fake-IP 和规则模式。你刚改的密码、设备自己的密钥和网卡地址都会保留。包里没有个人线路。
+它帮你配好 R4S 的网络、查找网站地址的服务（MosDNS），还有负责给网站选路线的工具（OpenClash）。它会关闭 WAN6 自动启动和 LAN 的 IPv6 通告，设置 Fake-IP 和规则模式。设置包不会改动登录密码、设备密钥和网卡地址。包里没有个人线路。
 </Q>
 
 <span id="5-接上家里的网络" aria-hidden="true"></span>
 
-## 5. 在住处接好网线
+<span id="5-在住处接好网线" aria-hidden="true"></span>
+
+## 5. 接好网线，试试能不能上网
+
+**第一次在家试接，选「有路由器」。** 用初始密码调试时，只让自己的电脑连这台无线路由器。完成第 6 步后，再接酒店网口或让别人连。
 
 退出管理页面。**拔下电脑这头的网线，插到自己无线路由器的 WAN 口。** 另一头留在 R4S 的 LAN 口。
 
 再拿一根网线，按下图接到 R4S 的 WAN 口。实线是网线，虚线是 Wi-Fi。
 
-<Tabs id="network" label="选择住处可用的网口" items={[["jack","房间有网口"],["room","有路由器"],["home","光猫已拨号"]]}>
+<Tabs id="network" label="选择可用的网口" items={[["room","有路由器"],["jack","房间有网口"],["home","光猫已拨号"]]}>
 <div slot="jack">
 
 ### 酒店房间有能上网的墙上网口
@@ -142,13 +146,13 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 </div>
 <div slot="room">
 
-### 公寓里已有路由器，保留原来的 Wi-Fi
+### 家里或公寓已有路由器
 
-先征得管理人同意。别拔原来的网线，也别重置这台路由器。从它空着的 **LAN** 口拉一根网线，接到 **R4S 的 WAN**。
+从原路由器空着的 **LAN** 口拉一根网线，接到 **R4S 的 WAN**。原来的网线不用动。在公寓接线前先征得管理人同意。
 
 <R4SNetwork layout="room" />
 
-其他人继续用公寓原来的 Wi-Fi。你连自己带的无线路由器。出发前在家试接也是一样，客厅主路由照旧，卧室墙上网口如果接着主路由的 LAN，就用这个网口接 R4S 的 WAN。
+其他人继续用原来的 Wi-Fi。卧室墙上的网口如果接着客厅主路由的 LAN，也可以从这里接到 R4S 的 WAN。
 
 </div>
 <div slot="home">
@@ -164,14 +168,14 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 </div>
 </Tabs>
 
-**手机和电脑都连自己带的无线路由器。** 电脑要用网线，就接这台无线路由器的 LAN 口。直连 R4S 只用于首次设置和排查问题。
+**电脑连自己带的无线路由器。** 要用网线，就接这台无线路由器的 LAN 口。直连 R4S 只用于首次设置和排查问题。
 
 - 原来就用「自动获取 IP」的，通常插好就能用。先别重置，也不用切到 AP 模式。
-- 新买的或刚重置的，按提示选「自动获取 IP」，设好管理密码、Wi-Fi 名字和密码。
+- 新买的或刚重置的，按提示选「自动获取 IP」，设好这台无线路由器的管理密码、Wi-Fi 名字和密码。
 
 ### 怎么确认接对了？
 
-先别开 OpenClash。手机关掉移动数据，连上自己的 Wi-Fi。打开一个平时能访问的网站。能打开就[继续第 6 步](#6-接入自己的-vps)。打不开就看[常见问题](#接无线路由器的常见问题)。
+先别开 OpenClash。在电脑上关掉其他代理和 VPN，打开一个平时能访问的网站。能打开就[继续第 6 步](#6-接入自己的-vps)。打不开就看[常见问题](#接无线路由器的常见问题)。
 
 <Q q="怎么确认连的是 R4S 这条网？" group="network-help">
 
@@ -224,7 +228,8 @@ import R4SDownloads from "../../components/R4SDownloads.astro";
 </Q>
 
 <Checkpoint id="r4s" items={[
-  "我上传了 R4S-setup.tar.gz，重启后能用新密码登录",
-  "关闭 OpenClash 时，电脑或手机能通过 R4S 正常上网",
+  "我上传了 R4S-setup.tar.gz，重启后能重新登录",
+  "关闭 OpenClash 时，电脑能通过 R4S 正常上网",
+  "OpenClash 显示「运行中」后，我已改好 R4S 的登录密码，并用新密码登录过",
   "开启后能看到自己的两个节点，关闭电脑代理后测到 VPS 出口",
 ]} />

@@ -12,11 +12,12 @@ import Q from "../../components/Q.astro";
 
 先确认酒店有能上网的网口，也允许接自己的路由器。[只有酒店 Wi-Fi？](#没有可用网口怎么办)
 
-## 出发前，按顺序做三件事
+## 出发前，在家按顺序做四件事
 
 1. **写卡。** 解压 `R4S.zip`，用 Etcher 把 `R4S.img` 写进空卡。
-2. **导入设置。** 开机改密码。在「恢复配置」里上传 `R4S-setup.tar.gz`，不用解压。
-3. **上传自己的 YAML。** 按图接好网线，把[第 3 步下载的文件](/guide/3-deploy/#怎么获取-yaml-文件)传到 OpenClash，点「切换并启用」。
+2. **导入设置。** 自己登录 R4S，在「恢复配置」里上传 `R4S-setup.tar.gz`，不用解压。
+3. **启用 OpenClash。** 按图接好网线，把[下载的 YAML 文件](/guide/3-deploy/#怎么获取-yaml-文件)传到 OpenClash，点「切换并启用」。
+4. **改 R4S 的登录密码。** 看到绿色「运行中」后，打开「系统 → 管理权 → 路由器密码」，输入两次新密码，点「保存」。
 
 <Callout type="no" title="不要授权 AI 登录软路由">
 这几步由你自己做。不要交出密码，也不要让 AI 操作已登录的页面。
@@ -24,7 +25,7 @@ import Q from "../../components/Q.astro";
 
 <a class="xxd-btn" data-variant="primary" href="/howto/r4s/">下载两个文件，跟图设置</a>
 
-已经配好了？[到酒店后看这张接线图](/howto/r4s/#5-在住处接好网线)。
+已经配好了？到酒店后，打开[接线图](/howto/r4s/#5-在住处接好网线)，选「房间有网口」。
 
 ## 怎么知道配好了？
 
