@@ -7,6 +7,7 @@ description: 写卡、导入配套设置，再上传自己的 YAML 文件，点�
 import Callout from "../../components/Callout.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
 import Q from "../../components/Q.astro";
+import R4SChatCheck from "../../components/R4SChatCheck.astro";
 
 **手机和电脑都连你带的无线路由器**，比如连上 `Trip-WiFi`。R4S 会按你的设置，决定哪些网站需要通过服务器访问。
 
@@ -29,7 +30,9 @@ import Q from "../../components/Q.astro";
 
 ## 怎么知道配好了？
 
-连上自己的 Wi-Fi，关掉设备上的其他代理和个人 VPN。手机先关掉移动数据。打开[网络自检](https://check.xiaoxiaodong.ai/)，看「出口 IP」和第 3 步的服务器 IP 是否一样。
+<R4SChatCheck />
+
+再用手机连上同一个 Wi-Fi，关掉移动数据、代理和个人 VPN。打开[网络自检](https://check.xiaoxiaodong.ai/)，看「出口 IP」和第 3 步的服务器 IP 是否一样。
 
 <Q q="以前用 Clash Verge Rev，服务器还能用吗？">
 可以。我们已停止推荐 Clash Verge Rev。用旧版「登录信息」里 **OpenClash** 那行的网址下载 YAML，装好配套系统和设置包后再上传。

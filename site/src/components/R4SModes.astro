@@ -1,6 +1,7 @@
 ---
 import { langOf, link } from "../data/nav.js";
 import R4SDownloads from "./R4SDownloads.astro";
+import R4SChatCheck from "./R4SChatCheck.astro";
 interface Props { time: string; audience: string }
 const { time, audience } = Astro.props;
 const lang = langOf(Astro.url.pathname);
@@ -44,7 +45,9 @@ const source = link("/guide/3-deploy/#" + t("怎么获取-yaml-文件", "how-do-
         <a href={source}>{t("获取 YAML","Get your YAML")}</a>
       </div>
       <p>{t("先在家", "At home, ")}<a href={t("#5-在住处接好网线","#5-connect-at-your-destination")}>{t("按图接好网线","connect the cables as shown")}</a>{t("，只让自己的电脑连上新 Wi-Fi。重新登录 R4S，在「服务 → OpenClash → 添加配置 → 上传文件」选自己的 ", " and connect only your computer to the new Wi-Fi. Sign back in to the R4S. Under Services → OpenClash → Add Config → Upload File, select your ")}<code>.yaml</code>{t(" 文件，点「添加配置」，再点", " file. Click Add Config, then ")}<strong>{t("「切换并启用」","Switch and enable")}</strong>{t("。", ".")}</p>
-      <p>{t("看到绿色「运行中」后，到「系统 → 管理权」修改登录密码。", "Once the status is Running in green, change your password under System → Administration. ")}<a href="https://check.xiaoxiaodong.ai/">{t("检查出口 IP","Check exit IP")}</a></p>
+      <p>{t("看到绿色「运行中」后，到「系统 → 管理权」修改登录密码。", "Once the status is Running in green, change your password under System → Administration.")}</p>
+      <R4SChatCheck compact />
+      <p><a href="https://check.xiaoxiaodong.ai/">{t("检查出口 IP","Check exit IP")}</a></p>
       <small>{t("请自己操作，不要授权 AI 登录软路由。两个文件已检查，完整流程还没在 R4S 上实测。","Sign in yourself. Never grant AI access. Files checked offline. Hardware testing is pending.")}</small>
     </div>
   </div>

@@ -2,6 +2,7 @@
 import { langOf, link } from "../data/nav.js";
 import Q from "./Q.astro";
 import OpenClashDiagram from "./OpenClashDiagram.astro";
+import R4SChatCheck from "./R4SChatCheck.astro";
 import SubscriptionMap from "./SubscriptionMap.astro";
 
 const lang = langOf(Astro.url.pathname);
@@ -38,7 +39,7 @@ const actions = [
   },
   {
     step: "password",
-    title: t("最后，改 R4S 的登录密码", "Change the R4S login password"),
+    title: t("改 R4S 的登录密码", "Change the R4S login password"),
     body: t("确认 OpenClash 显示「运行中」后，回到 R4S 后台，点「系统 → 管理权 → 路由器密码」。两栏填同一个新密码，点「保存」。退出后，用 root 和新密码登录一次。", "Once OpenClash shows Running, return to the R4S and open System → Administration → Router Password. Enter the same new password twice and click Save. Sign out, then sign in as root with the new password."),
     tip: t("这只会改 R4S 的登录密码，Wi-Fi 密码不变。已经改过就跳过。", "Your Wi-Fi password stays the same. Skip this step if you already changed the R4S password."),
   },
@@ -59,10 +60,11 @@ const actions = [
     </div>
   ))}
 </section>
+<R4SChatCheck />
 <Q group="oc-help" id="oc-start" q={t("关掉弹窗后还是「未运行」，怎么办？", "Already closed the window?")}>
   <p>{t("回到「运行状态」，在「配置文件」里选刚上传的文件，点文件名旁边的双箭头「切换」。它会启动 OpenClash。", "In Overviews, select your file under Config File. Click the two arrows (Switch) next to it. This starts OpenClash.")}</p>
   <OpenClashDiagram step="switch" />
-  <p>{t("如果已经选用这份文件，状态仍是「未运行」，点旁边的开关打开。等它变成「运行中」。圆形箭头是重启。", "If your file is already active but the status is Not Running, turn on the switch next to it. Wait for Running. The circular arrow restarts the service.")}</p>
+  <p>{t("如果已经选用这份文件，状态仍是「未运行」，点旁边的开关打开。等它变成「运行中」。这里的圆形箭头只会重启 OpenClash。", "If your file is already active but the status is Not Running, turn on the switch next to it. Wait for Running. The circular arrow restarts only OpenClash.")}</p>
 </Q>
 <Q group="oc-help" id="oc-update" q={t("换了节点怎么更新？能用订阅网址吗？", "How do I update nodes or use a subscription URL?")}>
   <p>{t("上传的文件不会自动更新。换了节点或规则，再下载一次 YAML，重新上传并启用。", "Uploaded files don’t update automatically. If nodes or rules change, download a fresh YAML file, upload it and enable it again.")}</p>

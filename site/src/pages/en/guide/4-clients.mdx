@@ -7,6 +7,7 @@ description: Install the system, restore the preset, upload your YAML file and t
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
 import Q from "../../../components/Q.astro";
+import R4SChatCheck from "../../../components/R4SChatCheck.astro";
 
 **The R4S picks the route. Your Wi-Fi router provides Wi-Fi.** Connect your laptop and phone to your own network, for example `Trip-WiFi`.
 
@@ -29,7 +30,9 @@ Already set up? At the hotel, open the [wiring diagrams](/en/howto/r4s/#5-connec
 
 ## Did it work?
 
-Join your own Wi-Fi. Disable extra proxies and personal VPNs. On a phone, turn off mobile data. [Run the network check](https://check.xiaoxiaodong.ai/?lang=en) and compare the exit IP with your server IP from step 3.
+<R4SChatCheck />
+
+On your phone, join the same Wi-Fi. Turn off mobile data, proxy apps and personal VPNs. [Run the network check](https://check.xiaoxiaodong.ai/?lang=en) and compare the exit IP with your server IP from step 3.
 
 <Q q="Can I reuse my server from Clash Verge Rev?">
 Yes. We no longer recommend Clash Verge Rev. Use the **OpenClash** URL in your old login file to download your YAML. Upload it after installing the system and our preset.
