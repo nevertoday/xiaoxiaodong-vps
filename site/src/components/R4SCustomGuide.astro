@@ -1,6 +1,6 @@
 ---
 // 高级自定义模式完整教程（非 NanoPi R4S 的 Kwrt / OpenWrt / ImmortalWrt 通用）
-// 所有核心参数严格对齐 docs/r4s/99-r4s-setup，并补齐时区、防火墙卸载、CPU 架构选型与模拟 Kwrt 截图。
+// 所有菜单路径、两级标签名、选项文字和 UCI 值均 1:1 核对自 OpenWrt LuCI、vernesong/OpenClash、sbwml/luci-app-mosdns v5 源码及 docs/r4s/99-r4s-setup。
 import { langOf, link } from "../data/nav.js";
 import Callout from "./Callout.astro";
 import Checkpoint from "./Checkpoint.astro";
@@ -23,8 +23,8 @@ const jumpLinks = [
   { id: "custom-1-time", label: t("1. 时区时间", "1. Timezone") },
   { id: "custom-2-firewall", label: t("2. 防火墙", "2. Firewall") },
   { id: "custom-3-ipv6", label: t("3. 关 IPv6", "3. IPv6 off") },
-  { id: "custom-4-mosdns", label: t("4. MosDNS", "4. MosDNS") },
-  { id: "custom-5-openclash", label: t("5. OpenClash", "5. OpenClash") },
+  { id: "custom-4-mosdns", label: t("4. MosDNS (5335)", "4. MosDNS (5335)") },
+  { id: "custom-5-openclash", label: t("5. OpenClash + 5335 对接", "5. OpenClash + 5335") },
   { id: "custom-6-yaml", label: t("6. 传 YAML 验收", "6. YAML & Test") },
 ];
 
@@ -34,8 +34,9 @@ uci -q get firewall.@defaults[0].flow_offloading
 uci -q get firewall.@defaults[0].flow_offloading_hw
 uci -q get network.wan6.auto
 uci -q get dhcp.lan.ra dhcp.lan.dhcpv6 dhcp.lan.ndp
-uci -q get mosdns.config.enabled mosdns.config.listen_address mosdns.config.listen_port mosdns.config.redirect
-uci -q get openclash.config.core_type openclash.config.en_mode openclash.config.proxy_mode openclash.config.enable_redirect_dns openclash.config.enable_custom_dns openclash.config.ipv6_enable openclash.config.ipv6_dns`;
+uci -q get mosdns.config.enabled mosdns.config.listen_address mosdns.config.listen_port mosdns.config.redirect mosdns.config.local_dns_redirect
+uci -q get openclash.config.core_type openclash.config.en_mode openclash.config.proxy_mode openclash.config.enable_redirect_dns openclash.config.enable_custom_dns openclash.config.ipv6_enable openclash.config.ipv6_dns
+uci show openclash | grep -E "dns_servers.*(enabled='1'|group=|ip=|port=)"`;
 ---
 <div id="custom" class="xxd-prose custom-guide">
   <div class="custom-meta">
@@ -46,22 +47,28 @@ uci -q get openclash.config.core_type openclash.config.en_mode openclash.config.
   <p>
     <strong>{t("一句话看懂这一页：", "Who this guide is for:")}</strong>{" "}
     {t(
-      "如果你的软路由不是 NanoPi R4S（比如 R5S、R6S、N100 / x86 小主机、树莓派，或刷了 Kwrt / OpenWrt / ImmortalWrt 的其他路由器），不能直接刷本页的 R4S 镜像和设置包。照着下面 6 步和模拟 Kwrt 截图手动点一遍，就能复刻出和我们 R4S 设置包一模一样的防泄露配置。",
-      "If your router isn’t a NanoPi R4S (for example R5S, R6S, an N100/x86 mini PC, Raspberry Pi, or another Kwrt / OpenWrt / ImmortalWrt router), you can’t flash our R4S image or preset directly. Follow these 6 steps and simulated Kwrt screens to recreate the exact same leak-free configuration by hand."
+      "如果你的软路由不是 NanoPi R4S（比如 R5S、R6S、N100 / x86 小主机、树莓派，或刷了 Kwrt / OpenWrt / ImmortalWrt 的其他路由器），不能直接刷本页的 R4S 镜像和设置包。下面严格按真实 Kwrt 后台菜单和标签页，每个要改的界面都配了 1 张模拟截图，照着点一遍就能复刻出和我们 R4S 设置包一模一样的防泄露配置。",
+      "If your router isn’t a NanoPi R4S (for example R5S, R6S, an N100/x86 mini PC, Raspberry Pi, or another Kwrt / OpenWrt / ImmortalWrt router), you can’t flash our R4S image or preset directly. Every step below matches the real Kwrt menu tree and tab names, with one simulated screenshot per screen."
     )}
   </p>
 
-  <Callout type="no" title={t("开始前 2 条提醒", "Two rules before you start")}>
+  <Callout type="no" title={t("开始前 3 条铁律", "Three rules before you start")}>
     <p>
       {t(
-        "1. 确认你的固件里已经装好 OpenClash（最好同时装好 MosDNS；没装 MosDNS 也没关系，第 4 步下方有替代办法）。",
-        "1. Make sure OpenClash is installed on your router (ideally MosDNS too — if you don’t have MosDNS, step 4 explains a simple fallback)."
+        "1. 没提到的选项一律不要勾选！下面每张图只标出需要改动的那几项，页面里其他没提到的勾选项全部保持原样、不要乱勾。",
+        "1. Leave every unmentioned option UNCHECKED! Only touch the items shown in each step — do not check extra options."
       )}
     </p>
     <p>
       {t(
-        "2. 软路由由你自己登录点击，不要授权 AI 访问路由器后台或 SSH，也不要把密码和 .yaml 订阅发给 AI。",
-        "2. Sign in and configure the router yourself. Never give AI access to your router dashboard or SSH, and keep passwords and .yaml links private."
+        "2. 确认你的固件里已经装好 OpenClash 和 MosDNS（没装 MosDNS 也没关系，第 4 步底部有不用 MosDNS 的替代填法）。",
+        "2. Make sure OpenClash and MosDNS are installed (no MosDNS? See the fallback at the bottom of step 4)."
+      )}
+    </p>
+    <p>
+      {t(
+        "3. 软路由必须由你自己登录点击，不要授权 AI 访问路由器后台或 SSH，也不要把密码和 .yaml 订阅发给 AI。",
+        "3. Sign in and click through the router yourself. Never grant AI access to your dashboard or SSH, and keep passwords and .yaml links private."
       )}
     </p>
   </Callout>
@@ -77,275 +84,278 @@ uci -q get openclash.config.core_type openclash.config.en_mode openclash.config.
   {/* ==================== STEP 1 ==================== */}
   <h2 id="custom-1-time">{t("1. 校对时区与时间（系统 → 系统）", "1. Sync timezone and clock (System → System)")}</h2>
   <p>
-    <strong>{t("为什么先做这一步？", "Why do this first?")}</strong>{" "}
+    <strong>{t("为什么要做？", "Why?")}</strong>{" "}
     {t(
-      "很多新刷的系统时间是错的。你的节点用的是 TLS / Reality 加密握手，时间误差超过几分钟会直接连不上服务器；另外后面设置的每周自动更新数据库，也是按路由器时间准点跑的。",
-      "Freshly flashed routers often start with the wrong clock. TLS and Reality handshakes fail if the clock is off by more than a few minutes, and weekly database auto-updates follow the router’s clock."
+      "很多新刷的固件时钟是错的。你的节点走 TLS / Reality 加密握手，时间误差超过几分钟会直接连不上服务器；而且后面的定时更新任务也靠它运行。",
+      "Freshly flashed routers often start with the wrong clock. TLS / Reality handshakes fail if the clock drifts by a few minutes, and weekly auto-updates rely on accurate time."
     )}
   </p>
   <ol>
-    <li>{t("登录你的 Kwrt / OpenWrt 后台，打开顶部菜单「系统 → 系统 → 基本设置」。", "Sign in to your Kwrt / OpenWrt dashboard and open System → System → General Settings.")}</li>
-    <li>{t("点「本地时间」旁边的", "Next to Local Time, click ")}<strong>{t("同步浏览器时间", "Sync with browser")}</strong>{t("，把时钟立刻校准。", " to align the clock right away.")}</li>
-    <li>{t("「时区」下拉框选 ", "Set Timezone to ")}<code>America/Los_Angeles</code>{t("（美国洛杉矶，和你的服务器机房时区保持一致；如果服务器在别的地区，选对应机房的时区）。", " (Los Angeles, matching your server’s location; if your VPS is in another region, pick that region’s timezone).")}</li>
-    <li>{t("切到「时间同步」标签，确认已勾选「启用 NTP 客户端」，让路由器联网后自动校时，最后点", "Open the Time Synchronization tab, make sure Enable NTP client is checked, then click ")}<strong>{t("保存并应用", "Save & Apply")}</strong>{t("。", ".")}</li>
+    <li>{t("左侧点「系统 → 系统」，先在「常规设置」里点「本地时间」旁边的", "In the left sidebar open System → System. Under General Settings click ")}<strong>{t("与浏览器同步", "Sync with browser")}</strong>{t("。", ".")}</li>
+    <li>{t("「时区」下拉框选 ", "Set Timezone to ")}<code>America/Los_Angeles</code>{t("（美国洛杉矶，和服务器机房时区一致；服务器在别的地区就选对应机房的时区）。", " (Los Angeles, matching your server’s location; if your VPS is elsewhere, choose that region’s timezone).")}</li>
+    <li>{t("切到上方「时间同步」标签页，勾选", "Switch to the Time Synchronization tab above and check ")}<strong>{t("启用 NTP 客户端", "Enable NTP client")}</strong>{t("，最后点右下角", ", then click ")}<strong>{t("保存并应用", "Save & Apply")}</strong>{t("。", ".")}</li>
   </ol>
-  <KwrtDiagram step="timezone" />
-  <Callout type="tip" title={t("路由器、服务器和电脑时区保持一致", "Keep router, server and devices in the same timezone")}>
+  <p class="custom-rule">{t("本页其余选项保持默认，不要勾选。", "Leave all other fields on this page at default.")}</p>
+  <KwrtDiagram step="sys-time" />
+  <Callout type="tip" title={t("路由器、服务器和电脑三端时区保持一致", "Keep router, server and devices in the same timezone")}>
     {t(
-      "把路由器时区也设为洛杉矶（America/Los_Angeles），配合第 5 步把电脑和手机时区改成洛杉矶，从服务器、软路由到终端设备三端统一，日志排查和网络自检（check.xiaoxiaodong.ai）都能对齐。",
+      "把路由器时区设为洛杉矶（America/Los_Angeles），配合第 5 步把电脑和手机时区也改成洛杉矶，从服务器、软路由到终端设备三端统一，日志排查和网络自检（check.xiaoxiaodong.ai）都能对齐。",
       "Setting the router to America/Los_Angeles alongside your VPS and your laptop/phone keeps the whole chain aligned for logs and the check.xiaoxiaodong.ai test."
     )}
   </Callout>
 
   {/* ==================== STEP 2 ==================== */}
-  <h2 id="custom-2-firewall">{t("2. 防火墙与网络加速避坑（网络 → 防火墙）", "2. Firewall & acceleration pitfalls (Network → Firewall)")}</h2>
+  <h2 id="custom-2-firewall">{t("2. 关闭防火墙流量卸载（网络 → 防火墙）", "2. Turn off firewall offloading (Network → Firewall)")}</h2>
   <p>
-    <strong>{t("为什么必须检查这里？", "Why check this?")}</strong>{" "}
+    <strong>{t("为什么要做？", "Why?")}</strong>{" "}
     {t(
-      "非 R4S 的第三方固件经常默认开了「流量分载（Flow Offloading）」或「Turbo ACC DNS 加速」。一旦打开，数据包会抄近道直接绕过防火墙和 OpenClash，表现出来就是「明明开了代理、选了线路，却还是本地 IP 或规则失效」。",
-      "Many third-party OpenWrt builds turn on Flow Offloading or Turbo ACC DNS acceleration by default. That lets packets shortcut past the firewall and OpenClash, making your rules stop working or causing leaks."
+      "非 R4S 固件经常默认开着「软件流量卸载 / 硬件流量卸载」。开了之后，数据包会抄近道直接绕过防火墙和 OpenClash，导致你选了线路却规则失效或出口 IP 还是本地。",
+      "Many non-R4S builds enable Software or Hardware Flow Offloading by default. That lets packets bypass OpenClash rules completely."
     )}
   </p>
   <ol>
-    <li>{t("打开「网络 → 防火墙」，找到「路由 / NAT 卸载（Routing / NAT Offloading）」。", "Open Network → Firewall and find Routing / NAT Offloading.")}</li>
+    <li>{t("左侧点「网络 → 防火墙」，在「常规设置」下找到「路由/NAT 卸载」。", "Open Network → Firewall → General Settings and locate Routing/NAT Offloading.")}</li>
+    <li><strong>{t("把「软件流量卸载」和「硬件流量卸载」全部取消勾选。", "Uncheck both Software flow offloading and Hardware flow offloading.")}</strong></li>
     <li>
-      <strong>{t("把「软件流量分载」和「硬件流量分载」全部取消勾选。", "Uncheck both Software flow offloading and Hardware flow offloading.")}</strong>
-      {t("（不同固件里有时叫「软件/硬件加速」或放在「网络 → Turbo ACC 网络加速」里。）", " (Some builds place these under Network → Turbo ACC.)")}
+      {t("往下看「区域」表，确认：", "Scroll down to Zones and verify:")}
+      <code>lan ⇒ wan</code>{t(" 为接受；", " is accept; ")}
+      <code>wan</code>{t(" 入站数据「拒绝」、出站数据「接受」、转发「拒绝」，并勾选", " Input = reject, Output = accept, Forward = reject, with ")}
+      <strong>{t("IP 动态伪装", "Masquerading")}</strong>{t("和", " and ")}<strong>{t("TCP MSS 钳制", "TCP MSS clamping")}</strong>{t("。", " checked.")}
     </li>
-    <li>
-      {t("往下核对「区域（Zones）」表格：", "Scroll down to check the Zones table:")}
-      <ul>
-        <li><code>lan ⇒ wan</code>{t("：入站、出站、转发均为「接受」。", ": Input, Output and Forward set to Accept.")}</li>
-        <li><code>wan</code>{t("：入站「拒绝」、出站「接受」、转发「拒绝」，并且勾选", ": Input Reject, Output Accept, Forward Reject, with ")}<strong>{t("IP 动态伪装（Masquerading）", "Masquerading")}</strong>{t("和", " and ")}<strong>{t("MSS 钳制", "MSS clamping")}</strong>{t("。不要放行公网访问路由器管理页。", " checked. Never expose the router admin page to WAN.")}</li>
-      </ul>
-    </li>
-    <li>
-      {t("如果你的固件装了「Turbo ACC 网络加速」：只可保留 ", "If your build includes Turbo ACC: you may keep ")}<strong>BBR</strong>{t("，把里面的「软件/硬件流量分载」和「DNS 加速」全部关掉。点", ", but turn OFF flow offloading and DNS acceleration. Click ")}<strong>{t("保存并应用", "Save & Apply")}</strong>{t("。", ".")}
-    </li>
+    <li>{t("如果固件另装了「Turbo ACC 网络加速」：只可保留 BBR，把里面的流量卸载和 DNS 加速全部关掉。点", "If your build includes Turbo ACC: keep BBR only and turn off offloading and DNS acceleration. Click ")}<strong>{t("保存并应用", "Save & Apply")}</strong>{t("。", ".")}</li>
   </ol>
-  <KwrtDiagram step="firewall-offload" />
+  <KwrtDiagram step="fw-offload" />
 
   {/* ==================== STEP 3 ==================== */}
   <h2 id="custom-3-ipv6">{t("3. 彻底关掉 IPv6，堵住真实位置泄露（网络 → 接口）", "3. Turn off IPv6 completely (Network → Interfaces)")}</h2>
   <p>
-    <strong>{t("为什么关 IPv6？", "Why turn off IPv6?")}</strong>{" "}
+    <strong>{t("为什么要做？", "Why?")}</strong>{" "}
     {t(
-      "很多家庭宽带和酒店会给手机电脑分配 IPv6 地址。我们的服务器与分流规则走纯 IPv4，如果不关 IPv6，部分网站会直接顺着 IPv6 摸到你真实所在城市。按下面两步从源头关干净：",
-      "Many home ISPs and hotels assign IPv6 addresses. Because this setup routes IPv4 cleanly, leaving IPv6 on lets sites peek at your real location. Shut it off at both WAN and LAN:"
+      "宽带和酒店常会分配 IPv6。我们的方案走纯 IPv4，如果不关 IPv6，网站会直接通过 IPv6 看到你真实位置。以下两处必须都关：",
+      "Home ISPs and hotels often hand out IPv6. Because this setup routes IPv4 cleanly, leaving IPv6 on leaks your real location. Disable both WAN6 and LAN IPv6:"
     )}
   </p>
 
-  <h3>{t("3.1 停用 WAN6 接口", "3.1 Disable the WAN6 interface")}</h3>
+  <h3>{t("3.1 停用 WAN6（网络 → 接口 → WAN6 → 高级设置）", "3.1 Stop WAN6 (Network → Interfaces → WAN6 → Advanced Settings)")}</h3>
   <ol>
-    <li>{t("打开「网络 → 接口」，找到名为 ", "Open Network → Interfaces and find ")}<code>WAN6</code>{t(" 的那一行，点右侧「编辑」。", ", then click Edit.")}</li>
-    <li>{t("切到「高级设置」标签，", "Switch to Advanced Settings and ")}<strong>{t("取消勾选「开机自动运行」", "uncheck Bring up on boot")}</strong>{t("（对应配置 ", " (sets ")}<code>network.wan6.auto=0</code>{t("），点保存。", "), then save.")}</li>
-    <li>{t("回到接口列表，顺手点 WAN6 右侧的「停止」，最后点「保存并应用」。", "Back on the interface list, click Stop on WAN6, then click Save & Apply.")}</li>
+    <li>{t("左侧点「网络 → 接口」，找到 ", "Open Network → Interfaces and click Edit on ")}<code>WAN6</code>{t(" 点「编辑」，切到「高级设置」标签。", ", then open the Advanced Settings tab.")}</li>
+    <li><strong>{t("取消勾选「开机自动连接」", "Uncheck Bring up on boot")}</strong>（<code>network.wan6.auto=0</code>）{t("，本页其他不要动，点「保存」。", "; leave everything else default and click Save.")}</li>
+    <li>{t("回到接口列表，点 WAN6 右侧的「停止」，再点页面底部「保存并应用」。", "Back in Interfaces, click Stop on WAN6, then click Save & Apply.")}</li>
   </ol>
-  <KwrtDiagram step="ipv6-wan6" />
+  <KwrtDiagram step="net-wan6" />
 
-  <h3>{t("3.2 关闭 LAN 口的 IPv6 广播", "3.2 Disable LAN IPv6 advertisements")}</h3>
+  <h3>{t("3.2 关闭 LAN 的 IPv6 广播（网络 → 接口 → LAN → DHCP 服务器 → IPv6 设置）", "3.2 Disable LAN IPv6 (Network → Interfaces → LAN → DHCP Server → IPv6 Settings)")}</h3>
   <ol>
-    <li>{t("还是在「网络 → 接口」，点 ", "Still under Network → Interfaces, click Edit on ")}<code>LAN</code>{t(" 右侧的「编辑」。", ".")}</li>
-    <li>{t("拉到页面下方的「DHCP 服务器」，点里面的「IPv6 设置」标签。", "Scroll down to DHCP Server and open its IPv6 Settings tab.")}</li>
+    <li>{t("在「网络 → 接口」点 ", "In Network → Interfaces click Edit on ")}<code>LAN</code>{t(" 的「编辑」，往下拉到「DHCP 服务器」，点里面的「IPv6 设置」标签。", ", scroll to DHCP Server, and click its IPv6 Settings tab.")}</li>
     <li>
-      {t("把下面三项全部改成 ", "Change all three dropdowns to ")}<strong>{t("已禁用（disabled）", "Disabled")}</strong>{t("，点", ", then click ")}<strong>{t("保存并应用", "Save & Apply")}</strong>{t("：", ":")}
-      <ul>
-        <li><strong>{t("RA 服务（路由通告）", "RA-Service")}</strong> → <code>disabled</code></li>
-        <li><strong>{t("DHCPv6 服务", "DHCPv6-Service")}</strong> → <code>disabled</code></li>
-        <li><strong>{t("NDP 代理", "NDP-Proxy")}</strong> → <code>disabled</code></li>
-      </ul>
+      {t("把下面三项全部选成 ", "Set all three dropdowns to ")}<strong>{t("已禁用", "disabled")}</strong>{t("，其余项不要勾选，点", ", leave all other IPv6 options off, and click ")}<strong>{t("保存并应用", "Save & Apply")}</strong>{t("：", ":")}
+      <code>{t("RA 服务", "RA-Service")}</code> / <code>{t("DHCPv6 服务", "DHCPv6-Service")}</code> / <code>{t("NDP 代理", "NDP-Proxy")}</code>。
     </li>
   </ol>
-  <KwrtDiagram step="ipv6-lan" />
+  <KwrtDiagram step="net-lan-ipv6" />
 
   {/* ==================== STEP 4 ==================== */}
-  <h2 id="custom-4-mosdns">{t("4. 配置 MosDNS：只当 OpenClash 的查址助手（服务 → MosDNS）", "4. Set up MosDNS as OpenClash’s lookup helper (Services → MosDNS)")}</h2>
+  <h2 id="custom-4-mosdns">{t("4. 配置 MosDNS：蹲在 5335 端口等 OpenClash（服务 → MosDNS）", "4. Configure MosDNS on port 5335 (Services → MosDNS)")}</h2>
   <p>
-    <strong>{t("最容易踩的坑先说在前面：", "Avoid the #1 mistake first:")}</strong>{" "}
+    <strong>{t("先记死一条铁律：", "Remember one critical rule:")}</strong>{" "}
     {t(
-      "千万不要在 MosDNS 里勾选「DNS 转发 / 重定向 Dnsmasq」！因为第 5 步我们要让 OpenClash 接管 Dnsmasq，两个插件抢同一个 53 端口会直接导致全网打不开。正确做法是让 MosDNS 安静监听在本机 ",
-      "Do NOT enable DNS Forward / Redirect Dnsmasq inside MosDNS! In step 5, OpenClash will hijack Dnsmasq — if both fight over port 53, nothing will load. Instead, park MosDNS quietly on "
+      "MosDNS 只负责安静监听在本机 ",
+      "MosDNS must ONLY listen locally on "
     )}
     <code>127.0.0.1:5335</code>
-    {t("，专门等 OpenClash 来问它。", " and let OpenClash query it.")}
+    {t(
+      "，等第 5 步的 OpenClash 来找它查网址。所以 MosDNS 里的「DNS 转发」和「DNS 重定向」两项必须全部不勾选——只要勾了其中一个，就会和 OpenClash 抢 53 端口导致全网打不开！",
+      " and wait for OpenClash (step 5) to query it. Both DNS Forward and DNS redirect inside MosDNS MUST stay unchecked, or it will clash with OpenClash on port 53."
+    )}
   </p>
 
-  <h3>{t("4.1 基本选项（逐项照填）", "4.1 Basic options (exact values)")}</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>{t("页面选项", "Field")}</th>
-        <th>{t("填什么 / 怎么选", "Set to")}</th>
-        <th>{t("人话作用", "Why")}</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>{t("启用", "Enable")}</td>
-        <td><strong>{t("勾选（开启）", "Checked (ON)")}</strong></td>
-        <td>{t("让 MosDNS 在后台跑起来", "Start the MosDNS service")}</td>
-      </tr>
-      <tr>
-        <td>{t("监听地址 / 端口", "Listen address / port")}</td>
-        <td><code>127.0.0.1</code> / <code>5335</code></td>
-        <td>{t("只供本机 OpenClash 调用，不抢 53 口", "Local-only port for OpenClash, avoids port 53")}</td>
-      </tr>
-      <tr>
-        <td><strong>{t("DNS 转发（重定向 Dnsmasq）", "Redirect Dnsmasq")}</strong></td>
-        <td><strong>{t("取消勾选（必须关！）", "Unchecked (MUST BE OFF)")}</strong></td>
-        <td>{t("防止和 OpenClash 抢 Dnsmasq 导致断网", "Prevents conflict with OpenClash Dnsmasq redirect")}</td>
-      </tr>
-      <tr>
-        <td>{t("自定义国内 DNS", "Custom CN DNS")}</td>
-        <td><code>119.29.29.29</code>{t("、", ", ")}<code>119.28.28.28</code></td>
-        <td>{t("勾选启用，国内网站走腾讯 DNSPod 快速直查", "Fast domestic lookups via DNSPod")}</td>
-      </tr>
-      <tr>
-        <td>{t("远程 / 海外 DNS", "Remote DNS")}</td>
-        <td><code>tls://8.8.8.8</code>{t("、", ", ")}<code>tls://1.1.1.1</code></td>
-        <td>{t("海外域名走加密 DoT，防止被劫持污染", "Encrypted DoT lookups for overseas domains")}</td>
-      </tr>
-      <tr>
-        <td>{t("优化开关", "Optimizations")}</td>
-        <td>{t("勾选「国内优先 IPv4」+「苹果域名优化」", "Check Prefer IPv4 CN + Apple optimization")}</td>
-        <td>{t("避免国内返回 IPv6、加快 App Store / iCloud", "Avoids CN IPv6 and speeds up Apple services")}</td>
-      </tr>
-      <tr>
-        <td>{t("自定义流媒体 DNS", "Stream Media DNS")}</td>
-        <td>{t("勾选启用，填 ", "Checked: ")}<code>tls://8.8.8.8</code></td>
-        <td>{t("让流媒体域名稳定走海外加密解析", "Clean encrypted lookups for streaming sites")}</td>
-      </tr>
-    </tbody>
-  </table>
-  <KwrtDiagram step="mosdns-basic" />
+  <h3>{t("4.1 基本设置 → 基本选项（上半：端口与防冲突开关）", "4.1 Basic Setting → Basic Options (top: port & anti-conflict)")}</h3>
+  <ol>
+    <li>{t("左侧点「服务 → MosDNS」，默认就在「基本设置 → 基本选项」。", "In the left sidebar click Services → MosDNS (opens Basic Setting → Basic Options).")}</li>
+    <li><strong>{t("启用", "Enabled")}</strong>{t("：☑ 勾选。", ": check ON.")}</li>
+    <li><strong>{t("配置文件", "Config File")}</strong>{t("：选「内置预设」。", ": choose Default Config.")}</li>
+    <li><strong>{t("监听端口", "Listen Port")}</strong>{t("：填 ", ": enter ")}<code>5335</code>{t("；", "; ")}<strong>{t("监听地址", "Listen Address")}</strong>{t("：填 ", ": enter ")}<code>127.0.0.1</code>{t("。", ".")}</li>
+    <li>
+      <strong>{t("最关键防坑！把「DNS 转发」和「DNS 重定向」两项全部取消勾选！", "Critical: leave BOTH “DNS Forward” and “DNS redirect” UNCHECKED!")}</strong>
+    </li>
+  </ol>
+  <KwrtDiagram step="mosdns-basic-1" />
 
-  <h3>{t("4.2 数据库自动更新与状态确认", "4.2 GeoData auto-update & status check")}</h3>
-  <p>
-    {t(
-      "切到「数据库更新」标签：GeoIP 类型选 ",
-      "Switch to the GeoData Update tab: pick "
-    )}
-    <code>geoip</code>
-    {t(
-      "，勾选「自动更新地理数据库」，设为每周六凌晨 2:00（",
-      ", check Auto Update, and set it to Saturday at 02:00 ("
-    )}
-    <code>week=6, day=2</code>
-    {t("）。点", "). Click ")}
-    <strong>{t("保存并应用", "Save & Apply")}</strong>
-    {t("后，确认页面顶部显示绿色的 ", " and confirm the top banner shows green ")}
-    <strong>{t("MosDNS 运行中", "MosDNS Running")}</strong>
-    {t("。", ".")}
-  </p>
-  <KwrtDiagram step="mosdns-geo" />
+  <h3>{t("4.2 基本设置 → 基本选项（下半：国内/海外/流媒体 DNS）", "4.2 Basic Setting → Basic Options (bottom: DNS servers)")}</h3>
+  <p>{t("继续在同一页往下翻，按下面 6 项填好后点", "Scroll down on the same page, fill these 6 items, then click ")}<strong>{t("保存并应用", "Save & Apply")}</strong>{t("：", ":")}</p>
+  <ol>
+    <li><strong>{t("国内 DNS 首选 IPv4", "China DNS prefer IPv4")}</strong>{t("：☑ 勾选（旁边的「远程 DNS 首选 IPv4」不要勾选）。", ": check ON (leave “Remote DNS prefer IPv4” unchecked).")}</li>
+    <li><strong>{t("自定义国内 DNS", "Custom China DNS")}</strong>{t("：☑ 勾选（勾上才会出现下面的国内 DNS 列表）。", ": check ON.")}</li>
+    <li><strong>{t("Apple 域名解析优化", "Apple domains optimization")}</strong>{t("：☑ 勾选。", ": check ON.")}</li>
+    <li><strong>{t("国内 DNS 服务器", "China DNS server")}</strong>{t("：只选/填 ", ": set to ")}<code>119.29.29.29</code>{t(" 和 ", " and ")}<code>119.28.28.28</code>{t("（下拉列表里叫「腾讯公共 DNS」）。", " (Tencent Public DNS).")}</li>
+    <li><strong>{t("远程 DNS 服务器", "Remote DNS server")}</strong>{t("：只选/填 ", ": set to ")}<code>tls://8.8.8.8</code>{t(" 和 ", " and ")}<code>tls://1.1.1.1</code>{t("（下拉列表里叫谷歌/CloudFlare 公共 DNS）。", " (Google / CloudFlare DoT).")}</li>
+    <li><strong>{t("自定义流媒体 DNS", "Custom Stream Media DNS")}</strong>{t("：☑ 勾选，在「流媒体 DNS 服务器」填 ", ": check ON, and under Streaming Media DNS server enter ")}<code>tls://8.8.8.8</code>{t("。", ".")}</li>
+  </ol>
+  <p class="custom-rule">{t("除了上面这几项，本页其余选项以及「高级选项 / Cloudflare 选项 / API 选项 / GeoData 导出」等标签全部不要动、不要勾选！", "Do NOT check any other options on this page, and do NOT touch Advanced / Cloudflare / API / GeoData Export tabs.")}</p>
+  <KwrtDiagram step="mosdns-basic-2" />
 
-  <Q group="custom-help" q={t("我的路由器固件里没有装 MosDNS，怎么办？", "What if my firmware doesn’t have MosDNS installed?")}>
+  <h3>{t("4.3 顶部切到「更新数据库」标签", "4.3 Switch to the top “Geodata Update” tab")}</h3>
+  <ol>
+    <li>{t("点 MosDNS 顶部大标签里的", "Click the top tab ")}<strong>{t("更新数据库", "Geodata Update")}</strong>{t("，同时确认顶部状态栏已经显示「MosDNS 运行中」。", " and verify the status banner says MosDNS Running.")}</li>
+    <li><strong>{t("启用自动更新", "Enable Auto Database Update")}</strong>{t("：☑ 勾选；", ": check ON; ")}<strong>{t("更新周期", "Update Cycle")}</strong>{t("选「每周六」、", " = Every Saturday, ")}<strong>{t("更新时间", "Update Time")}</strong>{t("选 ", " = ")}<code>2:00</code>{t("。", ".")}</li>
+    <li><strong>{t("GeoIP 类型", "GeoIP Type")}</strong>{t("：选「全量」（对应 ", ": pick Full (")}<code>geoip</code>{t("）。其余（如 GitHub 代理）保持默认，点", "). Leave GitHub Proxy default and click ")}<strong>{t("保存并应用", "Save & Apply")}</strong>{t("。", ".")}</li>
+  </ol>
+  <KwrtDiagram step="mosdns-update" />
+
+  <Q group="custom-help" q={t("我的固件没有装 MosDNS 怎么办？", "What if my firmware does not include MosDNS?")}>
     <p>
       {t(
-        "有两个选择：① 如果固件软件源里有它，进「系统 → 软件包」搜 luci-app-mosdns 安装后照上面配；② 如果不想多装插件，可以直接跳过第 4 步——在第 5.3 步 OpenClash 的「自定义上游 DNS」里不要填 127.0.0.1:5335，改为在 Default-NS 填 223.5.5.5 / 119.29.29.29（UDP），在 NameServer 填 https://dns.alidns.com/dns-query（DoH），其余步骤全部照旧。",
-        "Two options: (1) Install luci-app-mosdns under System → Software and follow step 4 above; or (2) skip step 4 completely — in step 5.3 under OpenClash Custom Upstream DNS, instead of 127.0.0.1:5335, use 223.5.5.5 / 119.29.29.29 (UDP) for Default-NS and https://dns.alidns.com/dns-query (DoH) for NameServer, and keep everything else identical."
+        "两种做法：① 如果软件源里有，先到「系统 → 软件包」安装 luci-app-mosdns 再照第 4 步配；② 如果不想装 MosDNS，可以直接跳过第 4 步，到第 5.6 步「覆写设置 → DNS 设置」的表格里不要填 127.0.0.1:5335，改为只勾选 1 条 default-nameserver（223.5.5.5 · UDP）和 1 条 nameserver（dns.alidns.com/dns-query · HTTPS），其余行仍全部取消勾选。",
+        "Two options: (1) Install luci-app-mosdns under System → Software and follow step 4; or (2) skip step 4 and in step 5.6 (Overwrite Settings → DNS Settings) instead of 127.0.0.1:5335, check only one default-nameserver (223.5.5.5 UDP) and one nameserver (dns.alidns.com/dns-query HTTPS), leaving all other rows unchecked."
       )}
     </p>
   </Q>
 
   {/* ==================== STEP 5 ==================== */}
-  <h2 id="custom-5-openclash">{t("5. 配置 OpenClash：对接 MosDNS 并防泄露（服务 → OpenClash）", "5. Configure OpenClash to use MosDNS (Services → OpenClash)")}</h2>
+  <h2 id="custom-5-openclash">{t("5. 配置 OpenClash 并对接 5335 端口（服务 → OpenClash）", "5. Configure OpenClash & connect port 5335 (Services → OpenClash)")}</h2>
   <p>
-    <strong>{t("这一步按 4 张图依次点完，先点「保存配置」就行，等第 6 步传完自己的 .yaml 再启动。", "Follow these 4 screens in order and click Save Config — we’ll start OpenClash in step 6 after uploading your .yaml.")}</strong>
+    <strong>{t("先看清 OpenClash 顶部的两个大标签，别点混了：", "Notice the two top-level tabs inside OpenClash so you never get lost:")}</strong>
   </p>
+  <ul>
+    <li><strong>{t("「插件设置」", "Plugin Settings")}</strong>{t("（下面 5.1 – 5.5 + 5.8）：装内核、选 Fake-IP 模式、关禁用 QUIC、开本地 DNS 劫持、关 IPv6、开数据库更新。", " (steps 5.1–5.5 & 5.8): install core, Fake-IP mode, uncheck Disable QUIC, local DNS hijack, IPv6 off, DB updates.")}</li>
+    <li><strong>{t("「覆写设置」", "Overwrite Settings")}</strong>{t("（下面 5.6 – 5.7）：", " (steps 5.6–5.7): ")}<strong>{t("填 127.0.0.1:5335 对接 MosDNS 的地方就在这里！", "THIS is where you configure 127.0.0.1:5335 for MosDNS!")}</strong>{t(" 以及 Meta 并发/延迟/流量探测。", " Plus Meta TCP concurrent, unified delay and sniffer.")}</li>
+  </ul>
+  <p>{t("每改完一个大标签页，记得拉到最底下点「保存配置」（先不用点启动，第 6 步传完 .yaml 再启动）。", "Click Commit Settings at the bottom of each major tab before switching away (we’ll start OpenClash in step 6).")}</p>
 
-  <h3>{t("5.1 选对路由器 CPU 架构，装好 Mihomo（Meta）内核", "5.1 Pick the right CPU architecture and install the Meta core")}</h3>
+  <h3>{t("5.1 插件设置 → 版本更新：按 CPU 架构装 Meta 内核", "5.1 Plugin Settings → Version Update: install Meta core for your CPU")}</h3>
   <p>
-    {t(
-      "非 R4S 机器最容易犯的错，就是照抄 R4S 选了 ",
-      "The most common mistake on non-R4S routers is blindly picking R4S’s "
-    )}
-    <code>linux-arm64</code>
-    {t(
-      "。打开「插件设置 → 版本更新」，先按你的路由器芯片选好「内核编译版本」，再点下载 ",
-      ". Open Plugin Settings → Version Update, pick the architecture matching your CPU, then download the "
-    )}
-    <strong>Mihomo (Meta)</strong>
-    {t(" 内核（页面出现版本号就算装好了）：", " core (once a version appears, you’re ready):")}
+    {t("打开左侧「服务 → OpenClash」，点顶部「插件设置」，再点子标签「版本更新」。先在「编译版本」选对你的路由器 CPU 架构（不要盲抄 R4S 的 arm64），再更新 ", "Open Services → OpenClash → Plugin Settings → Version Update. Pick Compiled Version for your router’s CPU, then update the ")}
+    <strong>Meta (Mihomo)</strong>{t(" 内核，看到版本号即安装成功：", " core until a version number appears:")}
   </p>
   <table>
     <thead>
       <tr>
-        <th>{t("你的路由器类型", "Your router hardware")}</th>
-        <th>{t("uname -m 输出", "uname -m output")}</th>
-        <th>{t("内核架构选这个", "Core architecture")}</th>
+        <th>{t("你的路由器", "Your router")}</th>
+        <th><code>uname -m</code></th>
+        <th>{t("编译版本选这个", "Compiled Version")}</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>{t("NanoPi R4S / R5S / R6S、树莓派 4/5、主流 ARM64 路由器", "NanoPi R4S/R5S/R6S, Raspberry Pi 4/5, ARM64 routers")}</td>
+        <td>{t("NanoPi R4S / R5S / R6S、树莓派 4/5、ARM64 路由器", "NanoPi R4S/R5S/R6S, Pi 4/5, ARM64 routers")}</td>
         <td><code>aarch64</code></td>
-        <td><code>linux-arm64</code></td>
+        <td><code>linux-arm64(armv8)</code></td>
       </tr>
       <tr>
-        <td>{t("N100 / J4125 / x86 软路由小主机、PVE / ESXi / 虚拟机", "N100 / J4125 / x86 mini PCs, Proxmox / ESXi VMs")}</td>
+        <td>{t("N100 / J4125 / x86 软路由小主机、PVE / ESXi 虚拟机", "N100 / J4125 / x86 mini PCs, VMs")}</td>
         <td><code>x86_64</code></td>
-        <td><code>linux-amd64</code></td>
+        <td><code>linux-amd64-v1/v2/v3(x86-64)</code></td>
       </tr>
       <tr>
-        <td>{t("部分较老的 32 位 ARM 路由器", "Older 32-bit ARM routers")}</td>
+        <td>{t("部分老款 32 位 ARM 路由器", "Older 32-bit ARM routers")}</td>
         <td><code>armv7l</code></td>
         <td><code>linux-armv7</code></td>
       </tr>
     </tbody>
   </table>
-  <KwrtDiagram step="oc-core" />
+  <p class="custom-rule">{t("Smart 内核保持「停用」，不要勾选。", "Keep Smart Core Disabled.")}</p>
+  <KwrtDiagram step="oc-version" />
 
-  <h3>{t("5.2 模式与性能设置（插件设置 → 模式设置）", "5.2 Mode & performance (Plugin Settings → Mode Settings)")}</h3>
+  <h3>{t("5.2 插件设置 → 模式设置", "5.2 Plugin Settings → Operation Mode")}</h3>
   <ul>
-    <li><strong>{t("运行模式", "Operation Mode")}</strong>：{t("选 ", "select ")}<strong>{t("Fake-IP（增强）模式", "Fake-IP (Enhanced) mode")}</strong>（<code>fake-ip</code>）。</li>
-    <li><strong>{t("代理模式", "Proxy Mode")}</strong>：{t("选 ", "select ")}<strong>{t("规则模式（Rule）", "Rule mode")}</strong>（<code>rule</code>）——{t("千万别选全局，否则国内和 Google Play 缓存节点都会变慢或打不开。", "never use Global mode or local sites and Google Play CDN nodes will break.")}</li>
-    <li><strong>{t("勾选开启这 4 项", "Check these 4")}</strong>：{t("使用 Meta 内核（Mihomo）、绕过中国大陆 IP（", "Use Meta core (Mihomo), Bypass China IP (")}<code>china_ip_route=1</code>{t("）、启用 TCP 并发、使用统一延迟。", "), TCP Concurrent, Unified Delay.")}</li>
-    <li><strong>{t("取消勾选（保持关闭）这 2 项", "Keep these 2 UNCHECKED")}</strong>：{t("禁用 UDP QUIC（", "Disable UDP QUIC (")}<code>0</code>{t("，让浏览器正常走分流）、IPv6 流量代理（", "), IPv6 Traffic Proxy (")}<code>0</code>{t("，配合第 3 步彻底杜绝 IPv6 泄露）。", ", paired with step 3 to stop IPv6 leaks).")}</li>
+    <li><strong>{t("*运行模式", "*Select Mode")}</strong>{t("：选 ", ": select ")}<strong>{t("Fake-IP（增强）模式", "fake-ip (Enhanced)")}</strong>。</li>
+    <li><strong>{t("代理模式", "Proxy Mode")}</strong>{t("：选 ", ": select ")}<strong>{t("Rule【策略代理】", "Rule Proxy Mode")}</strong>{t("（不要选全局）。", " (never Global).")}</li>
   </ul>
-  <KwrtDiagram step="oc-mode" />
+  <p class="custom-rule">{t("本页只改上面 2 个下拉框，其他选项全部不要勾选。", "Change only these 2 dropdowns; leave every other checkbox unchecked.")}</p>
+  <KwrtDiagram step="oc-opmode" />
 
-  <h3>{t("5.3 DNS 劫持 + 自定义上游指向 MosDNS（最关键！）", "5.3 DNS hijack & point upstream to MosDNS (critical!)")}</h3>
+  <h3>{t("5.3 插件设置 → 流量控制", "5.3 Plugin Settings → Traffic Control")}</h3>
+  <ul>
+    <li><strong>{t("*禁用 QUIC", "*Disable QUIC")}</strong>{t("：", ": ")}<strong>{t("取消勾选！", "UNCHECK!")}</strong>{t("（OpenClash 出厂默认是勾上的，必须手动取消，让浏览器 UDP/QUIC 正常走分流。）", " (Checked by default in OpenClash — uncheck it so QUIC routes normally.)")}</li>
+    <li><strong>{t("实验性：绕过指定区域 IP", "China IP Route")}</strong>{t("：下拉选 ", ": select ")}<strong>{t("绕过中国大陆", "Bypass Mainland China")}</strong>。</li>
+  </ul>
+  <p class="custom-rule">{t("本页只改上面 2 项，其他选项（仅代理常用端口等）全部不要勾选。", "Change only these 2 items; leave everything else unchecked.")}</p>
+  <KwrtDiagram step="oc-traffic" />
+
+  <h3>{t("5.4 插件设置 → DNS 设置（让 OpenClash 接管局域网 DNS）", "5.4 Plugin Settings → DNS Settings (let OpenClash hijack LAN DNS)")}</h3>
+  <ul>
+    <li><strong>{t("*本地 DNS 劫持", "*Redirect Local DNS Setting")}</strong>{t("：下拉选 ", ": select ")}<strong>{t("使用 Dnsmasq 转发", "Dnsmasq Redirect")}</strong>（<code>enable_redirect_dns=1</code>）。</li>
+  </ul>
+  <p class="custom-rule">{t("注意：5335 端口不在这里填！本页只选这一项，其他选项（如禁止 Dnsmasq 缓存等）保持默认、不要乱勾。", "Note: port 5335 is NOT here! Set only this dropdown and leave other options on this tab default.")}</p>
+  <KwrtDiagram step="oc-plugin-dns" />
+
+  <h3>{t("5.5 插件设置 → IPv6 设置（整页全不勾）", "5.5 Plugin Settings → IPv6 Settings (leave all unchecked)")}</h3>
+  <ul>
+    <li><strong>{t("IPv6 流量代理", "Proxy IPv6 Traffic")}</strong>{t("：☐ 取消勾选（不勾）。", ": unchecked.")}</li>
+    <li><strong>{t("允许 IPv6 类型 DNS 解析", "IPv6 DNS Resolve")}</strong>{t("：☐ 取消勾选（不勾）。", ": unchecked.")}</li>
+  </ul>
+  <p class="custom-rule">{t("「IPv6 设置」整页全部不要勾选。改完点底部「保存配置」。", "Leave every box on IPv6 Settings unchecked, then click Commit Settings.")}</p>
+  <KwrtDiagram step="oc-ipv6" />
+
+  <h3 id="custom-5335">{t("5.6 覆写设置 → DNS 设置：OpenClash 对接 MosDNS 5335 端口（最关键！）", "5.6 Overwrite Settings → DNS Settings: connect OpenClash to MosDNS port 5335 (most important!)")}</h3>
+  <p>
+    <strong>{t("现在点 OpenClash 顶部大标签的「覆写设置」，再点子标签「DNS 设置」。", "Now click the top tab Overwrite Settings, then the sub-tab DNS Settings.")}</strong>{" "}
+    {t("5335 端口就是在这里和 MosDNS 接头的，按下面 4 小步一步不落：", "This is where OpenClash hooks into MosDNS on port 5335. Follow these 4 steps exactly:")}
+  </p>
   <ol>
     <li>
-      {t("进「插件设置 → DNS 设置」：", "Open Plugin Settings → DNS Settings:")}
+      <strong>{t("先勾上方 2 个总开关：", "Check these 2 switches at the top first:")}</strong>
       <ul>
-        <li><strong>{t("本地 DNS 劫持", "Local DNS Hijack")}</strong>：{t("选「使用 Dnsmasq 转发」（", "select Use Dnsmasq Forward (")}<code>enable_redirect_dns=1</code>{t("）。", ").")}</li>
-        <li><strong>{t("勾选开启", "Check ON")}</strong>：{t("「启用自定义上游 DNS 服务器」和「持久化 Fake-IP 缓存」。", "Enable Custom Upstream DNS Servers and Persist Fake-IP Cache.")}</li>
-        <li><strong>{t("取消勾选", "Uncheck OFF")}</strong>：{t("「允许 IPv6 类型 DNS 解析」（", "Allow IPv6 DNS Resolution (")}<code>ipv6_dns=0</code>{t("）。", ").")}</li>
+        <li><strong>{t("*自定义上游 DNS 服务器", "*Custom DNS Setting")}</strong>{t("：☑ ", ": ")}<strong>{t("必须勾选！", "MUST CHECK!")}</strong>{t("（不勾它，下面表格填了也不会生效。）", " (Without this, the table below is ignored.)")}</li>
+        <li><strong>{t("Fake-IP 持久化", "Persistence Fake-IP")}</strong>{t("：☑ 勾选。", ": check ON.")}</li>
+        <li>{t("上方其余勾选项（追加上游 DNS、追加默认 DNS 等）", "All other checkboxes above (Append WAN DNS, etc.): ")}<strong>{t("全部不要勾选", "leave ALL UNCHECKED")}</strong>{t("。", ".")}</li>
       </ul>
     </li>
     <li>
-      {t("进「覆写设置 → DNS 设置 → 自定义上游 DNS 服务器」：", "Open Overwrite Settings → DNS Settings → Custom Upstream DNS Servers:")}
+      <strong>{t("往下翻到表格「设置自定义上游 DNS 服务器（在上方设置中启用本功能后生效）」：", "Scroll to the table “Add Custom DNS Servers (Take Effect After Choose Above)”: ")}</strong>
+      {t("OpenClash 默认已经塞了 30 多条预设 DNS，其中好几条（如 114.114.114.114、119.29.29.29、223.5.5.5、doh.pub、dns.alidns.com、fallback 里的 dns.google / dns.cloudflare.com）默认是打着勾的。", "OpenClash pre-fills 30+ default rows, and several (114.114.114.114, 119.29.29.29, 223.5.5.5, doh.pub, dns.alidns.com, and fallback rows) start checked.")}
+    </li>
+    <li>
+      <strong>{t("全表只保留 2 行打勾，都指向 127.0.0.1:5335（UDP）——其余 30 多行全部取消勾选！", "Keep ONLY 2 rows checked, both pointing to 127.0.0.1:5335 (UDP) — UNCHECK every other row!")}</strong>
       <ul>
-        <li>
-          <strong>{t("只勾选 ", "Check ONLY ")}<code>Default-NS</code>{t(" 和 ", " and ")}<code>NameServer</code>{t(" 这两组", " groups")}</strong>
-          {t("，地址都填 ", ", setting both to ")}<code>127.0.0.1</code>{t("、端口 ", ", port ")}<code>5335</code>{t("、类型 ", ", type ")}<code>UDP</code>
-          {t("（正好接上第 4 步的 MosDNS）。", " (connecting straight into MosDNS from step 4).")}
-        </li>
-        <li>
-          <strong>{t("把列表里其余所有预设 DNS（114、阿里、Fallback 等）全部取消勾选！", "Uncheck every other preset DNS entry in the list!")}</strong>
-        </li>
+        <li>{t("最省事的操作：找到第一条 ", "Easiest way: find the first ")}<code>default-nameserver</code>{t(" 行和第一条 ", " row and the first ")}<code>nameserver</code>{t(" 行，点它们最右侧的「修改」（或者直接点表格底部「添加」新建两条）。", " row, and click Edit on the right (or click Add at the bottom to create both).")}</li>
+        <li>{t("把这两条都改成：地址 ", "Set BOTH rows to: Address ")}<code>127.0.0.1</code>{t("、端口 ", ", Port ")}<code>5335</code>{t("、类型 ", ", Type ")}<code>UDP</code>{t("，并把最左边的「启用」打勾 ☑。", ", with Enable checked.")}</li>
+        <li><strong>{t("然后把表格里剩下的每一行（包括所有 114/119/223、所有 DoH、以及所有 fallback 行）最左边的「启用」全部取消勾选 ☐！", "Then UNCHECK the Enable box on EVERY remaining row (including all 114/119/223, DoH, and ALL fallback rows)!")}</strong></li>
       </ul>
     </li>
+    <li>{t("最后拉到页面最底点", "Scroll to the bottom and click ")}<strong>{t("保存配置", "Commit Settings")}</strong>{t("。", ".")}</li>
   </ol>
-  <KwrtDiagram step="oc-dns" />
+  <KwrtDiagram step="oc-overwrite-dns" />
 
-  <h3>{t("5.4 Meta 流量嗅探与 5 项数据库自动更新", "5.4 Meta Sniffer & automatic database updates")}</h3>
+  <p>
+    <strong>{t("点行尾「修改」或底部「添加」后，弹出的单条编辑页照下面这张图填：", "When you click Edit or Add, fill the single-server form exactly like this:")}</strong>
+    {" "}
+    {t("第 1 条「服务器分组」选 ", "Entry #1: set DNS Server Group to ")}<code>Default-NameServer</code>
+    {t("，第 2 条选 ", "; Entry #2: set it to ")}<code>NameServer</code>
+    {t("；两条的「服务器地址」都只填 ", "; for both, enter ")}<code>127.0.0.1</code>
+    {t("（千万不要加 udp:// 前缀）、「服务器端口」填 ", " (do NOT add udp://), Port ")}<code>5335</code>
+    {t("、「服务器类型」选 ", ", Type ")}<code>UDP</code>
+    {t("；下方所有高级选项全部不要勾选，点「保存配置」再点「返回概览」。", "; leave every advanced option below unchecked, click Commit Settings, then Back Settings.")}
+  </p>
+  <KwrtDiagram step="oc-dns-edit" />
+
+  <h3>{t("5.7 覆写设置 → Meta 设置", "5.7 Overwrite Settings → Meta Settings")}</h3>
+  <p>{t("在「覆写设置」里切到旁边「Meta 设置」标签，只勾选下面 4 项，点", "Still under Overwrite Settings, open the Meta Settings sub-tab, check ONLY these 4 items, then click ")}<strong>{t("保存配置", "Commit Settings")}</strong>{t("：", ":")}</p>
+  <ul>
+    <li><strong>{t("*启用 TCP 并发", "*Enable Tcp Concurrent")}</strong>{t("：☑ 勾选。", ": check ON.")}</li>
+    <li><strong>{t("*启用统一延迟", "*Enable Unified Delay")}</strong>{t("：☑ 勾选。", ": check ON.")}</li>
+    <li><strong>{t("*启用流量（域名）探测", "*Enable Sniffer")}</strong>{t("：☑ 勾选。", ": check ON.")}</li>
+    <li><strong>{t("探测（嗅探）纯 IP 连接", "Forced Sniff Pure IP")}</strong>{t("：☑ 勾选。", ": check ON.")}</li>
+  </ul>
+  <p class="custom-rule">{t("本页只勾上面这 4 项，其他选项全部不要勾选。", "Check ONLY these 4 items; leave every other option on Meta Settings unchecked.")}</p>
+  <KwrtDiagram step="oc-meta" />
+
+  <h3>{t("5.8 插件设置 → GEO 数据库订阅 & 大陆白名单订阅", "5.8 Plugin Settings → GEO Update & Chnroute Update")}</h3>
+  <p>{t("最后切回顶部「插件设置」：", "Finally, return to the top Plugin Settings tab:")}</p>
   <ol>
-    <li>{t("进「覆写设置 → Meta 设置」，勾选", "Open Overwrite Settings → Meta Settings and check ")}<strong>{t("启用流量嗅探（Sniffer）", "Enable Meta Sniffer")}</strong>{t("和", " plus ")}<strong>{t("嗅探纯 IP 连接", "Sniff Pure-IP Connections")}</strong>{t("（防止有些 App 直接连 IP 绕过域名规则）。", " (prevents apps connecting by raw IP from dodging domain rules).")}</li>
-    <li>{t("进「插件设置 → GEO 数据库订阅 / 大陆白名单订阅」，把 ", "Under Plugin Settings → GEO & China IP Subscriptions, turn on auto-update for all 5: ")}<code>GeoIP MMDB</code>{t("、", ", ")}<code>GeoIP Dat</code>{t("、", ", ")}<code>GeoSite</code>{t("、", ", ")}<code>GeoASN</code>{t("、", ", ")}{t("大陆白名单（chnr）", "China IP list (chnr)")}{t("全部勾选「自动更新」，统一设每周一 00:00。", ", set to Monday at 00:00.")}</li>
-    <li>{t("拉到底部点", "Scroll to the bottom and click ")}<strong>{t("保存配置", "Save Config")}</strong>{t("。", ".")}</li>
+    <li>{t("进子标签「GEO 数据库订阅」，把 4 个开关（", "Open GEO Update and check all 4 (" )}<code>GeoIP MMDB</code>{t("、", ", ")}<code>GeoIP Dat</code>{t("、", ", ")}<code>GeoSite</code>{t("、", ", ")}<code>Geo ASN</code>{t("）全部勾选自动更新，统一选「每周一」「0:00」。", "), all set to Every Monday at 0:00.")}</li>
+    <li>{t("进旁边子标签「大陆白名单订阅」，勾选「自动更新」，同样选「每周一」「0:00」。点底部", "Open Chnroute Update next to it, check Auto Update, also Every Monday at 0:00. Click ")}<strong>{t("保存配置", "Commit Settings")}</strong>{t("。", ".")}</li>
   </ol>
-  <KwrtDiagram step="oc-sniffer" />
+  <p class="custom-rule">{t("自定义下载链接留默认，页面其余选项不要勾选。", "Keep default download URLs and leave all other options unchecked.")}</p>
+  <KwrtDiagram step="oc-geo-chnr" />
 
   {/* ==================== STEP 6 ==================== */}
-  <h2 id="custom-6-yaml">{t("6. 接好网线、传你的 YAML 线路文件并验收", "6. Wire up, upload your YAML file and verify")}</h2>
+  <h2 id="custom-6-yaml">{t("6. 串好网线、上传自己的 YAML 并验收", "6. Wire up, upload your YAML file and verify")}</h2>
   <ol>
     <li>
-      {t("回忆接水管口诀：", "Chain your cables like a pipe: ")}
+      {t("按水管口诀串好网线：", "Chain your cables in order: ")}
       <strong>{t("外面的网 → 软路由 WAN（进网口）→ 软路由 LAN（出网口）→ 无线路由器 WAN", "Upstream internet → router WAN (in) → router LAN (out) → Wi-Fi router WAN")}</strong>
-      {t("。还没启动 OpenClash 前，先用电脑连上无线路由器，确认普通网页能打开（", ". Before starting OpenClash, confirm regular websites load on your Wi-Fi (")}
+      {t("。先不启动 OpenClash，确认电脑连上无线路由器能打开普通网页（", ". Before starting OpenClash, confirm regular websites load on your Wi-Fi (")}
       <a href={wiringHref}>{t("看接线图", "see wiring diagrams")}</a>
       {t("）。", ").")}
     </li>
@@ -355,7 +365,7 @@ uci -q get openclash.config.core_type openclash.config.en_mode openclash.config.
       {t("：上传文件 → 点「切换并启用」→ 看到绿色「运行中」→ 点 Metacubexd →「代理」，在 ", ": upload → click Switch and enable → confirm green Running → open Metacubexd → Proxies, and select your own line under ")}
       <code>PROXY-代理</code>{t("（以及 ", " (and ")}<code>AI-人工智能</code>{t("）选你自己的线路。", ").")}
     </li>
-    <li>{t("回到后台「系统 → 管理权 → 路由器密码」，改掉默认登录密码并重新登录验证一次。", "Return to System → Administration → Router Password to change the default admin password and test signing in again.")}</li>
+    <li>{t("回到后台「系统 → 管理权 → 路由器密码」，改掉默认登录密码并重新登录验证一次。", "Return to System → Administration → Router Password to change the default admin password and sign in again to verify.")}</li>
   </ol>
 
   <R4SChatCheck compact id="custom-chatgpt" />
@@ -368,18 +378,18 @@ uci -q get openclash.config.core_type openclash.config.en_mode openclash.config.
     {t("。", ".")}
   </p>
 
-  <Q group="custom-help" q={t("（进阶自查）用 SSH 一条只读命令核对全部 UCI 开关", "(Advanced check) Verify every UCI switch with one read-only SSH command")}>
+  <Q group="custom-help" q={t("（进阶自查）用 SSH 一条只读命令核对全部 UCI 开关和 5335 上游", "(Advanced check) Verify every UCI switch & port 5335 via read-only SSH")}>
     <p>
       {t(
-        "如果你熟悉 SSH，自己连上路由器运行下面这段只读检查命令（不会修改任何设置，也不会打印密码或订阅），几秒钟就能核对有没有漏勾。切记自己跑，不要把路由器 SSH 交给 AI。",
-        "If you’re comfortable with SSH, run these read-only commands yourself (changes nothing and prints no passwords or subscriptions) to verify every setting in seconds. Run it yourself — never give AI SSH access."
+        "如果你熟悉 SSH，自己连上路由器运行下面这段只读检查命令（不会修改任何设置，也不会打印密码或订阅），几秒钟就能核对有没有漏勾或多勾。切记自己跑，不要把路由器 SSH 交给 AI。",
+        "If you’re comfortable with SSH, run these read-only commands yourself (changes nothing and prints no passwords or subscriptions) to verify every setting in seconds. Never give AI SSH access."
       )}
     </p>
-    <Copy id="custom-uci-check" title={t("只读核对全部关键参数", "Read-only UCI verification")} code={verifyCmd} />
+    <Copy id="custom-uci-check" title={t("只读核对全部关键参数（含 5335 上游）", "Read-only UCI verification (including port 5335)")} code={verifyCmd} />
     <p class="custom-uci-expect">
       {t(
-        "期望看到：zonename=America/Los_Angeles、flow_offloading=0（或空）、wan6.auto=0、ra/dhcpv6/ndp 全为 disabled、mosdns 为 1 / 127.0.0.1 / 5335 / 0、openclash 为 Meta / fake-ip / rule / 1 / 1 / 0 / 0。",
-        "Expected: zonename=America/Los_Angeles, flow_offloading=0 (or empty), wan6.auto=0, ra/dhcpv6/ndp all disabled, mosdns = 1 / 127.0.0.1 / 5335 / 0, openclash = Meta / fake-ip / rule / 1 / 1 / 0 / 0."
+        "期望看到：zonename=America/Los_Angeles、flow_offloading=0（或空）、wan6.auto=0、ra/dhcpv6/ndp 全为 disabled、mosdns 为 1 / 127.0.0.1 / 5335 / 0 / 0（或空）、openclash 为 Meta / fake-ip / rule / 1 / 1 / 0 / 0；最后一行 dns_servers 中 enabled='1' 的应只有 default 和 nameserver 两条 127.0.0.1:5335。",
+        "Expected: zonename=America/Los_Angeles, flow_offloading=0 (or empty), wan6.auto=0, ra/dhcpv6/ndp all disabled, mosdns = 1 / 127.0.0.1 / 5335 / 0 / 0 (or empty), openclash = Meta / fake-ip / rule / 1 / 1 / 0 / 0; only 2 dns_servers rows should have enabled='1' (default and nameserver, both 127.0.0.1:5335)."
       )}
     </p>
   </Q>
@@ -389,16 +399,18 @@ uci -q get openclash.config.core_type openclash.config.en_mode openclash.config.
     items={en ? [
       "Router time is synced (NTP on) and timezone is set to America/Los_Angeles",
       "Firewall Software & Hardware Flow Offloading are both OFF",
-      "WAN6 auto-start is OFF, and LAN RA / DHCPv6 / NDP are all Disabled",
-      "MosDNS is Running on 127.0.0.1:5335 with Dnsmasq Redirect OFF (or using OpenClash fallback DNS)",
-      "OpenClash uses the right CPU architecture Meta core, Fake-IP + Rule mode, Dnsmasq Forward ON, and only Default-NS + NameServer point to 127.0.0.1:5335 UDP",
+      "WAN6 Bring up on boot is OFF, and LAN RA / DHCPv6 / NDP are all Disabled",
+      "MosDNS is Running on 127.0.0.1:5335 with BOTH DNS Forward and DNS redirect OFF",
+      "OpenClash Plugin Settings: right CPU Meta core, Fake-IP + Rule, Disable QUIC OFF, Bypass Mainland China, Dnsmasq Redirect ON, IPv6 page all OFF, 5 DBs auto-update ON",
+      "OpenClash Overwrite Settings: Custom DNS + Persist Fake-IP ON; ONLY default-nameserver and nameserver checked at 127.0.0.1:5335 UDP (all other rows unchecked); Meta 4 boxes checked",
       "I uploaded my .yaml, picked my connection, changed the router password, and passed check.xiaoxiaodong.ai",
     ] : [
       "已同步路由器时间（开启 NTP）并将时区设为 America/Los_Angeles（洛杉矶）",
-      "已关闭防火墙的软件/硬件流量分载（Turbo ACC 里也已关分载与 DNS 加速）",
-      "已停用 WAN6 开机自启，并把 LAN 的 RA / DHCPv6 / NDP 三项全部设为已禁用",
-      "MosDNS 已在 127.0.0.1:5335 运行，且关闭了「重定向 Dnsmasq」（或按替代方案配好上游 DNS）",
-      "OpenClash 已装对应 CPU 架构的 Meta 内核、设好 Fake-IP + 规则模式 + Dnsmasq 转发，且自定义上游只勾了 Default-NS 和 NameServer 指向 127.0.0.1:5335 UDP",
+      "已取消勾选防火墙的「软件流量卸载」和「硬件流量卸载」（Turbo ACC 也已关分载与 DNS 加速）",
+      "已取消勾选 WAN6「开机自动连接」，并把 LAN 的 RA / DHCPv6 / NDP 三项全部设为已禁用",
+      "MosDNS 已监听 127.0.0.1:5335 并运行中，且「DNS 转发」和「DNS 重定向」两项全部未勾选",
+      "OpenClash「插件设置」已装对 CPU 架构 Meta 内核、设好 Fake-IP + Rule、取消「禁用 QUIC」、绕过中国大陆、本地 DNS 劫持选「使用 Dnsmasq 转发」、IPv6 整页未勾、5 项数据库自动更新已开",
+      "OpenClash「覆写设置」已勾「自定义上游 DNS 服务器」和「Fake-IP 持久化」，表格里只勾选 default-nameserver 和 nameserver 两行指向 127.0.0.1:5335 UDP（其余 30 多行全部未勾），Meta 设置 4 项已勾",
       "已上传自己的 .yaml、手动选好线路、改掉后台密码，并用 check.xiaoxiaodong.ai 测通无泄露",
     ]}
   />
@@ -429,8 +441,18 @@ uci -q get openclash.config.core_type openclash.config.en_mode openclash.config.
     background: var(--wash);
     border-color: var(--ink);
   }
-  .custom-guide h2 {
+  .custom-guide h2,
+  .custom-guide h3 {
     scroll-margin-top: 5rem;
+  }
+  .custom-rule {
+    padding: var(--space-2) var(--space-3);
+    border-left: 2px solid var(--warning-strong);
+    background: var(--wash);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-medium);
   }
   .custom-uci-expect {
     color: var(--muted);

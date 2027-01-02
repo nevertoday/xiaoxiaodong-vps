@@ -1,19 +1,26 @@
 ---
-// 模拟 Kwrt (LuCI) 后台页面截图 + 轻微操作指示动画（仅动 transform / opacity）
-// 每一张都严格对应 docs/r4s/99-r4s-setup 及 Kwrt 界面字段，中英文双语。
+// 1:1 还原真实 Kwrt (OpenWrt LuCI Argon 风格 + vernesong/OpenClash + sbwml/luci-app-mosdns v5) 后台页面模拟图
+// 全部菜单路径、顶部两级标签、字段名、下拉项均直接核对自 OpenWrt LuCI / OpenClash / MosDNS 源码与中文语言包。
+// 带轻微点击指示动画（仅动 transform / opacity，尊重 prefers-reduced-motion）。
 import { langOf } from "../data/nav.js";
 
 export type KwrtStep =
-  | "timezone"
-  | "firewall-offload"
-  | "ipv6-wan6"
-  | "ipv6-lan"
-  | "mosdns-basic"
-  | "mosdns-geo"
-  | "oc-core"
-  | "oc-mode"
-  | "oc-dns"
-  | "oc-sniffer";
+  | "sys-time"
+  | "fw-offload"
+  | "net-wan6"
+  | "net-lan-ipv6"
+  | "mosdns-basic-1"
+  | "mosdns-basic-2"
+  | "mosdns-update"
+  | "oc-version"
+  | "oc-opmode"
+  | "oc-traffic"
+  | "oc-plugin-dns"
+  | "oc-ipv6"
+  | "oc-overwrite-dns"
+  | "oc-dns-edit"
+  | "oc-meta"
+  | "oc-geo-chnr";
 
 interface Props {
   step: KwrtStep;
@@ -23,504 +30,840 @@ const { step } = Astro.props;
 const en = langOf(Astro.url.pathname) === "en";
 const t = (zh: string, english: string) => (en ? english : zh);
 
-const META: Record<KwrtStep, { h: number; crumb: string; aria: string }> = {
-  timezone: {
-    h: 256,
-    crumb: t("系统  ›  系统  ›  基本设置", "System  ›  System  ›  General Settings"),
-    aria: t("Kwrt 系统设置示意图：点同步浏览器时间，时区选 America/Los_Angeles（洛杉矶），开启 NTP 时间同步并保存应用。",
-            "Simulated Kwrt System screen: click Sync with browser, set timezone to America/Los_Angeles, enable NTP client, and Save & Apply."),
+type NavGroup = "system" | "services" | "network";
+
+const META: Record<KwrtStep, { h: number; nav: NavGroup; activeItem: string; title: string; aria: string }> = {
+  "sys-time": {
+    h: 300, nav: "system", activeItem: t("系统", "System"),
+    title: t("系统 - 系统属性", "System - System Properties"),
+    aria: t("真实 Kwrt 系统属性界面：常规设置中点「与浏览器同步」、时区选 America/Los_Angeles，时间同步中勾选「启用 NTP 客户端」，其余不改，点保存并应用。",
+            "Kwrt System screen: click Sync with browser, set Timezone to America/Los_Angeles, check Enable NTP client under Time Synchronization, then Save & Apply."),
   },
-  "firewall-offload": {
-    h: 292,
-    crumb: t("网络  ›  防火墙  ›  常规设置与区域", "Network  ›  Firewall  ›  General & Zones"),
-    aria: t("Kwrt 防火墙示意图：取消勾选软件与硬件流量分载，核对 WAN 区域入站拒绝并勾选 IP 动态伪装与 MSS 钳制。",
-            "Simulated Kwrt Firewall screen: uncheck Software and Hardware Flow Offloading, and keep WAN Input Reject with Masquerading and MSS Clamping checked."),
+  "fw-offload": {
+    h: 326, nav: "network", activeItem: t("防火墙", "Firewall"),
+    title: t("防火墙 - 区域设置", "Firewall - Zone Settings"),
+    aria: t("真实 Kwrt 防火墙界面：路由/NAT 卸载中取消勾选「软件流量卸载」和「硬件流量卸载」，核对区域表中 wan 入站拒绝并勾选 IP 动态伪装和 TCP MSS 钳制。",
+            "Kwrt Firewall screen: uncheck Software and Hardware flow offloading under Routing/NAT Offloading, and verify WAN zone Input Reject with Masquerading and TCP MSS clamping."),
   },
-  "ipv6-wan6": {
-    h: 224,
-    crumb: t("网络  ›  接口  ›  WAN6  ›  高级设置", "Network  ›  Interfaces  ›  WAN6  ›  Advanced"),
-    aria: t("Kwrt 接口 WAN6 示意图：取消勾选开机自动运行，并停止 WAN6 接口。",
-            "Simulated Kwrt WAN6 screen: uncheck Bring up on boot and stop WAN6."),
+  "net-wan6": {
+    h: 256, nav: "network", activeItem: t("接口", "Interfaces"),
+    title: t("接口 » WAN6", "Interfaces » WAN6"),
+    aria: t("真实 Kwrt 接口 WAN6 高级设置界面：取消勾选「开机自动连接」，点保存并在接口列表停止 WAN6。",
+            "Kwrt Interfaces WAN6 Advanced Settings: uncheck Bring up on boot, save, and stop WAN6."),
   },
-  "ipv6-lan": {
-    h: 262,
-    crumb: t("网络  ›  接口  ›  LAN  ›  DHCP 服务器  ›  IPv6 设置", "Network  ›  Interfaces  ›  LAN  ›  DHCP Server  ›  IPv6"),
-    aria: t("Kwrt 接口 LAN IPv6 示意图：将 RA 服务、DHCPv6 服务、NDP 代理三项全部设为已禁用。",
-            "Simulated Kwrt LAN IPv6 screen: set RA-Service, DHCPv6-Service and NDP-Proxy all to Disabled."),
+  "net-lan-ipv6": {
+    h: 288, nav: "network", activeItem: t("接口", "Interfaces"),
+    title: t("接口 » LAN » DHCP 服务器", "Interfaces » LAN » DHCP Server"),
+    aria: t("真实 Kwrt 接口 LAN 的 DHCP 服务器 IPv6 设置：将 RA 服务、DHCPv6 服务、NDP 代理三项全部设为已禁用。",
+            "Kwrt LAN DHCP Server IPv6 Settings: set RA-Service, DHCPv6-Service and NDP-Proxy all to Disabled."),
   },
-  "mosdns-basic": {
-    h: 368,
-    crumb: t("服务  ›  MosDNS  ›  基本选项", "Services  ›  MosDNS  ›  Basic Options"),
-    aria: t("Kwrt MosDNS 基本选项示意图：启用监听 127.0.0.1:5335，关闭 DNS 转发（重定向 Dnsmasq），填好国内与海外 DNS 及流媒体 DNS。",
-            "Simulated Kwrt MosDNS screen: enable on 127.0.0.1:5335, keep Dnsmasq Redirect OFF, set CN/remote DNS, IPv4 preference, Apple optimization and stream media DNS."),
+  "mosdns-basic-1": {
+    h: 344, nav: "services", activeItem: "MosDNS",
+    title: "MosDNS",
+    aria: t("真实 Kwrt MosDNS 基本设置-基本选项（上半）：启用打勾、配置文件选内置预设、监听端口 5335、监听地址 127.0.0.1，DNS 转发和 DNS 重定向两项必须取消勾选。",
+            "Kwrt MosDNS Basic Options (top): Enable ON, Default Config, Listen Port 5335, Listen Address 127.0.0.1, with both DNS Forward and DNS redirect UNCHECKED."),
   },
-  "mosdns-geo": {
-    h: 236,
-    crumb: t("服务  ›  MosDNS  ›  规则数据库更新", "Services  ›  MosDNS  ›  GeoData Update"),
-    aria: t("Kwrt MosDNS 数据库更新示意图：选择 geoip，开启每周六 02:00 自动更新，确认顶部显示运行中。",
-            "Simulated Kwrt MosDNS GeoData screen: pick geoip, enable auto-update every Saturday at 02:00, and check Running status."),
+  "mosdns-basic-2": {
+    h: 360, nav: "services", activeItem: "MosDNS",
+    title: "MosDNS",
+    aria: t("真实 Kwrt MosDNS 基本设置-基本选项（下半）：勾选国内 DNS 首选 IPv4、自定义国内 DNS、Apple 域名解析优化，填腾讯 DNS 和谷歌/CloudFlare DoT，勾选自定义流媒体 DNS 填 tls://8.8.8.8，其余不要勾选。",
+            "Kwrt MosDNS Basic Options (bottom): check China DNS prefer IPv4, Custom China DNS, Apple domains optimization, fill Tencent CN DNS, Google/Cloudflare DoT, and Custom Stream Media DNS tls://8.8.8.8; leave everything else unchecked."),
   },
-  "oc-core": {
-    h: 248,
-    crumb: t("服务  ›  OpenClash  ›  插件设置  ›  版本更新", "Services  ›  OpenClash  ›  Plugin Settings  ›  Version Update"),
-    aria: t("Kwrt OpenClash 版本更新示意图：按路由器 CPU 架构选 linux-arm64 或 linux-amd64，下载 Mihomo Meta 内核。",
-            "Simulated Kwrt OpenClash Version Update screen: pick the architecture matching your CPU (linux-arm64 or linux-amd64) and download the Mihomo Meta core."),
+  "mosdns-update": {
+    h: 284, nav: "services", activeItem: "MosDNS",
+    title: "MosDNS",
+    aria: t("真实 Kwrt MosDNS 更新数据库页面：勾选启用自动更新，更新周期选每周六、更新时间选 2:00，GeoIP 类型选全量。",
+            "Kwrt MosDNS Geodata Update tab: check Enable Auto Database Update, Saturday, 2:00, GeoIP Type Full."),
   },
-  "oc-mode": {
-    h: 316,
-    crumb: t("服务  ›  OpenClash  ›  插件设置  ›  模式设置", "Services  ›  OpenClash  ›  Plugin Settings  ›  Mode Settings"),
-    aria: t("Kwrt OpenClash 模式设置示意图：Fake-IP 增强模式、规则模式、启用 Meta、绕过大陆 IP、TCP 并发、统一延迟，关闭禁用 QUIC 与 IPv6 代理。",
-            "Simulated Kwrt OpenClash Mode screen: Fake-IP enhanced mode, Rule mode, Meta core, China IP bypass, TCP concurrent, unified delay; disable QUIC block and IPv6 proxy."),
+  "oc-version": {
+    h: 292, nav: "services", activeItem: "OpenClash",
+    title: "OpenClash",
+    aria: t("真实 Kwrt OpenClash 插件设置-版本更新页面：在编译版本下拉框按路由器 CPU 架构选择 linux-arm64(armv8) 或 linux-amd64，点击更新 Meta 内核。",
+            "Kwrt OpenClash Plugin Settings - Version Update: choose Compiled Version matching your router CPU (linux-arm64 or linux-amd64) and update the Meta core."),
   },
-  "oc-dns": {
-    h: 360,
-    crumb: t("服务  ›  OpenClash  ›  DNS 设置与自定义上游", "Services  ›  OpenClash  ›  DNS & Custom Upstream"),
-    aria: t("Kwrt OpenClash DNS 示意图：使用 Dnsmasq 转发、启用自定义上游 DNS、持久化 Fake-IP、关 IPv6 DNS；只勾选 Default-NS 和 NameServer 指向 127.0.0.1:5335 UDP。",
-            "Simulated Kwrt OpenClash DNS screen: Dnsmasq redirect ON, custom upstream ON, persist Fake-IP ON, IPv6 DNS OFF; enable only Default-NS and NameServer pointing to 127.0.0.1:5335 UDP."),
+  "oc-opmode": {
+    h: 274, nav: "services", activeItem: "OpenClash",
+    title: "OpenClash",
+    aria: t("真实 Kwrt OpenClash 插件设置-模式设置：*运行模式选 Fake-IP（增强）模式，代理模式选 Rule【策略代理】，其他选项不要勾选。",
+            "Kwrt OpenClash Plugin Settings - Operation Mode: Select Mode = Fake-IP (Enhanced), Proxy Mode = Rule, leave other options unchecked."),
   },
-  "oc-sniffer": {
-    h: 304,
-    crumb: t("服务  ›  OpenClash  ›  Meta 嗅探与数据库自动更新", "Services  ›  OpenClash  ›  Meta Sniffer & Auto-Update"),
-    aria: t("Kwrt OpenClash 覆写与订阅示意图：勾选流量嗅探与嗅探纯 IP，开启 5 项数据库每周一 00:00 自动更新。",
-            "Simulated Kwrt OpenClash Sniffer & DB screen: enable Meta Sniffer and Pure-IP Sniffing, and turn on weekly Monday 00:00 auto-update for all 5 databases."),
+  "oc-traffic": {
+    h: 274, nav: "services", activeItem: "OpenClash",
+    title: "OpenClash",
+    aria: t("真实 Kwrt OpenClash 插件设置-流量控制：取消勾选默认的 *禁用 QUIC，实验性：绕过指定区域 IP 选绕过中国大陆，其他不要勾选。",
+            "Kwrt OpenClash Plugin Settings - Traffic Control: uncheck *Disable QUIC, set China IP Route to Bypass Mainland China, leave other options unchecked."),
+  },
+  "oc-plugin-dns": {
+    h: 272, nav: "services", activeItem: "OpenClash",
+    title: "OpenClash",
+    aria: t("真实 Kwrt OpenClash 插件设置-DNS 设置：*本地 DNS 劫持选「使用 Dnsmasq 转发」，页面其余选项不要勾选。",
+            "Kwrt OpenClash Plugin Settings - DNS Settings: set *Redirect Local DNS Setting to Dnsmasq Redirect, leave other options unchecked."),
+  },
+  "oc-ipv6": {
+    h: 266, nav: "services", activeItem: "OpenClash",
+    title: "OpenClash",
+    aria: t("真实 Kwrt OpenClash 插件设置-IPv6 设置：IPv6 流量代理与允许 IPv6 类型 DNS 解析两项全部取消勾选。",
+            "Kwrt OpenClash Plugin Settings - IPv6 Settings: leave both Proxy IPv6 Traffic and IPv6 DNS Resolve unchecked."),
+  },
+  "oc-overwrite-dns": {
+    h: 446, nav: "services", activeItem: "OpenClash",
+    title: "OpenClash",
+    aria: t("真实 Kwrt OpenClash 覆写设置-DNS 设置：勾选 *自定义上游 DNS 服务器和 Fake-IP 持久化；下方表格只勾选 default-nameserver 和 nameserver 两行指向 127.0.0.1:5335 UDP，其余 30 多条预设 DNS 全部取消勾选。",
+            "Kwrt OpenClash Overwrite Settings - DNS Settings: check *Custom DNS Setting and Persistence Fake-IP; in the table below check ONLY default-nameserver and nameserver set to 127.0.0.1:5335 UDP, and uncheck every other preset row."),
+  },
+  "oc-dns-edit": {
+    h: 374, nav: "services", activeItem: "OpenClash",
+    title: t("设置自定义上游 DNS 服务器", "Add Custom DNS Servers"),
+    aria: t("真实 Kwrt OpenClash 单条自定义上游 DNS 编辑页：服务器分组选 Default-NameServer 或 NameServer，服务器地址填 127.0.0.1（勿加前缀），服务器端口填 5335，服务器类型选 UDP，下方所有高级选项不要勾选，点保存配置。",
+            "Kwrt OpenClash single Custom DNS edit form: DNS Server Group = Default-NameServer or NameServer, Address = 127.0.0.1 (no prefix), Port = 5335, Type = UDP, leave all advanced flags unchecked, click Commit Settings."),
+  },
+  "oc-meta": {
+    h: 318, nav: "services", activeItem: "OpenClash",
+    title: "OpenClash",
+    aria: t("真实 Kwrt OpenClash 覆写设置-Meta 设置：勾选 *启用 TCP 并发、*启用统一延迟、*启用流量（域名）探测、探测（嗅探）纯 IP 连接，本页其他选项不要勾选。",
+            "Kwrt OpenClash Overwrite Settings - Meta Settings: check *Enable Tcp Concurrent, *Enable Unified Delay, *Enable Sniffer, and Forced Sniff Pure IP; leave all other options unchecked."),
+  },
+  "oc-geo-chnr": {
+    h: 368, nav: "services", activeItem: "OpenClash",
+    title: "OpenClash",
+    aria: t("真实 Kwrt OpenClash 插件设置-GEO 数据库订阅与大陆白名单订阅：勾选 4 项 GEO 数据库与大陆白名单自动更新，全部设为每周一 0:00。",
+            "Kwrt OpenClash Plugin Settings - GEO Update & Chnroute Update: check Auto Update for all 4 GEO databases plus Chnroute, all set to Every Monday at 0:00."),
   },
 };
 
-const { h, crumb, aria } = META[step];
+const { h, nav, activeItem, title, aria } = META[step];
 
-const navy = "#203345";
-const muted = "#586b7f";
-const blue = "#2359bd";
-const blueSoft = "#e8f0fe";
-const green = "#0d745c";
-const greenSoft = "#e6f6f0";
-const red = "#b42318";
-const redSoft = "#feeeec";
-const line = "#d5dee8";
-const bg = "#f3f6f9";
+// 真实 Argon/LuCI 色板（清爽浅灰底 + 左侧深色侧栏 + 蓝主按钮 + OpenClash 经典红字重点项）
+const sideBg = "#1e293b";
+const sideActive = "#2563eb";
+const sideText = "#cbd5e1";
+const pageBg = "#f1f5f9";
+const cardBg = "#ffffff";
+const ink = "#1e293b";
+const muted = "#64748b";
+const line = "#dce3ec";
+const blue = "#2563eb";
+const blueSoft = "#eff6ff";
+const green = "#0f766e";
+const greenSoft = "#ecfdf5";
+const red = "#dc2626";
+const redSoft = "#fef2f2";
+const warnBg = "#fffbeb";
+const warnText = "#b45309";
 ---
 {(() => {
-const checkbox = (x: number, y: number, checked: boolean, danger = false) => (
-  <g transform={`translate(${x} ${y})`}>
-    <rect width="16" height="16" rx="2" fill={checked ? green : danger ? redSoft : "#fff"} stroke={checked ? green : danger ? red : "#8d9dad"} stroke-width="1.5"/>
-    {checked ? (
-      <path d="M3.5 8.2 6.8 11.4 12.6 4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    ) : danger ? (
-      <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke={red} stroke-width="1.8" stroke-linecap="round"/>
-    ) : null}
-  </g>
-);
+  const S = 114; // 左侧 Kwrt 菜单栏宽度
+  const C = S + 12; // 右侧卡片起始 X
+  const CW = 680 - C - 12; // 右侧卡片宽度 (542)
 
-const selectBox = (x: number, y: number, w: number, text: string, highlight: "none" | "green" | "blue" | "red" = "none") => {
-  const fill = highlight === "green" ? greenSoft : highlight === "blue" ? blueSoft : highlight === "red" ? redSoft : "#fff";
-  const stroke = highlight === "green" ? green : highlight === "blue" ? blue : highlight === "red" ? red : line;
-  const tc = highlight === "green" ? green : highlight === "blue" ? blue : highlight === "red" ? red : navy;
-  return (
+  // 左侧真实 Kwrt 侧边栏
+  const sidebar = () => {
+    const groups: { key: NavGroup; label: string; items: string[] }[] = [
+      { key: "system", label: t("系统", "System"), items: [t("系统", "System"), t("管理权", "Admin"), t("备份与更新", "Backup")] },
+      { key: "services", label: t("服务", "Services"), items: ["MosDNS", "OpenClash"] },
+      { key: "network", label: t("网络", "Network"), items: [t("接口", "Interfaces"), t("防火墙", "Firewall"), "DHCP/DNS"] },
+    ];
+    let y = 50;
+    return (
+      <g>
+        <rect width={S} height={h} fill={sideBg}/>
+        {/* Kwrt 标志 */}
+        <rect x="12" y="11" width="44" height="20" rx="3" fill={blue}/>
+        <text x="34" y="25" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Kwrt</text>
+        <text x="62" y="25" fill="#94a3b8" font-size="9.5" font-family="ui-monospace, monospace">25.12</text>
+        <path d={`M0 40H${S}`} stroke="#334155"/>
+        {groups.map((g) => {
+          const gy = y;
+          const expanded = g.key === nav;
+          y += 24 + (expanded ? g.items.length * 22 + 4 : 0);
+          return (
+            <g>
+              <text x="12" y={gy + 15} fill={expanded ? "#ffffff" : sideText} font-size="11.5" font-weight={expanded ? "600" : "500"}>
+                {expanded ? "▾ " : "▸ "}{g.label}
+              </text>
+              {expanded && g.items.map((it, idx) => {
+                const iy = gy + 24 + idx * 22;
+                const isAct = it === activeItem;
+                return (
+                  <g>
+                    {isAct && <rect x="8" y={iy} width={S - 16} height="20" rx="3" fill={sideActive}/>}
+                    <text x="22" y={iy + 13.5} fill={isAct ? "#ffffff" : "#94a3b8"} font-size="11" font-weight={isAct ? "600" : "400"}>{it}</text>
+                  </g>
+                );
+              })}
+            </g>
+          );
+        })}
+      </g>
+    );
+  };
+
+  // 精确估算中英文混排宽度，避免标签空隙过大或溢出
+  const textW = (s: string) => [...s].reduce((a, ch) => a + (ch.charCodeAt(0) > 127 ? 11.4 : 6.4), 0);
+
+  // 顶部一级菜单栏（如 OpenClash 的 运行状态 | 插件设置 | 覆写设置 ... 或 MosDNS 的 基本设置 | 更新数据库 ...）
+  const topTabs = (tabs: string[], activeIdx: number, y = 40) => {
+    let tx = C + 4;
+    return (
+      <g>
+        <path d={`M${C} ${y + 24}H${C + CW}`} stroke={line}/>
+        {tabs.map((lb, i) => {
+          const w = Math.max(46, Math.round(textW(lb) + 18));
+          const x = tx;
+          tx += w + 2;
+          const act = i === activeIdx;
+          return (
+            <g>
+              {act && <rect x={x} y={y} width={w} height="24" fill="#fff" stroke={line}/>}
+              {act && <path d={`M${x} ${y}H${x + w}`} stroke={blue} stroke-width="2.2"/>}
+              {act && <path d={`M${x + 1} ${y + 24}H${x + w - 1}`} stroke="#fff" stroke-width="2"/>}
+              <text x={x + w / 2} y={y + 16} text-anchor="middle" fill={act ? blue : muted} font-size="11" font-weight={act ? "600" : "500"}>{lb}</text>
+            </g>
+          );
+        })}
+      </g>
+    );
+  };
+
+  // 二级 Section 标签（如 模式设置 | 流量控制 | DNS 设置 | IPv6 设置 ...）
+  const subTabs = (tabs: string[], activeIdx: number, y = 72) => {
+    let tx = C + 10;
+    return (
+      <g>
+        <path d={`M${C + 10} ${y + 22}H${C + CW - 10}`} stroke={line}/>
+        {tabs.map((lb, i) => {
+          const w = Math.max(42, Math.round(textW(lb) + 16));
+          const x = tx;
+          tx += w + 4;
+          const act = i === activeIdx;
+          return (
+            <g>
+              {act && <path d={`M${x} ${y + 22}H${x + w}`} stroke={blue} stroke-width="2.2"/>}
+              <text x={x + w / 2} y={y + 15} text-anchor="middle" fill={act ? blue : muted} font-size="10.8" font-weight={act ? "600" : "500"}>{lb}</text>
+            </g>
+          );
+        })}
+      </g>
+    );
+  };
+
+  // 真实 LuCI 复选框（绿勾 = 必勾；红叉 = 必须取消勾选 / 不要勾）
+  const chk = (x: number, y: number, on: boolean, dangerOff = false) => (
     <g transform={`translate(${x} ${y})`}>
-      <rect width={w} height="28" rx="3" fill={fill} stroke={stroke} stroke-width="1.3"/>
-      <text x="10" y="18.5" fill={tc} font-size="12.5" font-weight={highlight === "none" ? "500" : "600"}>{text}</text>
-      <path d={`M${w - 17} 12l4.5 4.5 4.5-4.5`} fill="none" stroke={tc} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect width="15" height="15" rx="2" fill={on ? green : dangerOff ? redSoft : "#fff"} stroke={on ? green : dangerOff ? red : "#94a3b8"} stroke-width="1.4"/>
+      {on ? (
+        <path d="M3.2 7.6 6.3 10.7 11.8 4.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      ) : dangerOff ? (
+        <path d="M4.2 4.2l6.6 6.6M10.8 4.2l-6.6 6.6" fill="none" stroke={red} stroke-width="1.7" stroke-linecap="round"/>
+      ) : null}
     </g>
   );
-};
 
-const inputBox = (x: number, y: number, w: number, text: string, mono = true) => (
-  <g transform={`translate(${x} ${y})`}>
-    <rect width={w} height="28" rx="3" fill="#fff" stroke={blue} stroke-width="1.3"/>
-    <text x="10" y="18.5" fill={navy} font-size="12.5" font-weight="600" font-family={mono ? "ui-monospace, SFMono-Regular, Menlo, monospace" : undefined}>{text}</text>
-  </g>
-);
+  // 真实 LuCI 下拉框
+  const sel = (x: number, y: number, w: number, text: string, tone: "blue" | "green" | "red" | "neutral" = "blue") => {
+    const fill = tone === "green" ? greenSoft : tone === "red" ? redSoft : tone === "blue" ? blueSoft : "#fff";
+    const stroke = tone === "green" ? green : tone === "red" ? red : tone === "blue" ? blue : line;
+    const col = tone === "green" ? green : tone === "red" ? red : tone === "blue" ? blue : ink;
+    return (
+      <g transform={`translate(${x} ${y})`}>
+        <rect width={w} height="24" rx="3" fill={fill} stroke={stroke} stroke-width="1.2"/>
+        <text x="8" y="16" fill={col} font-size="11.2" font-weight={tone === "neutral" ? "500" : "600"}>{text}</text>
+        <path d={`M${w - 14} 10l3.8 4 3.8-4`} fill="none" stroke={col} stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    );
+  };
 
-const tag = (x: number, y: number, w: number, text: string, tone: "green" | "red" | "blue") => {
-  const fill = tone === "green" ? greenSoft : tone === "red" ? redSoft : blueSoft;
-  const col = tone === "green" ? green : tone === "red" ? red : blue;
-  return (
+  // 真实 LuCI 输入框
+  const inp = (x: number, y: number, w: number, text: string, mono = true) => (
     <g transform={`translate(${x} ${y})`}>
-      <rect width={w} height="22" rx="2" fill={fill} stroke={col} stroke-width="1"/>
-      <text x={w / 2} y="15" text-anchor="middle" fill={col} font-size="11" font-weight="600">{text}</text>
+      <rect width={w} height="24" rx="3" fill="#fff" stroke={blue} stroke-width="1.2"/>
+      <text x="8" y="16" fill={ink} font-size="11.2" font-weight="600" font-family={mono ? "ui-monospace, SFMono-Regular, Menlo, monospace" : undefined}>{text}</text>
     </g>
   );
-};
 
-const actionBtn = (x: number, y: number, w: number, text: string, primary = true) => (
-  <g transform={`translate(${x} ${y})`}>
-    <rect width={w} height="28" rx="3" fill={primary ? blue : "#fff"} stroke={primary ? blue : line} stroke-width="1.3"/>
-    <text x={w / 2} y="18.5" text-anchor="middle" fill={primary ? "#fff" : navy} font-size="12" font-weight="600">{text}</text>
-  </g>
-);
-
-const animatedClick = (x: number, y: number) => (
-  <g transform={`translate(${x} ${y})`}>
-    <circle class="kwrt-ring" cx="0" cy="0" r="14" fill="none" stroke={blue} stroke-width="2"/>
-    <g class="kwrt-ptr">
-      <path d="M0 0v20l5-4.5 3.5 8 4-1.8-3.5-8 6.8-.9z" fill={navy} stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+  // 真实 LuCI 按钮
+  const btn = (x: number, y: number, w: number, text: string, primary = true) => (
+    <g transform={`translate(${x} ${y})`}>
+      <rect width={w} height="24" rx="3" fill={primary ? blue : "#fff"} stroke={primary ? blue : "#cbd5e1"} stroke-width="1.2"/>
+      <text x={w / 2} y="15.8" text-anchor="middle" fill={primary ? "#fff" : ink} font-size="11" font-weight="600">{text}</text>
     </g>
-  </g>
-);
-return (
-<figure class="kwrt-mock" data-step={step}>
-  <svg viewBox={`0 0 640 ${h}`} role="img" aria-label={aria} xmlns="http://www.w3.org/2000/svg"
-    font-family="Avenir Next, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill={navy}>
-    {/* 外框 */}
-    <rect width="640" height={h} fill={bg}/>
-    <rect x="0.75" y="0.75" width="638.5" height={h - 1.5} fill="none" stroke={line} stroke-width="1.5"/>
+  );
 
-    {/* Kwrt 顶部栏 */}
-    <rect width="640" height="34" fill={navy}/>
-    <rect x="12" y="8" width="46" height="18" rx="2" fill={blue}/>
-    <text x="35" y="21" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Kwrt</text>
-    <text x="70" y="21.5" fill="#e5edf5" font-size="12" font-weight="500">{crumb}</text>
-
-    {/* 内容白底卡片 */}
-    <rect x="14" y="46" width="612" height={h - 60} rx="3" fill="#fff" stroke={line}/>
-
-    {step === "timezone" && (
-      <g>
-        {/* Tab 栏 */}
-        <path d="M14 80H626" stroke={line}/>
-        <text x="30" y="68" fill={blue} font-weight="600" font-size="12.5">{t("基本设置", "General Settings")}</text>
-        <path d="M24 80H104" stroke={blue} stroke-width="2.5"/>
-        <text x="128" y="68" fill={muted} font-size="12.5">{t("时间同步（NTP）", "Time Synchronization")}</text>
-
-        {/* 行 1：本地时间 + 同步按钮 */}
-        <text x="30" y="114" fill={muted} font-size="12.5">{t("本地时间", "Local Time")}</text>
-        <text x="172" y="114" fill={navy} font-family="ui-monospace, monospace" font-size="12.5">2026-12-30 19:40:12</text>
-        {actionBtn(356, 95, 136, t("同步浏览器时间", "Sync with browser"), true)}
-        {animatedClick(474, 114)}
-
-        {/* 行 2：时区 */}
-        <text x="30" y="156" fill={muted} font-size="12.5">{t("时区", "Timezone")}</text>
-        {selectBox(172, 136, 210, "America/Los_Angeles", "green")}
-        {tag(394, 139, 214, t("和服务器机房保持同一时区", "Match your server timezone"), "green")}
-
-        {/* 行 3：NTP 客户端 */}
-        <text x="30" y="196" fill={muted} font-size="12.5">{t("启用 NTP 客户端", "Enable NTP client")}</text>
-        {checkbox(172, 183, true)}
-        <text x="196" y="196" fill={navy} font-size="12.5">{t("已勾选（自动联网校时）", "Checked (auto-sync clock)")}</text>
-
-        {/* 底部保存按钮 */}
-        <path d="M14 210H626" stroke={line}/>
-        {actionBtn(504, 218, 108, t("保存并应用", "Save & Apply"), true)}
+  // 行内小说明徽标
+  const noteTag = (x: number, y: number, w: number, text: string, tone: "red" | "green" | "blue" | "warn") => {
+    const map = {
+      red: [redSoft, red],
+      green: [greenSoft, green],
+      blue: [blueSoft, blue],
+      warn: [warnBg, warnText],
+    }[tone];
+    return (
+      <g transform={`translate(${x} ${y})`}>
+        <rect width={w} height="20" rx="2" fill={map[0]} stroke={map[1]} stroke-width="0.9"/>
+        <text x={w / 2} y="13.8" text-anchor="middle" fill={map[1]} font-size="10.2" font-weight="600">{text}</text>
       </g>
-    )}
+    );
+  };
 
-    {step === "firewall-offload" && (
-      <g>
-        <text x="30" y="72" font-size="13" font-weight="600">{t("路由 / NAT 卸载（Routing / NAT Offloading）", "Routing / NAT Offloading")}</text>
-        <path d="M14 82H626" stroke={line}/>
-
-        {/* 两个必须取消勾选的卸载开关 */}
-        <text x="30" y="110" fill={muted} font-size="12.5">{t("软件流量分载", "Software flow offloading")}</text>
-        {checkbox(196, 97, false, true)}
-        <text x="220" y="110" fill={red} font-size="12" font-weight="600">{t("取消勾选", "Unchecked")}</text>
-        {tag(366, 94, 244, t("必须关闭！开了会绕过 OpenClash", "MUST BE OFF — bypasses OpenClash"), "red")}
-
-        <text x="30" y="144" fill={muted} font-size="12.5">{t("硬件流量分载", "Hardware flow offloading")}</text>
-        {checkbox(196, 131, false, true)}
-        <text x="220" y="144" fill={red} font-size="12" font-weight="600">{t("取消勾选", "Unchecked")}</text>
-        {animatedClick(205, 139)}
-
-        {/* 区域表 */}
-        <path d="M14 166H626" stroke={line}/>
-        <text x="30" y="188" font-size="13" font-weight="600">{t("区域（Zones）核对", "Zones check")}</text>
-        <rect x="26" y="198" width="588" height="24" fill={bg}/>
-        <g font-size="11.5" fill={muted} font-weight="600">
-          <text x="36" y="214">{t("区域", "Zone")}</text>
-          <text x="150" y="214">{t("入站", "Input")}</text>
-          <text x="234" y="214">{t("出站", "Output")}</text>
-          <text x="318" y="214">{t("转发", "Forward")}</text>
-          <text x="410" y="214">{t("IP 动态伪装", "Masquerading")}</text>
-          <text x="520" y="214">{t("MSS 钳制", "MSS clamp")}</text>
-        </g>
-        {/* lan 行 */}
-        <text x="36" y="241" font-size="12" font-weight="600">lan ⇒ wan</text>
-        <text x="150" y="241" font-size="12" fill={green}>{t("接受", "Accept")}</text>
-        <text x="234" y="241" font-size="12" fill={green}>{t("接受", "Accept")}</text>
-        <text x="318" y="241" font-size="12" fill={green}>{t("接受", "Accept")}</text>
-        {checkbox(436, 228, false)}
-        {checkbox(540, 228, false)}
-        <path d="M26 250H614" stroke={line}/>
-        {/* wan 行 */}
-        <text x="36" y="270" font-size="12" font-weight="600">wan ⇒ REJECT</text>
-        <text x="150" y="270" font-size="12" fill={red} font-weight="600">{t("拒绝", "Reject")}</text>
-        <text x="234" y="270" font-size="12" fill={green}>{t("接受", "Accept")}</text>
-        <text x="318" y="270" font-size="12" fill={red} font-weight="600">{t("拒绝", "Reject")}</text>
-        {checkbox(436, 257, true)}
-        {checkbox(540, 257, true)}
+  // 底部「其他不要勾选」提示条 + 右下角保存按钮
+  const footerBar = (saveLabel: string, hintText?: string) => {
+    const bw = Math.max(92, Math.round(textW(saveLabel) + 24));
+    return (
+      <g transform={`translate(0 ${h - 42})`}>
+        <path d={`M${C} 0H${C + CW}`} stroke={line}/>
+        {hintText && (
+          <text x={C + 12} y="20" fill={warnText} font-size="10.8" font-weight="600">{hintText}</text>
+        )}
+        {btn(C + CW - bw - 10, 7, bw, saveLabel, true)}
       </g>
-    )}
+    );
+  };
 
-    {step === "ipv6-wan6" && (
-      <g>
-        <path d="M14 80H626" stroke={line}/>
-        <text x="30" y="68" fill={muted} font-size="12.5">{t("常规设置", "General")}</text>
-        <text x="116" y="68" fill={blue} font-weight="600" font-size="12.5">{t("高级设置", "Advanced Settings")}</text>
-        <path d="M110 80H214" stroke={blue} stroke-width="2.5"/>
-        <text x="242" y="68" fill={muted} font-size="12.5">{t("防火墙设置", "Firewall")}</text>
-
-        <text x="30" y="118" fill={muted} font-size="12.5">{t("开机自动运行", "Bring up on boot")}</text>
-        {checkbox(188, 105, false, true)}
-        <text x="212" y="118" fill={red} font-size="12.5" font-weight="600">{t("取消勾选（auto = 0）", "Unchecked (auto = 0)")}</text>
-        {tag(386, 102, 224, t("彻底停用 WAN6，防 IPv6 偷跑", "Stop WAN6 to prevent IPv6 leaks"), "red")}
-        {animatedClick(198, 114)}
-
-        <text x="30" y="156" fill={muted} font-size="12">{t("提示：回到「接口」列表后，也可顺手点 WAN6 右侧的「停止」按钮。", "Tip: back on Interfaces list, also click Stop on the WAN6 row.")}</text>
-        <path d="M14 174H626" stroke={line}/>
-        {actionBtn(504, 182, 108, t("保存并应用", "Save & Apply"), true)}
+  // 轻微点击指引动画
+  const clickCue = (x: number, y: number) => (
+    <g transform={`translate(${x} ${y})`}>
+      <circle class="kwrt-ring" cx="0" cy="0" r="12" fill="none" stroke={blue} stroke-width="1.8"/>
+      <g class="kwrt-ptr">
+        <path d="M0 0v18l4.5-4 3 7 3.6-1.6-3-7 6.1-.8z" fill={ink} stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>
       </g>
-    )}
+    </g>
+  );
 
-    {step === "ipv6-lan" && (
-      <g>
-        <path d="M14 80H626" stroke={line}/>
-        <text x="30" y="68" fill={muted} font-size="12.5">{t("常规设置", "General")}</text>
-        <text x="116" y="68" fill={muted} font-size="12.5">{t("高级设置", "Advanced")}</text>
-        <text x="206" y="68" fill={blue} font-weight="600" font-size="12.5">{t("IPv6 设置", "IPv6 Settings")}</text>
-        <path d="M200 80H292" stroke={blue} stroke-width="2.5"/>
+  // CBI 两列标准行：右对齐标签（X = L）+ 控件区（X = V）
+  const L = C + 162; // 标签右对齐位置
+  const V = C + 174; // 控件左对齐位置
 
-        <text x="30" y="114" fill={muted} font-size="12.5">{t("RA 服务（路由通告）", "RA-Service")}</text>
-        {selectBox(196, 94, 168, t("已禁用（disabled）", "Disabled"), "red")}
-        {tag(380, 97, 230, t("不向局域网广播 IPv6 地址", "Stops advertising IPv6 on LAN"), "red")}
+  return (
+    <figure class="kwrt-mock" data-step={step}>
+      <svg viewBox={`0 0 680 ${h}`} role="img" aria-label={aria} xmlns="http://www.w3.org/2000/svg"
+        font-family="Avenir Next, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" fill={ink}>
+        {/* 整个后台背景 */}
+        <rect width="680" height={h} fill={pageBg}/>
+        {sidebar()}
 
-        <text x="30" y="152" fill={muted} font-size="12.5">{t("DHCPv6 服务", "DHCPv6-Service")}</text>
-        {selectBox(196, 132, 168, t("已禁用（disabled）", "Disabled"), "red")}
-        {animatedClick(344, 148)}
+        {/* 右侧页面标题栏 */}
+        <text x={C + 2} y="26" fill={ink} font-size="14" font-weight="700">{title}</text>
 
-        <text x="30" y="190" fill={muted} font-size="12.5">{t("NDP 代理", "NDP-Proxy")}</text>
-        {selectBox(196, 170, 168, t("已禁用（disabled）", "Disabled"), "red")}
+        {/* 右侧白底卡片外壳 */}
+        <rect x={C} y="64" width={CW} height={h - 76} rx="3" fill={cardBg} stroke={line}/>
 
-        <path d="M14 212H626" stroke={line}/>
-        {actionBtn(504, 220, 108, t("保存并应用", "Save & Apply"), true)}
-      </g>
-    )}
+        {/* ==================== 1. 系统 → 系统 ==================== */}
+        {step === "sys-time" && (
+          <g>
+            {topTabs([t("常规设置", "General Settings"), t("日志", "Logging"), t("时间同步", "Time Synchronization"), t("语言和界面", "Language")], 0)}
+            <text x={L} y="102" text-anchor="end" fill={muted}>{t("本地时间", "Local Time")}</text>
+            <text x={V} y="102" font-family="ui-monospace, monospace" font-size="11.5">2026-12-30 03:40:12</text>
+            {btn(V + 148, 86, 114, t("与浏览器同步", "Sync with browser"), true)}
+            {clickCue(V + 248, 102)}
 
-    {step === "mosdns-basic" && (
-      <g>
-        <path d="M14 80H626" stroke={line}/>
-        <text x="30" y="68" fill={blue} font-weight="600" font-size="12.5">{t("基本选项", "Basic Options")}</text>
-        <path d="M24 80H108" stroke={blue} stroke-width="2.5"/>
-        <text x="132" y="68" fill={muted} font-size="12.5">{t("高级选项", "Advanced")}</text>
-        <text x="214" y="68" fill={muted} font-size="12.5">{t("数据库更新", "GeoData Update")}</text>
+            <text x={L} y="138" text-anchor="end" fill={muted}>{t("时区", "Timezone")}</text>
+            {sel(V, 122, 166, "America/Los_Angeles", "green")}
+            {noteTag(V + 174, 124, 178, t("选洛杉矶，与服务器时区一致", "Match VPS Los Angeles zone"), "green")}
 
-        {/* 行 1：启用 + 监听地址与端口 */}
-        <text x="30" y="108" fill={muted} font-size="12.5">{t("启用 MosDNS", "Enable MosDNS")}</text>
-        {checkbox(176, 95, true)}
-        <text x="200" y="108" fill={green} font-size="12" font-weight="600">{t("开启", "Enabled")}</text>
+            <path d={`M${C + 12} 166H${C + CW - 12}`} stroke={line} stroke-dasharray="3 3"/>
+            <text x={C + 14} y="186" fill={blue} font-size="11" font-weight="600">{t("再切到上方「时间同步」标签页：", "Then open the “Time Synchronization” tab above:")}</text>
 
-        <text x="276" y="108" fill={muted} font-size="12.5">{t("监听地址 / 端口", "Listen")}</text>
-        {inputBox(382, 89, 118, "127.0.0.1")}
-        {inputBox(510, 89, 72, "5335")}
+            <text x={L} y="216" text-anchor="end" fill={muted}>{t("启用 NTP 客户端", "Enable NTP client")}</text>
+            {chk(V, 204, true)}
+            <text x={V + 22} y="216" fill={green} font-weight="600">{t("勾选（联网自动校对时钟，防 TLS 握手失败）", "Checked (auto-sync clock for TLS/Reality)")}</text>
 
-        {/* 行 2：最关键防坑！重定向 Dnsmasq = 关 */}
-        <rect x="24" y="125" width="592" height="36" rx="3" fill={redSoft} stroke={red} stroke-width="1.2"/>
-        <text x="36" y="148" fill={red} font-size="12.5" font-weight="600">{t("DNS 转发（重定向 Dnsmasq）", "DNS Forward (Redirect Dnsmasq)")}</text>
-        {checkbox(274, 135, false, true)}
-        <text x="298" y="148" fill={red} font-size="12" font-weight="600">{t("必须关闭！（绝不和 OpenClash 抢 53 口）", "KEEP OFF! (Never fight OpenClash on port 53)")}</text>
-        {animatedClick(284, 145)}
+            {footerBar(t("保存并应用", "Save & Apply"), t("本页其余项保持默认即可", "Leave all other fields at default"))}
+          </g>
+        )}
 
-        {/* 行 3：自定义国内 DNS */}
-        <text x="30" y="186" fill={muted} font-size="12.5">{t("自定义国内 DNS", "Local CN DNS")}</text>
-        {checkbox(176, 173, true)}
-        {inputBox(202, 167, 196, "119.29.29.29")}
-        {inputBox(408, 167, 196, "119.28.28.28")}
+        {/* ==================== 2. 网络 → 防火墙 ==================== */}
+        {step === "fw-offload" && (
+          <g>
+            {topTabs([t("常规设置", "General Settings"), t("端口转发", "Port Forwards"), t("通信规则", "Traffic Rules")], 0)}
+            <text x={C + 14} y="86" fill={ink} font-size="12" font-weight="700">{t("路由/NAT 卸载", "Routing/NAT Offloading")}</text>
 
-        {/* 行 4：海外 DNS */}
-        <text x="30" y="224" fill={muted} font-size="12.5">{t("远程 / 海外 DNS", "Remote DNS")}</text>
-        {inputBox(202, 205, 196, "tls://8.8.8.8")}
-        {inputBox(408, 205, 196, "tls://1.1.1.1")}
+            <text x={L} y="114" text-anchor="end" fill={muted}>{t("软件流量卸载", "Software flow offloading")}</text>
+            {chk(V, 102, false, true)}
+            <text x={V + 22} y="114" fill={red} font-weight="600">{t("取消勾选", "Unchecked")}</text>
+            {noteTag(V + 92, 100, 250, t("必关！开启会抄近道绕过 OpenClash 规则", "MUST BE OFF — bypasses OpenClash"), "red")}
 
-        {/* 行 5：国内优先 IPv4 + 苹果优化 */}
-        <text x="30" y="260" fill={muted} font-size="12.5">{t("优化开关", "Optimizations")}</text>
-        {checkbox(176, 247, true)}
-        <text x="200" y="260" fill={navy} font-size="12">{t("国内域名优先 IPv4", "Prefer IPv4 for CN")}</text>
-        {checkbox(372, 247, true)}
-        <text x="396" y="260" fill={navy} font-size="12">{t("苹果域名优化", "Apple domain optimization")}</text>
+            <text x={L} y="144" text-anchor="end" fill={muted}>{t("硬件流量卸载", "Hardware flow offloading")}</text>
+            {chk(V, 132, false, true)}
+            <text x={V + 22} y="144" fill={red} font-weight="600">{t("取消勾选", "Unchecked")}</text>
+            {clickCue(V + 10, 140)}
 
-        {/* 行 6：流媒体 DNS */}
-        <text x="30" y="298" fill={muted} font-size="12.5">{t("自定义流媒体 DNS", "Stream Media DNS")}</text>
-        {checkbox(176, 285, true)}
-        {inputBox(202, 279, 224, "tls://8.8.8.8")}
+            <path d={`M${C + 10} 166H${C + CW - 10}`} stroke={line}/>
+            <text x={C + 14} y="186" fill={ink} font-size="12" font-weight="700">{t("区域", "Zones")}</text>
 
-        <path d="M14 318H626" stroke={line}/>
-        {actionBtn(504, 326, 108, t("保存并应用", "Save & Apply"), true)}
-      </g>
-    )}
+            {/* 区域表 */}
+            <rect x={C + 12} y="196" width={CW - 24} height="22" fill={pageBg}/>
+            <g font-size="10.5" fill={muted} font-weight="600">
+              <text x={C + 20} y="211">{t("区域 ⇒ 转发", "Zone ⇒ Forward")}</text>
+              <text x={C + 136} y="211">{t("入站数据", "Input")}</text>
+              <text x={C + 202} y="211">{t("出站数据", "Output")}</text>
+              <text x={C + 266} y="211">{t("转发", "Forward")}</text>
+              <text x={C + 328} y="211">{t("IP 动态伪装", "Masquerading")}</text>
+              <text x={C + 422} y="211">{t("TCP MSS 钳制", "MSS clamping")}</text>
+            </g>
+            <text x={C + 20} y="236" font-weight="600">lan ⇒ wan</text>
+            <text x={C + 136} y="236" fill={green}>{t("接受", "accept")}</text>
+            <text x={C + 202} y="236" fill={green}>{t("接受", "accept")}</text>
+            <text x={C + 266} y="236" fill={green}>{t("接受", "accept")}</text>
+            {chk(C + 354, 224, false)}
+            {chk(C + 450, 224, false)}
+            <path d={`M${C + 12} 246H${C + CW - 12}`} stroke={line}/>
+            <text x={C + 20} y="266" font-weight="600">wan ⇒ REJECT</text>
+            <text x={C + 136} y="266" fill={red} font-weight="600">{t("拒绝", "reject")}</text>
+            <text x={C + 202} y="266" fill={green}>{t("接受", "accept")}</text>
+            <text x={C + 266} y="266" fill={red} font-weight="600">{t("拒绝", "reject")}</text>
+            {chk(C + 354, 254, true)}
+            {chk(C + 450, 254, true)}
 
-    {step === "mosdns-geo" && (
-      <g>
-        {/* 顶部运行状态条 */}
-        <rect x="26" y="56" width="588" height="30" rx="3" fill={greenSoft} stroke={green} stroke-width="1"/>
-        <circle cx="42" cy="71" r="4.5" fill={green}/>
-        <text x="54" y="75.5" fill={green} font-size="12.5" font-weight="600">{t("MosDNS 运行中 · 127.0.0.1:5335", "MosDNS Running · 127.0.0.1:5335")}</text>
+            {footerBar(t("保存并应用", "Save & Apply"), t("若有 Turbo ACC：只可留 BBR，关闭分载和 DNS 加速", "In Turbo ACC: keep BBR only, turn off offload & DNS"))}
+          </g>
+        )}
 
-        <text x="30" y="116" fill={muted} font-size="12.5">{t("GeoIP 数据库类型", "GeoIP Database")}</text>
-        {selectBox(196, 96, 156, "geoip", "blue")}
+        {/* ==================== 3.1 网络 → 接口 → WAN6 ==================== */}
+        {step === "net-wan6" && (
+          <g>
+            {topTabs([t("常规设置", "General Settings"), t("高级设置", "Advanced Settings"), t("防火墙设置", "Firewall Settings")], 1)}
 
-        <text x="30" y="156" fill={muted} font-size="12.5">{t("自动更新数据库", "Auto Update GeoData")}</text>
-        {checkbox(196, 143, true)}
-        {selectBox(226, 136, 118, t("每周六", "Saturday"), "green")}
-        {selectBox(354, 136, 100, "02:00", "green")}
-        {animatedClick(436, 150)}
+            <text x={L} y="114" text-anchor="end" fill={muted}>{t("开机自动连接", "Bring up on boot")}</text>
+            {chk(V, 102, false, true)}
+            <text x={V + 22} y="114" fill={red} font-weight="600">{t("取消勾选（network.wan6.auto = 0）", "Unchecked (network.wan6.auto = 0)")}</text>
+            {clickCue(V + 10, 112)}
 
-        <path d="M14 184H626" stroke={line}/>
-        {actionBtn(504, 192, 108, t("保存并应用", "Save & Apply"), true)}
-      </g>
-    )}
+            <rect x={C + 14} y="140" width={CW - 28} height="48" rx="3" fill={redSoft} stroke={red} stroke-width="0.9"/>
+            <text x={C + 24} y="160" fill={red} font-size="11.2" font-weight="600">{t("彻底停掉 WAN6，防止运营商 IPv6 绕过代理泄露真实城市", "Stop WAN6 so ISP IPv6 traffic cannot leak your real city")}</text>
+            <text x={C + 24} y="178" fill={muted} font-size="10.8">{t("点「保存」回到接口列表后，再点 WAN6 右侧的「停止」，最后点「保存并应用」。", "Click Save, then click Stop on WAN6 in Interfaces, and finish with Save & Apply.")}</text>
 
-    {step === "oc-core" && (
-      <g>
-        <path d="M14 80H626" stroke={line}/>
-        <text x="30" y="68" fill={muted} font-size="12.5">{t("模式设置", "Mode")}</text>
-        <text x="112" y="68" fill={muted} font-size="12.5">{t("DNS 设置", "DNS")}</text>
-        <text x="196" y="68" fill={blue} font-weight="600" font-size="12.5">{t("版本更新", "Version Update")}</text>
-        <path d="M190 80H282" stroke={blue} stroke-width="2.5"/>
+            {footerBar(t("保存并应用", "Save & Apply"), t("其余设置保持默认，不要乱勾", "Leave all other WAN6 fields untouched"))}
+          </g>
+        )}
 
-        <text x="30" y="116" fill={muted} font-size="12.5">{t("内核编译版本（架构）", "Core Architecture")}</text>
-        {selectBox(196, 96, 178, "linux-arm64 / amd64", "blue")}
-        {tag(386, 99, 224, t("按你路由器的 CPU 选，别盲抄！", "Match YOUR router CPU!"), "blue")}
+        {/* ==================== 3.2 网络 → 接口 → LAN IPv6 ==================== */}
+        {step === "net-lan-ipv6" && (
+          <g>
+            {topTabs([t("常规设置", "General Settings"), t("高级设置", "Advanced Settings"), t("IPv6 设置", "IPv6 Settings")], 2)}
+            <text x={C + 14} y="88" fill={muted} font-size="11">{t("路径：网络 → 接口 → 点 LAN 的「编辑」→ 拉到下方「DHCP 服务器」→「IPv6 设置」", "Path: Network → Interfaces → Edit LAN → DHCP Server → IPv6 Settings")}</text>
 
-        <g transform="translate(196 134)" font-size="11.5" fill={muted}>
-          <text y="12">{t("• R4S / R5S / R6S / 树莓派等 ARM64 → 选 linux-arm64", "• R4S / R5S / R6S / Pi (ARM64) → linux-arm64")}</text>
-          <text y="30">{t("• N100 / J4125 / x86 工控机 / 虚拟机 → 选 linux-amd64", "• N100 / J4125 / x86 / VM → linux-amd64")}</text>
-        </g>
+            <text x={L} y="124" text-anchor="end" fill={muted}>{t("RA 服务", "RA-Service")}</text>
+            {sel(V, 108, 134, t("已禁用", "disabled"), "red")}
+            {noteTag(V + 144, 110, 198, t("不向手机电脑广播 IPv6 路由", "Stops LAN IPv6 router ads"), "red")}
 
-        <text x="30" y="204" fill={muted} font-size="12.5">{t("Mihomo (Meta) 内核", "Mihomo (Meta) Core")}</text>
-        {actionBtn(196, 185, 168, t("下载 / 更新 Meta 内核", "Download Meta Core"), true)}
-        {tag(380, 188, 170, t("出现版本号即安装成功", "Version shown = ready"), "green")}
-        {animatedClick(346, 201)}
-      </g>
-    )}
+            <text x={L} y="162" text-anchor="end" fill={muted}>{t("DHCPv6 服务", "DHCPv6-Service")}</text>
+            {sel(V, 146, 134, t("已禁用", "disabled"), "red")}
+            {clickCue(V + 114, 160)}
 
-    {step === "oc-mode" && (
-      <g>
-        <path d="M14 80H626" stroke={line}/>
-        <text x="30" y="68" fill={blue} font-weight="600" font-size="12.5">{t("模式设置", "Mode Settings")}</text>
-        <path d="M24 80H116" stroke={blue} stroke-width="2.5"/>
-        <text x="140" y="68" fill={muted} font-size="12.5">{t("流量控制", "Traffic Control")}</text>
-        <text x="248" y="68" fill={muted} font-size="12.5">{t("DNS 设置", "DNS Settings")}</text>
+            <text x={L} y="200" text-anchor="end" fill={muted}>{t("NDP 代理", "NDP-Proxy")}</text>
+            {sel(V, 184, 134, t("已禁用", "disabled"), "red")}
+            {noteTag(V + 144, 186, 198, t("三项全部选「已禁用」", "All 3 must be set to disabled"), "red")}
 
-        <text x="30" y="112" fill={muted} font-size="12.5">{t("当前运行模式", "Operation Mode")}</text>
-        {selectBox(176, 92, 204, t("Fake-IP（增强）模式", "Fake-IP (Enhanced)"), "blue")}
-        {selectBox(392, 92, 214, t("代理模式：规则（Rule）", "Proxy: Rule mode"), "green")}
+            {footerBar(t("保存并应用", "Save & Apply"), t("本页其余 IPv6 项不要勾选", "Leave all other IPv6 options off"))}
+          </g>
+        )}
 
-        {/* 两列勾选清单 */}
-        <g transform="translate(30 140)">
-          {checkbox(0, 0, true)}<text x="24" y="13" font-size="12.5" font-weight="600">{t("使用 Meta 内核（core_type = Meta）", "Use Meta core (Mihomo)")}</text>
-          {checkbox(314, 0, true)}<text x="338" y="13" font-size="12.5">{t("绕过中国大陆 IP", "Bypass China IP")}</text>
+        {/* ==================== 4.1 MosDNS 基本设置（上半：端口与防冲突） ==================== */}
+        {step === "mosdns-basic-1" && (
+          <g>
+            {topTabs([t("基本设置", "Basic Setting"), t("规则列表", "Rules"), t("更新数据库", "Geodata Update"), t("统计", "Statistics"), t("日志", "Logs")], 0)}
+            {subTabs([t("基本选项", "Basic Options"), t("高级选项", "Advanced Options"), t("Cloudflare 选项", "Cloudflare"), t("API 选项", "API")], 0)}
 
-          {checkbox(0, 32, true)}<text x="24" y="45" font-size="12.5">{t("启用 TCP 并发", "TCP Concurrent")}</text>
-          {checkbox(314, 32, true)}<text x="338" y="45" font-size="12.5">{t("使用统一延迟", "Unified Delay")}</text>
+            <text x={L} y="122" text-anchor="end" fill={muted}>{t("启用", "Enabled")}</text>
+            {chk(V, 110, true)}
+            <text x={V + 22} y="122" fill={green} font-weight="600">{t("勾选开启", "Checked")}</text>
 
-          {checkbox(0, 68, false, true)}<text x="24" y="81" font-size="12.5" fill={red}>{t("禁用 UDP QUIC（保持关闭）", "Disable UDP QUIC (keep OFF)")}</text>
-          {checkbox(314, 68, false, true)}<text x="338" y="81" font-size="12.5" fill={red} font-weight="600">{t("IPv6 流量代理（保持关闭）", "IPv6 Traffic Proxy (keep OFF)")}</text>
-        </g>
-        {animatedClick(354, 218)}
+            <text x={L} y="152" text-anchor="end" fill={muted}>{t("配置文件", "Config File")}</text>
+            {sel(V, 136, 146, t("内置预设", "Default Config"), "blue")}
 
-        <path d="M14 264H626" stroke={line}/>
-        {actionBtn(504, 272, 108, t("保存配置", "Save Config"), true)}
-      </g>
-    )}
+            <text x={L} y="184" text-anchor="end" fill={muted}>{t("监听端口", "Listen Port")}</text>
+            {inp(V, 168, 86, "5335")}
+            {noteTag(V + 96, 170, 248, t("记牢 5335！第 5 步 OpenClash 要填它", "Remember 5335 — OpenClash connects here"), "blue")}
 
-    {step === "oc-dns" && (
-      <g>
-        <text x="30" y="70" font-size="12.5" font-weight="600">{t("1) 插件设置 › DNS 设置", "1) Plugin Settings › DNS Settings")}</text>
-        <text x="30" y="102" fill={muted} font-size="12.5">{t("本地 DNS 劫持", "Local DNS Hijack")}</text>
-        {selectBox(176, 82, 224, t("使用 Dnsmasq 转发（= 1）", "Use Dnsmasq Forward (= 1)"), "blue")}
-        {tag(412, 85, 198, t("拦截 LAN DNS 交由 OC", "Hijacks LAN DNS to OC"), "blue")}
+            <text x={L} y="216" text-anchor="end" fill={muted}>{t("监听地址", "Listen Address")}</text>
+            {inp(V, 200, 124, "127.0.0.1")}
+            <text x={V + 134} y="216" fill={muted} font-size="10.8">{t("只给本机 OpenClash 调用", "Local loopback for OpenClash")}</text>
 
-        <g transform="translate(30 124)">
-          {checkbox(0, 0, true)}<text x="24" y="13" font-size="12">{t("自定义上游 DNS 服务器", "Custom Upstream DNS")}</text>
-          {checkbox(206, 0, true)}<text x="230" y="13" font-size="12">{t("持久化 Fake-IP 缓存", "Persist Fake-IP")}</text>
-          {checkbox(392, 0, false, true)}<text x="416" y="13" font-size="12" fill={red} font-weight="600">{t("允许 IPv6 DNS（关）", "IPv6 DNS (OFF)")}</text>
-        </g>
+            {/* 红色防坑框：两项绝不能勾选 */}
+            <rect x={C + 14} y="232" width={CW - 28} height="62" rx="3" fill={redSoft} stroke={red} stroke-width="1.2"/>
+            <text x={L} y="254" text-anchor="end" fill={red} font-weight="600">{t("DNS 转发", "DNS Forward")}</text>
+            {chk(V, 242, false, true)}
+            <text x={V + 22} y="254" fill={red} font-weight="600" font-size="11">{t("必须不勾！（不把 Dnsmasq 转发给 MosDNS）", "MUST BE OFF! (Do not forward Dnsmasq)")}</text>
+            {clickCue(V + 10, 250)}
 
-        <path d="M14 156H626" stroke={line}/>
-        <text x="30" y="178" font-size="12.5" font-weight="600">{t("2) 覆写设置 › 自定义上游 DNS（只勾这两组指向 MosDNS，其余全取消！）", "2) Overwrite › Custom Upstream DNS (check ONLY these 2 pointing to MosDNS)")}</text>
+            <text x={L} y="280" text-anchor="end" fill={red} font-weight="600">{t("DNS 重定向", "DNS redirect")}</text>
+            {chk(V, 268, false, true)}
+            <text x={V + 22} y="280" fill={red} font-weight="600" font-size="11">{t("必须不勾！（不让 MosDNS 劫持 53 口）", "MUST BE OFF! (Do not hijack port 53)")}</text>
 
-        {/* 上游 DNS 表 */}
-        <rect x="26" y="188" width="588" height="24" fill={bg}/>
-        <g font-size="11.5" fill={muted} font-weight="600">
-          <text x="38" y="204">{t("启用", "On")}</text>
-          <text x="92" y="204">{t("分组（Group）", "Group")}</text>
-          <text x="268" y="204">{t("服务器地址", "Server IP")}</text>
-          <text x="406" y="204">{t("端口", "Port")}</text>
-          <text x="486" y="204">{t("类型", "Type")}</text>
-        </g>
+            {footerBar(t("继续往下翻", "Scroll down"), t("日志等级等保持默认，继续看下面同一页的下半部分", "Keep log settings default, continue below on the same page"))}
+          </g>
+        )}
 
-        {/* 行 1: default */}
-        <rect x="26" y="214" width="588" height="30" fill={greenSoft}/>
-        {checkbox(40, 221, true)}
-        <text x="92" y="233" font-size="12" font-weight="600" fill={green}>Default-NS (default)</text>
-        <text x="268" y="233" font-size="12" font-family="ui-monospace, monospace" font-weight="600">127.0.0.1</text>
-        <text x="406" y="233" font-size="12" font-family="ui-monospace, monospace" font-weight="600">5335</text>
-        <text x="486" y="233" font-size="12" font-weight="600">UDP</text>
+        {/* ==================== 4.2 MosDNS 基本设置（下半：DNS 服务器） ==================== */}
+        {step === "mosdns-basic-2" && (
+          <g>
+            {topTabs([t("基本设置", "Basic Setting"), t("规则列表", "Rules"), t("更新数据库", "Geodata Update"), t("统计", "Statistics"), t("日志", "Logs")], 0)}
+            {subTabs([t("基本选项", "Basic Options"), t("高级选项", "Advanced Options"), t("Cloudflare 选项", "Cloudflare"), t("API 选项", "API")], 0)}
 
-        {/* 行 2: nameserver */}
-        <rect x="26" y="246" width="588" height="30" fill={greenSoft}/>
-        {checkbox(40, 253, true)}
-        <text x="92" y="265" font-size="12" font-weight="600" fill={green}>NameServer (nameserver)</text>
-        <text x="268" y="265" font-size="12" font-family="ui-monospace, monospace" font-weight="600">127.0.0.1</text>
-        <text x="406" y="265" font-size="12" font-family="ui-monospace, monospace" font-weight="600">5335</text>
-        <text x="486" y="265" font-size="12" font-weight="600">UDP</text>
-        {animatedClick(304, 263)}
+            <text x={L} y="118" text-anchor="end" fill={muted}>{t("国内 DNS 首选 IPv4", "China DNS prefer IPv4")}</text>
+            {chk(V, 106, true)}
+            <text x={V + 24} y="118" fill={muted} font-size="10.8">{t("「远程 DNS 首选 IPv4」不要勾选", "Leave “Remote DNS prefer IPv4” unchecked")}</text>
 
-        {/* 行 3: 其他预设全取消 */}
-        <rect x="26" y="278" width="588" height="28" fill="#fff"/>
-        {checkbox(40, 284, false, true)}
-        <text x="92" y="296" font-size="12" fill={muted}>{t("列表里其他所有默认 DNS（114 / 阿里 / 腾讯 / Fallback 等）", "All other preset DNS entries (Fallback / ISP / etc.)")}</text>
-        <text x="518" y="296" font-size="11.5" fill={red} font-weight="600">{t("全部取消勾选", "Uncheck all")}</text>
+            <text x={L} y="144" text-anchor="end" fill={muted}>{t("自定义国内 DNS", "Custom China DNS")}</text>
+            {chk(V, 132, true)}
+            <text x={V + 24} y="144" fill={muted} font-size="10.8">{t("勾选后才会出现下面的「国内 DNS 服务器」", "Unlocks the China DNS server list below")}</text>
 
-        <path d="M14 312H626" stroke={line}/>
-        {actionBtn(504, 320, 108, t("保存配置", "Save Config"), true)}
-      </g>
-    )}
+            <text x={L} y="170" text-anchor="end" fill={muted}>{t("Apple 域名解析优化", "Apple domains opt.")}</text>
+            {chk(V, 158, true)}
 
-    {step === "oc-sniffer" && (
-      <g>
-        <text x="30" y="72" font-size="12.5" font-weight="600">{t("1) 覆写设置 › Meta 流量嗅探", "1) Overwrite › Meta Sniffer")}</text>
-        <g transform="translate(30 88)">
-          {checkbox(0, 0, true)}<text x="24" y="13" font-size="12.5" font-weight="600">{t("启用流量嗅探（Sniffer）", "Enable Meta Sniffer")}</text>
-          {checkbox(260, 0, true)}<text x="284" y="13" font-size="12.5" font-weight="600">{t("嗅探纯 IP 连接", "Sniff Pure-IP Connections")}</text>
-        </g>
+            <text x={L} y="200" text-anchor="end" fill={muted}>{t("国内 DNS 服务器", "China DNS server")}</text>
+            {inp(V, 184, 166, "119.29.29.29")}
+            {inp(V + 174, 184, 166, "119.28.28.28")}
 
-        <path d="M14 122H626" stroke={line}/>
-        <text x="30" y="144" font-size="12.5" font-weight="600">{t("2) 插件设置 › GEO / 白名单 5 项数据库自动更新", "2) Plugin Settings › Auto-Update All 5 Databases")}</text>
+            <text x={L} y="234" text-anchor="end" fill={muted}>{t("远程 DNS 服务器", "Remote DNS server")}</text>
+            {inp(V, 218, 166, "tls://8.8.8.8")}
+            {inp(V + 174, 218, 166, "tls://1.1.1.1")}
 
-        <g transform="translate(30 160)" font-size="12">
-          {[
-            t("GeoIP MMDB (geo)", "GeoIP MMDB (geo)"),
-            t("GeoIP Dat (geoip)", "GeoIP Dat (geoip)"),
-            t("GeoSite (geosite)", "GeoSite (geosite)"),
-            t("GeoASN (geoasn)", "GeoASN (geoasn)"),
-            t("大陆白名单 (chnr)", "China IP List (chnr)"),
-          ].map((label, i) => {
-            const col = i % 2;
-            const row = Math.floor(i / 2);
-            const x = col * 296;
-            const y = row * 30;
-            return (
-              <g transform={`translate(${x} ${y})`}>
-                {checkbox(0, 0, true)}
-                <text x="24" y="13" fill={navy}>{label}</text>
-                <text x="192" y="13" fill={green} font-size="11.5" font-weight="600">{t("周一 00:00", "Mon 00:00")}</text>
-              </g>
-            );
-          })}
-        </g>
-        {animatedClick(538, 270)}
+            <text x={L} y="266" text-anchor="end" fill={muted}>{t("自定义流媒体 DNS", "Custom Stream DNS")}</text>
+            {chk(V, 254, true)}
 
-        <path d="M14 252H626" stroke={line}/>
-        {actionBtn(504, 260, 108, t("保存配置", "Save Config"), true)}
-      </g>
-    )}
-  </svg>
-</figure>
-);
+            <text x={L} y="296" text-anchor="end" fill={muted}>{t("流媒体 DNS 服务器", "Stream Media DNS")}</text>
+            {inp(V, 280, 194, "tls://8.8.8.8")}
+            {clickCue(V + 178, 294)}
+
+            {footerBar(t("保存并应用", "Save & Apply"), t("「高级选项 / Cloudflare / API」等其他标签都不用动、不要勾选", "Do not touch Advanced / Cloudflare / API tabs"))}
+          </g>
+        )}
+
+        {/* ==================== 4.3 MosDNS 更新数据库（独立顶部标签） ==================== */}
+        {step === "mosdns-update" && (
+          <g>
+            {topTabs([t("基本设置", "Basic Setting"), t("规则列表", "Rules"), t("更新数据库", "Geodata Update"), t("统计", "Statistics"), t("日志", "Logs")], 2)}
+
+            <rect x={C + 14} y="76" width={CW - 28} height="26" rx="3" fill={greenSoft} stroke={green} stroke-width="0.9"/>
+            <circle cx={C + 28} cy="89" r="4" fill={green}/>
+            <text x={C + 39} y="93" fill={green} font-size="11.2" font-weight="600">{t("确认顶部状态：MosDNS 运行中（127.0.0.1:5335）", "Check banner: MosDNS Running (127.0.0.1:5335)")}</text>
+
+            <text x={L} y="128" text-anchor="end" fill={muted}>{t("启用自动更新", "Enable Auto Update")}</text>
+            {chk(V, 116, true)}
+
+            <text x={L} y="158" text-anchor="end" fill={muted}>{t("更新周期", "Update Cycle")}</text>
+            {sel(V, 142, 130, t("每周六", "Every Saturday"), "green")}
+
+            <text x={L} y="190" text-anchor="end" fill={muted}>{t("更新时间", "Update Time")}</text>
+            {sel(V, 174, 130, "2:00", "green")}
+
+            <text x={L} y="222" text-anchor="end" fill={muted}>{t("GeoIP 类型", "GeoIP Type")}</text>
+            {sel(V, 206, 130, t("全量（geoip）", "Full (geoip)"), "blue")}
+            {clickCue(V + 114, 220)}
+
+            {footerBar(t("保存并应用", "Save & Apply"), t("GitHub 代理留空默认即可，不用动", "Leave GitHub Proxy default"))}
+          </g>
+        )}
+
+        {/* ==================== 5.1 OpenClash 插件设置 → 版本更新 ==================== */}
+        {step === "oc-version" && (
+          <g>
+            {topTabs([t("运行状态", "Overviews"), t("插件设置", "Plugin Settings"), t("覆写设置", "Overwrite"), t("配置订阅", "Subscribe"), t("配置管理", "Config")], 1)}
+            {subTabs([t("模式设置", "Mode"), t("流量控制", "Traffic"), t("DNS 设置", "DNS"), t("IPv6 设置", "IPv6"), t("GEO 订阅", "GEO"), t("版本更新", "Version Update")], 5)}
+
+            <text x={L} y="126" text-anchor="end" fill={muted}>{t("编译版本", "Compiled Version")}</text>
+            {sel(V, 110, 186, "linux-arm64(armv8)", "blue")}
+            {noteTag(V + 194, 112, 158, t("按你的路由器 CPU 选！", "Pick YOUR router CPU!"), "blue")}
+
+            <rect x={V} y="142" width="348" height="44" rx="3" fill={pageBg} stroke={line}/>
+            <text x={V + 10} y="159" fill={ink} font-size="10.8">{t("• R4S / R5S / R6S / 树莓派等 ARM64 → linux-arm64(armv8)", "• R4S / R5S / R6S / Pi (ARM64) → linux-arm64(armv8)")}</text>
+            <text x={V + 10} y="177" fill={ink} font-size="10.8">{t("• N100 / J4125 / x86 软路由 / 虚拟机 → linux-amd64-v1/v2/v3", "• N100 / J4125 / x86 / VM → linux-amd64-v1/v2/v3")}</text>
+
+            <text x={L} y="216" text-anchor="end" fill={muted}>{t("内核版本（Meta）", "Core Version (Meta)")}</text>
+            {btn(V, 200, 148, t("检查并更新 Meta 内核", "Update Meta Core"), true)}
+            {noteTag(V + 158, 202, 174, t("显示 Mihomo 版本号即成功", "Version shown = ready"), "green")}
+            {clickCue(V + 132, 214)}
+
+            {footerBar(t("保存配置", "Commit Settings"), t("Smart 内核保持停用，不要勾选", "Keep Smart Core Disabled"))}
+          </g>
+        )}
+
+        {/* ==================== 5.2 OpenClash 插件设置 → 模式设置 ==================== */}
+        {step === "oc-opmode" && (
+          <g>
+            {topTabs([t("运行状态", "Overviews"), t("插件设置", "Plugin Settings"), t("覆写设置", "Overwrite"), t("配置订阅", "Subscribe"), t("配置管理", "Config")], 1)}
+            {subTabs([t("模式设置", "Operation Mode"), t("流量控制", "Traffic Control"), t("DNS 设置", "DNS Settings"), t("IPv6 设置", "IPv6 Settings"), t("版本更新", "Version Update")], 0)}
+
+            <text x={L} y="132" text-anchor="end" fill={red} font-weight="700">{t("*运行模式", "*Select Mode")}</text>
+            {sel(V, 116, 214, t("Fake-IP（增强）模式", "fake-ip (Enhanced)"), "blue")}
+            {clickCue(V + 194, 130)}
+
+            <text x={L} y="174" text-anchor="end" fill={muted}>{t("代理模式", "Proxy Mode")}</text>
+            {sel(V, 158, 214, t("Rule【策略代理】", "Rule Proxy Mode"), "green")}
+            {noteTag(V + 222, 160, 130, t("不要选全局模式", "Do not use Global"), "warn")}
+
+            <text x={L} y="210" text-anchor="end" fill={muted}>{t("本页其他选项", "Other options here")}</text>
+            <text x={V} y="210" fill={muted} font-size="11">{t("（如混合模式、旁路由兼容等）全部保持默认，不要勾选", "Keep all other checkboxes untouched / default")}</text>
+
+            {footerBar(t("保存配置", "Commit Settings"), t("只改上面 2 个下拉框，本页其他都不要勾选", "Change only these 2 dropdowns; leave everything else off"))}
+          </g>
+        )}
+
+        {/* ==================== 5.3 OpenClash 插件设置 → 流量控制 ==================== */}
+        {step === "oc-traffic" && (
+          <g>
+            {topTabs([t("运行状态", "Overviews"), t("插件设置", "Plugin Settings"), t("覆写设置", "Overwrite"), t("配置订阅", "Subscribe"), t("配置管理", "Config")], 1)}
+            {subTabs([t("模式设置", "Operation Mode"), t("流量控制", "Traffic Control"), t("DNS 设置", "DNS Settings"), t("IPv6 设置", "IPv6 Settings"), t("版本更新", "Version Update")], 1)}
+
+            <text x={L} y="132" text-anchor="end" fill={red} font-weight="700">{t("*禁用 QUIC", "*Disable QUIC")}</text>
+            {chk(V, 120, false, true)}
+            <text x={V + 22} y="132" fill={red} font-weight="600">{t("取消勾选（出厂默认是勾上的！）", "Uncheck (checked by default!)")}</text>
+            {clickCue(V + 10, 130)}
+
+            <text x={L} y="176" text-anchor="end" fill={muted}>{t("实验性：绕过指定区域 IP", "China IP Route")}</text>
+            {sel(V, 160, 178, t("绕过中国大陆", "Bypass Mainland China"), "green")}
+            {noteTag(V + 186, 162, 164, t("国内 IP 直连，省 CPU", "Bypass CN IP directly"), "green")}
+
+            <text x={L} y="212" text-anchor="end" fill={muted}>{t("本页其他选项", "Other options here")}</text>
+            <text x={V} y="212" fill={muted} font-size="11">{t("（如仅代理常用端口、绕过防火墙等）全部不要勾选", "Leave common ports / other flags unchecked")}</text>
+
+            {footerBar(t("保存配置", "Commit Settings"), t("只改上面 2 项，其他全部保持默认 / 不要勾选", "Change only these 2 items; leave others untouched"))}
+          </g>
+        )}
+
+        {/* ==================== 5.4 OpenClash 插件设置 → DNS 设置 ==================== */}
+        {step === "oc-plugin-dns" && (
+          <g>
+            {topTabs([t("运行状态", "Overviews"), t("插件设置", "Plugin Settings"), t("覆写设置", "Overwrite"), t("配置订阅", "Subscribe"), t("配置管理", "Config")], 1)}
+            {subTabs([t("模式设置", "Operation Mode"), t("流量控制", "Traffic Control"), t("DNS 设置", "DNS Settings"), t("IPv6 设置", "IPv6 Settings"), t("版本更新", "Version Update")], 2)}
+
+            <text x={L} y="132" text-anchor="end" fill={red} font-weight="700">{t("*本地 DNS 劫持", "*Redirect Local DNS")}</text>
+            {sel(V, 116, 190, t("使用 Dnsmasq 转发", "Dnsmasq Redirect"), "blue")}
+            {noteTag(V + 198, 118, 152, t("由 OpenClash 接管 53 口", "OpenClash handles DNS"), "blue")}
+            {clickCue(V + 174, 130)}
+
+            <rect x={C + 14} y="156" width={CW - 28} height="54" rx="3" fill={warnBg} stroke={warnText} stroke-width="0.9"/>
+            <text x={C + 24} y="176" fill={warnText} font-size="11.2" font-weight="600">{t("注意：5335 端口不在这里填！", "Note: port 5335 is NOT configured on this tab!")}</text>
+            <text x={C + 24} y="196" fill={ink} font-size="10.8">{t("这里只负责把 Dnsmasq 劫持给 OpenClash；填 127.0.0.1:5335 在隔壁顶部的「覆写设置 → DNS 设置」。", "Hands Dnsmasq to OpenClash; set 127.0.0.1:5335 next under Overwrite → DNS Settings.")}</text>
+
+            {footerBar(t("保存配置", "Commit Settings"), t("本页其余项不要乱勾，点保存后再切「IPv6 设置」", "Leave other DNS options default, then open IPv6 Settings"))}
+          </g>
+        )}
+
+        {/* ==================== 5.5 OpenClash 插件设置 → IPv6 设置 ==================== */}
+        {step === "oc-ipv6" && (
+          <g>
+            {topTabs([t("运行状态", "Overviews"), t("插件设置", "Plugin Settings"), t("覆写设置", "Overwrite"), t("配置订阅", "Subscribe"), t("配置管理", "Config")], 1)}
+            {subTabs([t("模式设置", "Operation Mode"), t("流量控制", "Traffic Control"), t("DNS 设置", "DNS Settings"), t("IPv6 设置", "IPv6 Settings"), t("版本更新", "Version Update")], 3)}
+
+            <text x={L} y="132" text-anchor="end" fill={muted}>{t("IPv6 流量代理", "Proxy IPv6 Traffic")}</text>
+            {chk(V, 120, false, true)}
+            <text x={V + 22} y="132" fill={red} font-weight="600">{t("取消勾选（ipv6_enable = 0）", "Unchecked (ipv6_enable = 0)")}</text>
+
+            <text x={L} y="168" text-anchor="end" fill={muted}>{t("允许 IPv6 类型 DNS 解析", "IPv6 DNS Resolve")}</text>
+            {chk(V, 156, false, true)}
+            <text x={V + 22} y="168" fill={red} font-weight="600">{t("取消勾选（ipv6_dns = 0）", "Unchecked (ipv6_dns = 0)")}</text>
+            {clickCue(V + 10, 166)}
+
+            <text x={C + 14} y="206" fill={muted} font-size="11">{t("配合第 3 步关闭 WAN6 与 LAN IPv6，确保整机纯 IPv4 零泄露。", "Paired with step 3 so the whole router stays clean IPv4-only.")}</text>
+
+            {footerBar(t("保存配置", "Commit Settings"), t("「IPv6 设置」整页都不要勾选任何一项", "Leave EVERY checkbox on IPv6 Settings unchecked"))}
+          </g>
+        )}
+
+        {/* ==================== 5.6 OpenClash 覆写设置 → DNS 设置（5335 核心表格！） ==================== */}
+        {step === "oc-overwrite-dns" && (
+          <g>
+            {topTabs([t("运行状态", "Overviews"), t("插件设置", "Plugin Settings"), t("覆写设置", "Overwrite Settings"), t("配置订阅", "Subscribe"), t("配置管理", "Config")], 2)}
+            {subTabs([t("常规设置", "General Settings"), t("DNS 设置", "DNS Settings"), t("Meta 设置", "Meta Settings"), t("Smart 设置", "Smart"), t("规则设置", "Rules")], 1)}
+
+            {/* 上半区：2 个必勾开关 */}
+            <text x={L} y="120" text-anchor="end" fill={red} font-weight="700">{t("*自定义上游 DNS 服务器", "*Custom DNS Setting")}</text>
+            {chk(V, 108, true)}
+            <text x={V + 22} y="120" fill={green} font-weight="600">{t("必须勾选！勾了它，下方表格才会生效", "MUST CHECK! Activates the table below")}</text>
+
+            <text x={L} y="146" text-anchor="end" fill={muted}>{t("Fake-IP 持久化", "Persistence Fake-IP")}</text>
+            {chk(V, 134, true)}
+            <text x={V + 22} y="146" fill={muted} font-size="10.8">{t("上方其余项（追加上游 DNS 等）全部不要勾选", "Leave all other switches above unchecked")}</text>
+
+            <path d={`M${C + 10} 162H${C + CW - 10}`} stroke={line}/>
+            <text x={C + 12} y="180" fill={ink} font-size="11.5" font-weight="700">
+              {t("设置自定义上游 DNS 服务器（在上方设置中启用本功能后生效）", "Add Custom DNS Servers (Take Effect After Choose Above)")}
+            </text>
+
+            {/* 真实 OpenClash dns_servers 表格 */}
+            <rect x={C + 10} y="188" width={CW - 20} height="22" fill={pageBg}/>
+            <g font-size="10" fill={muted} font-weight="600">
+              <text x={C + 18} y="203">{t("启用", "Enable")}</text>
+              <text x={C + 58} y="203">{t("服务器分组", "Group")}</text>
+              <text x={C + 190} y="203">{t("服务器地址", "Address")}</text>
+              <text x={C + 318} y="203">{t("端口", "Port")}</text>
+              <text x={C + 370} y="203">{t("类型", "Type")}</text>
+              <text x={C + 414} y="203">{t("禁用 IPv6", "No IPv6")}</text>
+              <text x={C + 478} y="203">{t("操作", "Action")}</text>
+            </g>
+
+            {/* 行 1：default-nameserver -> 127.0.0.1:5335 UDP */}
+            <rect x={C + 10} y="212" width={CW - 20} height="28" fill={greenSoft}/>
+            {chk(C + 22, 218, true)}
+            <text x={C + 58} y="230" fill={green} font-weight="600" font-size="10.8">default-nameserver</text>
+            <text x={C + 190} y="230" font-family="ui-monospace, monospace" font-weight="700" font-size="11">127.0.0.1</text>
+            <text x={C + 318} y="230" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill={blue}>5335</text>
+            <text x={C + 370} y="230" font-weight="600" font-size="10.8">UDP</text>
+            {chk(C + 428, 218, false)}
+            {btn(C + 470, 214, 46, t("修改", "Edit"), false)}
+
+            {/* 行 2：nameserver -> 127.0.0.1:5335 UDP */}
+            <rect x={C + 10} y="242" width={CW - 20} height="28" fill={greenSoft}/>
+            {chk(C + 22, 248, true)}
+            <text x={C + 58} y="260" fill={green} font-weight="600" font-size="10.8">nameserver</text>
+            <text x={C + 190} y="260" font-family="ui-monospace, monospace" font-weight="700" font-size="11">127.0.0.1</text>
+            <text x={C + 318} y="260" font-family="ui-monospace, monospace" font-weight="700" font-size="11" fill={blue}>5335</text>
+            <text x={C + 370} y="260" font-weight="600" font-size="10.8">UDP</text>
+            {chk(C + 428, 248, false)}
+            {btn(C + 470, 244, 46, t("修改", "Edit"), false)}
+            {clickCue(C + 494, 258)}
+
+            {/* 下面全是原本默认勾选的预设行：全部取消勾选！ */}
+            {[
+              ["default-nameserver", "119.29.29.29", "", "UDP"],
+              ["nameserver", "doh.pub/dns-query", "", "HTTPS"],
+              ["nameserver", "dns.alidns.com/dns-query", "", "HTTPS"],
+              ["fallback", "dns.google/dns-query", "", "HTTPS"],
+            ].map((row, idx) => {
+              const ry = 274 + idx * 25;
+              return (
+                <g>
+                  <rect x={C + 10} y={ry} width={CW - 20} height="24" fill={idx % 2 === 0 ? "#fff" : "#fafbfc"}/>
+                  {chk(C + 22, ry + 4, false, true)}
+                  <text x={C + 58} y={ry + 16} fill={muted} font-size="10.5">{row[0]}</text>
+                  <text x={C + 190} y={ry + 16} fill={muted} font-size="10.2" font-family="ui-monospace, monospace">{row[1]}</text>
+                  <text x={C + 370} y={ry + 16} fill={muted} font-size="10.2">{row[3]}</text>
+                  <text x={C + 426} y={ry + 16} fill={red} font-size="10" font-weight="600">{t("取消勾选", "Uncheck")}</text>
+                </g>
+              );
+            })}
+
+            <rect x={C + 10} y="376" width={CW - 20} height="22" rx="2" fill={redSoft} stroke={red} stroke-width="0.9"/>
+            <text x={C + CW / 2} y="391" text-anchor="middle" fill={red} font-size={en ? "10.1" : "10.5"} font-weight="600">
+              {t("铁律：全表 30 多行里，只勾上面这 2 行（127.0.0.1:5335 UDP），其余包括所有 fallback 全部不要勾选！",
+                 "Rule: check ONLY the 2 rows above (127.0.0.1:5335 UDP); UNCHECK all others incl. fallback!")}
+            </text>
+
+            {footerBar(t("保存配置", "Commit Settings"), t("表格底部可点「添加」，或直接点已有行右侧「修改」", "Click Edit on existing rows, or Add at the bottom"))}
+          </g>
+        )}
+
+        {/* ==================== 5.6b 点「修改/添加」进入单条自定义上游 DNS 编辑页 ==================== */}
+        {step === "oc-dns-edit" && (
+          <g>
+            <rect x={C} y="40" width={CW} height={h - 52} rx="3" fill={cardBg} stroke={line}/>
+            <text x={C + 14} y="64" fill={ink} font-size="12" font-weight="700">
+              {t("点「修改」或「添加」后进入此页（要配 2 条：1 条 Default-NameServer，1 条 NameServer）",
+                 "After clicking Edit / Add (create 2 entries: one Default-NameServer, one NameServer)")}
+            </text>
+            <path d={`M${C} 74H${C + CW}`} stroke={line}/>
+
+            <text x={L} y="102" text-anchor="end" fill={muted}>{t("服务器分组", "DNS Server Group")}</text>
+            {sel(V, 86, 156, "Default-NameServer", "green")}
+            {noteTag(V + 164, 88, 186, t("第 1 条选它；第 2 条选 NameServer", "1st entry this; 2nd NameServer"), "green")}
+
+            <text x={L} y="138" text-anchor="end" fill={muted}>{t("服务器地址", "DNS Server Address")}</text>
+            {inp(V, 122, 146, "127.0.0.1")}
+            {noteTag(V + 156, 124, 194, t("请勿添加类型前缀（别写 udp://）", "No prefix! Just 127.0.0.1"), "red")}
+
+            <text x={L} y="174" text-anchor="end" fill={muted}>{t("服务器端口", "DNS Server Port")}</text>
+            {inp(V, 158, 96, "5335")}
+            {noteTag(V + 106, 160, 244, t("必须填 5335，精准对接 MosDNS！", "Must be 5335 to reach MosDNS!"), "blue")}
+            {clickCue(V + 82, 172)}
+
+            <text x={L} y="210" text-anchor="end" fill={muted}>{t("服务器类型", "DNS Server Type")}</text>
+            {sel(V, 194, 96, "UDP", "blue")}
+
+            <path d={`M${C + 14} 232H${C + CW - 14}`} stroke={line} stroke-dasharray="3 3"/>
+            <text x={C + 16} y="252" fill={red} font-size="11" font-weight="600">{t("下面这些高级选项，全部保持默认 / 不要勾选：", "Leave EVERY advanced option below unchecked / default:")}</text>
+
+            <g transform={`translate(${C + 24} 264)`} font-size="10.8" fill={muted}>
+              {chk(0, 0, false, true)}<text x="20" y="12">{t("直连域名解析", "Direct Nameserver")}</text>
+              {chk(160, 0, false, true)}<text x="180" y="12">{t("节点域名解析", "Node Domain Resolve")}</text>
+              {chk(330, 0, false, true)}<text x="350" y="12">{t("禁止复用 / 强制 HTTP/3", "Disable Reuse / HTTP/3")}</text>
+              {chk(0, 24, false, true)}<text x="20" y="36">{t("跳过证书验证", "skip-cert-verify")}</text>
+              {chk(160, 24, false, true)}<text x="180" y="36">{t("禁用 IPv4 / 禁用 IPv6", "Disable-IPv4 / IPv6")}</text>
+              {chk(330, 24, false, true)}<text x="350" y="36">{t("指定接口 / 策略组：保持禁用", "Interface / Group: Disable")}</text>
+            </g>
+
+            {/* 真实底部两个按钮：保存配置 + 返回概览 */}
+            <g transform={`translate(0 ${h - 42})`}>
+              <path d={`M${C} 0H${C + CW}`} stroke={line}/>
+              <text x={C + 14} y="20" fill={muted} font-size="10.8">{t("点「保存配置」后再点「返回概览」回到表格核对", "Click Commit Settings, then Back Settings")}</text>
+              {btn(C + CW - (en ? 216 : 196), 7, en ? 106 : 90, t("保存配置", "Commit Settings"), true)}
+              {btn(C + CW - (en ? 102 : 98), 7, en ? 92 : 86, t("返回概览", "Back Settings"), false)}
+            </g>
+          </g>
+        )}
+
+        {/* ==================== 5.7 OpenClash 覆写设置 → Meta 设置 ==================== */}
+        {step === "oc-meta" && (
+          <g>
+            {topTabs([t("运行状态", "Overviews"), t("插件设置", "Plugin Settings"), t("覆写设置", "Overwrite Settings"), t("配置订阅", "Subscribe"), t("配置管理", "Config")], 2)}
+            {subTabs([t("常规设置", "General Settings"), t("DNS 设置", "DNS Settings"), t("Meta 设置", "Meta Settings"), t("Smart 设置", "Smart"), t("规则设置", "Rules")], 2)}
+
+            <text x={L} y="124" text-anchor="end" fill={red} font-weight="700">{t("*启用 TCP 并发", "*Enable Tcp Concurrent")}</text>
+            {chk(V, 112, true)}
+            <text x={V + 22} y="124" fill={green} font-weight="600">{t("勾选（同时连多个 IP，择最快）", "Checked (connects to fastest IP)")}</text>
+
+            <text x={L} y="158" text-anchor="end" fill={red} font-weight="700">{t("*启用统一延迟", "*Enable Unified Delay")}</text>
+            {chk(V, 146, true)}
+            <text x={V + 22} y="158" fill={green} font-weight="600">{t("勾选（更真实反映节点延迟）", "Checked (accurate node latency)")}</text>
+
+            <text x={L} y="192" text-anchor="end" fill={red} font-weight="700">{t("*启用流量（域名）探测", "*Enable Sniffer")}</text>
+            {chk(V, 180, true)}
+            <text x={V + 22} y="192" fill={green} font-weight="600">{t("勾选（防止域名规则和劫持失效）", "Checked (prevents rule bypass)")}</text>
+
+            <text x={L} y="226" text-anchor="end" fill={muted}>{t("探测（嗅探）纯 IP 连接", "Forced Sniff Pure IP")}</text>
+            {chk(V, 214, true)}
+            <text x={V + 22} y="226" fill={green} font-weight="600">{t("勾选（直连 IP 的 App 也能被识别）", "Checked (sniffs pure-IP apps)")}</text>
+            {clickCue(V + 10, 224)}
+
+            {footerBar(t("保存配置", "Commit Settings"), t("本页只勾这 4 项，其他选项（如自定义嗅探、GEO 数据模式等）都不要勾", "Check ONLY these 4 items; leave everything else untouched"))}
+          </g>
+        )}
+
+        {/* ==================== 5.8 OpenClash 插件设置 → GEO 数据库订阅 & 大陆白名单订阅 ==================== */}
+        {step === "oc-geo-chnr" && (
+          <g>
+            {topTabs([t("运行状态", "Overviews"), t("插件设置", "Plugin Settings"), t("覆写设置", "Overwrite"), t("配置订阅", "Subscribe"), t("配置管理", "Config")], 1)}
+            {subTabs([t("第三方规则订阅", "Rules"), t("GEO 数据库订阅", "GEO Update"), t("大陆白名单订阅", "Chnroute Update"), t("版本更新", "Version")], 1)}
+
+            <text x={C + 14} y="114" fill={blue} font-size="11" font-weight="600">{t("① 在「GEO 数据库订阅」标签里勾选这 4 项：", "1) Under “GEO Update”, check all 4:")}</text>
+            {[
+              t("自动更新 GeoIP MMDB 数据库", "Auto Update GeoIP MMDB"),
+              t("自动更新 GeoIP Dat 数据库", "Auto Update GeoIP Dat"),
+              t("自动更新 GeoSite 数据库", "Auto Update GeoSite"),
+              t("自动更新 Geo ASN 数据库", "Auto Update Geo ASN"),
+            ].map((lb, idx) => {
+              const ry = 126 + idx * 30;
+              return (
+                <g>
+                  <text x={L + 16} y={ry + 14} text-anchor="end" fill={red} font-weight="600" font-size="11">{lb}</text>
+                  {chk(V + 16, ry + 2, true)}
+                  {sel(V + 42, ry - 2, 86, t("每周一", "Monday"), "green")}
+                  {sel(V + 134, ry - 2, 68, "0:00", "green")}
+                </g>
+              );
+            })}
+
+            <path d={`M${C + 12} 254H${C + CW - 12}`} stroke={line} stroke-dasharray="3 3"/>
+            <text x={C + 14} y="274" fill={blue} font-size="11" font-weight="600">{t("② 再切到旁边「大陆白名单订阅」标签勾选 1 项：", "2) Then open “Chnroute Update” next to it:")}</text>
+            <text x={L + 16} y="302" text-anchor="end" fill={ink} font-weight="600">{t("自动更新", "Auto Update")}</text>
+            {chk(V + 16, 290, true)}
+            {sel(V + 42, 286, 86, t("每周一", "Monday"), "green")}
+            {sel(V + 134, 286, 68, "0:00", "green")}
+            {clickCue(V + 190, 300)}
+
+            {footerBar(t("保存配置", "Commit Settings"), t("自定义订阅地址留默认，其他选项不要勾选", "Keep default URLs; leave other options unchecked"))}
+          </g>
+        )}
+      </svg>
+    </figure>
+  );
 })()}
 
 <style>
   .kwrt-mock {
     margin: var(--space-3) 0 var(--space-5);
+    border: 1px solid var(--line);
     border-radius: var(--r-md);
     overflow: hidden;
   }

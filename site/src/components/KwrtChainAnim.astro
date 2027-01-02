@@ -14,8 +14,8 @@ const scenes = [
     name: t("① DNS 怎么接力（不打架）", "1. How DNS relays cleanly"),
     shortName: t("DNS 接力", "DNS relay"),
     note: t(
-      "各司其职才不会断网：Dnsmasq 守 53 口接待手机电脑 → OpenClash 拦截请求并按规则分流 → 交给蹲在 127.0.0.1:5335 的 MosDNS 查地址（千万别让 MosDNS 抢 Dnsmasq）。",
-      "No port conflicts: Dnsmasq answers LAN on port 53 → OpenClash intercepts and applies rules → forwards lookups to MosDNS on 127.0.0.1:5335 (leave MosDNS Dnsmasq redirect OFF)."
+      "各司其职才不会断网：Dnsmasq 守 53 口接待手机电脑 → OpenClash 开「使用 Dnsmasq 转发」拦截请求 → 在「覆写设置 → DNS 设置」只勾 default-nameserver 和 nameserver 指向 127.0.0.1:5335 → MosDNS 查址（MosDNS 的「DNS 转发」和「DNS 重定向」必须都不勾）。",
+      "No port conflicts: Dnsmasq answers LAN on port 53 → OpenClash intercepts via Dnsmasq Redirect → Overwrite DNS sends only default-nameserver & nameserver to 127.0.0.1:5335 → MosDNS resolves (keep MosDNS DNS Forward & DNS redirect OFF)."
     ),
   },
   {
@@ -135,8 +135,8 @@ const line = "#cbd6e2";
       {/* 底部防坑提示条 */}
       <rect x="18" y="208" width="644" height="30" rx="3" fill="#fff" stroke={line}/>
       <text x="340" y="227" text-anchor="middle" fill={ink} font-size="12">
-        {t("黄金铁律：只在 OpenClash 开「Dnsmasq 转发」；MosDNS 里的「重定向 Dnsmasq」必须关闭！",
-           "Golden rule: enable Dnsmasq redirect ONLY in OpenClash — keep MosDNS redirect OFF so they never fight.")}
+        {t("5335 对接铁律：OpenClash 覆写 DNS 只勾 2 条指向 127.0.0.1:5335；MosDNS「DNS 转发 / 重定向」全关！",
+           "Port 5335 rule: check ONLY 2 OpenClash upstream rows → 127.0.0.1:5335; keep MosDNS Forward/Redirect OFF!")}
       </text>
     </svg>
 
@@ -165,9 +165,9 @@ const line = "#cbd6e2";
         {/* 要关的 3 处 */}
         <g transform="translate(16 106)" font-size="12" fill={ink}>
           <text y="14" font-weight="600">{t("必须关闭这 3 处：", "Turn off all 3:")}</text>
-          <text y="36" fill={muted}>1. WAN6 → {t("取消「开机自动运行」", "Uncheck Bring up on boot")}</text>
-          <text y="56" fill={muted}>2. LAN IPv6 → {t("RA / DHCPv6 / NDP 全「禁用」", "RA / DHCPv6 / NDP = Disabled")}</text>
-          <text y="76" fill={muted}>3. OpenClash → {t("关「IPv6 代理」和「IPv6 DNS」", "IPv6 proxy & IPv6 DNS = OFF")}</text>
+          <text y="36" fill={muted}>1. WAN6 → {t("取消「开机自动连接」", "Uncheck Bring up on boot")}</text>
+          <text y="56" fill={muted}>2. LAN IPv6 → {t("RA / DHCPv6 / NDP 全「已禁用」", "RA / DHCPv6 / NDP = disabled")}</text>
+          <text y="76" fill={muted}>3. OpenClash → {t("IPv6 设置整页不勾", "IPv6 Settings tab all OFF")}</text>
         </g>
       </g>
 
@@ -187,8 +187,8 @@ const line = "#cbd6e2";
         {/* 底部说明 */}
         <g transform="translate(16 106)" font-size="12" fill={ink}>
           <text y="14" font-weight="600">{t("防火墙必须核对：", "Firewall checks:")}</text>
-          <text y="36" fill={muted}>1. {t("关闭「软件流量分载」和「硬件流量分载」", "Disable Software & Hardware Offloading")}</text>
-          <text y="56" fill={muted}>2. {t("若装了 Turbo ACC，只留 BBR，关分载和 DNS 加速", "In Turbo ACC: keep BBR only, turn off offload & DNS")}</text>
+          <text y="36" fill={muted}>1. {t("取消勾选「软件流量卸载」和「硬件流量卸载」", "Uncheck Software & Hardware flow offloading")}</text>
+          <text y="56" fill={muted}>2. {t("若装了 Turbo ACC，只留 BBR，关卸载和 DNS 加速", "In Turbo ACC: keep BBR only, turn off offload & DNS")}</text>
           <text y="76" fill={muted}>3. {t("WAN 区域保持「入站拒绝 + 动态伪装 + MSS 钳制」", "Keep WAN Input Reject + Masquerading + MSS")}</text>
         </g>
       </g>
