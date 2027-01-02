@@ -1,0 +1,68 @@
+---
+layout: ../../layouts/HowTo.astro
+slug: hardware
+time: 读 3 分钟
+for: 准备买 R4S 和配套设备的新手
+step: 4
+description: 3 分钟看懂 R4S 方案要买什么设备：千兆宽带推荐 NanoPi R4S，附无线路由器、小内存卡（TF 卡）、网线和 USB 转网线口的选购要点。
+---
+import Callout from "../../components/Callout.astro";
+import Checkpoint from "../../components/Checkpoint.astro";
+import HardwareList from "../../components/HardwareList.astro";
+import Q from "../../components/Q.astro";
+
+**先看一眼自己需不需要买硬件：** 只有当你家里有宽带网口，或者出差酒店房间有网线口、且允许接自己的路由器时，才需要买下面这套设备。如果酒店只有 Wi-Fi，完全不用买硬件，直接看[手机和电脑单独连接](/guide/4-clients/#没有可用网口怎么办)。
+
+**一句话看懂买什么：** 整套设备真正需要新买的核心通常只有一台 **NanoPi R4S**；至于无线路由器、网线和读卡器，家里有闲置的都可以直接拿来用，缺什么补什么就行。
+
+## 软路由：按家里宽带选
+
+<HardwareList section="routers" />
+
+<Callout type="warn" title="本教程的系统包和默认设置只给 NanoPi R4S 用">
+[R4S 教程](/howto/r4s/)里提供的 `R4S.zip`（Kwrt 25.12.7）和 `R4S-setup.tar.gz` 只针对 **NanoPi R4S** 打包。如果买了其他型号的软路由，千万不要直接刷入这两个文件；请改用[高级自定义模式](/howto/r4s/#custom)，照着模拟 Kwrt 截图手动配齐即可。
+</Callout>
+
+<Callout type="tip" title="关于链接">
+页面中的购买链接为作者的邀请链接，通过它们购买，作者可能获得佣金，这部分收入会用于慈善相关工作。具体配置、价格和库存以店铺页面为准。
+</Callout>
+
+## 配套设备与小配件
+
+除了 R4S 盒子，日常串网线和首次写卡还需要下面这 3 样。手里本来就有的直接复用，不必重复买。
+
+<HardwareList section="accessories" />
+
+## 买齐之后怎么做
+
+等设备寄到、服务器也在[第 3 步](/guide/3-deploy/)配好并下好自己的 `.yaml` 线路文件后，直接点下面按钮，跟着图文一步步写卡、导入设置和插网线就行。
+
+<div class="xxd-cluster">
+<a class="xxd-btn" data-variant="primary" href="/howto/r4s/">去看 R4S 安装与接线教程<i data-xxd-icon="ArrowRight" data-size="16"></i></a>
+<a class="xxd-btn" href="/howto/travel-checklist/">出差前检查清单</a>
+</div>
+
+## 常见问题
+
+<Q q="NanoPi R4S 自己能发 Wi-Fi 吗？为什么还要配一台无线路由器？">
+不能。NanoPi R4S 里面没有无线网卡，只负责给有线网络指路。必须在它后面接一台普通无线路由器，手机和电脑才能连 Wi-Fi 上网。
+</Q>
+
+<Q q="家里本来就有主路由器了，还需要再买一台无线路由器吗？">
+看你的习惯：如果你想让自己的手机电脑走 R4S，同时不影响家里其他人照常连原来的 Wi-Fi，就拿一台无线路由器接在 R4S 后面专供自己用；如果家里正好有闲置的旧无线路由器，拿来直接用就行，不用新买。
+</Q>
+
+<Q q="小内存卡（TF 卡）买多大合适？手里的旧卡能用吗？">
+16 GB 到 64 GB 都完全够用，没必要买太贵的超大卡（教程用闪迪 SanDisk 32 GB 演示）。手里有闲置的大牌旧卡、读写正常就能直接用；**注意写卡会清空整张卡**，操作前先把里面的照片资料拷出来。
+</Q>
+
+<Q q="家里宽带超过千兆（比如 2000M），能先用 R4S 吗？">
+可以接上去正常上网，只是因为 R4S 的网口最高支持千兆，连在 R4S 后面的设备速度上限大概在千兆左右（家里没接在 R4S 后面的其他设备不受影响）。如果想跑满 2.5G 宽带，可以等本页后续补充超千兆机型和对应固件。
+</Q>
+
+<Checkpoint id="hardware" items={[
+  "已准备好 NanoPi R4S 和它的电源",
+  "已准备好带 WAN 口的普通无线路由器及电源（家里闲置的就行）",
+  "已准备好一张可以清空的小内存卡（TF 卡，以及读卡器）",
+  "已准备好两根千兆网线（如果电脑没有网线孔，另备一个 USB 转网线口）",
+]} />

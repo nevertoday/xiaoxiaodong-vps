@@ -1,0 +1,68 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: hardware
+time: 3-minute read
+for: Beginners buying gear for the R4S setup
+step: 4
+description: Pick the right gear for the R4S setup in 3 minutes — NanoPi R4S for up to 1 Gbps internet, plus plain-English notes on Wi-Fi routers, microSD cards, cables and USB adapters.
+---
+import Callout from "../../../components/Callout.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import HardwareList from "../../../components/HardwareList.astro";
+import Q from "../../../components/Q.astro";
+
+**Check if you even need hardware first:** you only need this gear if you have wired Ethernet at home or at a hotel that allows personal routers. If your hotel only has Wi-Fi, skip buying hardware and [set up each device separately](/en/guide/4-clients/#what-if-i-have-no-ethernet-port).
+
+**The short version:** the only new box most people need to buy is a **NanoPi R4S**. For the Wi-Fi router, cables and card reader, reuse anything you already have at home and buy only what’s missing.
+
+## Soft router: choose by internet speed
+
+<HardwareList section="routers" />
+
+<Callout type="warn" title="Our system image and ready-made settings work on NanoPi R4S only">
+The `R4S.zip` (Kwrt 25.12.7) image and `R4S-setup.tar.gz` preset in the [R4S setup guide](/en/howto/r4s/) are built exclusively for the **NanoPi R4S**. Do not flash or restore them onto any other router model — use the [Custom setup guide](/en/howto/r4s/#custom) instead to apply the exact same settings manually.
+</Callout>
+
+<Callout type="tip" title="About these links">
+The shopping links on this page are the author’s referral links. If you buy through them, the author may earn a commission, which goes to charitable work. Exact configurations, prices and stock are as shown on the store page.
+</Callout>
+
+## Companion gear and accessories
+
+Beyond the R4S box itself, you need three everyday items for flashing and wiring. Reuse anything you already own.
+
+<HardwareList section="accessories" />
+
+## What to do once your gear arrives
+
+Once your hardware arrives and you’ve finished [step 3](/en/guide/3-deploy/) (with your `.yaml` server file downloaded), click below to follow the illustrated setup and wiring guide.
+
+<div class="xxd-cluster">
+<a class="xxd-btn" data-variant="primary" href="/en/howto/r4s/">Open the R4S setup guide<i data-xxd-icon="ArrowRight" data-size="16"></i></a>
+<a class="xxd-btn" href="/en/howto/travel-checklist/">Before-you-travel checklist</a>
+</div>
+
+## Common questions
+
+<Q q="Does the NanoPi R4S broadcast Wi-Fi on its own? Why do I need a Wi-Fi router?">
+No. The NanoPi R4S has no built-in Wi-Fi radio — it only directs wired internet traffic. Plug a regular Wi-Fi router behind it so your phone and laptop have Wi-Fi to join.
+</Q>
+
+<Q q="I already have a main router at home. Do I still need another Wi-Fi router?">
+If you want your own devices behind the R4S without touching the Wi-Fi everyone else at home uses, put a spare Wi-Fi router behind the R4S — any spare router with a WAN port works, no need to buy a new one.
+</Q>
+
+<Q q="What size microSD card should I buy? Can I reuse an old one?">
+Anything from 16 GB to 64 GB is plenty — no need to overpay for huge storage (this guide uses a 32 GB SanDisk card). Any reliable spare card works as long as you back up its files first, because **flashing erases the whole card**.
+</Q>
+
+<Q q="My home internet is faster than 1 Gbps (for example 2 Gbps). Can I still use an R4S?">
+Yes, it works fine — devices behind the R4S will simply top out around 1 Gbps because of its gigabit Ethernet ports (other devices on your main router aren’t affected). If you want full 2.5G throughput, wait for the multi-gigabit option to be added to this page later.
+</Q>
+
+<Checkpoint id="hardware" items={[
+  "I have a NanoPi R4S and its power supply",
+  "I have a regular Wi-Fi router with a WAN port and its power supply (spare router is fine)",
+  "I have a spare microSD (TF) card I can erase (and a card reader if needed)",
+  "I have two gigabit Ethernet cables (plus a USB Ethernet adapter if my laptop has no Ethernet port)",
+]} />

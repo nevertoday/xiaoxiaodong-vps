@@ -10,20 +10,20 @@ const scenes = [
     id: "direct",
     name: t("访问当地人常用的网站", "Browse local sites"),
     shortName: t("访问当地网站", "Local sites"),
-    note: t("图中，R4S 用酒店的网络直接访问当地人常用的网站，不经过你的服务器。",
-      "In this example, when you open a site popular with locals, the R4S uses the hotel connection without going through your server."),
+    note: t("打开当地人常用的网站时，R4S 会直接走酒店原本的网络，不绕你的服务器，打开更快。",
+      "When you open a site popular with locals, the R4S sends it straight through the hotel connection without taking a detour through your server."),
   },
   {
     id: "proxy",
     name: t("用 ChatGPT", "ChatGPT"),
-    note: t("R4S 通过你的服务器访问 ChatGPT。手机不用换 Wi-Fi。",
-      "When you open ChatGPT, the R4S connects through your server. You stay on the same Wi-Fi."),
+    note: t("打开 ChatGPT 时，R4S 会自动把它交给你的服务器。手机全程不用换 Wi-Fi，也不用开代理软件。",
+      "When you open ChatGPT, the R4S sends it through your server automatically. You stay on the same Wi-Fi with no proxy app needed."),
   },
   {
     id: "setup",
     name: t("怎么设置", "Setup"),
-    note: t("把自己的 YAML 文件上传到 R4S，点「切换并启用」。R4S 就知道该连哪台服务器了。",
-      "Upload your YAML file to the R4S and click Switch and enable. The R4S now knows which server to use."),
+    note: t("只需把你自己的 .yaml 线路文件传进 R4S、点「切换并启用」，等 OpenClash 运行后再选一下你的线路就行。",
+      "Just upload your .yaml server file to the R4S, click Switch and enable, then pick your connection once OpenClash is running."),
   },
 ];
 const description = t("手机一直连着同一个 Wi-Fi。图中，R4S 直接访问当地人常用的网站，通过你的服务器访问 ChatGPT。",
@@ -112,7 +112,7 @@ const description = t("手机一直连着同一个 Wi-Fi。图中，R4S 直接�
               {pulse(d, i ? "connect" : "upload")}
               <text x={small ? (i ? 281 : 69) : (i ? 480 : 197)} y={small ? 158 : 85} font-size={font-1}
                 fill="currentColor" stroke="#f3f7fa" stroke-width="10" paint-order="stroke">
-                {i ? t("② 启用","② Enable") : t("① 上传文件","① Upload")}
+                {i ? t("② 选线路","② Select") : t("① 上传并启用","① Upload & start")}
               </text>
             </g>
           ))}

@@ -9,8 +9,8 @@ const t = (zh: string, english: string) => en ? english : zh;
 const filename = t("我的服务器-bwg-订阅和账号.md", "my-server-bwg-subscriptions-and-accounts-en.md");
 const section = t("代理订阅", "Proxy subscriptions");
 const caption = t(
-  "示例已打码。只复制自己文件里 OpenClash 这一行的完整网址，别带上两边的反引号和竖线。",
-  "Masked example. Copy the full URL from the OpenClash row in your own file. Leave out backticks and vertical bars."
+  "示例已打码。只复制自己文件里 OpenClash 这一行从 https:// 开始的完整网址，别多复制两边的反引号（`）和竖线（|）。",
+  "Masked example. Copy only the full URL starting with https:// from the OpenClash row in your own file — leave out backticks (`) and vertical bars (|)."
 );
 const exportCommand = `bash scripts/local/remote.sh bwg save --lang ${en ? "en" : "zh"}`;
 const prompt = t(
@@ -19,8 +19,8 @@ const prompt = t(
 );
 ---
 <ol>
-  <li>{t("打开电脑桌面的「订阅和账号」。如果服务器叫 bwg，文件名就是 ", "Open the subscriptions and accounts file on your desktop. For a server named bwg, it’s ")}<code>{filename}</code>{t("。",".")}</li>
-  <li>{t("用记事本或文本编辑打开，搜索 ", "Open it in Notepad or TextEdit and search for ")}<strong>OpenClash</strong>{t("。复制这一行从 https:// 开始的完整网址。", ". Copy the full URL starting with https:// on that row.")}</li>
+  <li>{t("打开电脑桌面上第 3 步生成的「订阅和账号」文件。比如你的服务器叫 bwg，文件名就是 ", "Open the subscriptions-and-accounts file created on your desktop in step 3. For a server named bwg, it’s called ")}<code>{filename}</code>{t("。",".")}</li>
+  <li>{t("用记事本（Windows）或文本编辑（Mac）打开，按搜索找 ", "Open it in Notepad (Windows) or TextEdit (Mac) and search for ")}<strong>OpenClash</strong>{t("。把这一行里从 https:// 开始的整串网址复制下来。", ". Copy the entire URL starting with https:// on that row.")}</li>
 </ol>
 
 <figure class="yaml-example">
@@ -58,12 +58,12 @@ const prompt = t(
 </figure>
 
 <div id="yaml-download">
-  <p><strong>{t("把网址粘贴到浏览器地址栏，按回车。","Paste the URL into the browser address bar and press Enter.")}</strong> {t("打开「下载」文件夹，找刚下载的 ", "In Downloads, look for the new ")}<code>.yaml</code>{t(" 文件。图里叫 bwg.yaml，你的文件名可能不同。"," file. We use bwg.yaml as an example. Your file may have a different name.")}</p>
+  <p><strong>{t("把刚复制的网址粘贴到浏览器地址栏，按回车。","Paste that URL into your browser’s address bar and press Enter.")}</strong> {t("浏览器会自动下载一个 ", "Your browser will download a ")}<code>.yaml</code>{t(" 文件，打开电脑的「下载」文件夹就能看到它（图里示例叫 bwg.yaml，你的文件名可能不同）。"," file — open your Downloads folder to find it (our example is bwg.yaml; your filename may differ).")}</p>
   <OpenClashDiagram step="download" />
 </div>
-<Q group="yaml" q={t("打开网址后只看到一页文字？","Seeing text instead of a download?")}>
-  <p>{t("按 Ctrl + F（Mac 用 ⌘ + F）找 ", "Press Ctrl + F (⌘ + F on Mac) to look for ")}<code>proxy-groups:</code>{t(" 和 ", " and ")}<code>rules:</code>{t("。能找到这两项和自己的节点名，就把全文另存为纯文本 ", ". If you see both and your node names, save the entire text as a plain text file named ")}<code>bwg.yaml</code>{t("，去掉多余的 .txt 后缀。", ". Remove any extra .txt extension.")}</p>
-  <p>{t("看到登录页或报错就别保存，回去核对 OpenClash 那行的网址。", "If you see a login page or an error, check the OpenClash URL before saving.")}</p>
+<Q group="yaml" q={t("浏览器没有自动下载，反而打开了一整页英文代码？","Browser showed a page of text instead of downloading a file?")}>
+  <p>{t("别慌，那其实就是文件内容本身。按 Ctrl + F（Mac 用 ⌘ + F）搜一下 ", "That’s just the file displayed in your browser. Press Ctrl + F (⌘ + F on Mac) to look for ")}<code>proxy-groups:</code>{t(" 和 ", " and ")}<code>rules:</code>{t("。如果这两个词和你的线路名都在，按 Ctrl + S（Mac 用 ⌘ + S）把整页另存为纯文本 ", ". If you see both plus your node names, save the page as a plain text file named ")}<code>bwg.yaml</code>{t("（注意去掉末尾多余的 .txt 后缀）。", " (remove any extra .txt extension).")}</p>
+  <p>{t("如果页面显示的是登录框或报错提示，说明网址复制错了，别保存，回去核对 OpenClash 那一行的网址。", "If you see a login page or an error message instead, don’t save it — go back and check the OpenClash URL.")}</p>
 </Q>
 
 <Q id="yaml-recover" group="yaml" q={t("VPS 配好了，找不到「订阅和账号」文件？", "Already set up the VPS but can’t find the login file?")}>

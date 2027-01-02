@@ -2,8 +2,8 @@
 import { langOf } from "../data/nav.js";
 const en = langOf(Astro.url.pathname) === "en";
 const caption = en
-  ? "Temporary setup only. Insert the card with power off, leave WAN empty and connect LAN to your computer. Power on and sign in yourself."
-  : "首次设置时，先别给 R4S 通电。插好 TF 卡，用网线连接 R4S 的 LAN 口和电脑。WAN 口先不接。然后通电，自己登录。";
+  ? "Temporary first-boot wiring: keep power unplugged while inserting the card, leave WAN (internet in) empty, plug R4S LAN into your computer, then power on and sign in yourself."
+  : "首次开机临时接法：先断电再插小内存卡，WAN（进网口）先空着，只用一根网线把 R4S 的 LAN（出网口）连到电脑，最后再插电源、自己进后台。";
 const ink = "#233344", wire = "#087761";
 ---
 <figure>

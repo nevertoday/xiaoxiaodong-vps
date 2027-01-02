@@ -2,43 +2,48 @@
 layout: ../../../layouts/HowTo.astro
 slug: openclash
 time: About 10 minutes
-for: R4S users who have applied the preset
+for: R4S users who have loaded our ready-made settings
 step: 4
-description: Upload a YAML file from your computer, click Switch and enable and check that OpenClash is running. Includes illustrations and optional subscription updates.
+description: Upload your .yaml server file to the R4S, turn on OpenClash, and follow the diagrams to pick your connection in Metacubexd.
 ---
 import OpenClashSetup from "../../../components/OpenClashSetup.astro";
 import Q from "../../../components/Q.astro";
 
-**Follow the [R4S guide](/en/howto/r4s/) to install the system, restore `R4S-setup.tar.gz` and connect the cables.** Check that your Wi-Fi works before uploading your own `.yaml` file.
+**What this page does in one sentence:** **OpenClash** is the routing app inside your R4S. Here you give it your personal `.yaml` server file, turn it on, and open **Metacubexd** (the connection picker) to choose your server line.
 
-If the R4S still uses the initial password, test on your own network with only your computer connected. Power off the R4S if you pause setup.
+**Before you start:** follow the [R4S guide](/en/howto/r4s/) to flash the card, restore `R4S-setup.tar.gz`, connect the cables, and confirm regular websites load on your new Wi-Fi.
 
-Do this yourself. Decline AI access to the router, browser session or SSH. Keep your files, passwords and subscription URL private.
+While the R4S still uses its initial `root` password, test only on your home network with just your own computer connected. Unplug power if you pause setup partway through.
 
-## Upload YAML and start OpenClash
+**Do this yourself:** decline AI access to the router, open dashboard tabs or SSH. Treat your `.yaml` file, passwords and subscription URL like secrets.
+
+## Upload your YAML file and start OpenClash
 
 <OpenClashSetup />
 
-## How do I know it worked?
+## How do I know it’s really connected?
 
-Sign out. Connect your phone to your own Wi-Fi. Turn off mobile data, other proxies and personal VPNs. [Check your exit IP](https://check.xiaoxiaodong.ai/?lang=en).
+Sign out of the R4S. Join your own Wi-Fi on your phone, **turn off mobile data**, and disable other proxies or personal VPNs. Open the [network check](https://check.xiaoxiaodong.ai/?lang=en) and check the exit IP.
 
-**If it matches your server IP, you’re connected.** Test on your computer, then [continue to step 5](/en/guide/5-verify/).
+**If it matches your server IP, you’re connected!** Run the same check on your computer, then [continue to step 5](/en/guide/5-verify/).
 
 ## Troubleshooting
 
-<Q q="Missing core on startup?">
-The preset includes a core. Confirm you used `R4S-setup.tar.gz` in step 4. If the core is still missing, download the `linux-arm64` Mihomo (Meta) core under Plugin Settings → Version Update. Once a version appears, turn on the switch under Running Status.
+<Q q="Says “missing core” and won’t start?">
+Our preset already includes a core, so first check that you uploaded `R4S-setup.tar.gz` in step 4 (not your personal backup). If it still says the core is missing, open Plugin Settings → Version Update and download the `linux-arm64` **Mihomo (Meta)** core. Once a version number appears, turn the switch on under Running Status.
 </Q>
-<Q q="File won’t parse or nodes missing?">
-Check that you selected [the YAML file from the OpenClash row](/en/guide/3-deploy/#how-do-i-get-the-yaml-file). If you downloaded a login page, an error or a single node link, check the URL. A separate 3x-ui setup may use different names and node counts. Keep the file private.
+<Q q="File won’t parse, or my connections don’t show up?">
+Usually this means the wrong file was uploaded. Make sure you chose [the `.yaml` file downloaded from the OpenClash row](/en/guide/3-deploy/#how-do-i-get-the-yaml-file). Downloading a login screen, an error page or a single node link won’t work — double-check the full URL and download again. If you built 3x-ui separately, node names and counts may look different. Never share this file.
 </Q>
-<Q q="Still seeing the local public IP?">
-[Check your wiring](/en/howto/r4s/#how-can-i-tell-which-network-im-using). Confirm OpenClash says Running. Check whether `PROXY-代理` is set to DIRECT. If you use access controls, check which addresses the rules cover.
+<Q q="Still seeing my home or hotel IP on the check page?">
+Check three things in order:
+1. [Check your wiring and gateway](/en/howto/r4s/#how-can-i-tell-which-network-im-using) to confirm your device is actually on the Wi-Fi router behind the R4S.
+2. Confirm OpenClash shows green **Running**.
+3. [Open Proxies](/en/howto/openclash/#oc-panel) and check what’s selected under `PROXY-代理`. If it’s set to **DIRECT**, traffic skips your server — click your own connection and test again. If you turned on access controls, check that your device is included.
 </Q>
-<Q q="If the check shows my server’s IP, does every site go through my server?">
-Not necessarily. The check covers that connection only. For example, if you set a local website to DIRECT, the R4S connects to it over the hotel network without going through your server. [Learn about routing rules](/en/wiki/routing/)
+<Q q="If the check shows my server’s IP, does every website go through my server?">
+Not necessarily. The check only shows how you reached that check page. The R4S routes each site by the rules in your file — for example, sites marked **DIRECT** go straight over the local hotel or home network instead of through your server. [Learn how routing rules work](/en/wiki/routing/)
 </Q>
-<Q q="Only AI sites load slowly?">
-OpenClash can change how DNS queries are routed. Check the AI domains’ `nameserver-policy` in the [troubleshooting notes](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md). Reloading the configuration may briefly interrupt connections. Wait for calls and uploads to finish first.
+<Q q="Only AI sites like ChatGPT or Claude are slow?">
+Open Proxies and see which connection is selected under **AI-人工智能** — try switching to your other connection (for example from Reality to TLS) and test ChatGPT again. If it’s still slow, check the AI domains’ `nameserver-policy` in the [troubleshooting notes](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md). Reloading settings drops the connection for a few seconds, so wait until calls or uploads finish first.
 </Q>

@@ -2,43 +2,48 @@
 layout: ../../layouts/HowTo.astro
 slug: openclash
 time: 约 10 分钟
-for: 已导入配套设置的 R4S 用户
+for: 已经给 R4S 导入默认设置的用户
 step: 4
-description: 把电脑里的 YAML 文件上传到 R4S，点「切换并启用」，查看 OpenClash 是否运行。附操作示意图和订阅更新方法。
+description: 把你自己的 .yaml 线路文件传进 R4S、打开 OpenClash 开关，再跟着图进 Metacubexd 手动选好自己的线路。
 ---
 import OpenClashSetup from "../../components/OpenClashSetup.astro";
 import Q from "../../components/Q.astro";
 
-**先按 [R4S 教程](/howto/r4s/) 装好系统，导入 `R4S-setup.tar.gz`，接好网线。** 确认自己的 Wi-Fi 能上网，再上传个人的 `.yaml` 文件。
+**一句话看懂这一页：** **OpenClash** 是装在 R4S 里的「指路软件」，这一步把你自己的 `.yaml` 线路文件传给它，再点开 **Metacubexd**（选线路的控制页）挑好你自己的线路就行。
 
-还在用初始密码时，只在自己的网络上调试，只让自己的电脑连接。中途要停下就先关机。
+**开始前先确认：** 你已经按 [R4S 教程](/howto/r4s/)写好卡、导入了 `R4S-setup.tar.gz`、串好了网线，并且连上自己的 Wi-Fi 能打开普通网页。
 
-自己操作。不要授权 AI 登录软路由、接管浏览器或通过 SSH 连接。文件、密码和订阅网址都要保密。
+R4S 还是初始密码 `root` 时，只在自己家里调试、只让自己的电脑连接。中途有事要暂停，先拔电关机。
 
-## 上传 YAML，开启 OpenClash
+**必须自己操作：** 不要让 AI 登录软路由、接管已登录的浏览器页面或通过 SSH 连接。`.yaml` 文件、密码和订阅网址都要保密。
+
+## 上传你的 YAML 文件，打开 OpenClash
 
 <OpenClashSetup />
 
-## 怎么知道连上了？
+## 怎么知道真的连上了？
 
-退出后台。手机连上自己的 Wi-Fi，关掉移动数据、其他代理和个人 VPN。打开[网络自检](https://check.xiaoxiaodong.ai/)，看「出口 IP」。
+退出 R4S 后台。拿手机连上你自己的 Wi-Fi，**关掉手机流量（移动数据）**，也关掉其他代理和个人 VPN。打开[网络自检](https://check.xiaoxiaodong.ai/)，看「出口 IP」那一栏。
 
-**和你租的服务器 IP 一样，就连上了。** 再用电脑测一次，然后[继续自检](/guide/5-verify/)。
+**显示出来的 IP 和你租的服务器 IP 一模一样，就彻底连上了！** 再用电脑测一遍，然后去做[第 5 步全面自检](/guide/5-verify/)。
 
 ## 遇到问题
 
-<Q q="提示缺少内核，启动不了？">
-配套设置包里已经有内核。先确认第 4 步用的是 `R4S-setup.tar.gz`。如果还是提示缺少内核，到「插件设置 → 版本更新」下载 `linux-arm64` 的 Mihomo（Meta）内核。看到版本号后，再打开「运行状态」里的开关。
+<Q q="提示「缺少内核」，启动不了怎么办？">
+我们的配套设置包里本来就已经带了内核，先确认你第 4 步确实上传的是 `R4S-setup.tar.gz`（没选错成个人备份）。如果还是报缺少内核，点左侧「插件设置 → 版本更新」，手动下载 `linux-arm64` 版本的 **Mihomo（Meta）** 内核。等页面显示出内核版本号后，再回「运行状态」打开开关。
 </Q>
-<Q q="文件解析失败，或者看不到两个节点？">
-确认选中的是[从 OpenClash 那一行下载的 YAML 文件](/guide/3-deploy/#怎么获取-yaml-文件)。如果下载的是登录页、报错文字或单个节点链接，重新核对网址。自己搭的 3x-ui 可能有不同的节点名和数量。别把文件发给别人。
+<Q q="提示「文件解析失败」，或者传完看不到自己的线路？">
+最常见的原因是传错了文件：请确认你选的是[从桌面文件 OpenClash 那一行下载的 `.yaml` 文件](/guide/3-deploy/#怎么获取-yaml-文件)。如果你下载下来其实是网页登录界面、报错文字，或者只是一个单独的节点链接，都会解析失败，回去核对那一行的完整网址再下一次。自己单独搭的 3x-ui 面板，里面的线路名字和数量可能和截图不一样。切记别把文件发给别人。
 </Q>
-<Q q="出口 IP 还是住处的网络？">
-先[核对接线](/howto/r4s/#怎么确认接对了)，再看 OpenClash 是否显示「运行中」。检查 `PROXY-代理` 有没有选成 DIRECT（直连）。如果开启了访问控制，也检查自己的设备是否在允许范围内。
+<Q q="自检页显示的出口 IP 还是家里 / 酒店原来的网络？">
+按顺序查 3 件事：
+1. 先[核对网线接法和网关](/howto/r4s/#怎么确认接对了)，确认手机/电脑确实连在 R4S 后面那台无线路由器上。
+2. 进 R4S 后台看 OpenClash 上方是不是绿色的 **「运行中」**。
+3. [点开「代理」页面](/howto/openclash/#oc-panel)，看 `PROXY-代理` 这一组里选中了什么——如果选成了 **DIRECT（直连）**，说明流量压根没走服务器，点一下带你自己服务器名字的线路再测。如果你自己开过「访问控制」，也检查一下当前设备在不在允许范围内。
 </Q>
-<Q q="自检显示服务器的 IP，所有网站都会经过我的服务器吗？">
-不一定。自检只能说明你打开这个页面时经过了服务器。比如，你把当地人常用的网站设为「直连」后，R4S 就会用酒店的网络直接访问这些网站。[了解分流规则](/wiki/routing/)
+<Q q="自检页显示我的服务器 IP 了，是不是所有网站都会走我的服务器？">
+不是的。自检页只能证明「打开检测站时走了你的服务器」。R4S 会按你文件里的分流规则分别处理：比如把当地人常用的网站设成「直连（DIRECT）」后，访问这些网站就会直接走住处的网络，不绕你的服务器。[看懂分流规则](/wiki/routing/)
 </Q>
-<Q q="只有 AI 网站打开很慢？">
-可能是 OpenClash 改了 DNS 查询方式。先按[排错说明](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md)检查 AI 域名的 `nameserver-policy`。重新加载配置会短暂断网，等会议或上传结束后再操作。
+<Q q="其他网站都快，只有 ChatGPT / Claude 等 AI 网站打开很慢？">
+打开「代理」页面，看 **「AI-人工智能」** 这一组选的是哪条线路，可以手动换成另一条（比如从 Reality 换成 TLS）再试试 ChatGPT。如果还是慢，再按[排错说明](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md)检查 AI 域名的 `nameserver-policy` 设置。提醒：重新加载配置会让网络断开几秒钟，等开会或上传文件结束后再改。
 </Q>

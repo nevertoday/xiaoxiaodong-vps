@@ -12,7 +12,7 @@ Como funciona: você instala o Codex no seu próprio computador, compra um servi
 
 ## O que você ganha
 
-- **Sua própria conexão** para computador, celular e roteador. Há um nó principal e um de reserva: se um falhar, a conexão passa para o outro automaticamente.
+- **Sua própria conexão** para computador, celular e roteador. Escolha um dos dois nós. Se ele falhar, mude para o outro manualmente.
 - **Funciona assim que importar.** As regras para sites e ferramentas de IA comuns já vêm prontas. Sites da China continental conectam direto; todo o resto passa pelo seu servidor.
 - **CLIProxyAPI**: seu próprio acesso à API e painel de administração, atualizado automaticamente para a versão mais recente.
   - ⚠️ **Não conecte uma conta do Claude ao CLIProxyAPI**: a política da Anthropic não permite. A OpenAI disse que contas do ChatGPT podem ser usadas assim — eu, pessoalmente, adoro usar para criar imagens.

@@ -2,6 +2,7 @@
 import { langOf, link } from "../data/nav.js";
 import R4SDownloads from "./R4SDownloads.astro";
 import R4SChatCheck from "./R4SChatCheck.astro";
+import R4SCustomGuide from "./R4SCustomGuide.astro";
 interface Props { time: string; audience: string }
 const { time, audience } = Astro.props;
 const lang = langOf(Astro.url.pathname);
@@ -9,7 +10,7 @@ const t = (zh: string, en: string) => lang === "en" ? en : zh;
 const modes = [
   { key: "quick", icon: "Zap", title: t("老手版", "Quick setup"), detail: t("4 步配置", "4 steps") },
   { key: "beginner", icon: "BookOpen", title: t("新手版", "Step by step"), detail: t("图文详解", "Illustrated") },
-  { key: "custom", icon: "SlidersHorizontal", title: t("高级自定义模式", "Custom setup"), detail: t("开发中", "Coming soon") },
+  { key: "custom", icon: "SlidersHorizontal", title: t("高级自定义模式", "Custom setup"), detail: t("非 R4S 通用", "Other routers") },
 ];
 const source = link("/guide/3-deploy/#" + t("怎么获取-yaml-文件", "how-do-i-get-the-yaml-file"), lang);
 ---
@@ -26,26 +27,30 @@ const source = link("/guide/3-deploy/#" + t("怎么获取-yaml-文件", "how-do-
   </div>
   <div id="r4s-mode-p-quick" class="xxd-tabpanel tabs-block__panel" role="tabpanel" aria-labelledby="r4s-mode-t-quick" hidden>
     <div id="quick" class="xxd-prose quick">
-      <h2>{t("1. 下载固件和设置包", "1. Download both files")}</h2>
-      <p>{t("仅限 NanoPi R4S。两个文件都要下载，先装本页的系统，再导入设置包。", "NanoPi R4S only. Download both files and install this image before restoring the preset.")}</p>
+      <div class="row">
+        <h2>{t("1. 下载固件和设置包", "1. Download both files")}</h2>
+        <a href={link("/howto/hardware/", lang)}>{t("硬件推荐","Hardware guide")}</a>
+      </div>
+      <p>{t("仅限 NanoPi R4S。两个文件都要下：先装这套系统，再导入默认设置包。", "NanoPi R4S only. Download both files: install this image first, then load the preset.")}</p>
       <R4SDownloads compact />
       <div class="row">
-        <h2>{t("2. 刷写固件","2. Flash the card")}</h2>
+        <h2>{t("2. 给内存卡装系统（写卡）","2. Flash the microSD card")}</h2>
         <a href="#etcher">{t("写卡动图","Watch the demo")}</a>
       </div>
-      <p>{t("先确认 TF 卡里的文件都可以删除。解压 R4S.zip，用 Etcher 把 ", "Extract R4S.zip and use Etcher to write ")}<code>R4S.img</code>{t(" 写入 TF 卡。校验通过后，安全弹出 TF 卡，插入尚未通电的 R4S。"," to a microSD card. This erases the card. After validation, safely eject the card and insert it into the R4S before connecting power.")}</p>
+      <p>{t("确认 TF 卡里没有要留的文件。只解压 R4S.zip，用 Etcher 把 ", "Back up anything you need on the card first. Unzip R4S.zip only, and use Etcher to write ")}<code>R4S.img</code>{t(" 写进卡里。校验通过、安全弹出后，把小卡插进还没通电的 R4S。"," onto the microSD card. Once validation passes and the card is safely ejected, insert it into the powered-off R4S.")}</p>
       <div class="row">
-        <h2>{t("3. 导入配套设置","3. Restore the preset")}</h2>
+        <h2>{t("3. 导入默认设置包","3. Load our ready-made settings")}</h2>
         <a href={t("#4-在-kwrt-里导入教学设置包","#4-apply-the-teaching-preset-in-kwrt")}>{t("恢复步骤","Restore guide")}</a>
       </div>
-      <p>{t("用网线把电脑接到 R4S 的 LAN 口，WAN 口先不接。给 R4S 通电后，打开 ","Leave WAN empty and connect your computer to LAN. Power on and sign in at ")}<code>10.0.0.1</code>{t("，账号和密码均为 "," with username and password ")}<code>root</code>{t("。","." )}</p>
-      <p>{t("在「系统 → 备份与更新 → 恢复配置」上传 ", "Under System → Backup / Flash Firmware → Restore backup, upload ")}<code>R4S-setup.tar.gz</code>{t("，等 R4S 重启。", " without extracting it and wait for the R4S to restart.")}</p>
+      <p>{t("WAN（进网口）先空着，用网线把电脑直接连到 R4S 的 LAN 口。插电源开机，浏览器打开 ","Leave WAN empty and wire your computer straight to R4S LAN. Power on and open ")}<code>10.0.0.1</code>{t("，用户名和密码都是 "," in your browser; both username and password are ")}<code>root</code>{t("。","." )}</p>
+      <p>{t("进「系统 → 备份与更新 → 恢复配置」，原样上传未解压的 ", "Under System → Backup / Flash Firmware → Restore backup, upload ")}<code>R4S-setup.tar.gz</code>{t("，等 R4S 重启完成。", " without unzipping it and wait for the R4S to restart.")}</p>
       <div class="row">
-        <h2>{t("4. 导入并启用自己的 YAML","4. Enable your YAML")}</h2>
+        <h2>{t("4. 接网线，传 YAML 并选线路","4. Wire up, upload YAML and pick a line")}</h2>
         <a href={source}>{t("获取 YAML","Get your YAML")}</a>
       </div>
-      <p>{t("先在家", "At home, ")}<a href={t("#5-在住处接好网线","#5-connect-at-your-destination")}>{t("按图接好网线","connect the cables as shown")}</a>{t("，只让自己的电脑连上新 Wi-Fi。重新登录 R4S，在「服务 → OpenClash → 添加配置 → 上传文件」选自己的 ", " and connect only your computer to the new Wi-Fi. Sign back in to the R4S. Under Services → OpenClash → Add Config → Upload File, select your ")}<code>.yaml</code>{t(" 文件，点「添加配置」，再点", " file. Click Add Config, then ")}<strong>{t("「切换并启用」","Switch and enable")}</strong>{t("。", ".")}</p>
-      <p>{t("看到绿色「运行中」后，到「系统 → 管理权」修改登录密码。", "Once the status is Running in green, change your password under System → Administration.")}</p>
+      <p>{t("先在家", "At home, ")}<a href={t("#5-在住处接好网线","#5-connect-at-your-destination")}>{t("按图串好网线（外网 → R4S WAN → R4S LAN → 无线路由器 WAN）","chain the cables as shown (internet → R4S WAN → R4S LAN → Wi-Fi router WAN)")}</a>{t("，先只让自己的电脑连上新 Wi-Fi。重新登录 R4S，点「服务 → OpenClash → 添加配置 → 上传文件」选你自己的 ", " and connect only your computer to the new Wi-Fi. Sign back in to the R4S, open Services → OpenClash → Add Config → Upload File, pick your ")}<code>.yaml</code>{t(" 文件，点「添加配置」，再点", " file, click Add Config, then ")}<strong>{t("「切换并启用」","Switch and enable")}</strong>{t("。", ".")}</p>
+      <p>{t("看到绿色「运行中」后，点「控制面板」里的 Metacubexd →「代理」。在「PROXY-代理」里手动点选你的线路；有「AI-人工智能」也选同一条。", "Once OpenClash shows green Running, open Control Panel → Metacubexd → Proxies. Pick your server line under PROXY-代理, and under AI-人工智能 too if listed.")} <a href={link("/howto/openclash/#oc-panel", lang)}>{t("看选线路的图","See the diagrams")}</a></p>
+      <p>{t("最后回到 R4S 后台，进「系统 → 管理权 → 路由器密码」改好登录密码。", "Finally, return to the R4S dashboard and change your login password under System → Administration → Router Password.")}</p>
       <R4SChatCheck compact />
       <p><a href="https://check.xiaoxiaodong.ai/">{t("检查出口 IP","Check exit IP")}</a></p>
       <small>{t("请自己操作，不要授权 AI 登录软路由。两个文件已检查，完整流程还没在 R4S 上实测。","Sign in yourself. Never grant AI access. Files checked offline. Hardware testing is pending.")}</small>
@@ -61,7 +66,7 @@ const source = link("/guide/3-deploy/#" + t("怎么获取-yaml-文件", "how-do-
     </div>
   </div>
   <div id="r4s-mode-p-custom" class="xxd-tabpanel tabs-block__panel" role="tabpanel" aria-labelledby="r4s-mode-t-custom" hidden>
-    <div id="custom" class="coming"><strong>{t("开发中","In development")}</strong></div>
+    <R4SCustomGuide />
   </div>
 </div>
 <script is:inline>
@@ -109,7 +114,7 @@ const source = link("/guide/3-deploy/#" + t("怎么获取-yaml-文件", "how-do-
   .row { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; column-gap:var(--space-2); margin-top:var(--space-5); }
   .quick .row a { font-size:var(--text-sm); color:var(--muted); }
   .quick a { white-space:nowrap; }
-  .quick > h2:first-child { margin-top: var(--space-2); }
+  .quick > h2:first-child, .quick > .row:first-child { margin-top: var(--space-2); }
   .quick small { display: block; margin-top: var(--space-5); color: var(--muted); font-size: var(--text-sm); }
   .coming { display: grid; place-items: center; padding-block: var(--space-8); color: var(--muted); background: var(--wash); }
   .mode-list {
@@ -148,7 +153,6 @@ const source = link("/guide/3-deploy/#" + t("怎么获取-yaml-文件", "how-do-
     .mode-list > button[aria-selected="false"]:hover { border-color: var(--line-control-hover); background: var(--wash); }
   }
   :global(body:has(#r4s-mode-p-beginner[hidden]) .site-toc) { display: none; }
-  :global(body:has(#r4s-mode-p-custom:not([hidden])) :is(.feedback, .related)) { display: none; }
   .quick code { white-space: nowrap; }
   @media (max-width: 480px) {
     .mode-list { gap: var(--space-2); }

@@ -5,10 +5,10 @@ const lang = langOf(Astro.url.pathname);
 const en = lang === "en";
 const initial = frame(0, en);
 const chapters = [
-  { from: 0, title: en ? "File" : "选固件" },
-  { from: 3, title: en ? "Flash" : "选卡写入" },
-  { from: 9, title: en ? "Result" : "完成画面" },
-  { from: 10, title: en ? "Eject" : "安全拔卡" },
+  { from: 0, title: en ? "1. Pick file" : "1. 选系统文件" },
+  { from: 3, title: en ? "2. Flash card" : "2. 选卡写入" },
+  { from: 9, title: en ? "3. Done screen" : "3. 成功画面" },
+  { from: 10, title: en ? "4. Eject card" : "4. 安全拔卡" },
 ];
 const labels = en
   ? ["Previous", "Play", "Pause", "Replay", "Next"]
@@ -44,7 +44,7 @@ const labels = en
   </div>
   <figcaption>
     <a href="https://github.com/balena-io/etcher/releases/tag/v2.1.12">Etcher 2.1.12</a> ·
-    {en ? ` ${duration}-second simulation with a 32 GB SanDisk microSD card. Choose Result to pause on the success screen. Select your file and card in Etcher on your computer.` : ` ${duration} 秒模拟演示，示例用闪迪 32 GB TF 卡。点「完成画面」可暂停对照。请在电脑上的 Etcher 里选择自己的文件和卡。`}
+    {en ? ` ${duration}-second demo with a 32 GB SanDisk microSD card. Click “3. Done screen” to pause and compare. Pick your own file and card in Etcher.` : ` ${duration} 秒操作演示（以闪迪 32 GB 小内存卡为例）。点「3. 成功画面」可暂停对照。实际操作请在电脑上的 Etcher 里选自己的文件和卡。`}
     {" "}<a href={link(`/img/etcher-r4s-${lang}.gif`)} download>{en ? "Download GIF" : "下载动图 GIF"}</a>
   </figcaption>
 </figure>

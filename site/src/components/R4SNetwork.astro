@@ -9,13 +9,13 @@ const t = (zh: string, english: string) => en ? english : zh;
 const id = (name: string) => `net-${Astro.props.layout}-${name}`;
 const ref = (name: string) => `#${id(name)}`;
 const caption = jack
-  ? t("房间墙上的网口接 R4S 的 WAN，R4S 的 LAN 接你带的无线路由器的 WAN。电脑和手机都连你自己的路由器。",
-      "Connect the wall jack to R4S WAN, then R4S LAN to your Wi-Fi router’s WAN. Connect both devices to your own router.")
+  ? t("像接水管一样串起来：墙上网口 → R4S 的 WAN（进网口）→ R4S 的 LAN（出网口）→ 无线路由器的 WAN（进网口）。最后手机和电脑都连你自己的 Wi-Fi。",
+      "Chain them in order like a pipe: wall jack → R4S WAN (in) → R4S LAN (out) → your Wi-Fi router’s WAN (in). Connect both your phone and laptop to your own Wi-Fi.")
   : room
-  ? t("住处原有的 Wi-Fi 照旧。原路由器的空闲 LAN 口接 R4S 的 WAN，R4S 的 LAN 接你自己的无线路由器的 WAN。",
-      "Keep the existing Wi-Fi. Connect a spare LAN port on the existing router to R4S WAN, then R4S LAN to your Wi-Fi router’s WAN.")
-  : t("光猫已拨号。光猫的 LAN 接 R4S 的 WAN，R4S 的 LAN 接无线路由器的 WAN。电脑和手机都连这台无线路由器。",
-      "The gateway handles the ISP connection. Connect its LAN to R4S WAN, then R4S LAN to your Wi-Fi router’s WAN. Connect both devices to the Wi-Fi router.");
+  ? t("家里原来的 Wi-Fi 照常给别人用。从原主路由空着的 LAN 口拉线 → 进 R4S 的 WAN（进网口）→ 从 R4S 的 LAN（出网口）→ 进你无线路由器的 WAN（进网口）。",
+      "Your existing Wi-Fi keeps working untouched. Run a cable from a spare LAN port on the main router → R4S WAN (in) → R4S LAN (out) → your Wi-Fi router’s WAN (in).")
+  : t("光猫已经负责拨号时：光猫的 LAN → 进 R4S 的 WAN（进网口）→ 从 R4S 的 LAN（出网口）→ 进无线路由器的 WAN（进网口）。手机和电脑都连这台无线路由器。",
+      "When the fiber gateway already dials in: gateway LAN → R4S WAN (in) → R4S LAN (out) → your Wi-Fi router’s WAN (in). Connect both devices to that Wi-Fi router.");
 const ink = "#233649", muted = "#50647a", green = "#006b58", cable = "#09816a";
 const network = t("你的 Wi-Fi", "Your Wi-Fi");
 ---

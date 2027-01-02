@@ -1,68 +1,75 @@
 ---
 layout: ../../layouts/Guide.astro
 step: 4
-need: NanoPi R4S、无线路由器、可清空的 TF 卡、第 3 步下载的 YAML 文件
-description: 写卡、导入配套设置，再上传自己的 YAML 文件，点「切换并启用」。手机和电脑连自己的 Wi-Fi 就能用。
+need: NanoPi R4S、普通无线路由器、一张可清空的小内存卡（TF 卡）、第 3 步下载的线路文件（.yaml）
+description: 5 秒看懂 R4S 怎么配合无线路由器工作：写卡装系统、导入默认设置、上传自己的线路文件并选线路。
 ---
 import Callout from "../../components/Callout.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
+import HardwareList from "../../components/HardwareList.astro";
 import Q from "../../components/Q.astro";
 import R4SChatCheck from "../../components/R4SChatCheck.astro";
 
-**手机和电脑都连你带的无线路由器**，比如连上 `Trip-WiFi`。R4S 会按你的设置，决定哪些网站需要通过服务器访问。
+**一句话看懂怎么用：** 你要带两个小盒子出门——**R4S** 负责给网线指路（决定哪些网站直连、哪些走你的服务器），它自己不会发 Wi-Fi；**无线路由器**接在它后面，专门给手机和电脑发 Wi-Fi（比如起名 `Trip-WiFi`）。
 
-先确认酒店有能上网的网口，也允许接自己的路由器。[只有酒店 Wi-Fi？](#没有可用网口怎么办)
+以后手机和电脑只要连上这个 Wi-Fi 就能直接用，**不用再在手机或电脑上开代理软件**。
 
-## 出发前，在家按顺序做四件事
+出发前先问酒店一句：房间里有没有能上网的网线口、让不让接自己的路由器。[如果酒店只有 Wi-Fi 怎么办？](#没有可用网口怎么办)
 
-1. **写卡。** 解压 `R4S.zip`，用 Etcher 把 `R4S.img` 写入一张可以清空的 TF 卡。
-2. **导入设置。** 自己登录 R4S，在「恢复配置」里上传 `R4S-setup.tar.gz`，不用解压。
-3. **启用 OpenClash。** 按图接好网线，把[下载的 YAML 文件](/guide/3-deploy/#怎么获取-yaml-文件)传到 OpenClash，点「切换并启用」。
-4. **改 R4S 的登录密码。** 看到绿色「运行中」后，打开「系统 → 管理权 → 路由器密码」，输入两次新密码，点「保存」。
+## 出发前，在家按顺序做 4 件事
 
-<Callout type="no" title="不要授权 AI 登录软路由">
-这几步由你自己做。不要交出密码，也不要让 AI 操作已登录的页面。
+把 R4S 当成一台没有屏幕的小电脑，整个设置其实就 4 步：
+
+1. **给内存卡装系统（写卡）。** 解压我们给的 `R4S.zip`，用免费的 Etcher 软件，把里面的系统镜像 `R4S.img` 写进一张可以清空的小内存卡（TF 卡）。
+2. **导入我们配好的默认设置。** 内存卡插进 R4S 开机，自己登录后台，在「恢复配置」里上传 `R4S-setup.tar.gz`（**千万别解压**），帮你把各种底层参数一次配好。
+3. **接好网线，传你自己的线路文件（YAML）并选线路。** 按图把网线串起来，把[第 3 步下载的 `.yaml` 线路文件](/guide/3-deploy/#怎么获取-yaml-文件)传进 OpenClash，点「切换并启用」。看到绿色的「运行中」后，[照图点选你自己的那条线路](/howto/openclash/#oc-panel)。
+4. **改掉 R4S 的默认登录密码。** 回到 R4S 后台，打开「系统 → 管理权 → 路由器密码」，输入两次新密码，点「保存」。
+
+<Callout type="no" title="不要让 AI 帮你登录软路由">
+这 4 步必须由你自己动手点。不要把路由器密码发给 AI，也不要让 AI 接管你已经登录的后台网页。
 </Callout>
 
-<a class="xxd-btn" data-variant="primary" href="/howto/r4s/">下载两个文件，跟图设置</a>
+<a class="xxd-btn" data-variant="primary" href="/howto/r4s/">下载 2 个配套文件，跟着图文一步步做</a>
 
-已经配好了？到酒店后，打开[接线图](/howto/r4s/#5-在住处接好网线)，选「房间有网口」。
+已经在家里配好了？到了酒店，直接打开[接线图](/howto/r4s/#5-在住处接好网线)，点「房间有网口」照着插线就行。
+
+<HardwareList compact />
 
 ## 怎么知道配好了？
 
 <R4SChatCheck />
 
-再用手机连上同一个 Wi-Fi，关掉移动数据、代理和个人 VPN。打开[网络自检](https://check.xiaoxiaodong.ai/)，看「出口 IP」和第 3 步的服务器 IP 是否一样。
+再拿手机验证一次：连上同一个 Wi-Fi，**关掉手机流量**，也关掉手机上其他代理或个人 VPN。打开[网络自检](https://check.xiaoxiaodong.ai/)，看到页面上的「出口 IP」和第 3 步买到的服务器 IP 一模一样，就彻底成了。
 
-<Q q="以前用 Clash Verge Rev，服务器还能用吗？">
-可以。我们已停止推荐 Clash Verge Rev。用旧版「登录信息」里 **OpenClash** 那行的网址下载 YAML，装好配套系统和设置包后再上传。
+<Q q="以前用过 Clash Verge Rev，旧服务器还能接着用吗？">
+能，服务器完全不用重装。我们现在不再推荐电脑上装 Clash Verge Rev。翻出以前桌面上的「登录信息」文件，用里面 **OpenClash** 那一行的网址下载 `.yaml` 线路文件，按上面的步骤给 R4S 装好系统、导入设置包，再上传这份文件就能接着用。
 </Q>
 
 <span id="出门或暂时没有软路由" aria-hidden="true"></span>
 
 ## 没有可用网口怎么办？
 
-R4S 不能直接连酒店 Wi-Fi。按下表给设备单独设置，出发前用手机热点试一次。
+R4S 必须插网线，不能直接连酒店 Wi-Fi。如果酒店只有 Wi-Fi，或者出门在外用手机流量，按下面这张表给电脑和手机单独装个软件就行。**建议出发前用手机热点先试一次，别等到了现场再装。**
 
-| 设备 | 单独连接教程 | 复制哪一行 |
+| 你的设备 | 点这里看单机教程 | 复制桌面文件里的哪一行 |
 |---|---|---|
-| Windows、Mac、Linux | [v2rayN](/howto/v2rayn/) | Shadowrocket（仅节点） |
-| iPhone、iPad | [Shadowrocket](/howto/shadowrocket/) | Shadowrocket |
-| 安卓 | [FlClash 或 Clash Meta](/howto/android/) | OpenClash / Mihomo (Clash YAML) |
+| Windows、Mac、Linux 电脑 | [v2rayN（电脑）](/howto/v2rayn/) | Shadowrocket（仅节点） |
+| iPhone、iPad | [Shadowrocket（苹果）](/howto/shadowrocket/) | Shadowrocket |
+| 安卓手机 | [FlClash 或 Clash Meta](/howto/android/) | OpenClash / Mihomo (Clash YAML) |
 
-连回自己的 `Trip-WiFi` 后，关掉手机或电脑上的代理软件，交给 R4S 处理。
+回到房间、重新连上自己的 `Trip-WiFi` 时，记得把手机或电脑上的单机代理软件关掉，统一交给 R4S 处理。
 
 ## 卡住了？
 
-<Q q="上传后看不到节点？">
-先看[图中的「切换并启用」和「运行中」](/howto/openclash/)。再核对你上传的是[自己下载的 YAML 文件](/guide/3-deploy/#怎么获取-yaml-文件)。
+<Q q="上传了 YAML 文件，却看不到自己的线路？">
+先对照[这篇图文教程](/howto/openclash/)确认你点了「切换并启用」，而且上面已经变成绿色的「运行中」。再核对一下，你上传的是不是[从 OpenClash 那一行下载的 `.yaml` 文件](/guide/3-deploy/#怎么获取-yaml-文件)（别传错成登录页或其他文件）。
 </Q>
-<Q q="电脑能用，手机却不行？">
-先看手机连的是哪个 Wi-Fi，再[核对接线和网关](/howto/r4s/#怎么确认接对了)。如果出口 IP 正常，再[检查 DNS](/howto/dns-leak/) 和 [WebRTC](/howto/webrtc-leak/)。
+<Q q="电脑能正常用，手机连上 Wi-Fi 却不行？">
+先看一眼手机连的是不是你刚接好的那个 Wi-Fi（别连回酒店或家里原来的 Wi-Fi 了），再[对照检查接线和网关](/howto/r4s/#怎么确认接对了)。如果手机的出口 IP 已经是你的服务器，再按步骤[查一下 DNS 泄露](/howto/dns-leak/)和 [WebRTC 泄露](/howto/webrtc-leak/)。
 </Q>
 
 <Checkpoint id="step4-r4s" items={[
-  "我已导入配套设置、上传自己的 YAML 并启用 OpenClash，或已配好单台设备",
-  "我能看到自己的两个节点，名字-Reality 和 名字-TLS",
-  "我知道正在测试的设备通过哪条线路上网，已关掉多余的代理",
+  "我已经给 R4S 导入配套设置、传好自己的 YAML 文件并启动 OpenClash（或者给单台设备配好了备用软件）",
+  "我已经手动选好自己的线路，也知道连不上时去哪里换另一条",
+  "我知道正在测试的设备走的是哪条网，并且关掉了设备上多余的代理软件",
 ]} />

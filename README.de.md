@@ -12,7 +12,7 @@ So geht's: Sie installieren Codex auf Ihrem eigenen Computer, kaufen einen Serve
 
 ## Was Sie bekommen
 
-- **Ihre eigene Verbindung** für Computer, Handy und Router. Es gibt einen Haupt- und einen Reserveknoten: Fällt einer aus, wird automatisch auf den anderen umgeschaltet.
+- **Ihre eigene Verbindung** für Computer, Handy und Router. Wählen Sie einen der beiden Knoten aus. Wenn er nicht erreichbar ist, wechseln Sie manuell zum anderen.
 - **Sofort nutzbar nach dem Import.** Regeln für gängige Websites und KI-Tools sind schon eingerichtet. Websites aus Festlandchina werden direkt verbunden, alles andere läuft über Ihren Server.
 - **CLIProxyAPI**: Ihr eigener API-Zugang mit Verwaltungsoberfläche, der sich automatisch auf die neueste Version aktualisiert.
   - ⚠️ **Verbinden Sie kein Claude-Konto mit CLIProxyAPI**: Die Richtlinien von Anthropic erlauben das nicht. OpenAI hat erklärt, dass ChatGPT-Konten so genutzt werden dürfen – ich nutze das selbst sehr gern zum Erstellen von Bildern.

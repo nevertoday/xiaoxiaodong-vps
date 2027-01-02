@@ -35,7 +35,7 @@ export const WIKI_EN = {
     title: "Proxy, VPN, node, \"airport\"", group: "Networking basics",
     one: "A proxy is a middleman that visits websites for you; a node is your tunnel to the proxy server; an \"airport\" (机场) is a shared proxy service used by many people; a VPN is a related technology that joins your whole device to another network.",
     like: "A proxy is like a personal shopper: you say what to buy, they buy it and the shop only sees them. An airport is a team of shoppers serving many customers; your own server is a personal shopper serving only your family.",
-    here: "The server you rent is the proxy server. It has two **nodes**: `name-Reality` (main, port 443) and `name-TLS` (backup, port 2443). The `AUTO-自动切换` group in OpenClash moves to the backup if the main one fails.",
+    here: "The server you rent is the proxy server. It has two **nodes**: `name-Reality` (main, port 443) and `name-TLS` (backup, port 2443). Choose a node under Proxies in the OpenClash dashboard. If it fails, select the backup manually.",
     myths: [
       "\"More nodes is better\": nodes are for switching. For personal use, two (main + backup) are enough.",
       "\"A proxy slows down every site\": with routing rules, Chinese sites skip the proxy and stay fast.",
@@ -140,7 +140,7 @@ export const WIKI_EN = {
     here: "Take the R4S with you. The VPS stays in a data center. OpenClash on the R4S uses your subscription to choose routes. Where permitted, connect an available Ethernet port to R4S WAN and R4S LAN to your Wi-Fi router’s WAN. Join your own Wi-Fi on both devices.",
     myths: [
       "The R4S has no built-in Wi-Fi. Connecting it to an existing router does not switch existing wireless devices over automatically.",
-      "After applying the preset, upload and enable your YAML file in OpenClash. When you switch to cellular data, your phone no longer uses the R4S.",
+      "After applying the preset, upload and enable your YAML file in OpenClash, then pick a connection. When you switch to cellular data, your phone no longer uses the R4S.",
     ],
   },
   subscription: {
@@ -150,14 +150,14 @@ export const WIKI_EN = {
     here: "The subscriptions and accounts file from Step 3 has two URLs. **OpenClash / Mihomo (Clash YAML)** includes nodes and routing rules for the router. **Shadowrocket** is for iPhone and can also supply nodes to v2rayN. Keep both URLs private.",
     myths: [
       "The two URLs use different formats. OpenClash expects YAML and cannot parse the Shadowrocket feed as a full configuration.",
-      "Uploaded YAML files don’t update automatically. Download and upload a fresh file when nodes or rules change, or use a subscription URL for scheduled updates.",
+      "You can switch between listed connections without uploading again. If you add a node or change rules on the server, download and upload a fresh YAML file or use a subscription URL for scheduled updates.",
     ],
   },
   routing: {
     title: "Rule-based routing", group: "Parts of this setup",
     one: "Routing rules tell the R4S which websites to reach directly and which to reach through your VPS.",
     like: "While traveling, you can open a website that locals use and then switch to ChatGPT on the same Wi-Fi. The R4S can connect to the first site directly and to ChatGPT through your server.",
-    here: "The preset uses Rule mode. OpenClash follows the rules in your uploaded YAML file. If a website matches a DIRECT rule, it uses the connection where you’re staying. ChatGPT uses the AI group. With our default subscription, requests that match no earlier rule go to the PROXY group.",
+    here: "The preset uses Rule mode. OpenClash follows the rules in your uploaded YAML file. If a website matches a DIRECT rule, it uses the connection where you’re staying. To pick a connection for ChatGPT, open Proxies and select a node in AI-人工智能. With our default subscription, requests that match no earlier rule go to the PROXY group.",
     myths: [
       "The R4S does not automatically switch local websites to direct access when you travel. Your subscription rules still apply.",
       "The check page shows the route to that page. Other sites can take a different route.",

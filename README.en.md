@@ -12,7 +12,7 @@ Step-by-step tutorial website: <https://vps.xiaoxiaodong.ai/en/> (Chinese versio
 
 ## What you get
 
-- **Your own connection** for your computer, phone and router. A main node and a backup node: if one fails, it switches to the other automatically.
+- **Your own connection** for your computer, phone and router. Choose a node manually. If it fails, select the other one.
 - **Built-in routing rules.** The R4S uses your subscription to decide which sites to reach directly over the local connection and which to reach through your server.
 - **CLIProxyAPI**: your own API endpoint and admin panel, updated to the latest version automatically.
   - ⚠️ **Don't connect a Claude account to CLIProxyAPI**: Anthropic's policy doesn't allow it. OpenAI has said ChatGPT accounts can be used this way — I personally love using it to make images.

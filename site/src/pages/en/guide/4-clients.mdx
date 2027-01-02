@@ -1,68 +1,75 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 4
-need: NanoPi R4S, Wi-Fi router, spare microSD card and YAML file from step 3
-description: Install the system, restore the preset, upload your YAML file and turn on OpenClash. Connect your devices over Wi-Fi.
+need: NanoPi R4S, a Wi-Fi router, a spare microSD (TF) card, and your .yaml route file from step 3
+description: Understand the R4S + Wi-Fi router setup in seconds, then install the system, apply our preset, upload your server file and pick your connection.
 ---
 import Callout from "../../../components/Callout.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
+import HardwareList from "../../../components/HardwareList.astro";
 import Q from "../../../components/Q.astro";
 import R4SChatCheck from "../../../components/R4SChatCheck.astro";
 
-**The R4S picks the route. Your Wi-Fi router provides Wi-Fi.** Connect your laptop and phone to your own network, for example `Trip-WiFi`.
+**The whole idea in one sentence:** you carry two small boxes — the **R4S** decides which websites go direct and which go through your server (it has no Wi-Fi of its own), and your **Wi-Fi router** plugs in behind it to create your own Wi-Fi (for example `Trip-WiFi`).
 
-Check that the hotel has Ethernet and allows personal routers. [Wi-Fi only?](#what-if-i-have-no-ethernet-port)
+Once set up, just connect your phone and laptop to that Wi-Fi — **no need to run proxy apps on your devices**.
 
-## Four steps to complete at home
+Before traveling, ask the hotel if the room has working Ethernet and allows personal routers. [Only have hotel Wi-Fi?](#what-if-i-have-no-ethernet-port)
 
-1. **Write the card.** Extract `R4S.zip`. Use Etcher to write `R4S.img` to a spare card.
-2. **Apply our settings.** Sign in to the R4S and upload `R4S-setup.tar.gz` under Restore backup. Leave the file compressed.
-3. **Start OpenClash.** Connect the cables as shown. Upload [your YAML file](/en/guide/3-deploy/#how-do-i-get-the-yaml-file) in OpenClash and click Switch and enable.
-4. **Change the R4S login password.** When you see Running in green, open System → Administration → Router Password. Enter a new password twice and click Save.
+## Four things to do at home before you go
 
-<Callout type="no" title="Don’t authorize AI to sign in to your router">
-Do this yourself. Keep passwords private and decline requests to take over a signed-in browser.
+Think of the R4S as a tiny computer with no screen. Setup takes four straightforward steps:
+
+1. **Install the system onto a microSD card (flash the card).** Unzip `R4S.zip` and use the free Etcher app to write `R4S.img` onto a spare microSD card you don’t mind erasing.
+2. **Load our ready-made settings.** Put the card into the R4S, sign in to its dashboard yourself, and upload `R4S-setup.tar.gz` under Restore backup (**do not unzip it**). This configures all the underlying settings for you.
+3. **Plug in the cables, upload your server file (YAML) and pick a connection.** Chain the cables as shown, upload [your `.yaml` file from step 3](/en/guide/3-deploy/#how-do-i-get-the-yaml-file) in OpenClash, and click Switch and enable. Once you see green **Running**, [follow the diagram to pick your connection](/en/howto/openclash/#oc-panel).
+4. **Change the R4S default login password.** Back in the R4S dashboard, open System → Administration → Router Password, enter a new password twice, and click Save.
+
+<Callout type="no" title="Don’t let AI sign in to your router">
+Do these four steps yourself. Never share your router password with AI or let AI control an open router dashboard tab.
 </Callout>
 
-<a class="xxd-btn" data-variant="primary" href="/en/howto/r4s/">Get both files and follow the guide</a>
+<a class="xxd-btn" data-variant="primary" href="/en/howto/r4s/">Download both files and follow the step-by-step guide</a>
 
-Already set up? At the hotel, open the [wiring diagrams](/en/howto/r4s/#5-connect-at-your-destination) and select Wall jack.
+Already set up at home? At the hotel, jump straight to the [wiring diagrams](/en/howto/r4s/#5-connect-at-your-destination) and select **Wall jack**.
 
-## Did it work?
+<HardwareList compact />
+
+## How do I know it’s working?
 
 <R4SChatCheck />
 
-On your phone, join the same Wi-Fi. Turn off mobile data, proxy apps and personal VPNs. [Run the network check](https://check.xiaoxiaodong.ai/?lang=en) and compare the exit IP with your server IP from step 3.
+Next, test your phone: join the same Wi-Fi, **turn off mobile data**, and turn off any proxy apps or personal VPNs. Open the [network check](https://check.xiaoxiaodong.ai/?lang=en) — if the exit IP matches the server IP from step 3, you’re all set.
 
-<Q q="Can I reuse my server from Clash Verge Rev?">
-Yes. We no longer recommend Clash Verge Rev. Use the **OpenClash** URL in your old login file to download your YAML. Upload it after installing the system and our preset.
+<Q q="I used Clash Verge Rev before — can I keep my existing server?">
+Yes, no need to rebuild your server. We no longer recommend Clash Verge Rev on desktops. Open your old desktop login file, use the **OpenClash** URL to download your `.yaml` file, set up the R4S with our image and preset, and upload that `.yaml` file.
 </Q>
 
 <span id="away-from-home-or-without-a-router" aria-hidden="true"></span>
 
 ## What if I have no Ethernet port?
 
-The R4S cannot join hotel Wi-Fi directly. Set up each device below and test on a phone hotspot before you leave.
+The R4S needs a wired Ethernet port and cannot connect to hotel Wi-Fi directly. When only Wi-Fi or mobile data is available, set up a standalone app on each device below. **Test it on your phone hotspot before leaving so you aren’t installing apps on the road.**
 
-| Device | Standalone guide | Row to copy |
+| Your device | Standalone guide | Which row to copy from your desktop file |
 |---|---|---|
-| Windows, Mac, Linux | [v2rayN](/en/howto/v2rayn/) | Shadowrocket (nodes only) |
-| iPhone, iPad | [Shadowrocket](/en/howto/shadowrocket/) | Shadowrocket |
+| Windows, Mac, Linux | [v2rayN (desktop)](/en/howto/v2rayn/) | Shadowrocket (nodes only) |
+| iPhone, iPad | [Shadowrocket (iOS)](/en/howto/shadowrocket/) | Shadowrocket |
 | Android | [FlClash or Clash Meta](/en/howto/android/) | OpenClash / Mihomo (Clash YAML) |
 
-Turn off the local proxy when you rejoin `Trip-WiFi` so the R4S handles routing.
+When you rejoin your own `Trip-WiFi`, turn off the standalone proxy app so the R4S handles routing.
 
 ## Stuck?
 
-<Q q="No nodes after the upload?">
-[Check that OpenClash is running](/en/howto/openclash/). Confirm you uploaded [your own YAML file](/en/guide/3-deploy/#how-do-i-get-the-yaml-file).
+<Q q="Uploaded my YAML file, but I don’t see my connections?">
+Check [the OpenClash diagram](/en/howto/openclash/) to make sure you clicked **Switch and enable** and the status says green **Running**. Also verify you uploaded [the `.yaml` file from the OpenClash row](/en/guide/3-deploy/#how-do-i-get-the-yaml-file), not a login page or another file.
 </Q>
-<Q q="Computer works but phone doesn’t?">
-Check which Wi-Fi network the phone joined, then [check the wiring and gateway](/en/howto/r4s/#how-can-i-tell-which-network-im-using). If the exit IP is correct, check [DNS](/en/howto/dns-leak/) and [WebRTC](/en/howto/webrtc-leak/).
+<Q q="Computer works, but phone doesn’t?">
+First check that the phone actually joined your new Wi-Fi (not the hotel’s or old home Wi-Fi), then [check the wiring and gateway](/en/howto/r4s/#how-can-i-tell-which-network-im-using). If the exit IP matches your server, check for [DNS leaks](/en/howto/dns-leak/) and [WebRTC leaks](/en/howto/webrtc-leak/).
 </Q>
 
 <Checkpoint id="step4-r4s" items={[
-  "I installed the preset, uploaded my YAML and enabled OpenClash, or set up a standalone device",
-  "I see both nodes, name-Reality and name-TLS",
-  "I know which connection I’m testing and have turned off extra proxies",
+  "I applied the preset, uploaded my YAML and started OpenClash — or set up a standalone app",
+  "I picked my own connection and know where to switch to the backup one",
+  "I know which network my test device is using and turned off extra proxy apps",
 ]} />

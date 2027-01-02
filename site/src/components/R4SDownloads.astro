@@ -9,19 +9,19 @@ const base = `${releases}/download/${tag}`;
 const files = [
   {
     name: "R4S.zip", size: "97.7 MB",
-    title: en ? "First, get the system image" : "先下载系统包",
-    action: en ? "Download image" : "下载系统包",
-    short: en ? "Extract first" : "先解压",
-    instruction: en ? "Extract this ZIP." : "这个要解压。",
-    note: en ? "Write R4S.img to the card with Etcher." : "用 Etcher 把里面的 R4S.img 写进卡里。",
+    title: en ? "File 1: System image (unzip this one)" : "文件 1：系统安装包（要解压）",
+    action: en ? "Download system" : "下载系统包",
+    short: en ? "Unzip first" : "要解压",
+    instruction: en ? "Unzip this file." : "这个要解压。",
+    note: en ? "Write the R4S.img inside onto your microSD card with Etcher." : "解压出里面的 R4S.img，用 Etcher 写进小内存卡。",
   },
   {
     name: "R4S-setup.tar.gz", size: "20.2 MB",
-    title: en ? "Next, get our settings" : "再下载配套设置包",
-    action: en ? "Download preset" : "下载设置包",
-    short: en ? "Keep compressed" : "不用解压",
-    instruction: en ? "Keep this file compressed." : "这个不要解压。",
-    note: en ? "After startup, upload it under Restore backup." : "等 R4S 开机后，在「恢复配置」里上传。",
+    title: en ? "File 2: Ready-made settings (do not unzip)" : "文件 2：默认设置包（千万别解压）",
+    action: en ? "Download settings" : "下载设置包",
+    short: en ? "Keep zipped" : "别解压",
+    instruction: en ? "Leave this file zipped." : "这个千万别解压。",
+    note: en ? "Once the R4S boots, upload it as-is under Restore backup." : "等 R4S 开机进后台后，在「恢复配置」里原样上传。",
   },
 ];
 ---

@@ -20,7 +20,7 @@ export const STEPS = [
   { n: 1, slug: "1-ai-assistant", title: "在电脑上装 Codex", minutes: "10 分钟", ready: true, sum: "在你自己的电脑上装 Codex，登录后测一句；没有 ChatGPT 账号也能走手动路线", en: { title: "Install Codex on your computer", minutes: "10 minutes", sum: "Install Codex on your own computer, sign in and send one test; no ChatGPT plan? Take the manual route" } },
   { n: 2, slug: "2-buy-server", title: "买服务器", minutes: "20–30 分钟", ready: true, sum: "选商家和套餐，在后台把系统换成 Ubuntu，记下 IP 和密码；服务器上什么都不用装", en: { title: "Buy a server", minutes: "20–30 minutes", sum: "Pick a provider and plan, switch the OS to Ubuntu in the dashboard, note the IP and password; nothing to install on the server" } },
   { n: 3, slug: "3-deploy", title: "配置服务器", minutes: "约 10 分钟", ready: true, sum: "把信息发给电脑上的 AI，它远程配好；或者自己照着敲命令", en: { title: "Configure the server", minutes: "About 10 minutes", sum: "Give the details to the AI on your computer and it sets the server up remotely — or type the commands yourself" } },
-  { n: 4, slug: "4-clients", title: "用 R4S 软路由上网", minutes: "10–60 分钟", ready: true, sum: "写卡，导入设置，上传自己的 YAML 并启用 OpenClash", en: { title: "Connect through the R4S", minutes: "10–60 minutes", sum: "Install the system, apply our preset and upload your YAML" } },
+  { n: 4, slug: "4-clients", title: "用 R4S 软路由上网", minutes: "10–60 分钟", ready: true, sum: "写卡、导入设置、启用自己的 YAML，再手动选线路", en: { title: "Connect through the R4S", minutes: "10–60 minutes", sum: "Install the system, apply the preset, enable your YAML and choose a connection" } },
   { n: 5, slug: "5-verify", title: "检查通没通", minutes: "5 分钟", ready: true, sum: "看出口 IP，查 DNS 和 WebRTC 泄露", en: { title: "Check it works", minutes: "5 minutes", sum: "Check your exit IP, DNS leaks and WebRTC leaks" } },
   { n: 6, slug: "6-ai-api", title: "用自己的 AI 接口", minutes: "15 分钟", ready: true, optional: true, deeper: "https://cpa.xiaoxiaodong.ai", sum: "CLIProxyAPI 是什么、怎么加账号、怎么接到工具里", en: { title: "Use your own AI API", minutes: "15 minutes", sum: "What CLIProxyAPI is, adding accounts, connecting tools" } },
   { n: 7, slug: "7-daily", title: "日常使用和维护", minutes: "随用随看", ready: true, sum: "体检服务器、出差前检查、流量和续费", en: { title: "Everyday use and upkeep", minutes: "Whenever needed", sum: "Health checks, before you travel, traffic and renewals" } },
@@ -59,6 +59,7 @@ export const HOWTO = [
     { slug: "ai-health-check", title: "让 AI 给服务器体检", en: { title: "Have AI health-check your server" } },
   ]},
   { group: "软路由", en: { group: "Routers" }, items: [
+    { slug: "hardware", title: "R4S 方案硬件设备推荐", en: { title: "Hardware recommendations for the R4S setup" } },
     { slug: "r4s", title: "R4S 软路由从装系统到上网", en: { title: "Set up a NanoPi R4S from scratch" } },
     { slug: "openclash", title: "导入 YAML，启用 OpenClash", en: { title: "Upload YAML and enable OpenClash" } },
   ]},

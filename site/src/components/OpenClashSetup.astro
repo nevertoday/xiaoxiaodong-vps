@@ -13,44 +13,51 @@ const actions = [
   {
     step: "add",
     title: t("点「添加配置」", "Click Add Config"),
-    body: t("在「运行状态」页往下找「配置文件」。点「添加配置」。已有文件时，点右边的 ＋。", "On Overviews, scroll to Config File. Click Add Config. If you see a file list, use the + on its right."),
+    body: t("在「运行状态」页找到「配置文件」，点「添加配置」。（如果里面已经有旧文件，就点那一行最右边的 ＋ 号。）", "On Overviews, find Config File and click Add Config. (If a file is already listed, click the + at the far right of that row.)"),
+    tip: t("第一次进来如果弹出新手引导框，直接点「跳过引导」。", "If a welcome tour pops up on your first visit, click Skip Tour."),
   },
   {
     step: "upload",
-    title: t("选自己的 YAML 文件", "Upload your YAML file"),
-    body: t("选「上传文件」，点虚线框，从电脑里选 .yaml 文件。核对配置名称，点右下角「添加配置」。", "Choose Upload File. Click the dashed box and pick your .yaml file. Check the name, then click Add Config at the bottom right."),
-    tip: t("名字可以用 bwg。同名会覆盖旧文件。", "Use a name like bwg. A matching name replaces the old file."),
+    title: t("上传你自己的 .yaml 线路文件", "Upload your .yaml server file"),
+    body: t("在「上传文件」下面点虚线框，选中电脑里下好的 .yaml 文件。「配置名称」会自动填好，核对没问题点右下角「添加配置」。", "Under Upload File, click the dashed box and pick your .yaml file from your computer. Config Name fills in automatically — check it and click Add Config."),
+    tip: t("想留着旧配置不覆盖，把新文件改个不一样的名字就行。", "Want to keep an older config? Give the new file a different name."),
   },
   {
     step: "enable",
     title: t("点「切换并启用」", "Click Switch and enable"),
-    body: t("核对文件名。看到「文件解析完成」，点右下角的蓝色按钮，OpenClash 就会启动。", "Once the file is parsed, check its name. Click Switch and enable at the bottom right to start OpenClash with this file."),
+    body: t("核对文件名。等左下角冒出「文件解析完成」，点右下角「切换并启用」，OpenClash 就会用这份文件启动。", "Check the filename. Once File parsed appears at the bottom left, click Switch and enable so OpenClash starts with your file."),
   },
   {
     step: "running",
-    title: t("确认已启动", "Look for Running"),
-    body: t("看到「配置已启用」，关闭弹窗。看页面上方的「运行状态」。变成绿色「运行中」就好了，不用再点开关。", "When you see Config enabled, close the window. Under Running Status at the top, look for Running in green. Leave the switch on."),
+    title: t("确认变成绿色「运行中」", "Wait for green Running"),
+    body: t("看到「配置已启用」就可以关掉弹窗。回到页面顶部，确认「运行状态」已经变成绿色的「运行中」。", "When Config enabled appears, close the popup. At the top of the page, confirm Running Status now shows Running in green."),
+  },
+  {
+    step: "panel",
+    title: t("打开选线路的页面（Metacubexd → 代理）", "Open the connection picker (Metacubexd → Proxies)"),
+    body: t("在「运行状态」页往下翻，找到「控制面板」，点里面的 Metacubexd（这就是选线路的界面），打开后点左边的「代理」（Proxies）。", "Scroll down to Control Panel on the Overviews page and click Metacubexd (the connection picker). Inside it, click Proxies."),
+    tip: t("如果只看到一串地址和复制按钮，继续往下滑一点就能看到按钮。", "Only seeing an address and copy buttons? Scroll down a little further."),
   },
   {
     step: "nodes",
-    title: t("选「自动切换」", "Choose automatic failover"),
-    body: t("在「控制面板」点 Yacd，打开「代理」里的 PROXY-代理，选 AUTO-自动切换。第一条线路连不上时，会自动用第二条。", "Under Control Panel, open Yacd. Go to Proxies → PROXY-代理 and select AUTO-自动切换. If the first connection fails, the second takes over."),
-    tip: t("图里服务器叫 bwg。你的两条线路会用你起的名字。", "The example server is called bwg. Look for your own server name."),
+    title: t("手动点选自己的线路", "Pick your own server connection"),
+    body: t("点开「PROXY-代理」，点选带你自己服务器名字的那一条（图里示例叫 bwg-Reality）。如果下面还有「AI-人工智能」这一组，也点同一条，这样 ChatGPT 就会走它。", "Expand PROXY-代理 and click the connection with your server name (the example uses bwg-Reality). If you also see an AI-人工智能 group, pick the same line there for ChatGPT."),
+    tip: t("以后哪天这条连不上，回到这个页面手动点另一条（比如 bwg-TLS）就行。", "If a line ever stops working, come right back here and click your backup line (such as bwg-TLS)."),
   },
   {
     step: "password",
-    title: t("改 R4S 的登录密码", "Change the R4S login password"),
-    body: t("确认 OpenClash 显示「运行中」后，回到 R4S 后台，点「系统 → 管理权 → 路由器密码」。两栏填同一个新密码，点「保存」。退出后，用 root 和新密码登录一次。", "Once OpenClash shows Running, return to the R4S and open System → Administration → Router Password. Enter the same new password twice and click Save. Sign out, then sign in as root with the new password."),
-    tip: t("这只会改 R4S 的登录密码，Wi-Fi 密码不变。已经改过就跳过。", "Your Wi-Fi password stays the same. Skip this step if you already changed the R4S password."),
+    title: t("改掉 R4S 的默认登录密码", "Change the R4S default login password"),
+    body: t("确认 OpenClash 已经「运行中」后，回到 R4S 后台顶部点「系统 → 管理权 → 路由器密码」。两格填同一个新密码，点「保存」。退出后再用 root 和新密码登一次，确认能进。", "Once OpenClash is Running, go back to the R4S dashboard and open System → Administration → Router Password. Enter your new password twice and click Save. Sign out and sign back in as root with the new password to verify."),
+    tip: t("这里只改 R4S 后台密码，不会改你的 Wi-Fi 密码。已经改过就直接跳过。", "This only changes the R4S admin password — your Wi-Fi password stays the same. Skip if already changed."),
   },
 ] as const;
 ---
-<p>{t("电脑连上自己的 Wi-Fi，打开 ", "Join your own Wi-Fi and open ")}<code>http://10.0.0.1</code>{t("。自己登录 R4S，点「服务 → OpenClash」。", ". Sign in to the R4S yourself and select Services → OpenClash.")}</p>
-<p><a href={source}>{t("还没有 .yaml 文件？看图下载", "Need a .yaml file? Download yours here")}</a></p>
+<p>{t("电脑连上自己的 Wi-Fi，浏览器打开 ", "Connect your computer to your own Wi-Fi and open ")}<code>http://10.0.0.1</code>{t("。自己登录 R4S 后台，点顶部菜单「服务 → OpenClash」。", ". Sign in to the R4S dashboard yourself and open Services → OpenClash.")}</p>
+<p><a href={source}>{t("手里还没有 .yaml 文件？点这里看图下载", "Don’t have your .yaml file yet? Follow this illustrated guide")}</a></p>
 <section class="oc-setup" aria-label={t("导入 YAML 并启用 OpenClash", "Upload YAML and start OpenClash")}>
-  <div class="oc-credit">{t("操作示意图 · 配套固件中的 OpenClash 0.48.002", "Illustrations · OpenClash 0.48.002 in the supplied firmware")}</div>
+  <div class="oc-credit">{t("R4S 后台操作示意图 · 里面的分组和线路名字以你自己上传的 YAML 为准", "R4S dashboard illustrations · Group and line names match your own YAML file")}</div>
   {actions.map(({step, title, body, ...rest}, i) => (
-    <div class="oc-action">
+    <div class="oc-action" id={step === "panel" ? "oc-panel" : undefined}>
       <div>
         <strong class="oc-title"><span>{i+1}</span>{title}</strong>
         <p>{body}</p>
@@ -61,18 +68,19 @@ const actions = [
   ))}
 </section>
 <R4SChatCheck />
-<Q group="oc-help" id="oc-start" q={t("关掉弹窗后还是「未运行」，怎么办？", "Already closed the window?")}>
-  <p>{t("回到「运行状态」，在「配置文件」里选刚上传的文件，点文件名旁边的双箭头「切换」。它会启动 OpenClash。", "In Overviews, select your file under Config File. Click the two arrows (Switch) next to it. This starts OpenClash.")}</p>
+<Q group="oc-help" id="oc-start" q={t("关掉弹窗后，状态还是「未运行」怎么办？", "Still seeing Not Running after closing the window?")}>
+  <p>{t("回到「运行状态」，在「配置文件」里点一下刚上传的文件，再点文件名旁边的双箭头「切换」，这样就会直接启动 OpenClash。", "Go back to Overviews, select the file you just uploaded under Config File, and click the two-arrow Switch button next to it to start OpenClash.")}</p>
   <OpenClashDiagram step="switch" />
-  <p>{t("如果已经选用这份文件，状态仍是「未运行」，点旁边的开关打开。等它变成「运行中」。这里的圆形箭头只会重启 OpenClash。", "If your file is already active but the status is Not Running, turn on the switch next to it. Wait for Running. The circular arrow restarts only OpenClash.")}</p>
+  <p>{t("如果这份文件已经选中了，但状态还是「未运行」，把旁边的开关拨到打开，等几秒变成绿色「运行中」就行。（旁边的圆形箭头只会重启 OpenClash，不会重启整台 R4S。）", "If your file is already active but still says Not Running, flip the toggle switch beside it on and wait a few seconds for green Running. (The circular arrow only restarts OpenClash, not the whole R4S.)")}</p>
 </Q>
-<Q group="oc-help" id="oc-update" q={t("换了节点怎么更新？能用订阅网址吗？", "How do I update nodes or use a subscription URL?")}>
-  <p>{t("上传的文件不会自动更新。换了节点或规则，再下载一次 YAML，重新上传并启用。", "Uploaded files don’t update automatically. If nodes or rules change, download a fresh YAML file, upload it and enable it again.")}</p>
-  <p><strong>{t("想自动更新，可以改用订阅网址。", "For automatic updates, use the subscription URL instead.")}</strong></p>
+<Q group="oc-help" id="oc-update" q={t("想换另一条线路，需要重新上传 YAML 吗？", "Do I need to upload the YAML again to switch connections?")}>
+  <p>{t("不用。如果另一条线路本来就在列表里（比如 Reality 和 TLS），直接", "No. If your backup connection is already listed (such as Reality and TLS), just ")}<a href="#oc-panel">{t("进「代理」点一下切换", "click it under Proxies")}</a>{t("就行。", ".")}</p>
+  <p>{t("只有当你在服务器上新加了线路时，才需要重新下载最新的 YAML、上传启用，再选新线路。", "You only need a fresh YAML if you added new connections on your server — download it, upload, enable, and select the new line.")}</p>
+  <p><strong>{t("想省事、以后让它自动更新线路？可以改填订阅网址：", "Want lines to update automatically? Use your subscription URL instead:")}</strong></p>
   <ol>
-    <li>{t("点「添加配置 → 订阅链接」。把", "Click Add Config → Subscribe Link. Paste ")}<a href={source}>{t("桌面文件里 OpenClash 那行的网址", "your OpenClash URL")}</a>{t("粘贴到「订阅地址」。保持「在线订阅转换」关闭。", " into Subscription URL. Leave online conversion off.")}</li>
-    <li>{t("取个新名字，比如 bwg-auto。点「添加配置」，下载完成后点「切换并启用」。", "Use a new name such as bwg-auto. Click Add Config. Once downloaded, click Switch and enable.")}</li>
-    <li>{t("去「配置订阅」，勾选「自动更新」，选好时间，点「保存配置」。", "Under Config Subscribe, turn on Auto Update, set a schedule and click Commit Settings.")}</li>
+    <li>{t("点「添加配置 → 订阅链接」。把", "Click Add Config → Subscribe Link. Paste ")}<a href={source}>{t("桌面文件里 OpenClash 那一行的完整网址", "the full OpenClash URL from your desktop file")}</a>{t("粘贴到「订阅地址」，保持「在线订阅转换」关闭。", " into Subscription URL, and leave online conversion off.")}</li>
+    <li>{t("起个新名字（比如 bwg-sub），点「添加配置」。等下载完点「切换并启用」，运行后再手动选好你的线路。", "Give it a new name (such as bwg-sub) and click Add Config. Once downloaded, click Switch and enable, then pick your connection once running.")}</li>
+    <li>{t("点「配置订阅」，勾选「自动更新」，选好更新时间，点「保存配置」。", "Open Config Subscribe, check Auto Update, pick a schedule, and click Commit Settings.")}</li>
   </ol>
   <SubscriptionMap />
 </Q>
@@ -80,7 +88,7 @@ const actions = [
   .oc-setup { container-type: inline-size; margin-block: var(--space-4); }
   .oc-credit, .oc-action small { display: block; font-size: var(--text-sm); color: var(--muted); line-height: 1.65; }
   .oc-credit { padding-bottom: var(--space-2); }
-  .oc-action { display: grid; grid-template-columns: 1fr 54%; align-items: center; gap: var(--space-4); padding-block: var(--space-3); border-top: 1px solid var(--line, #dce2e7); }
+  .oc-action { display: grid; grid-template-columns: 1fr 54%; align-items: center; gap: var(--space-4); padding-block: var(--space-3); border-top: 1px solid var(--line, #dce2e7); scroll-margin-top: 6rem; }
   .oc-title { display: flex; align-items: center; gap: var(--space-2); line-height: 1.5; }
   .oc-title span { flex: none; display: grid; place-items: center; background: #116958; color: white; width: 1.55rem; height: 1.55rem; border-radius: 50%; font-size: .9rem; }
   .oc-setup .oc-action p { margin: var(--space-2) 0 0; }

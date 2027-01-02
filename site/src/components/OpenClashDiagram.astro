@@ -1,7 +1,7 @@
 ---
 import { langOf } from "../data/nav.js";
 
-type Step = "download" | "restore" | "add" | "upload" | "enable" | "running" | "switch" | "nodes" | "password";
+type Step = "download" | "restore" | "add" | "upload" | "enable" | "running" | "switch" | "panel" | "nodes" | "password";
 interface Props { step: Step }
 const { step } = Astro.props;
 const en = langOf(Astro.url.pathname) === "en";
@@ -11,10 +11,11 @@ const diagrams = {
   download: [121, t("把自己的网址粘贴到浏览器，按回车，在下载里找 YAML 文件。","Paste your URL into the browser, press Enter and look for a YAML file in Downloads.")],
   restore: [115, t("在系统的恢复配置里上传 R4S-setup.tar.gz。", "Upload R4S-setup.tar.gz under System, Restore backup.")],
   add: [112, t("在配置文件下点左边的添加配置。", "Under Config File, click Add Config on the left.")],
-  upload: [207, t("选上传文件，点虚线框，选自己的 YAML，核对名称后点右下角的添加配置。", "Choose Upload File, pick your YAML in the dashed box, check the name and click Add Config.")],
+  upload: [230, t("选中 bwg.yaml 后，配置名称会填入 bwg。核对后点右下角的添加配置。", "Selecting bwg.yaml fills in bwg as the config name. Check it and click Add Config.")],
   enable: [126, t("核对 bwg.yaml，点右下角蓝色的切换并启用。", "Check bwg.yaml and click Switch and enable at the bottom right.")],
-  running: [124, t("上图是未运行，开关在左。下图显示绿色运行中，开关在右。", "Off shows Not Running, with the knob on the left. On shows Running in green, with the knob on the right.")],
-  nodes: [148, t("在 PROXY-代理 组里选 AUTO-自动切换，图中两条线路叫 bwg-Reality 和 bwg-TLS。", "In PROXY-代理, select AUTO-自动切换. The example nodes are bwg-Reality and bwg-TLS.")],
+  running: [100, t("运行状态显示绿色的 Meta 运行中，开关已打开。", "Running Status shows Meta Running in green and the switch is on.")],
+  panel: [177, t("在控制面板点 Metacubexd，再点代理。", "Click Metacubexd under Control Panel, then open Proxies.")],
+  nodes: [193, t("示例中，手动在 PROXY-代理和 AI-人工智能两组都选中 bwg-Reality。需要换线路时点 bwg-TLS。", "The example shows bwg-Reality selected manually in both PROXY-代理 and AI-人工智能. To change connections, click bwg-TLS.")],
   password: [195, t("在系统的管理权里打开路由器密码。在密码和确认密码两栏输入相同的新密码，点保存。", "Under System, Administration, Router Password, enter the same new password in both fields and click Save.")],
   switch: [105, t("选中 bwg.yaml，点文件名右侧的双箭头切换。", "Select bwg.yaml and click the two arrows to its right to switch.")],
 } as const;
@@ -77,15 +78,16 @@ const navy = "#203345", muted = "#52657a", blue = "#2359bd", green = "#006c55", 
         <text x="248" y="35" text-anchor="middle" fill={muted}>{t("订阅链接","Subscribe Link")}</text>
         <path d="M20 46H324" stroke={line}/><path d="M24 46H160" stroke={blue} stroke-width="3"/>
         <rect x="23" y="57" width="298" height="50" fill="#f1f6ff" stroke={blue} stroke-width="1.5" stroke-dasharray="5 3" rx="6"/>
-        <path d="M40 85v6h20v-6m-10 0V72m-6 6 6-6 6 6" fill="none" stroke={blue} stroke-width="2" stroke-linejoin="round"/>
-        <text x="183" y="87" fill={blue} text-anchor="middle" font-weight="600" font-size={en?14:15}>{t("点击选择文件或拖拽上传","Click to select file or drag and drop")}</text>
-        {pointer(288,90)}
-        <text x="23" y="134">{t("配置名称","Config Name")}</text>
-        <rect x="129" y="114" width="192" height="29" fill="white" stroke={line} rx="5"/>
-        <text x="141" y="134" font-weight="600">bwg</text>
-        <text x="261" y="134" fill={muted}>.yaml</text>
-        <text x="132" y="174" fill={muted}>{t("取消","Cancel")}</text>
-        {button(196,152,125,t("添加配置","Add Config"))}
+        {file(47,70)}
+        <text x="187" y="87" fill={blue} text-anchor="middle" font-weight="600">{t("已选择文件：bwg.yaml","File selected: bwg.yaml")}</text>
+        <rect x="24" y="118" width="14" height="14" rx="3" fill="white" stroke={muted}/>
+        <text x="46" y="131" fill={muted} font-size="14">{t("高级选项","Advanced Options")}</text>
+        <text x="23" y="163">{t("配置名称","Config Name")}</text>
+        <rect x="129" y="143" width="192" height="29" fill="white" stroke={line} rx="5"/>
+        <text x="141" y="163" font-weight="600">bwg</text>
+        <text x="261" y="163" fill={muted}>.yaml</text>
+        <text x="132" y="202" fill={muted}>{t("取消","Cancel")}</text>
+        {button(196,180,125,t("添加配置","Add Config"))}
       </g>
     )}
     {step === "enable" && (
@@ -100,29 +102,43 @@ const navy = "#203345", muted = "#52657a", blue = "#2359bd", green = "#006c55", 
     {step === "running" && (
       <g>
         <text x="24" y="33" font-weight="650">{t("运行状态","Running Status")}</text>
-        {[false, true].map(on => (
-          <g transform={`translate(0 ${on?92:56})`}>
-            {on && <rect x="16" y="-16" width="312" height="32" rx="6" fill="#e3f7ef"/>}
-            <circle cx="33" r="4" fill={on?green:"#b13b33"}/>
-            <text x="46" y="5" fill={on?green:muted} font-weight="600">{on?t("Meta  运行中","Meta  Running"):t("未运行","Not Running")}</text>
-            <rect x="220" y="-11" width="42" height="22" rx="11" fill={on?green:"#778695"}/>
-            <circle cx={on?251:231} r="8" fill="white"/>
-            <path d="M302 -2a8 8 0 1 0 -1 7m-5-7h7v-7" stroke={muted} stroke-width="2" fill="none"/>
-          </g>
+        <text x="24" y="68" fill={green} font-weight="700">{t("Meta  运行中","Meta  Running")}</text>
+        <rect x="140" y="52" width="42" height="22" rx="11" fill={green}/>
+        <circle cx="171" cy="63" r="8" fill="white"/>
+        <path d="M211 61a8 8 0 1 0 -1 7m-5-7h7v-7" stroke={muted} stroke-width="2" fill="none"/>
+        <text x="227" y="68" fill={muted} font-size="13">{t("覆写模块","Overwrite Module")}</text>
+      </g>
+    )}
+    {step === "panel" && (
+      <g>
+        <text x="24" y="35" font-weight="650">{t("控制面板","Control Panel")}</text>
+        {button(24,47,140,"Metacubexd")}
+        <rect x="180" y="47" width="140" height="34" rx="6" stroke={line} fill="#f6f8fb"/>
+        <text x="250" y="69" text-anchor="middle" fill={muted}>Zashboard</text>
+        <path d="M10 105H334" stroke={line}/>
+        <path d="M172 92v24m-6-6 6 6 6-6" fill="none" stroke={green} stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="99" y="124" width="73" height="32" rx="6" fill="#e6efff"/>
+        {[t("概览","Overview"), t("代理","Proxies"), t("规则","Rules"), t("连接","Connections")].map((name, i) => (
+          <text x={[57,135,205,282][i]} y="145" text-anchor="middle" fill={i === 1 ? blue : muted} font-size={en ? 14 : 15} font-weight={i === 1 ? "700" : "500"}>{name}</text>
         ))}
+        {pointer(156,143)}
       </g>
     )}
     {step === "nodes" && (
       <g>
-        <text x="23" y="36" font-weight="650">PROXY-代理</text>
-        <path d="M300 33l6-6 6 6" stroke={muted} stroke-width="2" fill="none"/>
-        {["AUTO-自动切换", "bwg-Reality", "bwg-TLS", "DIRECT"].map((name, i) => (
-          <g transform={`translate(${i%2 ? 179 : 22} ${i<2 ? 48 : 91})`}>
-            <rect width="143" height="35" rx="5" fill={i ? "#f6f8fb" : "#e3f7ef"} stroke={i ? line : green}/>
-            <text x="71.5" y="23" text-anchor="middle" fill={i ? muted : green} font-weight={i ? "500" : "700"}>{name}</text>
+        <path d="M10 96H334" stroke={line}/>
+        {["PROXY-代理", "AI-人工智能"].map((name, i) => (
+          <g transform={`translate(22 ${i ? 105 : 18})`}>
+            <text x="1" y="18" font-weight="650">{name}</text>
+            <path d="M279 15l6-6 6 6" stroke={muted} stroke-width="2" fill="none"/>
+            <rect y="30" width="144" height="36" rx="6" fill="#e3f7ef" stroke={green} stroke-width="1.5"/>
+            <path d="M12 48l4 4 8-9" stroke={green} fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="79" y="53" text-anchor="middle" fill={green} font-weight="700">bwg-Reality</text>
+            <rect x="156" y="30" width="144" height="36" rx="6" fill="#f6f8fb" stroke={line}/>
+            <text x="228" y="53" text-anchor="middle" fill={muted}>bwg-TLS</text>
+            {pointer(124,53)}
           </g>
         ))}
-        {pointer(145,70)}
       </g>
     )}
     {step === "password" && (

@@ -2,20 +2,20 @@
 import { langOf } from "../data/nav.js";
 import Callout from "./Callout.astro";
 
-interface Props { compact?: boolean }
-const { compact = false } = Astro.props;
+interface Props { compact?: boolean; id?: string }
+const { compact = false, id } = Astro.props;
 const en = langOf(Astro.url.pathname) === "en";
 const t = (zh: string, english: string) => en ? english : zh;
 ---
-<section id={compact ? "quick-chatgpt" : "r4s-chatgpt"}>
-  <Callout title={t("用电脑试试 ChatGPT", "Test ChatGPT on your computer")}>
+<section id={id ?? (compact ? "quick-chatgpt" : "r4s-chatgpt")}>
+  <Callout title={t("最后用电脑试试 ChatGPT，验一下真通了没", "Test ChatGPT on your computer to confirm it works")}>
     <div class="test-steps">
-      <p>{t("连上自己的 Wi-Fi，退出电脑上的代理软件，关掉浏览器代理扩展，断开个人 VPN。打开 ", "Join your own Wi-Fi, quit local proxy apps, disable browser proxy extensions and disconnect your personal VPN. Open ")}<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>{t("，发一句「你好」。", " and send “Hello.”")}</p>
+      <p>{t("连上你自己接好的 Wi-Fi，先退出电脑上原来的代理软件、关掉浏览器代理扩展、断开个人 VPN。然后打开 ", "Join your own Wi-Fi, quit any local proxy apps, turn off browser proxy extensions and disconnect personal VPNs. Open ")}<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>{t("，随便发一句「你好」。", " and send “Hello.”")}</p>
       <p>
-        <strong>{t("打不开或收不到回复？", "Can’t connect or get a reply? ")}</strong>{t("在 R4S 后台点「系统 → 重启 → 执行重启」，重启一次软路由。等 OpenClash 重新显示「运行中」，再试一次。", "In the R4S dashboard, select System → Reboot → Perform reboot to restart the router once. Wait for OpenClash to show Running again, then retry.")}
+        <strong>{t("打不开或一直收不到回复？", "Can’t connect or get a reply? ")}</strong>{t("回 R4S 后台点「系统 → 重启 → 执行重启」，把 R4S 重启一次。等 OpenClash 重新变成绿色「运行中」，再试一遍。", "Go back to the R4S dashboard and click System → Reboot → Perform reboot once. Wait for OpenClash to show green Running again, then retry.")}
       </p>
       <p>
-        <strong>{t("能正常对话后，", "Once ChatGPT replies, ")}</strong>{t("建议彻底卸载电脑上的 Clash Verge Rev 等个人代理软件，并删除浏览器里的代理扩展。保留 R4S 上的 OpenClash，让它继续运行。", "we recommend uninstalling all personal proxy apps on this computer, including Clash Verge Rev, and removing browser proxy extensions. Keep OpenClash running on the R4S.")}
+        <strong>{t("能正常对话之后：", "Once ChatGPT replies normally, ")}</strong>{t("建议彻底卸载电脑上的 Clash Verge Rev 等个人代理软件，顺手删掉浏览器里的代理扩展——以后全部交给 R4S 里的 OpenClash 统一接管，省得互相打架。", "we recommend uninstalling Clash Verge Rev and other personal proxy apps on this computer and removing browser proxy extensions, so everything goes cleanly through OpenClash on your R4S without conflicts.")}
       </p>
     </div>
   </Callout>

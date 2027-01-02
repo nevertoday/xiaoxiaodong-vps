@@ -1,0 +1,445 @@
+---
+// 高级自定义模式开头交互动画：3 个场景讲透为什么这么配
+// 1) DNS 接力不打架（Dnsmasq 53 → OpenClash → MosDNS 127.0.0.1:5335）
+// 2) 堵住两大泄露口（关 IPv6 + 关防火墙硬件/软件流量卸载）
+// 3) 6 步配置顺序全景
+import { langOf } from "../data/nav.js";
+
+const en = langOf(Astro.url.pathname) === "en";
+const t = (zh: string, english: string) => (en ? english : zh);
+
+const scenes = [
+  {
+    id: "dns",
+    name: t("① DNS 怎么接力（不打架）", "1. How DNS relays cleanly"),
+    shortName: t("DNS 接力", "DNS relay"),
+    note: t(
+      "各司其职才不会断网：Dnsmasq 守 53 口接待手机电脑 → OpenClash 拦截请求并按规则分流 → 交给蹲在 127.0.0.1:5335 的 MosDNS 查地址（千万别让 MosDNS 抢 Dnsmasq）。",
+      "No port conflicts: Dnsmasq answers LAN on port 53 → OpenClash intercepts and applies rules → forwards lookups to MosDNS on 127.0.0.1:5335 (leave MosDNS Dnsmasq redirect OFF)."
+    ),
+  },
+  {
+    id: "leaks",
+    name: t("② 为什么关 IPv6 和卸载", "2. Why block IPv6 & offload"),
+    shortName: t("堵住泄露", "Block leaks"),
+    note: t(
+      "两大常见暗坑：开着 IPv6 会让设备绕开代理直接暴露真实位置；开着防火墙「流量分载」会让数据包抄近道绕过 OpenClash。两处全关，流量 100% 听指挥。",
+      "Two common traps: IPv6 can sneak out and reveal your real IP, while firewall flow offloading bypasses OpenClash rules. Turn both off so 100% of traffic obeys your rules."
+    ),
+  },
+  {
+    id: "roadmap",
+    name: t("③ 6 步配齐顺序", "3. 6-step order"),
+    shortName: t("6 步顺序", "6 steps"),
+    note: t(
+      "先校时间和防火墙，再关 IPv6，接着把 MosDNS 跑在 5335 口，再让 OpenClash 指向 5335，最后传你自己的 .yaml 文件并选线路。",
+      "Sync time and firewall first, turn off IPv6, start MosDNS on port 5335, point OpenClash to 5335, then upload your .yaml file and pick your line."
+    ),
+  },
+];
+
+const ink = "#203345";
+const muted = "#52657a";
+const green = "#0d745c";
+const blue = "#2359bd";
+const red = "#b42318";
+const line = "#cbd6e2";
+---
+<figure class="kwrt-anim" id="kwrt-chain-anim" aria-label={t("Kwrt 手动配置原理解析动画", "How the custom Kwrt setup works")}>
+  <div class="kwrt-anim__tabs" role="group" aria-label={t("切换动画场景", "Choose an animation scene")} hidden>
+    {scenes.map((s) => (
+      <button type="button" data-scene={s.id} aria-pressed="false">
+        <span class="kwrt-anim__full">{s.name}</span>
+        <span class="kwrt-anim__short">{s.shortName}</span>
+      </button>
+    ))}
+    <button type="button" class="kwrt-anim__toggle" data-toggle>
+      <span data-mode="play"><i data-xxd-icon="Play" data-size="14"></i>{t("播放", "Play")}</span>
+      <span data-mode="pause" hidden><i data-xxd-icon="Pause" data-size="14"></i>{t("暂停", "Pause")}</span>
+      <span data-mode="replay" hidden><i data-xxd-icon="RotateCcw" data-size="14"></i>{t("重播", "Replay")}</span>
+    </button>
+  </div>
+  <div class="kwrt-anim__bar" aria-hidden="true"><div class="kwrt-anim__fill"></div></div>
+
+  <div class="kwrt-anim__stage">
+    {/* 场景 1：DNS 接力链（Dnsmasq 53 -> OpenClash -> MosDNS 127.0.0.1:5335 -> 国内/海外） */}
+    <svg class="kwrt-anim__svg" data-panel="dns" viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg"
+      role="img" aria-label={scenes[0].note} font-family="Avenir Next, PingFang SC, Microsoft YaHei, sans-serif">
+      <rect width="680" height="250" fill="#f4f6f9"/>
+
+      {/* 连线路径 */}
+      <g fill="none" stroke-width="2.5" stroke-linecap="round">
+        <path d="M126 112H172" stroke={ink}/>
+        <path d="M294 112H344" stroke={blue}/>
+        <path d="M474 112H512" stroke={green}/>
+        {/* MosDNS 分出国内与海外 */}
+        <path d="M512 112V68Q512 58 522 58H542" stroke={green}/>
+        <path d="M512 112V156Q512 166 522 166H542" stroke={blue}/>
+      </g>
+      {/* 箭头 */}
+      <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M165 106l7 6-7 6" stroke={ink}/>
+        <path d="M337 106l7 6-7 6" stroke={blue}/>
+        <path d="M535 52l7 6-7 6" stroke={green}/>
+        <path d="M535 160l7 6-7 6" stroke={blue}/>
+      </g>
+
+      {/* 流动光点（只动 transform + opacity，符合动效规范） */}
+      <circle class="kwrt-dot kwrt-dot--1" cx="0" cy="112" r="5" fill={ink}/>
+      <circle class="kwrt-dot kwrt-dot--2" cx="0" cy="112" r="5" fill={blue}/>
+      <circle class="kwrt-dot kwrt-dot--3" cx="512" cy="0" r="5" fill={green}/>
+      <circle class="kwrt-dot kwrt-dot--4" cx="512" cy="0" r="5" fill={blue}/>
+
+      {/* 节点 1：手机 / 电脑 */}
+      <g transform="translate(18 76)">
+        <rect width="108" height="72" rx="4" fill="#fff" stroke={line} stroke-width="1.5"/>
+        <text x="54" y="30" text-anchor="middle" fill={ink} font-size="14" font-weight="600">{t("手机 / 电脑", "Devices")}</text>
+        <text x="54" y="51" text-anchor="middle" fill={muted} font-size="12">{t("问：网址在哪？", "DNS query")}</text>
+      </g>
+
+      {/* 节点 2：Dnsmasq */}
+      <g transform="translate(174 70)">
+        <rect width="120" height="84" rx="4" fill="#fff" stroke={ink} stroke-width="1.8"/>
+        <rect width="120" height="22" rx="2" fill={ink}/>
+        <text x="60" y="15" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">{t("入口 · 53 端口", "Entry · Port 53")}</text>
+        <text x="60" y="47" text-anchor="middle" fill={ink} font-size="14" font-weight="600">Dnsmasq</text>
+        <text x="60" y="67" text-anchor="middle" fill={muted} font-size="11.5">{t("只管接待，转发给 OC", "Hands off to OC")}</text>
+      </g>
+
+      {/* 节点 3：OpenClash */}
+      <g transform="translate(346 66)">
+        <rect width="128" height="92" rx="4" fill="#edf3ff" stroke={blue} stroke-width="2"/>
+        <rect width="128" height="22" rx="2" fill={blue}/>
+        <text x="64" y="15" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">{t("总控 · Fake-IP", "Brain · Fake-IP")}</text>
+        <text x="64" y="47" text-anchor="middle" fill={ink} font-size="14" font-weight="600">OpenClash</text>
+        <text x="64" y="66" text-anchor="middle" fill={blue} font-size="11.5" font-weight="600">{t("劫持 Dnsmasq", "Hijacks Dnsmasq")}</text>
+        <text x="64" y="83" text-anchor="middle" fill={muted} font-size="11">{t("上游 → 127.0.0.1:5335", "Up → 127.0.0.1:5335")}</text>
+      </g>
+
+      {/* 节点 4a & 4b：MosDNS 拆成查国内 / 查海外 */}
+      <g transform="translate(544 26)">
+        <rect width="120" height="64" rx="4" fill="#e9f7f2" stroke={green} stroke-width="1.6"/>
+        <text x="60" y="23" text-anchor="middle" fill={green} font-size="12" font-weight="600">{t("MosDNS · 国内", "MosDNS · CN")}</text>
+        <text x="60" y="41" text-anchor="middle" fill={ink} font-size="12" font-family="monospace">119.29.29.29</text>
+        <text x="60" y="56" text-anchor="middle" fill={muted} font-size="11">{t("IPv4 优先", "Prefer IPv4")}</text>
+      </g>
+      <g transform="translate(544 134)">
+        <rect width="120" height="64" rx="4" fill="#edf3ff" stroke={blue} stroke-width="1.6"/>
+        <text x="60" y="23" text-anchor="middle" fill={blue} font-size="12" font-weight="600">{t("MosDNS · 海外", "MosDNS · Global")}</text>
+        <text x="60" y="41" text-anchor="middle" fill={ink} font-size="11.5" font-family="monospace">tls://8.8.8.8</text>
+        <text x="60" y="56" text-anchor="middle" fill={muted} font-size="11">tls://1.1.1.1</text>
+      </g>
+      <rect x="481" y="99" width="60" height="26" rx="3" fill={green}/>
+      <text x="511" y="116" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace" font-weight="600">:5335</text>
+
+      {/* 底部防坑提示条 */}
+      <rect x="18" y="208" width="644" height="30" rx="3" fill="#fff" stroke={line}/>
+      <text x="340" y="227" text-anchor="middle" fill={ink} font-size="12">
+        {t("黄金铁律：只在 OpenClash 开「Dnsmasq 转发」；MosDNS 里的「重定向 Dnsmasq」必须关闭！",
+           "Golden rule: enable Dnsmasq redirect ONLY in OpenClash — keep MosDNS redirect OFF so they never fight.")}
+      </text>
+    </svg>
+
+    {/* 场景 2：为什么要关 IPv6 和防火墙流量卸载 */}
+    <svg class="kwrt-anim__svg" data-panel="leaks" viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg"
+      role="img" aria-label={scenes[1].note} font-family="Avenir Next, PingFang SC, Microsoft YaHei, sans-serif" hidden>
+      <rect width="680" height="250" fill="#f4f6f9"/>
+
+      {/* 左卡：关掉 IPv6 */}
+      <g transform="translate(20 22)">
+        <rect width="310" height="206" rx="4" fill="#fff" stroke={line} stroke-width="1.5"/>
+        <rect width="310" height="32" rx="2" fill="#fdf1ef"/>
+        <text x="14" y="21" fill={red} font-size="13" font-weight="600">{t("暗坑 1：IPv6 偷跑（泄露真实位置）", "Trap 1: IPv6 leaks your real IP")}</text>
+
+        {/* 被拦截的 IPv6 路线 */}
+        <path d="M24 72H286" stroke={red} stroke-width="2" stroke-dasharray="5 5"/>
+        <g transform="translate(155 72)">
+          <g class="kwrt-shield">
+            <circle r="16" fill={red}/>
+            <path d="M-6-6l12 12M6-6L-6 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </g>
+        <text x="24" y="59" fill={muted} font-size="11.5">{t("手机 / 电脑 IPv6", "Device IPv6")}</text>
+        <text x="286" y="59" text-anchor="end" fill={red} font-size="11.5">{t("已拦截", "Blocked")}</text>
+
+        {/* 要关的 3 处 */}
+        <g transform="translate(16 106)" font-size="12" fill={ink}>
+          <text y="14" font-weight="600">{t("必须关闭这 3 处：", "Turn off all 3:")}</text>
+          <text y="36" fill={muted}>1. WAN6 → {t("取消「开机自动运行」", "Uncheck Bring up on boot")}</text>
+          <text y="56" fill={muted}>2. LAN IPv6 → {t("RA / DHCPv6 / NDP 全「禁用」", "RA / DHCPv6 / NDP = Disabled")}</text>
+          <text y="76" fill={muted}>3. OpenClash → {t("关「IPv6 代理」和「IPv6 DNS」", "IPv6 proxy & IPv6 DNS = OFF")}</text>
+        </g>
+      </g>
+
+      {/* 右卡：关掉防火墙流量卸载 */}
+      <g transform="translate(350 22)">
+        <rect width="310" height="206" rx="4" fill="#fff" stroke={line} stroke-width="1.5"/>
+        <rect width="310" height="32" rx="2" fill="#e9f7f2"/>
+        <text x="14" y="21" fill={green} font-size="13" font-weight="600">{t("暗坑 2：流量卸载抄近道（绕过分流）", "Trap 2: Offloading skips rules")}</text>
+
+        {/* 正确路线 vs 抄近道 */}
+        <path d="M24 72H112" stroke={green} stroke-width="2.5"/>
+        <rect x="114" y="54" width="90" height="34" rx="4" fill="#edf3ff" stroke={blue} stroke-width="1.6"/>
+        <text x="159" y="75" text-anchor="middle" fill={blue} font-size="12" font-weight="600">OpenClash</text>
+        <path d="M206 72H286" stroke={green} stroke-width="2.5"/>
+        <path d="M279 66l7 6-7 6" fill="none" stroke={green} stroke-width="2.5" stroke-linecap="round"/>
+
+        {/* 底部说明 */}
+        <g transform="translate(16 106)" font-size="12" fill={ink}>
+          <text y="14" font-weight="600">{t("防火墙必须核对：", "Firewall checks:")}</text>
+          <text y="36" fill={muted}>1. {t("关闭「软件流量分载」和「硬件流量分载」", "Disable Software & Hardware Offloading")}</text>
+          <text y="56" fill={muted}>2. {t("若装了 Turbo ACC，只留 BBR，关分载和 DNS 加速", "In Turbo ACC: keep BBR only, turn off offload & DNS")}</text>
+          <text y="76" fill={muted}>3. {t("WAN 区域保持「入站拒绝 + 动态伪装 + MSS 钳制」", "Keep WAN Input Reject + Masquerading + MSS")}</text>
+        </g>
+      </g>
+    </svg>
+
+    {/* 场景 3：6 步配置顺序地图 */}
+    <svg class="kwrt-anim__svg" data-panel="roadmap" viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg"
+      role="img" aria-label={scenes[2].note} font-family="Avenir Next, PingFang SC, Microsoft YaHei, sans-serif" hidden>
+      <rect width="680" height="250" fill="#f4f6f9"/>
+      {[
+        { n: "1", x: 24, y: 24, title: t("校对时区时间", "Time & Zone"), sub: t("Asia/Shanghai + NTP", "Sync clock + NTP"), col: ink },
+        { n: "2", x: 242, y: 24, title: t("防火墙避坑", "Firewall"), sub: t("关流量分载 + 查 WAN", "Offload OFF + WAN"), col: ink },
+        { n: "3", x: 460, y: 24, title: t("关掉 IPv6", "Disable IPv6"), sub: t("WAN6 停 + LAN 3 项禁", "WAN6 + LAN 3 items"), col: red },
+        { n: "4", x: 24, y: 136, title: t("配 MosDNS", "MosDNS"), sub: t("127.0.0.1:5335 不转发", ":5335 · Redirect OFF"), col: green },
+        { n: "5", x: 242, y: 136, title: t("配 OpenClash", "OpenClash"), sub: t("Meta + Fake-IP + 指 5335", "Meta + Fake-IP → 5335"), col: blue },
+        { n: "6", x: 460, y: 136, title: t("传 YAML 选线路", "YAML & Test"), sub: t("选线 + 改密码 + 100 分", "Pick line + Verify"), col: green },
+      ].map((s, idx) => (
+        <g class={`kwrt-step kwrt-step--${idx + 1}`} transform={`translate(${s.x} ${s.y})`}>
+          <rect width="196" height="86" rx="4" fill="#fff" stroke={line} stroke-width="1.6"/>
+          <rect width="28" height="28" x="12" y="12" rx="3" fill={s.col}/>
+          <text x="26" y="31" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">{s.n}</text>
+          <text x="50" y="31" fill={ink} font-size="14" font-weight="600">{s.title}</text>
+          <text x="14" y="66" fill={muted} font-size="12">{s.sub}</text>
+        </g>
+      ))}
+      {/* 连接箭头 */}
+      <g fill="none" stroke={muted} stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M222 67h18m-5-5 5 5-5 5"/>
+        <path d="M440 67h18m-5-5 5 5-5 5"/>
+        <path d="M558 112v10H122v12m-5-5 5 5 5-5"/>
+        <path d="M222 179h18m-5-5 5 5-5 5"/>
+        <path d="M440 179h18m-5-5 5 5-5 5"/>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="kwrt-anim__caption">
+    {scenes.map((s, i) => (
+      <span class="kwrt-anim__note" data-note={s.id} hidden={i !== 0}>{s.note}</span>
+    ))}
+  </figcaption>
+</figure>
+
+<script>
+  const root = document.getElementById("kwrt-chain-anim");
+  if (root) {
+    const bar = root.querySelector<HTMLElement>(".kwrt-anim__tabs")!;
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>("[data-scene]"));
+    const toggle = bar.querySelector<HTMLButtonElement>("[data-toggle]")!;
+    const fill = root.querySelector<HTMLElement>(".kwrt-anim__fill")!;
+    const panels = Array.from(root.querySelectorAll<SVGElement>("[data-panel]"));
+    const notes = Array.from(root.querySelectorAll<HTMLElement>("[data-note]"));
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const DURATION = 6000;
+    let index = 0;
+    let elapsed = 0;
+    let last = 0;
+    let raf = 0;
+    let playing = !reduce.matches;
+    let visible = false;
+
+    const showToggleMode = (mode: "play" | "pause" | "replay") => {
+      for (const el of toggle.querySelectorAll<HTMLElement>("[data-mode]")) {
+        el.hidden = el.dataset.mode !== mode;
+      }
+    };
+
+    const select = (nextIndex: number) => {
+      index = nextIndex;
+      elapsed = 0;
+      const id = buttons[index].dataset.scene!;
+      root.dataset.scene = id;
+      buttons.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === index)));
+      panels.forEach((svg) => { svg.toggleAttribute("hidden", svg.dataset.panel !== id); });
+      notes.forEach((n) => { n.hidden = n.dataset.note !== id; });
+      fill.style.transform = "scaleX(0)";
+      sync();
+    };
+
+    const tick = (now: number) => {
+      elapsed = Math.min(DURATION, elapsed + now - last);
+      last = now;
+      fill.style.transform = `scaleX(${elapsed / DURATION})`;
+      if (elapsed < DURATION) {
+        raf = requestAnimationFrame(tick);
+      } else if (index + 1 < buttons.length) {
+        select(index + 1);
+      } else {
+        playing = false;
+        sync();
+      }
+    };
+
+    const sync = () => {
+      cancelAnimationFrame(raf);
+      const mode = elapsed >= DURATION ? "replay" : playing ? "pause" : "play";
+      showToggleMode(mode);
+      root.toggleAttribute("data-paused", !playing);
+      if (playing && visible && !document.hidden) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    buttons.forEach((btn, i) => {
+      btn.addEventListener("click", () => {
+        if (elapsed >= DURATION && !reduce.matches) playing = true;
+        select(i);
+      });
+    });
+
+    toggle.addEventListener("click", () => {
+      if (elapsed >= DURATION) {
+        playing = true;
+        select(0);
+      } else {
+        playing = !playing;
+        sync();
+      }
+    });
+
+    reduce.addEventListener("change", () => {
+      if (reduce.matches) {
+        playing = false;
+        sync();
+      }
+    });
+    document.addEventListener("visibilitychange", sync);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      sync();
+    }, { threshold: 0.25 }).observe(root);
+
+    bar.hidden = false;
+    select(0);
+  }
+</script>
+
+<style>
+  .kwrt-anim {
+    margin: var(--space-4) 0 var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .kwrt-anim__tabs:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    background: var(--wash);
+    border-bottom: 1px solid var(--line);
+  }
+  .kwrt-anim__tabs button {
+    cursor: pointer;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-2);
+    font: var(--weight-medium) var(--text-xs)/var(--leading-xs) var(--font-body);
+  }
+  .kwrt-anim__tabs button:hover {
+    color: var(--ink);
+  }
+  .kwrt-anim__tabs button[aria-pressed="true"] {
+    background: var(--paper);
+    color: var(--ink);
+    border-bottom-color: var(--action);
+  }
+  .kwrt-anim__toggle {
+    min-width: 72px;
+    border-left: 1px solid var(--line);
+  }
+  .kwrt-anim__toggle span:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+  }
+  .kwrt-anim__short { display: none; }
+  .kwrt-anim__bar {
+    height: 3px;
+    background: var(--line);
+  }
+  .kwrt-anim__fill {
+    height: 100%;
+    background: var(--action);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .kwrt-anim__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .kwrt-anim__svg[hidden] { display: none; }
+  .kwrt-anim__caption {
+    padding: var(--inset-sm-y) var(--inset-md);
+    background: var(--wash);
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .kwrt-anim__note[hidden] { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kwrt-dot--1 { animation: kwrt-hop-1 2.8s linear infinite; }
+    .kwrt-dot--2 { animation: kwrt-hop-2 2.8s linear infinite; }
+    .kwrt-dot--3 { animation: kwrt-hop-3 2.8s linear infinite; }
+    .kwrt-dot--4 { animation: kwrt-hop-4 2.8s linear infinite; }
+    .kwrt-shield { animation: kwrt-pulse 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .kwrt-anim[data-paused] .kwrt-dot,
+    .kwrt-anim[data-paused] .kwrt-shield { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kwrt-dot { opacity: 0; }
+  }
+  @keyframes kwrt-hop-1 {
+    0% { transform: translateX(126px); opacity: 0; }
+    8% { opacity: 1; }
+    24% { transform: translateX(172px); opacity: 1; }
+    28%, 100% { transform: translateX(172px); opacity: 0; }
+  }
+  @keyframes kwrt-hop-2 {
+    0%, 28% { transform: translateX(294px); opacity: 0; }
+    35% { opacity: 1; }
+    56% { transform: translateX(344px); opacity: 1; }
+    62%, 100% { transform: translateX(344px); opacity: 0; }
+  }
+  @keyframes kwrt-hop-3 {
+    0%, 60% { transform: translateY(112px); opacity: 0; }
+    68% { opacity: 1; }
+    90% { transform: translateY(58px); opacity: 1; }
+    96%, 100% { transform: translateY(58px); opacity: 0; }
+  }
+  @keyframes kwrt-hop-4 {
+    0%, 60% { transform: translateY(112px); opacity: 0; }
+    68% { opacity: 1; }
+    90% { transform: translateY(166px); opacity: 1; }
+    96%, 100% { transform: translateY(166px); opacity: 0; }
+  }
+  @keyframes kwrt-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: 0.85; }
+  }
+
+  @media (max-width: 640px) {
+    .kwrt-anim__full { display: none; }
+    .kwrt-anim__short { display: inline; }
+    .kwrt-anim__toggle { min-width: 58px; }
+  }
+</style>

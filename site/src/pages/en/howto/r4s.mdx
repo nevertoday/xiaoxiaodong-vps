@@ -4,7 +4,7 @@ slug: r4s
 time: About 30–60 minutes
 for: First-time NanoPi R4S users
 step: 4
-description: Write a microSD card with Etcher, restore the NanoPi R4S preset, upload your YAML file and start OpenClash. Follow the diagrams to connect and test your phone.
+description: "Plain-English NanoPi R4S guide: flash the card, load our ready-made settings, chain the cables in order, upload your server file and pick your connection."
 ---
 import OpenClashDiagram from "../../../components/OpenClashDiagram.astro";
 import OpenClashSetup from "../../../components/OpenClashSetup.astro";
@@ -18,225 +18,271 @@ import Tabs from "../../../components/Tabs.astro";
 import R4SNetwork from "../../../components/R4SNetwork.astro";
 import R4SWiring from "../../../components/R4SWiring.astro";
 import R4SDownloads from "../../../components/R4SDownloads.astro";
+import HardwareList from "../../../components/HardwareList.astro";
 
-**Connect your phone and computer to your own Wi-Fi.** The [R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) picks the route for each website. Your Wi-Fi router provides the wireless network.
+**The whole idea in 5 seconds:** the [R4S](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) is a tiny screenless box that directs your wired traffic — deciding which websites go straight out and which go through your server. It has **no Wi-Fi of its own**, so you plug a normal Wi-Fi router behind it for your phone and laptop.
 
 <R4SFlow />
 
-Before you travel, check that the hotel allows routers and has working Ethernet. [Only Wi-Fi available?](/en/guide/4-clients/#what-if-i-have-no-ethernet-port)
-
-## 1. Get the hardware, files and subscription URL
-
-- A NanoPi R4S, a Wi-Fi router with a WAN port and both power supplies.
-- Two Ethernet cables and a computer. Add a USB Ethernet adapter if needed.
-- A spare microSD (TF) card and reader. This example uses a 32 GB SanDisk card.
-
-<Callout type="warn" title="For a fresh NanoPi R4S installation only">
-Install the Kwrt 25.12.7 image below before restoring the preset. Applying it to an existing system can overwrite your settings. Both files were checked offline. The full procedure still needs a hardware test.
+<Callout type="tip" title="The whole setup in 10 seconds: 3 tasks, 3 files">
+1. **Install the system onto a microSD card** (using `R4S.zip`, **unzip this one**): just like installing an OS on a new computer, you write `R4S.img` onto a microSD card so the R4S can boot.
+2. **Load our ready-made settings** (using `R4S-setup.tar.gz`, **do not unzip**): upload it as-is so you don’t have to configure dozens of switches by hand.
+3. **Chain the cables and upload your server file** (your `.yaml`): upload the `.yaml` file from step 3, pick your connection, change the password and join your Wi-Fi.
 </Callout>
 
-**Download both files.** Save this guide too. Your computer will briefly be offline.
+Before you travel, check that the hotel has working Ethernet and allows personal routers. The R4S requires a cable. [Only Wi-Fi available?](/en/guide/4-clients/#what-if-i-have-no-ethernet-port)
+
+<span id="1-get-the-hardware-files-and-subscription-url" aria-hidden="true"></span>
+
+## 1. Gather your gear and 3 files
+
+Put everything on your desk before you start so you aren’t hunting for cables midway:
+
+- **Two small boxes (with both power supplies):** a **NanoPi R4S** + a **regular Wi-Fi router** (any router with a **WAN** / **Internet** port on the back; a spare one from home works fine).
+- **Two Ethernet cables + a computer:** if your laptop has no Ethernet port (like a MacBook or ultrabook), add a basic **USB Ethernet adapter** for the first-time setup.
+- **A spare microSD (TF) card + card reader:** the tiny memory card used in cameras and dashcams, whose files can be erased. This guide demonstrates with a 32 GB SanDisk card.
+
+<HardwareList compact />
+
+<Callout type="warn" title="These 2 downloads are for the NanoPi R4S only">
+Install the Kwrt 25.12.7 image below first, then restore our preset. Applying it to an existing or different system can overwrite your settings. Both files were checked offline; the full end-to-end procedure still needs a fresh hardware test.
+</Callout>
+
+**Download both files below.** Save this page or keep it open on your phone too — your computer will briefly go offline while swapping cables.
 
 <R4SDownloads />
 
-<Q group="download" q="How do I check both downloads?">
-Check that both files have finished downloading in your browser. To verify the contents, calculate each file’s SHA-256 checksum before extracting the ZIP.
+<Q group="download" q="(Optional) Want to double-check the downloads aren’t corrupted? Check SHA-256">
+Usually, seeing both files finish in your browser’s download list is enough. If you want to verify every byte before unzipping, calculate each file’s SHA-256 fingerprint:
 
-- **Windows** Open the folder with both files in File Explorer, type `powershell` in the address bar and press Enter. Run `Get-FileHash -Path R4S.zip,R4S-setup.tar.gz -Algorithm SHA256 | Format-List Path,Hash`.
-- **Mac** Open Terminal, type `cd` followed by a space, drag the folder into the window and press Return. Run `shasum -a 256 R4S.zip R4S-setup.tar.gz`.
+- **Windows:** open the folder containing both files in File Explorer, click the address bar, type `powershell` and press Enter. Run:
+  `Get-FileHash -Path R4S.zip,R4S-setup.tar.gz -Algorithm SHA256 | Format-List Path,Hash`
+- **Mac:** open Terminal, type `cd` plus a space, drag the folder into the window and press Return. Run:
+  `shasum -a 256 R4S.zip R4S-setup.tar.gz`
 
-Open “SHA-256 checksums” above and compare each result with the entry for that filename. Uppercase and lowercase letters are equivalent. If anything differs, download that file again and check it before flashing.
+Click “SHA-256 checksums” under the download box and compare each line by filename (upper/lowercase doesn’t matter). If anything differs, download that file again and recheck before flashing.
 </Q>
 
-### Where do I get the YAML file?
+### File #3: where do I get my server file (YAML)?
 
-**Your own YAML file contains your server details and routing rules.** If you downloaded it in [step 3](/en/guide/3-deploy/#how-do-i-get-the-yaml-file), [start flashing the card](#2-flash-the-card-with-etcher).
+**This `.yaml` file belongs only to you.** It holds your server address and the rules for which sites go direct versus through your server. Already downloaded it in [step 3](/en/guide/3-deploy/#how-do-i-get-the-yaml-file)? Skip ahead to [step 2: flash the card](#2-flash-the-card-with-etcher).
 
 <YamlSource />
 
-Keep the file for [step 6](#6-connect-your-own-vps). Keep both the URL and file private.
+Keep that `.yaml` file handy for [step 6](#6-connect-your-own-vps). **Treat both the URL and file like passwords — never share them.**
 
-## 2. Flash the card with Etcher
+<span id="2-flash-the-card-with-etcher" aria-hidden="true"></span>
 
-<Callout type="no" title="Flashing erases the entire selected drive">
-Back up the card and disconnect other external drives and USB sticks. If your R4S already runs a system you want to keep, flash a different microSD card.
+## 2. Install the system on the card (flash with Etcher)
+
+**Think of this like making a boot drive:** you use the free **balenaEtcher** app to write `R4S.img` onto your microSD card.
+
+<Callout type="no" title="Flashing erases everything on the selected drive">
+Back up anything you want to keep from the card first. **Unplug all other USB drives and external hard drives** so you can’t pick the wrong one by mistake.
+
+If your R4S already has a card with a system you want to keep, use a different spare microSD card.
 </Callout>
 
 <EtcherDemo />
 
-### Choose the firmware on your computer
+### Step 1: pick the system file (R4S.img)
 
-1. Install **balenaEtcher** from [etcher.io](https://etcher.io/). Once you’ve checked both downloads, **extract only `R4S.zip`** and locate `R4S.img`. The demo uses Downloads.
-2. In Etcher, click **Flash from file** on the left. In the file picker, open that folder, **select the R4S system image and click Open**. Leave `R4S-setup.tar.gz` and YAML files alone.
-3. Check that the left side shows **R4S.img**. If you picked the wrong file, click **Cancel**, then **Flash from file** to choose again.
+1. Download and install **balenaEtcher** from [etcher.io](https://etcher.io/).
+2. Once both downloads finish, **unzip only `R4S.zip`** and find **`R4S.img`** inside (leave `R4S-setup.tar.gz` zipped). The demo saves it in Downloads.
+3. Open Etcher, click **Flash from file** on the left, and choose **`R4S.img`**. Leave `R4S-setup.tar.gz` and `.yaml` files alone.
+4. Confirm the left side says **R4S.img**. Picked the wrong file? Click **Cancel** underneath, then click **Flash from file** again.
 
-### Choose the card, write and validate
+### Step 2: pick your card, flash and wait for validation
 
-1. Put the microSD card in the reader. Check which drives are already connected, then plug in the reader. Click **Select target** in the middle, or **Change** if Etcher has already picked a drive.
-2. **Select only the new drive.** It may show the reader’s name instead of SanDisk. Check its capacity against the card, then click **Select 1**. If unsure, stop here.
-3. Check the image on the left and the card in the middle. Click **Flash!** and authorize it. Cancel or ignore prompts to format or initialize the card.
-4. Wait through **Flashing**, **Validating** and **Finishing**. **Don’t click Skip. Keep the reader connected even at 100%.**
+1. Put the microSD card in the reader. **Note which drives are already attached, then plug in the reader** — the new one is your card. Click **Select target** in the middle (or **Change** if Etcher pre-selected a drive).
+2. **Check only that newly plugged-in card.** It may show the reader’s brand instead of SanDisk. Match the capacity (for example 32 GB) and click **Select 1**. If you’re not 100% sure, stop here.
+3. Double-check: **R4S.img** on the left, your card in the middle. Click **Flash!** and enter your computer password when asked. If your system pops up a message asking to “Format” or “Initialize” the disk, **always click Cancel or Ignore**.
+4. Wait through all three phases: **Flashing → Validating → Finishing**. **Do not click Skip, and don’t unplug the card even at 100%.**
 
-### How do I know it worked?
+### Step 3: how do I know it worked?
 
-Look for **Flash Completed!** and a green dot beside **1 Successful target** on the left. The product information on the right may vary.
+Look for **Flash Completed!** on the left with a green dot next to **1 Successful target**. (The product banner on the right is just info and may not appear.)
 
-**Flash another** is for writing a second card. If validation finished without errors, close Etcher and follow the ejection steps below. If you see **Validation has been skipped** or an error, flash the card again and let validation finish.
+- **Skip the yellow Flash another button** — that’s only for writing a second card.
+- If you see **Validation has been skipped** or an error, flash the card again and let validation finish.
 
-### When can I unplug the reader?
+### Step 4: safely remove the card
 
-[Etcher attempts to unmount the card after success](https://github.com/balena-io/etcher/blob/v2.1.12/lib/util/child-writer.ts#L77-L84). If the system has already ejected it, skip manual ejection. If the device is still listed for ejection, follow the steps for your system.
+Close Etcher first. [Etcher automatically tries to eject the card after a successful flash](https://github.com/balena-io/etcher/blob/v2.1.12/lib/util/child-writer.ts#L77-L84). If the drive is already gone from your system’s eject list, you don’t need to replug it. If it’s still listed, eject it like a normal USB stick:
 
-- **[Windows](https://support.microsoft.com/en-gb/windows/hardware/safely-remove-hardware-in-windows)** Open **Safely Remove Hardware and Eject Media** in the taskbar tray. Check hidden icons if needed. Choose **Eject** for your USB reader and wait for the safe removal notification.
-- **[Mac](https://support.apple.com/en-us/guide/mac-help/mh28068/mac)** Select the card in the Finder sidebar and choose **File → Eject**. If prompted, confirm the volumes belong to this card and eject them all. Wait for its icon to disappear.
+- **[Windows](https://support.microsoft.com/en-gb/windows/hardware/safely-remove-hardware-in-windows):** open **Safely Remove Hardware and Eject Media** in the bottom-right tray (expand hidden icons if needed), choose **Eject** for your USB reader, and wait for the safe-removal message.
+- **[Mac](https://support.apple.com/en-us/guide/mac-help/mh28068/mac):** select the card in the Finder sidebar and click **File → Eject**. If asked whether to eject all volumes on that card, confirm it’s the card and eject all, then wait for its icon to vanish.
 
-If the device is busy, close windows and apps using it and try again. A missing drive letter alone does not confirm safe removal. If unsure, save your work and shut the computer down fully before disconnecting.
+If the system says the device is busy, close any windows or apps using it and retry. A missing drive letter alone doesn’t guarantee it’s ejected; if unsure, save your work and shut down your computer before unplugging.
 
-**Once ejected, unplug the USB reader from your computer, then take the card out of the reader.** With a built-in slot, remove the card directly after ejection. If you used a full-size SD adapter, take the microSD card out of it. **Insert only the microSD card into the R4S with the power disconnected.**
+**Once ejected, unplug the USB reader from your computer first, then take the microSD card out of the reader.** With a built-in card slot, remove the card directly after ejecting. If you used a full-size SD adapter, pull the tiny microSD card out of it — **insert only the microSD card into the powered-off R4S.**
 
-## 3. Boot and sign in
+## 3. First boot: sign in to the R4S dashboard
 
-<Callout type="no" title="Sign in yourself. Don’t give AI access.">
-Stop AI tasks that control your computer or browser. Decline access to the router through SSH or a signed-in browser. Keep passwords, keys, backups and subscription URLs private.
+**Goal:** connect your computer straight to the R4S with one cable so you can open its settings page in a browser and load our preset.
+
+<Callout type="no" title="Sign in yourself — don’t give AI access">
+Stop any AI tasks that can control your computer or browser. Sign in and upload files yourself. Never give AI SSH access, control of a signed-in dashboard tab, passwords, keys, backups or subscription URLs.
 </Callout>
 
 <R4SWiring />
 
-1. [Insert the card with the R4S powered off](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S). Leave it in while the router runs. Leave **WAN** empty. Connect **LAN** directly to your computer. This build assigns `eth1` to LAN and `eth0` to WAN.
-2. Temporarily disconnect Wi-Fi and set Ethernet to obtain an address automatically (DHCP). Power on the R4S and wait for the computer to receive an address.
-3. Check the Ethernet default gateway. On this fresh image, expect `10.0.0.1`. Open `http://10.0.0.1` in your browser. This build's first-boot script sets both the username and initial password to `root`.
-4. **Leave WAN unplugged and restore the preset below.** A “No internet” message is normal at this stage.
+1. **Insert the card with power off, and plug into LAN only.** With [the R4S unplugged from power, insert your flashed card](https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R4S) (leave it inside whenever the R4S runs). Plug one Ethernet cable between **R4S LAN** and your computer (use a USB Ethernet adapter if needed). **Leave R4S WAN completely empty for now.** (This build assigns `eth1` to LAN and `eth0` to WAN.)
+2. **Turn off computer Wi-Fi, then power on the R4S.** Turn off Wi-Fi so your computer talks to the R4S instead of your usual network. Most computers connect over Ethernet automatically (if you previously set a static IP, switch Ethernet back to Automatic / DHCP). Plug in the R4S power and wait about **1 minute** for your computer to get an address.
+3. **Open `http://10.0.0.1` in your browser.** Type `http://10.0.0.1` in the address bar and press Enter. On first boot, both the username and initial password are `root`. (If the page won’t load, check your Ethernet details for the default gateway — on this fresh image, expect `10.0.0.1`.)
+4. **Seeing “No internet” is totally normal.** Because WAN is unplugged, your computer has no internet right now. Leave WAN empty and go straight to step 4.
 
-## 4. Apply the teaching preset in Kwrt
+<span id="4-apply-the-teaching-preset-in-kwrt" aria-hidden="true"></span>
 
-**Use the second download, `R4S-setup.tar.gz`. Leave it compressed.**
+## 4. Load our ready-made settings
 
-1. Open System → Backup / Flash Firmware. Click Generate archive and keep that private backup separate.
-2. Under **Restore backup**, click **Upload archive**. Pick **`R4S-setup.tar.gz`**. Avoid the personal backup you just created and the firmware flashing controls.
+**Now use file #2, `R4S-setup.tar.gz` — leave it compressed (do not unzip).** Uploading it sets up all the underlying routing switches in one go.
+
+1. **Save a quick clean backup first.** In the R4S dashboard, open System → Backup / Flash Firmware and click **Generate archive**. Keep that personal backup separate and never share it.
+2. **Upload our preset.** On the same page under **Restore backup**, click **Upload archive** and select **`R4S-setup.tar.gz`**. (Don’t pick the personal backup you just made, and stay away from the firmware flashing buttons below.)
 
 <OpenClashDiagram step="restore" />
 
-3. Check for **33 files** as described below. Click Continue and leave power connected until the R4S restarts.
-4. Sign back in at `http://10.0.0.1` with the same password. Under Services, check that **MosDNS is running and OpenClash is stopped**. Start OpenClash in step 6.
+3. **Check for 33 files, click Continue and wait for reboot.** Review the list (see the collapsible check below if you want to inspect the exact filenames), click **Continue**, and wait about **1 minute** for the R4S to restart. **Do not unplug power during the reboot.**
+4. **Sign back in and verify two statuses.** Open `http://10.0.0.1` again with `root` / `root`. Under Services, check that you see:
+   - **MosDNS** (looks up website addresses): **Running**.
+   - **OpenClash** (routes traffic through your server): **Stopped / Not running** — that’s expected because you haven’t uploaded your `.yaml` file yet. You’ll start it in step 6.
 
-<Q q="What should I check before clicking Continue?" group="preset">
-Confirm the model and image version. Expect 32 files under `etc/openclash/` and one script, `etc/uci-defaults/99-r4s-setup`. Cancel if you see `etc/shadow` or `etc/dropbear/`, or if the count or checksum differs. If the status looks wrong after reboot, check the model and version before trying again.
+<Q q="What exactly should I see in those 33 files before clicking Continue?" group="preset">
+Confirm the device is NanoPi R4S and the image version matches this page. Expect 32 files under `etc/openclash/` and one setup script `etc/uci-defaults/99-r4s-setup`. Click **Cancel** if you see `etc/shadow` or `etc/dropbear/`, or if the file count or checksum differs. If the status looks wrong after reboot, verify the model and image version rather than uploading repeatedly.
 </Q>
 
-<Q q="What does the preset change?" group="preset">
-The preset uses IPv4, disables automatic WAN6 startup and LAN IPv6 advertisements, and configures MosDNS and OpenClash with Fake-IP and rule mode. It preserves your passwords, keys and MAC addresses. It contains no nodes. Start OpenClash after adding your own subscription.
+<Q q="What does the preset actually configure for me?" group="preset">
+It sets up the whole IPv4 network foundation: MosDNS for DNS lookups and OpenClash with Fake-IP and rule mode, while disabling automatic WAN6 startup and LAN IPv6 advertisements to prevent leaks and conflicts. It keeps your login password, device keys and MAC addresses untouched, and contains no personal server nodes.
 </Q>
 
 <span id="5-connect-the-home-network" aria-hidden="true"></span>
 
 <span id="5-connect-at-your-destination" aria-hidden="true"></span>
 
-## 5. Connect the cables and test your network
+## 5. Chain the cables in order and test the internet
 
-**For the first test at home, choose Router.** While the initial password is in use, connect only your computer to the travel router. Finish step 6 before using hotel Ethernet or letting others join.
+**Remember one simple rule so you never plug a cable into the wrong port:**
+- **WAN = internet IN** (the upstream connection comes in here)
+- **LAN = internet OUT** (feeds the next device down the line)
 
-Sign out. **Move the cable from your computer to your Wi-Fi router’s WAN port.** Leave the other end in the LAN port on the R4S.
+Just chain everything like a water pipe: **Upstream internet → R4S WAN → R4S LAN → Wi-Fi router WAN → Wi-Fi for your phone and laptop.**
 
-Use a second cable to connect R4S WAN as shown below. Solid lines show cables and dashed lines show Wi-Fi.
+<Callout type="tip" title="For your first test at home, pick the “Router” tab">
+While the R4S still uses its default `root` password, connect only your own computer to the travel Wi-Fi router. Finish step 6 and change the password before plugging into hotel Ethernet or letting others join.
+</Callout>
 
-<Tabs id="network" label="Choose the available connection" items={[["room","Router"],["jack","Wall jack"],["home","Gateway"]]}>
+**Move two cables in order:**
+1. Sign out of the R4S dashboard.
+2. **Unplug the cable end from your computer and plug it into your Wi-Fi router’s WAN port** (leave the other end plugged into R4S LAN).
+3. **Take your second Ethernet cable** and connect your upstream internet into **R4S WAN** using the scenario that matches your place below. (Solid lines = cables; dashed lines = Wi-Fi.)
+
+<Tabs id="network" label="Pick the setup that matches your place" items={[["room","Router"],["jack","Wall jack"],["home","Gateway"]]}>
 <div slot="jack">
 
-### Hotel room with working Ethernet
+### Hotel room with a working Ethernet wall jack
 
-Check that the hotel allows personal routers and assigns IP addresses automatically. If a sign-in page is required, ask the front desk about connecting your own router.
+Check two things with the hotel first: the wall jack hands out IP addresses automatically, and personal routers are allowed. If the hotel uses a web login page, ask the front desk how to connect a personal router.
 
 <R4SNetwork layout="jack" />
 
-Connect the wall jack to **R4S WAN**. Join your own network, for example `Trip-WiFi`. Devices on the original hotel Wi-Fi bypass the R4S.
+Connect the **wall jack** to **R4S WAN (internet in)**. Join your own Wi-Fi, such as `Trip-WiFi`. Devices still on the hotel’s original Wi-Fi bypass the R4S.
 
 </div>
 <div slot="room">
 
-### Home or apartment with an existing router
+### Home or apartment with an existing router (best for first-time home testing)
 
-Connect a spare **LAN** port on the main router to **R4S WAN**. Leave existing cables in place. Ask permission before connecting to an apartment router.
+Plug one cable from any spare **LAN** port on the existing router to **R4S WAN (internet in)**. Leave every existing cable on the main router untouched. (Ask permission first in a shared apartment.)
 
 <R4SNetwork layout="room" />
 
-Everyone else can keep using the original Wi-Fi. A wall jack wired to a LAN port on the main router also works.
+Everyone else stays on the original Wi-Fi with zero disruption. A wall jack wired back to a LAN port on the main router works the same way.
 
 </div>
 <div slot="home">
 
-### A fiber gateway already handles your ISP connection
+### A fiber gateway you manage that already signs in to your ISP
 
-Use this layout only if you manage the connection and the gateway automatically assigns IP addresses. Photograph the original wiring first and expect a brief interruption.
+Use this only if you manage the line and the gateway gives out internet automatically over Ethernet. Take a photo of the original cables first; swapping wires causes a brief disconnect.
 
 <R4SNetwork layout="home" />
 
-Connect gateway **LAN** to **R4S WAN**. Reuse your Wi-Fi router behind the R4S. If your existing router handles the ISP login (PPPoE), keep it in place and follow the “Router” diagram instead.
+Connect **gateway LAN** to **R4S WAN (internet in)**, and place your Wi-Fi router behind the R4S. If your current Wi-Fi router is the one handling the ISP login (PPPoE), keep it in place and use the “Router” diagram above instead.
 
 </div>
 </Tabs>
 
-**Connect your computer to your travel router’s Wi-Fi.** For wired access, plug into your Wi-Fi router’s LAN port. Connect directly to the R4S only for setup or troubleshooting.
+**Now connect your computer to your travel Wi-Fi router** (or plug into one of its LAN ports; plugging straight into the R4S is only for initial setup and troubleshooting):
 
-- **Already using Automatic IP?** Try it as is. Usually you can skip the factory reset and AP mode.
-- **New or recently reset router?** Choose Automatic IP (DHCP). Set an admin password and a Wi-Fi name and password.
+- **Reusing a router already set to Automatic IP?** Try it as-is — you usually don’t need a factory reset or AP mode.
+- **New or freshly reset router?** Run its setup wizard, pick **Automatic IP (Dynamic IP / DHCP)**, and set an admin password plus your Wi-Fi name and password.
 
-### How can I tell which network I’m using?
+<span id="how-can-i-tell-which-network-im-using" aria-hidden="true"></span>
 
-Leave OpenClash off. On your computer, turn off other proxies and VPNs and open a familiar site. If it loads, [continue to step 6](#6-connect-your-own-vps). Otherwise, see [Wi-Fi router questions](#wi-fi-router-questions).
+### How do I know the wiring worked?
 
-<Q q="How do I confirm my network uses the R4S?" group="network-help">
+Leave OpenClash off for now. Turn off any proxy apps or VPNs on your computer and open any regular website. **If it loads, your wiring is good** — head straight to [step 6 to add your server](#6-connect-your-own-vps). If not, check [Wi-Fi router questions](#wi-fi-router-questions) below.
 
-- **Regular Wi-Fi router.** Your phone or computer usually shows the Wi-Fi router as its gateway, for example `192.168.1.1`. Check **WAN** on that router’s status page. With the defaults in this guide, expect a WAN address like `10.0.0.x` and a WAN gateway of `10.0.0.1`, the R4S.
-- **Wi-Fi router in AP mode.** Check the computer’s default gateway or the phone’s “Router” field in Wi-Fi details. Here you should see the R4S LAN address. Use the new address if you changed it.
+<Q q="How can I verify my traffic is really going through the R4S?" group="network-help">
+
+- **Standard Wi-Fi router mode (most setups):** your phone or computer shows the Wi-Fi router as its gateway (for example `192.168.1.1`). Sign in to that Wi-Fi router and open its **WAN** status page — with our defaults, its WAN IP should be `10.0.0.x` and its WAN gateway should be `10.0.0.1` (the R4S).
+- **Wi-Fi router in AP mode:** check your computer’s default gateway or the phone’s “Router” field in Wi-Fi details — you’ll see the R4S LAN address (`10.0.0.1`, or whatever new address you gave it) directly.
 
 </Q>
 
 ### Wi-Fi router questions
 
-<Q q="Why can’t I browse after joining my own Wi-Fi?" group="network-help">
-Check that your phone joined the Wi-Fi router you just connected. If both networks have the same name, give your network a distinct name. Sign in to the Wi-Fi router using the instructions on its label and check its internet connection type.
+<Q q="Connected to my Wi-Fi, but pages won’t load?" group="network-help">
+First check that your phone or laptop actually joined the new Wi-Fi router (if both networks share a name, rename yours so it’s unmistakable). Then sign in to that Wi-Fi router using the label on its underside and check its internet connection type:
 
-- **Previously used PPPoE or a static IP?** Set WAN on the router behind the R4S to [Automatic IP (Dynamic IP)](https://www.asus.com/us/support/faq/1011715/) and save. Keep its LAN DHCP server enabled. Leave the router handling the ISP login alone.
-- **New or just reset?** Complete the setup wizard. Choose Automatic IP, set an admin password, choose a Wi-Fi name and password and reconnect.
-- **Already using Automatic IP?** Check that R4S LAN goes to Wi-Fi router WAN. If the Wi-Fi router reports a conflict and both its WAN and LAN use `10.0.0.x` with mask `255.255.255.0`, move its LAN to an unused subnet, for example `192.168.50.1`, then reconnect to Wi-Fi.
+- **Previously set to PPPoE or static IP?** Switch WAN on the router behind the R4S to [Automatic IP (Dynamic IP)](https://www.asus.com/us/support/faq/1011715/) and save, keeping its LAN DHCP server on. Leave your home’s main ISP router untouched.
+- **New or freshly reset?** Finish its setup wizard, pick Automatic IP, set an admin password plus Wi-Fi name and password, then reconnect.
+- **Already set to Automatic IP?** Confirm **R4S LAN → Wi-Fi router WAN**. If an older router warns of an address conflict, its incoming address (WAN) and outgoing address (LAN) collided — both are in `10.0.0.x` with subnet mask `255.255.255.0`. Change that Wi-Fi router’s LAN address to a free range like `192.168.50.1`, save, and reconnect to Wi-Fi.
 </Q>
-<Q q="Do I need a factory reset?" group="network-help">
-Usually you can skip it. If you forgot the spare router’s admin password and can discard its settings, follow the [reset instructions for your model](https://www.tp-link.com/us/support/faq/497/). A reset can erase ISP and Wi-Fi settings. Complete the setup wizard afterward. Leave the fiber gateway, R4S and active family router alone.
+<Q q="Do I need to factory-reset my Wi-Fi router?" group="network-help">
+Usually no. Only [reset the spare router](https://www.tp-link.com/us/support/faq/497/) if you forgot its admin password and don’t need its old settings. A reset erases old ISP and Wi-Fi settings, so you’ll run the setup wizard again afterward. **Never reset the fiber gateway, the R4S, or an active family router.**
 </Q>
-<Q q="What if neither device can get online?" group="network-help">
-Check the incoming cable and look for a WAN address under Network → Interfaces on the R4S. If R4S WAN and LAN both use `10.0.0.x` with mask `255.255.255.0`, disconnect WAN, move R4S LAN to an unused subnet, sign in at the new address and confirm before reconnecting WAN.
+<Q q="Neither my phone nor my computer can get online?" group="network-help">
+Sign in to the R4S, open Network → Interfaces, and check whether WAN received an IP address (and make sure the incoming cable itself has internet). If both R4S WAN and LAN ended up in `10.0.0.x` (mask `255.255.255.0`), unplug WAN, move R4S LAN to an unused subnet (like `10.0.1.1`), sign in at the new address to confirm, then plug WAN back in.
 </Q>
-<Q id="how-do-i-set-up-the-access-point" q="When is AP mode useful and how do I set it up?" group="network-help">
-Regular router mode adds a layer of network address translation (NAT). The R4S usually sees only the Wi-Fi router. To let it identify phones and computers individually and apply separate rules, use access point (AP) mode. The R4S then assigns addresses directly.
+<Q id="how-do-i-set-up-the-access-point" q="Do I need “AP mode”? When is it useful and how do I set it up?" group="network-help">
+**Most beginners can skip this.** In regular router mode, the Wi-Fi router acts like a front desk (adding one extra layer of NAT), so the R4S only sees “one Wi-Fi router” instead of individual phones and laptops.
 
-On the Wi-Fi router behind the R4S, choose Access Point under Operation Mode. If it already runs in AP mode, keep it that way. Check the model’s manual for the uplink port. Older routers may need [manual setup](https://www.tp-link.com/us/support/faq/1384/). For a single-port AP, connect a gigabit switch to R4S LAN and plug the AP and computer into separate switch ports.
+Switch to **Access Point (AP) mode** only if you want the R4S to hand out addresses directly and identify each phone and computer separately for per-device rules. On the Wi-Fi router behind the R4S, open Operation Mode and select Access Point (keep it if already in AP mode; check your model’s manual for which port to plug in — older routers may need [manual setup](https://www.tp-link.com/us/support/faq/1384/)). If an AP has only one Ethernet port, plug a gigabit switch into R4S LAN, then connect both the AP and your computer to the switch.
 </Q>
 
-## 6. Connect your own VPS
+<span id="6-connect-your-own-vps" aria-hidden="true"></span>
 
-**Use your own `.yaml` file in OpenClash.** The preset was a one-time step.
+## 6. Upload your server file, pick a connection and change the password
+
+**Final stretch!** Upload only your own `.yaml` server file here (don’t upload `R4S-setup.tar.gz` again). Follow the 7 visual steps below:
 
 <OpenClashSetup />
 
-**Test your phone.** Sign out, join your Wi-Fi and disable mobile data, other proxies and personal VPNs. [Check the exit IP](https://check.xiaoxiaodong.ai/?lang=en). If it matches the server, [continue to step 5](/en/guide/5-verify/).
+**Test your phone last:** sign out of the dashboard, join your own Wi-Fi, **turn off mobile data**, and disable other proxies or personal VPNs. Open the [network check](https://check.xiaoxiaodong.ai/?lang=en) — if the exit IP matches your server IP, you’re live! Next, run [step 5 full verification](/en/guide/5-verify/).
 
-[Startup errors, missing nodes or a different IP?](/en/howto/openclash/#troubleshooting)
+[Startup errors, missing connections or wrong exit IP? Troubleshoot here](/en/howto/openclash/#troubleshooting)
 
 ## Stuck?
 
-<Q q="No address, or locked out after restoring?">
-Unplug WAN and temporarily connect the computer to R4S LAN. Check the Ethernet link lights and automatic addressing. If the address starts with `169.254.` or there's no gateway, reconnect the computer to LAN with DHCP enabled. Once you have a `10.0.0.x` address, open `10.0.0.1` again. Sign out and restore the wiring in step 5 afterward.
+<Q q="Can’t open 10.0.0.1, or locked out after restoring settings?">
+Unplug R4S WAN and temporarily wire your computer straight into R4S LAN. Check that the Ethernet link lights are on and your computer is set to automatic IP (DHCP). If your address starts with `169.254.` or the gateway is blank, replug the cable and confirm DHCP is on. Once you get a `10.0.0.x` address, open `http://10.0.0.1` again. When finished, sign out and restore the step 5 wiring.
 </Q>
-<Q q="Can the R4S sign in if my fiber terminal is in bridge mode?">
-Yes. Confirm the account, password and connection requirements with your ISP. Photograph your wiring. If your ISP uses PPPoE, connect the fiber terminal’s internet port to R4S WAN. Edit WAN under Network → Interfaces, switch the protocol to PPPoE, enter your ISP credentials, save and apply. Connect your Wi-Fi router as in the “Gateway” diagram and test it. If unsure, leave your current router in charge of sign-in.
+<Q q="My fiber terminal is in bridge mode — can the R4S dial PPPoE directly?">
+Yes. Confirm your ISP username, password and setup rules first, and photograph your existing wiring. For PPPoE, connect the fiber terminal’s internet port to R4S WAN, edit WAN under Network → Interfaces, switch the protocol to **PPPoE**, enter your ISP credentials, and click Save & Apply. Wire your Wi-Fi router as in the “Gateway” diagram and test. If unsure, let your current router keep handling ISP sign-in and use the “Router” diagram instead.
 </Q>
-<Q q="How do I get back online as before?">
-If the original router is still in place, reconnect by cable or join its Wi-Fi. If you changed any wiring, restore the previous router mode, internet settings and wiring using your photos. If another microSD card still holds your previous R4S system, shut down the R4S and disconnect power before reinserting that card. Keep backups containing your private subscription out of chats and issues.
+<Q q="Want to switch back to my original internet setup?">
+Sign out of the R4S and reconnect your phone and laptop to the original Wi-Fi. If you moved any main cables, put them back using your photos.
+
+If you kept your old R4S system on a separate microSD card, shut down the R4S and unplug power before swapping the old card back in.
+
+**Reminder:** never post backups containing your private subscription in group chats or GitHub issues.
 </Q>
 
 <Checkpoint id="r4s" items={[
-  "I uploaded R4S-setup.tar.gz and can sign in after the restart",
-  "With OpenClash off, my computer can access the internet through the R4S",
-  "Once OpenClash showed Running, I changed the R4S login password and signed in with it",
-  "With OpenClash on, I see both nodes and my VPS exit IP without a desktop proxy",
+  "I uploaded R4S-setup.tar.gz (unextracted) and signed back in after the reboot",
+  "With OpenClash off, my computer loaded regular websites through the R4S",
+  "Once OpenClash showed green Running, I changed the R4S login password and tested signing in with it",
+  "I picked my own connection and verified the exit IP matches my VPS with desktop proxies off",
 ]} />

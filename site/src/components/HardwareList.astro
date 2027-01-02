@@ -1,0 +1,296 @@
+---
+// R4S 硬件设备推荐展示组件：
+// - compact={true}：嵌入第 0 步、第 4 步、R4S 教程里的精简入口卡片（直达千兆 R4S 推荐链接 + 完整硬件推荐页）
+// - section="routers" | "accessories" | "all"：完整硬件推荐页里的软路由分档与配件选购清单
+import { HARDWARE_ROUTERS, HARDWARE_ACCESSORIES, HARDWARE_PRIMARY } from "../data/hardware.js";
+import { langOf, link } from "../data/nav.js";
+
+interface Props {
+  compact?: boolean;
+  emphasize?: boolean;
+  section?: "routers" | "accessories" | "all";
+}
+
+const { compact = false, emphasize = false, section = "all" } = Astro.props;
+const lang = langOf(Astro.url.pathname);
+const en = lang === "en";
+const pick = (item: any, key: string) => (en && item.en && item.en[key] !== undefined ? item.en[key] : item[key]);
+
+const primary = HARDWARE_PRIMARY;
+const hardwareUrl = link("/howto/hardware/", lang);
+const showRouters = section === "all" || section === "routers";
+const showAccessories = section === "all" || section === "accessories";
+---
+{compact ? (
+  <aside class="hw-compact" aria-label={en ? "R4S hardware recommendations" : "R4S 硬件设备推荐"}>
+    <div class="hw-compact__head">
+      <span class="hw-tier">{pick(primary, "tier")}</span>
+      <span class="xxd-badge">{en ? "Hardware guide" : "硬件推荐"}</span>
+    </div>
+    <p class="hw-compact__title">
+      {en
+        ? `Need the gear first? For up to 1 Gbps internet, get the ${pick(primary, "name")}`
+        : `还没买齐设备？家里千兆网络直接买 ${pick(primary, "name")}`}
+    </p>
+    <p class="hw-compact__desc">
+      {en
+        ? "Our ready-made system and settings are built specifically for the NanoPi R4S. The full list also explains what Wi-Fi router, microSD card and cables to pick."
+        : "本教程的系统包和默认设置专为 NanoPi R4S 准备。完整推荐页里还写了无线路由器、小内存卡和网线怎么挑。"}
+    </p>
+    <div class="xxd-cluster hw-compact__actions">
+      {primary.url && (
+        <a class="xxd-btn" data-variant={emphasize ? "primary" : undefined} href={primary.url} target="_blank" rel="noopener noreferrer">
+          {pick(primary, "cta")}
+          <i data-xxd-icon="ExternalLink" data-size="14"></i>
+        </a>
+      )}
+      <a class="xxd-btn" data-variant={emphasize ? undefined : "ghost"} href={hardwareUrl}>
+        {en ? "Full hardware guide" : "查看完整硬件推荐"}
+        <i data-xxd-icon="ArrowRight" data-size="14"></i>
+      </a>
+    </div>
+    <p class="hw-compact__note">
+      {en
+        ? "Referral link (Taobao, mainland China). Prices and stock as shown on the store page."
+        : "上方购买链接为作者邀请链接，具体配置、价格和库存以店铺页面为准。"}
+    </p>
+  </aside>
+) : (
+  <div class="hw-wrap">
+    {showRouters && (
+      <div class="hw-routers">
+        {HARDWARE_ROUTERS.map((item) => {
+          const storeNote = pick(item, "storeNote");
+          return (
+            <section class="hw-card" data-recommended={item.recommended ? "" : undefined} aria-labelledby={`hw-${item.id}`}>
+              <div class="hw-card__top">
+                <span class={item.recommended ? "hw-tier" : "xxd-badge"}>{pick(item, "tier")}</span>
+                <span class="xxd-badge">{pick(item, "badge")}</span>
+              </div>
+              <h3 class="hw-card__title" id={`hw-${item.id}`}>
+                <i data-xxd-icon={item.icon} data-size="18" aria-hidden="true"></i>
+                <span>{pick(item, "name")}</span>
+              </h3>
+              <p class="hw-card__summary">{pick(item, "summary")}</p>
+              <ul class="hw-points">
+                {pick(item, "points").map((pt: string) => <li>{pt}</li>)}
+              </ul>
+              {item.url && (
+                <div class="hw-card__foot">
+                  <a class="xxd-btn" data-variant={item.recommended ? "primary" : undefined} href={item.url} target="_blank" rel="noopener noreferrer">
+                    {pick(item, "cta")}
+                    <i data-xxd-icon="ExternalLink" data-size="14"></i>
+                  </a>
+                  {storeNote && <p class="hw-card__note">{storeNote}</p>}
+                </div>
+              )}
+            </section>
+          );
+        })}
+      </div>
+    )}
+
+    {showAccessories && (
+      <div class="hw-list">
+        {HARDWARE_ACCESSORIES.map((item) => (
+          <section class="hw-row" aria-labelledby={`hw-${item.id}`}>
+            <div class="hw-row__head">
+              <h3 class="hw-row__title" id={`hw-${item.id}`}>
+                <i data-xxd-icon={item.icon} data-size="16" aria-hidden="true"></i>
+                <span>{pick(item, "name")}</span>
+              </h3>
+              <span class="xxd-badge">{pick(item, "badge")}</span>
+            </div>
+            <p class="hw-row__summary">{pick(item, "summary")}</p>
+            <ul class="hw-points">
+              {pick(item, "points").map((pt: string) => <li>{pt}</li>)}
+            </ul>
+            {item.url && (
+              <div class="hw-row__actions">
+                <a class="xxd-btn" data-size="sm" href={item.url} target="_blank" rel="noopener noreferrer">
+                  {pick(item, "cta")}
+                  <i data-xxd-icon="ExternalLink" data-size="14"></i>
+                </a>
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+    )}
+  </div>
+)}
+
+<style>
+  /* 精简入口卡片：融入阅读列节奏，和 R4SDownloads / Callout 同调，无阴影、按令牌直角 */
+  .hw-compact {
+    margin-block: var(--read-gap-block, var(--space-6));
+    padding: var(--inset-md-y) var(--inset-md);
+    background: var(--wash);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+  }
+  .hw-compact__head,
+  .hw-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap-items);
+  }
+  .hw-compact .xxd-badge,
+  .hw-card[data-recommended] .xxd-badge {
+    background: var(--paper);
+  }
+  .hw-tier {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 0 var(--space-2);
+    border-radius: var(--r-pill);
+    background: var(--action-fill);
+    color: var(--on-action);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-medium);
+  }
+  .hw-compact__title {
+    margin: var(--space-2) 0 0;
+    color: var(--ink);
+    font-size: var(--text-lg);
+    line-height: var(--leading-md);
+    font-weight: var(--weight-medium);
+  }
+  .hw-compact__desc {
+    margin: var(--gap-tight) 0 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .hw-compact__actions {
+    margin-top: var(--space-3);
+  }
+  .hw-compact__note {
+    margin: var(--space-2) 0 0;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-sm);
+  }
+
+  /* 完整页：软路由按宽带分档卡片 */
+  .hw-wrap {
+    margin-block: var(--read-gap-block, var(--space-6));
+  }
+  .hw-routers {
+    display: grid;
+    gap: var(--gap-block);
+  }
+  .hw-card {
+    padding: var(--inset-md-y) var(--inset-md);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--paper);
+  }
+  .hw-card[data-recommended] {
+    border-color: var(--line-strong);
+    background: var(--wash);
+  }
+  .hw-card__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    color: var(--ink);
+    font-size: var(--text-lg);
+    line-height: var(--leading-md);
+    font-weight: var(--weight-medium);
+  }
+  .hw-card__title :global(svg) {
+    flex: none;
+    color: var(--ink);
+  }
+  .hw-card__summary,
+  .hw-row__summary {
+    margin: var(--space-2) 0 0;
+    color: var(--ink);
+    font-size: var(--text-base);
+    line-height: var(--leading-md);
+  }
+  .hw-points {
+    margin: var(--space-3) 0 0;
+    padding-left: var(--space-5);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .hw-points li {
+    margin: 0;
+  }
+  .hw-points li + li {
+    margin-top: var(--gap-tight);
+  }
+  .hw-card__foot {
+    margin-top: var(--space-4);
+  }
+  .hw-card__note {
+    margin: var(--space-2) 0 0;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-sm);
+  }
+
+  /* 配套配件：行间细线分隔，不套盒 */
+  .hw-list {
+    display: grid;
+  }
+  .hw-row {
+    padding-block: var(--space-4);
+  }
+  .hw-row:first-child {
+    padding-top: 0;
+  }
+  .hw-row + .hw-row {
+    border-top: 1px solid var(--line);
+  }
+  .hw-row__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-items);
+  }
+  .hw-row__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--text-lg);
+    line-height: var(--leading-md);
+    font-weight: var(--weight-medium);
+  }
+  .hw-row__title :global(svg) {
+    flex: none;
+    color: var(--muted);
+  }
+  .hw-row__actions {
+    margin-top: var(--space-3);
+  }
+
+  /* 正文里的链接按钮折行时不挤字，手机全宽好点 */
+  .hw-compact .xxd-btn,
+  .hw-card .xxd-btn,
+  .hw-row .xxd-btn {
+    max-width: 100%;
+    text-decoration: none;
+  }
+  @media (max-width: 480px) {
+    .hw-compact__actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .hw-compact .xxd-btn,
+    .hw-card .xxd-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
