@@ -27,8 +27,8 @@ const META: Record<KwrtStep, { h: number; crumb: string; aria: string }> = {
   timezone: {
     h: 256,
     crumb: t("系统  ›  系统  ›  基本设置", "System  ›  System  ›  General Settings"),
-    aria: t("Kwrt 系统设置示意图：点同步浏览器时间，时区选 Asia/Shanghai，开启 NTP 时间同步并保存应用。",
-            "Simulated Kwrt System screen: click Sync with browser, set timezone to Asia/Shanghai, enable NTP client, and Save & Apply."),
+    aria: t("Kwrt 系统设置示意图：点同步浏览器时间，时区选 America/Los_Angeles（洛杉矶），开启 NTP 时间同步并保存应用。",
+            "Simulated Kwrt System screen: click Sync with browser, set timezone to America/Los_Angeles, enable NTP client, and Save & Apply."),
   },
   "firewall-offload": {
     h: 292,
@@ -190,8 +190,8 @@ return (
 
         {/* 行 2：时区 */}
         <text x="30" y="156" fill={muted} font-size="12.5">{t("时区", "Timezone")}</text>
-        {selectBox(172, 136, 210, "Asia/Shanghai", "green")}
-        {tag(394, 139, 214, t("路由器选北京时间，防证书过期", "Router local time for TLS & cron"), "green")}
+        {selectBox(172, 136, 210, "America/Los_Angeles", "green")}
+        {tag(394, 139, 214, t("和服务器机房保持同一时区", "Match your server timezone"), "green")}
 
         {/* 行 3：NTP 客户端 */}
         <text x="30" y="196" fill={muted} font-size="12.5">{t("启用 NTP 客户端", "Enable NTP client")}</text>

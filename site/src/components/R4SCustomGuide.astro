@@ -86,14 +86,14 @@ uci -q get openclash.config.core_type openclash.config.en_mode openclash.config.
   <ol>
     <li>{t("登录你的 Kwrt / OpenWrt 后台，打开顶部菜单「系统 → 系统 → 基本设置」。", "Sign in to your Kwrt / OpenWrt dashboard and open System → System → General Settings.")}</li>
     <li>{t("点「本地时间」旁边的", "Next to Local Time, click ")}<strong>{t("同步浏览器时间", "Sync with browser")}</strong>{t("，把时钟立刻校准。", " to align the clock right away.")}</li>
-    <li>{t("「时区」下拉框选 ", "Set Timezone to ")}<code>Asia/Shanghai</code>{t("（或你常住地时区，方便看日志和定时任务）。", " (or your local zone so logs and schedules make sense).")}</li>
+    <li>{t("「时区」下拉框选 ", "Set Timezone to ")}<code>America/Los_Angeles</code>{t("（美国洛杉矶，和你的服务器机房时区保持一致；如果服务器在别的地区，选对应机房的时区）。", " (Los Angeles, matching your server’s location; if your VPS is in another region, pick that region’s timezone).")}</li>
     <li>{t("切到「时间同步」标签，确认已勾选「启用 NTP 客户端」，让路由器联网后自动校时，最后点", "Open the Time Synchronization tab, make sure Enable NTP client is checked, then click ")}<strong>{t("保存并应用", "Save & Apply")}</strong>{t("。", ".")}</li>
   </ol>
   <KwrtDiagram step="timezone" />
-  <Callout type="tip" title={t("别弄混：路由器时区 ≠ 电脑防检测时区", "Don’t mix these up: router timezone ≠ computer timezone")}>
+  <Callout type="tip" title={t("路由器、服务器和电脑时区保持一致", "Keep router, server and devices in the same timezone")}>
     {t(
-      "网络自检（check.xiaoxiaodong.ai）里要求的「洛杉矶时区」，改的是你电脑或手机的系统时区，用来匹配浏览器指纹；路由器本身设北京时间（Asia/Shanghai）即可，完全不冲突。",
-      "The Los Angeles timezone checked by check.xiaoxiaodong.ai belongs on your laptop or phone (to match your browser fingerprint). Keeping the router on your own local timezone does not affect that check."
+      "把路由器时区也设为洛杉矶（America/Los_Angeles），配合第 5 步把电脑和手机时区改成洛杉矶，从服务器、软路由到终端设备三端统一，日志排查和网络自检（check.xiaoxiaodong.ai）都能对齐。",
+      "Setting the router to America/Los_Angeles alongside your VPS and your laptop/phone keeps the whole chain aligned for logs and the check.xiaoxiaodong.ai test."
     )}
   </Callout>
 
@@ -378,8 +378,8 @@ uci -q get openclash.config.core_type openclash.config.en_mode openclash.config.
     <Copy id="custom-uci-check" title={t("只读核对全部关键参数", "Read-only UCI verification")} code={verifyCmd} />
     <p class="custom-uci-expect">
       {t(
-        "期望看到：flow_offloading=0（或空）、wan6.auto=0、ra/dhcpv6/ndp 全为 disabled、mosdns 为 1 / 127.0.0.1 / 5335 / 0、openclash 为 Meta / fake-ip / rule / 1 / 1 / 0 / 0。",
-        "Expected: flow_offloading=0 (or empty), wan6.auto=0, ra/dhcpv6/ndp all disabled, mosdns = 1 / 127.0.0.1 / 5335 / 0, openclash = Meta / fake-ip / rule / 1 / 1 / 0 / 0."
+        "期望看到：zonename=America/Los_Angeles、flow_offloading=0（或空）、wan6.auto=0、ra/dhcpv6/ndp 全为 disabled、mosdns 为 1 / 127.0.0.1 / 5335 / 0、openclash 为 Meta / fake-ip / rule / 1 / 1 / 0 / 0。",
+        "Expected: zonename=America/Los_Angeles, flow_offloading=0 (or empty), wan6.auto=0, ra/dhcpv6/ndp all disabled, mosdns = 1 / 127.0.0.1 / 5335 / 0, openclash = Meta / fake-ip / rule / 1 / 1 / 0 / 0."
       )}
     </p>
   </Q>
@@ -387,14 +387,14 @@ uci -q get openclash.config.core_type openclash.config.en_mode openclash.config.
   <Checkpoint
     id="r4s-custom"
     items={en ? [
-      "Router time is synced (NTP on) and timezone is set",
+      "Router time is synced (NTP on) and timezone is set to America/Los_Angeles",
       "Firewall Software & Hardware Flow Offloading are both OFF",
       "WAN6 auto-start is OFF, and LAN RA / DHCPv6 / NDP are all Disabled",
       "MosDNS is Running on 127.0.0.1:5335 with Dnsmasq Redirect OFF (or using OpenClash fallback DNS)",
       "OpenClash uses the right CPU architecture Meta core, Fake-IP + Rule mode, Dnsmasq Forward ON, and only Default-NS + NameServer point to 127.0.0.1:5335 UDP",
       "I uploaded my .yaml, picked my connection, changed the router password, and passed check.xiaoxiaodong.ai",
     ] : [
-      "已同步路由器时间（开启 NTP）并设好时区",
+      "已同步路由器时间（开启 NTP）并将时区设为 America/Los_Angeles（洛杉矶）",
       "已关闭防火墙的软件/硬件流量分载（Turbo ACC 里也已关分载与 DNS 加速）",
       "已停用 WAN6 开机自启，并把 LAN 的 RA / DHCPv6 / NDP 三项全部设为已禁用",
       "MosDNS 已在 127.0.0.1:5335 运行，且关闭了「重定向 Dnsmasq」（或按替代方案配好上游 DNS）",
